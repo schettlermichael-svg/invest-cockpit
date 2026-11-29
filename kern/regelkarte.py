@@ -445,7 +445,7 @@ BEREICHE = [
          regel="Woche, Tag, 4 Stunden (wie TradingView: 9:30–13:30 und 13:30–16:00 New York, aus 30 Minuten) und Stunde "
                "mit denselben Regeln: Livermores Notizbuch auf den Kerzen der Ebene. Je Ebene Lage und letzte Kerze, "
                "Spanne mit Drittel, die Treppe der letzten 3 Hochs und 3 Tiefs (steigend/fallend: Treppe aufwärts, "
-               "abwärts, eingequetscht, weitet sich), nächste Decke und nächster Boden mit Abprallern, die alte "
+               "abwärts, verengt sich, weitet sich), nächste Decke und nächster Boden mit Abprallern, die alte "
                "Plattform (Rollentausch: durchbrochene Pivotal Points auf der anderen Seite des Kurses, innerhalb 1 ATR "
                "eine Plattform – im Weg voraus zählt sie wie eine Stellung, nicht bei Chop und Gewicht), in der Woche der Abstand zum 52-Wochen-Hoch. "
                "Leiter: alle Stellungen aller Ebenen auf einer Achse, innerhalb ½ Tages-ATR eine Sprosse, Lücken über 3 "

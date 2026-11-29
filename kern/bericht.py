@@ -20,7 +20,7 @@ from masse import JAHR_WOCHEN   # Abstand zum Hoch der letzten 52 Wochen – ein
 
 TREPPE_PUNKTE = 3          # die letzten 3 Hochs und 3 Tiefs des Notizbuchs bilden die Treppe (zwei Stufen je Seite)
 TREPPE_WORT = {("auf", "auf"): "Treppe aufwärts", ("ab", "ab"): "Treppe abwärts",
-               ("ab", "auf"): "eingequetscht – fallende Hochs, steigende Tiefs",
+               ("ab", "auf"): "die Spanne verengt sich – fallende Hochs, steigende Tiefs",
                ("auf", "ab"): "die Spanne weitet sich"}
 
 
