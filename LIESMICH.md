@@ -1954,3 +1954,11 @@ Micky: „Die Systemseite ist der feste Bezugspunkt – Einheitlichkeit schaffen
 - **Eine Zahl für den Schwung**: `masse.SCHWUNG` (2 ATR) für Notizbuch und Wendepunkte, `vcp_zone.ATR_TAGE` = `masse.ATR_N`.
 - **Wendepunkte gemessen, nicht doppelt**: Über 237 Reihen (120 Titel, Tag und Woche, je 200 Kerzen) liegen 4.323 von 4.362 Zickzack-Wendepunkten auch im Notizbuch; das Notizbuch hat 1.733 Spaltenwechsel mehr (natürliche und sekundäre Erholung/Reaktion). Spaltenwechsel sind also nicht dasselbe wie Wendepunkte – `vcp_zone.zigzag` bleibt die eine Quelle der Wendepunkte, mit derselben Zahl wie das Notizbuch.
 - **Offen** (für Schritt B und H): Einquetschung (Zeichen ab Daltons Anker, Treppe aus dem Notizbuch – kein Widerspruch gemessen, kein Titel eingequetscht), Anker von Profil und AVWAP (Titelseite ab Spanne, Analyse und AVWAP nach Dalton), alte Plattform mit Volumen-Knoten.
+
+## Einheitlichkeit, Schritt B: Stärke und Schwäche (29.11.2026)
+
+**RS-Linie aus einer Rechnung (`kern/rs.py`).** Vorher rechneten sechs Stellen die RS-Linie selbst (Katalog: `zeichen.rs_linie`, `zeichen.relativ`, Ausbruch aus der Verteilung; Analyse; Chart; Rückenwind). Am 04.11.2026 stimmte das Urteil „RS-Hoch vor Kurs" bei allen 1.868 Titeln überein, aber es gab drei Regeln für junge Titel (Rückenwind ab einem Quartal plus 8 Wochen, Analyse erst ab einem Jahr, Chart ab einem vollen Fenster) und zwei für „Kurs am Hoch" (Analyse: Tageshoch, sonst Schlusskurs). Jetzt gilt überall: `rs.linie` (Kurs ÷ S&P 500), `rs.hoch` (am Hoch höchstens 1 % darunter, Kurs am Hoch höchstens 3 % unter dem höchsten Schluss, jung ab `JUNG_MIN` = 103 Tagen), `rs.marken` für die Punkte im Chart (auf anderen Ebenen derselbe Anteil am Jahr). `RS_HOCH`, `KURS_NAH`, `QUARTAL` und `JUNG_MIN` stehen nur noch in `rs.py`. Prüfung nach dem Umbau: 1.868 Titel, 0 Abweichungen zum Rückenwind-Stand.
+
+**Wechsel-Regel:** schon einheitlich (Titel, Branche und Index über `zeichen.zirkel`).
+
+**Offen in Schritt B:** Stärke in der Schwäche hat zwei Regeln (Katalog: −1-%-Indextage; Analyse: O'Neils Distributionstage) – Micky: per E-Messung entscheiden. Einquetschung (ein Wort für zwei Dinge) – Fassung wird mit Micky abgestimmt. RS-Rang ab 70 als Stärke bei Setups ohne eigene Regel – per E-Messung.

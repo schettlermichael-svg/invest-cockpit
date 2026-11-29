@@ -524,8 +524,8 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     A(f'<text x="{ende + 16}" y="{y_zei + 15}" fill="{TEXT_3}" font-size="10">Zeichen</text>')   # Layout: neben dem Zeichen der letzten Kerze
     if rs and rs.get("index") is not None:                                          # relative Stärke
         def relativ(bezug):
-            bx = bezug.reindex(df.index, method="ffill")
-            rv = df["Close"] / bx
+            import rs as rs_
+            rv = rs_.linie(df["Close"], bezug).reindex(df.index)
             r = rv.reindex(d.index).to_numpy(float)
             g = np.flatnonzero(~np.isnan(r))
             return (r / r[g[0]] * 100, rv) if len(g) > PFEIL_N else (None, None)
@@ -554,10 +554,8 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
                   f'<title>Rendite über 1, 3, 6 Monate; 🚀 = unter den besten 2 % des Reviers (Kullamägi)</title></text>')   # Layout
             jahr = JAHR[e["name"]]
             cl = df["Close"]
-            hoch_ = (rv >= zeichen.RS_HOCH * rv.rolling(jahr, min_periods=jahr).max()) & \
-                    (cl < rueckenwind.KURS_NAH * cl.rolling(jahr, min_periods=jahr).max())
-            tief_ = (rv <= rv.rolling(jahr, min_periods=jahr).min() / zeichen.RS_HOCH) & \
-                    (cl > (2 - rueckenwind.KURS_NAH) * cl.rolling(jahr, min_periods=jahr).min())
+            import rs as rs_
+            hoch_, tief_ = rs_.marken(rv, cl, jahr)                                 # eine Rechnung (rs, 29.11.2026)
             for reihe, farbe in ((hoch_, RS_HOCH_FARBE), (tief_, RS_TIEF_FARBE)):
                 fl = reihe.reindex(d.index).fillna(False).to_numpy(bool)
                 for i in np.flatnonzero(fl):

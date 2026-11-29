@@ -37,14 +37,14 @@ VORNE = ("Führend", "Erstarkend")
 STABIL_WOCHEN, STABIL_RUECKSCHLAG = 8, 8.0   # stabil: führt seit 8 Wochen und größter Rückschlag (8 Wochen) ≤ 8 %
 ZUFLUSS = (1.1, 0.9)           # Volumen an steigenden ÷ fallenden Tagen: ab 1,1 Zufluss, unter 0,9 Abfluss
 from zeichen import TROCKEN_TAGE, TROCKEN_VERGLEICH  # noqa: E402  Volumen trocken: eine Quelle (zeichen)
-from zeichen import RS_HOCH as RS_MASS   # noqa: E402  RS-Linie am Hoch: ein Maßstab für App, Chart und Zeichen (0,99)
-QUARTAL = 63           # RS-Rang wie das RS-Rating von IBD: ein Quartal in Handelstagen,
+import rs as rs_  # noqa: E402  RS-Linie und ihr Hoch – eine Rechnung (Schritt B, 29.11.2026)
+from rs import JUNG_MIN, KURS_NAH, QUARTAL  # noqa: E402  eine Quelle (rs)
+# RS-Rang wie das RS-Rating von IBD: ein Quartal in Handelstagen (rs.QUARTAL),
 Q3, Q4 = 3, 4          # das dritte und vierte Quartal zurück,
 GEWICHT_LETZTES = 0.4  # das letzte Quartal zählt 40 % …
 GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
 from masse import DATUM, JAHR_TAGE, MONAT_TAGE, QUARTALE_JAHR, VOL_TAGE, VORJAHR_ZURUECK, ZWEI_JAHRE_ZURUECK  # noqa: E402
-KURS_NAH = 0.97                         # Kurs „am Hoch“: höchstens 3 % darunter (wie der Chart)
 HOCH_MITTEL = 25.0                      # Abstand zum 52-Wochen-Hoch: bis 25 % „mittel“ (Minervini), darüber „fern“
 
 
@@ -69,7 +69,6 @@ def _pfad(name):
     return os.path.join(SPEICHER, name)
 
 
-JUNG_MIN = QUARTAL + 2 * 20      # junge Titel ab einem Quartal plus 8 Wochen Rückblick (Micky, 09.11.2026)
 
 
 def _wert(C):
@@ -473,15 +472,16 @@ def rechnen(netz=False):
         tempo, vortempo = r - a4, a4 - a8
         besch = tempo - vortempo
         c = C[tk].dropna()
-        rs = (c / spy.reindex(c.index)).dropna()
-        rs_hoch = bool(len(rs) >= JUNG_MIN and rs.iloc[-1] >= RS_MASS * rs.iloc[-JAHR_TAGE:].max())   # jung: seit Börsengang
+        rh = rs_.hoch(c, spy)                         # jung: seit Börsengang (rs.JUNG_MIN)
+        rs = rh["rs"] if rh else rs_.linie(c, spy)
+        rs_hoch = bool(rh and rh["am_hoch"])
         # Tempo der RS-Linie selbst: Steigung in 4 Wochen und in den 4 Wochen davor (%)
         rs_tempo = float((rs.iloc[-1] / rs.iloc[-1 - WOCHEN4] - 1) * 100) if len(rs) > 2 * WOCHEN4 else None
         rs_vortempo = (float((rs.iloc[-1 - WOCHEN4] / rs.iloc[-1 - 2 * WOCHEN4] - 1) * 100)
                        if len(rs) > 2 * WOCHEN4 else None)
         vol = V[tk].reindex(c.index)
         zufluss = _ud(c, vol)                         # Volumen-Zufluss des Titels selbst (Akkumulation)
-        kurs_hoch = bool(len(c) >= JUNG_MIN and c.iloc[-1] >= KURS_NAH * c.iloc[-JAHR_TAGE:].max())
+        kurs_hoch = bool(rh and rh["kurs_hoch"])
         abstand = float((1 - c.iloc[-1] / c.iloc[-JAHR_TAGE:].max()) * 100)
         trocken = abstand <= HOCH_MITTEL and _trocken(vol)   # nur in der Konsolidierung nahe am Hoch (Minervini: ≤ 25 %)
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)

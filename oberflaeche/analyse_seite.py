@@ -236,20 +236,15 @@ def rs_zeilen(df, idx, sis, rel, gegen):
         z.append(("🦈", f"Stärke in der Korrektur: {x}"))
     for x in (rel or {}).get("schwaeche") or []:
         z.append(("🐻", f"Schwäche in der Stärke: {x}"))
-    from masse import JAHR_TAGE as jahr
-    c = (df["Close"] / idx["Close"].reindex(df.index).ffill()).dropna()
-    if len(c) < jahr:
-        z.append(("⚪", "RS-Linie: ungemessen (weniger als ein Jahr gemeinsame Kerzen mit dem S&P 500)"))
+    import rs as rs_
+    rh = rs_.hoch(df["Close"], idx)                       # eine Rechnung mit Rückenwind und Chart (29.11.2026)
+    if rh is None:
+        z.append(("⚪", f"RS-Linie: ungemessen (weniger als {rs_.JUNG_MIN} gemeinsame Kerzen mit dem S&P 500)"))
     else:
-        import rueckenwind
-        import zeichen
-        hoch = float(c.iloc[-jahr:].max())
-        abst = (float(c.iloc[-1]) / hoch - 1) * 100
-        neu = c.iloc[-1] >= hoch * zeichen.RS_HOCH
-        vor = neu and float(df["Close"].iloc[-1]) < float(df["High"].iloc[-jahr:].max()) * rueckenwind.KURS_NAH
-        z.append(("🦈" if vor else "🟢" if neu else "🟡" if abst > RS_UNTER_HOCH else "🔴",
-                  f"RS-Linie (Titel ÷ S&P 500): {'am 52W-Hoch' if neu else _p(abst) + ' unter ihrem 52W-Hoch'} "
-                  f"({_d(c.iloc[-jahr:].idxmax())})" + (" – neues Hoch vor dem Kurs" if vor else "")))
+        neu, vor = rh["am_hoch"], rh["vor_kurs"]
+        z.append(("🦈" if vor else "🟢" if neu else "🟡" if rh["abstand"] > RS_UNTER_HOCH else "🔴",
+                  f"RS-Linie (Titel ÷ S&P 500): {'am 52W-Hoch' if neu else _p(rh['abstand']) + ' unter ihrem 52W-Hoch'} "
+                  f"({_d(rh['tag'])})" + (" – neues Hoch vor dem Kurs" if vor else "")))
     return z
 
 

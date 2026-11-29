@@ -46,7 +46,8 @@ FUEHRT_PUNKTE = 10.0      # „führt“, Divergenz: mindestens 10 Prozentpunkte
 FUEHRT_NAH_HOCH = 15.0    # „führt“ und „nah“ nur höchstens 15 % unter dem 52-Wochen-Hoch
 NACHWIRKUNG_TAGE = 45     # Stärke in der Korrektur bleibt nach dem Tief des Index 45 Handelstage stehen
 KEIN = "kein"             # Startdatum schon gesucht, kein Fenster (statt None = noch nicht gesucht)
-RS_HOCH = 0.99            # RS-Linie „am Hoch“: höchstens 1 % darunter – ein Maßstab für die ganze App
+from rs import RS_HOCH  # noqa: E402  RS-Linie „am Hoch“ – eine Quelle (rs)
+import rs as rs_  # noqa: E402  die RS-Linie – eine Rechnung (Schritt B, 29.11.2026)
 TROCKEN_TAGE = 10           # Volumen trocken (Rückenwind-Klasse, 🏜️ im Chart): in den letzten 10 Tagen …
 TROCKEN_VERGLEICH = 49      # … der leiseste Tag seit 50 Tagen (Tag selbst + 49 davor)
 JUNG_TAGE = 70            # Zeichen ab 70 Handelstagen; Phase erst ab 300 (vorher „jung“)
@@ -615,7 +616,7 @@ def rs_linie(df, idx):
     """RS-Linie in der Base: steigt in 20 Tagen um mindestens 2 %, während der Kurs nachgibt; höheres Tief der RS-Linie
     bei tieferem Kurstief (60 Tage, Schwungpunkte n = 3). Gespiegelt für die Schwäche."""
     c = df["Close"]
-    rs = (c / idx["Close"].reindex(df.index).ffill()).dropna()
+    rs = rs_.linie(c, idx)
     aus = []
     if len(rs) < 70 or len(c) < 70:
         return aus
@@ -668,7 +669,7 @@ def relativ(df, idx, start=None):
         return None
     c = df["Close"]
     i_c = idx["Close"].reindex(c.index).ffill()
-    rs = (c / i_c).dropna()
+    rs = rs_.linie(c, idx)
     z_ = []
     aus = {"staerke": [], "schwaeche": [], "zeichen": z_}
     f = _fenster(start, idx)
@@ -923,7 +924,7 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
                 zs.append(_zeichen("schwäche", "struktur", f"Schluss unter dem Tief der {PHASE_NAME[p]} "
                                    f"{_z(unten, '.2f')} $", 2))
             if p == 3 and kurs > oben and idx is not None:
-                rs = (df["Close"] / idx["Close"].reindex(df.index).ffill()).dropna()
+                rs = rs_.linie(df["Close"], idx)
                 if len(rs) > 50 and float(rs.iloc[-1]) > float(rs.iloc[-RS_GD_TAGE:].mean()):
                     ausbruch3 = True
                     zs.append(_zeichen("stärke", "struktur", f"Schluss über dem Hoch der Verteilung "
