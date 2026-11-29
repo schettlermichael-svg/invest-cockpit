@@ -1962,3 +1962,5 @@ Micky: „Die Systemseite ist der feste Bezugspunkt – Einheitlichkeit schaffen
 **Wechsel-Regel:** schon einheitlich (Titel, Branche und Index über `zeichen.zirkel`).
 
 **Offen in Schritt B:** Stärke in der Schwäche hat zwei Regeln (Katalog: −1-%-Indextage; Analyse: O'Neils Distributionstage) – Micky: per E-Messung entscheiden. Einquetschung (ein Wort für zwei Dinge) – Fassung wird mit Micky abgestimmt. RS-Rang ab 70 als Stärke bei Setups ohne eigene Regel – per E-Messung.
+
+**Überall SPY (29.11.2026, Micky).** Die RS-Linie maß sich an zwei Bezügen: Rückenwind und Revier an SPY (Fonds mit Dividenden), Titelseite, Analyse und Katalog am Index ^GSPC (ohne Dividenden). Unsere Titelkurse sind um Dividenden bereinigt, gegen ^GSPC stand jeder Titel um seine Dividende besser da. Jetzt ist `daten.INDEX = "SPY"` die eine Quelle (auch `rueckenwind.MARKT`, der Kalender in `tpo_daten`). Wirkung, Stichprobe 77 Titel: RS-Zeichen anders bei 4, Zirkel anders bei 1. Die Markt-Ampel (`lage`, `marktdaten`) liest den Index selbst weiter als ^GSPC – sie misst den Markt, nicht einen Titel gegen ihn.

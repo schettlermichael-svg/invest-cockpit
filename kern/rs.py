@@ -2,7 +2,8 @@
 RS-Linie und ihr Hoch, die Katalog, Analyse, Chart und Rückenwind teilen. Vorher rechneten sechs Stellen selbst
 (Ergebnis am 04.11.2026 bei 1.867 Titeln gleich, aber drei Regeln für junge Titel und zwei für „Kurs am Hoch“).
 
-  RS-Linie       Kurs ÷ S&P 500 auf den Kerzen des Titels (Index vorgetragen).
+  RS-Linie       Kurs ÷ S&P 500 auf den Kerzen des Titels (Index vorgetragen). Der S&P 500 ist überall SPY, der Fonds
+                 mit Dividenden – wie unsere Titelkurse (daten.INDEX, Micky 29.11.2026).
   am Hoch        höchstens 1 % unter ihrem Hoch der letzten 52 Wochen (RS_HOCH), gespiegelt am Tief.
   Kurs am Hoch   Schluss höchstens 3 % unter dem höchsten Schluss der 52 Wochen (KURS_NAH).
   vor dem Kurs   RS-Linie am Hoch, der Kurs noch nicht (🦈) – gespiegelt am Tief.

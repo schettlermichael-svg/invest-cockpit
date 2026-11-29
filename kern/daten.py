@@ -16,7 +16,7 @@ from dateien import json_lesen, json_schreiben  # noqa: E402
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 SPEICHER = os.path.join(HIER, "..", "daten", "kurse")
-INDEX = "^GSPC"
+INDEX = "SPY"    # S&P 500 als Fonds mit Dividenden – wie unsere Titelkurse (Micky 29.11.2026: überall SPY)
 
 
 def _frisch(pfad, stunden):

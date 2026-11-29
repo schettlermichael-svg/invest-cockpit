@@ -100,7 +100,8 @@ LEER = os.path.join(SPEICHER, "_leer.json")   # Zeiträume ohne Kerzen je Titel 
 def _kalender():
     """Handelstage der letzten JAHRE Jahre bis zum letzten abgeschlossenen Tag: Tage des S&P 500 aus daten/kurse, danach
     Werktage."""
-    p = os.path.join(HIER, "..", "daten", "kurse", "_GSPC.csv")
+    import daten
+    p = os.path.join(HIER, "..", "daten", "kurse", daten.INDEX.replace("^", "_") + ".csv")   # der Index der App (daten.INDEX)
     tage = pd.DatetimeIndex(pd.read_csv(p, usecols=["Datum"], parse_dates=["Datum"])["Datum"]) if os.path.exists(p) \
         else pd.DatetimeIndex([])
     jetzt = datetime.now(NY)

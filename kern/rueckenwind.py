@@ -29,7 +29,7 @@ from dateien import json_lesen, json_schreiben  # noqa: E402
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 SPEICHER = os.path.join(HIER, "..", "daten", "rueckenwind")
-MARKT = "SPY"
+from daten import INDEX as MARKT  # noqa: E402  der S&P 500 der App (SPY) – eine Quelle (daten.INDEX)
 TAGE = 320                     # 12 Monate RS-Rang + 8 Wochen zurück
 WOCHEN4 = 20                   # Handelstage in 4 Wochen
 STARK = 85                     # Anführer einer Gruppe: Rang ab 85 (IBD: Ø 87 vor den großen Läufen)
