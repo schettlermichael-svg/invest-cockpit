@@ -254,10 +254,6 @@ ZEICHEN = [
                "Punkte vor dem Index. Gespiegelt (Verteilung eines Führers): tieferes Hoch gegen den Index nach einem "
                "Anstieg ab 10 % in 60 Tagen.",
          messung=["zeichen.divergenz", "zeichen.divergenz_short"], pruefer=["Test am Rand: Zeichen"]),
-    dict(name="Tage gegen den Markt", art="RS", meister="O'Neil (versteckte Stärke)",
-         regel="An mindestens 4 (und 60 %) der Indextage mit −1 % oder weniger im Plus geschlossen (20 Tage); gespiegelt "
-               "Schwäche: an mindestens 3 Indextagen mit +1 % oder mehr im Minus.",
-         messung=["zeichen.tage_gegen_markt"], pruefer=["Test am Rand: Zeichen"]),
     dict(name="RS-Linie in der Base", art="RS", meister="O'Neil, Minervini",
          regel="Die RS-Linie steigt in 20 Tagen um mindestens 2 %, während der Kurs nachgibt; höheres Tief der RS-Linie bei "
                "tieferem Kurstief (60 Tage). Gespiegelt für die Schwäche.",
@@ -331,7 +327,7 @@ BEREICHE = [
                "Jahresgewinn ab 25 %; Reaktion auf Zahlen: Lücke mit 1,5-fachem Volumen, Abverkauf ab −3 %. Klassen (30.11.2026, "
                "gemessen, Front × Nachschub): 1 Garde = vorne (🦈, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70) mit 💰 grün · 2 Angriff = "
                "vorne mit 💰 gelb oder RS-Linie steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne mit 💰 rot · 4 Vorhut = "
-               "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 1,49 · 1,31 · 1,23 · 1,15 · 1,06. Das Volumen "
+               "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 robust 1,39 · 1,24 · 1,22 · 1,19 · 1,15. Das Volumen "
                "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse: 🚀 mit Rang ≥ 70, vorne, 💰, Rang.",
          messung=["rueckenwind.rechnen", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten",
@@ -492,13 +488,13 @@ BEREICHE = [
          messung=["zirkel.setup", "zirkel.bestaetigt", "zonen.trade"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Note A+ bis D", quelle="E-Messung 29. und 30.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29./30.11.2026",
          regel="Die Note sagt, wie stark die Truppe am offenen Tor ist (Woche: Zirkel; Tag: RS, RS-Rang, RS-Tempo, Momentum). Long: "
-               "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs, "
-               "RS-Rang ≥ 70 oder ⚡ RS-Tempo (RS-Linie in 4 Wochen unter den besten 10 % des Reviers, 30.11.2026: hebt B "
-               "von 1,15 auf 1,45; in A+ gemessen verwässernd – 1,49 statt 1,83 –, darum nur in A) · B = der Rest. ⚡ steht "
-               "an jedem Titel, auch bei B. Short: D = abgestürzt (schwächste 2 % über 1, 3 oder 6 Monate) · A+ = "
+               "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs "
+               "oder ⚡ RS-Tempo (RS-Linie in 4 Wochen unter den besten 10 % des Reviers; robust: hebt B von 1,19 auf 1,33; "
+               "in A+ verwässernd – 1,37 statt 1,51 –, darum nur in A; Rang ≥ 70 allein 1,23 = B, seit 30.11. nicht mehr "
+               "in A) · B = der Rest. ⚡ steht an jedem Titel, auch bei B. Short: D = abgestürzt (schwächste 2 % über 1, 3 oder 6 Monate) · A+ = "
                "Zirkel ✓ und RS am Tief · A = eines davon · B = der Rest. Gemessen über 1.911 Titel und 10 Jahre (E70; "
-               "Zufall long 1,35, short 0,74): long A+ 1,77–2,04, A 1,25–1,43, Rest 1,11–1,31; short A+ 0,87–1,03, D "
-               "0,60–0,66. Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
+               "robust: Läufe bei 15 ATR gekappt, ohne Corona-Tief; Zufall long 1,31): long A+ 1,51, A 1,35, B 1,21; short "
+               "(ungekappt, Zufall 0,74) A+ 0,87–1,03, D 0,60–0,66. Zukunftstest bestanden (zukunftstest.py). Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
          messung=["zirkel.note", "zirkel.note_wort", "zirkel.tempo_zeichen", "rueckenwind.rechnen", "rs.hoch"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="Zirkel-Lauf", quelle="Micky 22.11.2026 (löst den Kartentisch ab)",

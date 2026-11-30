@@ -204,7 +204,7 @@ def avwap_zeilen(av, zange, pr):
 
 
 # ── Relative Stärke und Geldfluss ────────────────────────────────────────────────────────────────────────────────
-def rs_zeilen(df, idx, rel, gegen):
+def rs_zeilen(df, idx, rel):
     import tiefe
     z = []
     t_, s_ = tiefe.leistung(df["Close"]), tiefe.leistung(idx["Close"])
@@ -213,9 +213,6 @@ def rs_zeilen(df, idx, rel, gegen):
             d = t_[k] - s_[k]
             z.append(("🟢" if d > 0 else "🔴", f"{k}: {_p(d)[:-2]} Prozentpunkte gegenüber dem S&P 500 (Titel {_p(t_[k])}, "
                                                 f"S&P 500 {_p(s_[k])})"))
-    for x in gegen:
-        z.append(("🦈" if x["seite"] == "stärke" else "🐻", f"Stärke in der Schwäche (schwere Tage): {x['text']}"
-                  if x["seite"] == "stärke" else f"Schwäche in der Stärke: {x['text']}"))
     for x in (rel or {}).get("staerke") or []:
         z.append(("🦈", f"Stärke in der Korrektur: {x}"))
     for x in (rel or {}).get("schwaeche") or []:
@@ -381,7 +378,7 @@ def seite_analyse(tk):
         rel = zeichen.relativ(df, idx)
     except Exception:  # noqa: BLE001
         rel = None
-    teile.append(karte(rs_tabelle(tab) + zeilen(rs_zeilen(df, idx, rel, zeichen.tage_gegen_markt(df, idx))),
+    teile.append(karte(rs_tabelle(tab) + zeilen(rs_zeilen(df, idx, rel)),
                        "Relative Stärke"))
     cmf_l = [("Sektor", r["sek"], tiefe.cmf(r["alle"][r["sek"]]) if r["sek"] and r["alle"].get(r["sek"]) is not None else None),
              ("Branche", r["bra"], tiefe.cmf(r["alle"][r["bra"]]) if r["bra"] and r["alle"].get(r["bra"]) is not None else None),
@@ -412,7 +409,7 @@ def material(tk):
         rel = zeichen.relativ(df, idx)
     except Exception:  # noqa: BLE001
         rel = None
-    z += rs_zeilen(df, idx, rel, zeichen.tage_gegen_markt(df, idx))
+    z += rs_zeilen(df, idx, rel)
     cmf_l = [("Titel", r["tk"], tiefe.cmf(df))]
     z += geld_zeilen(r["rang"], r["sek"], titel._rueckenwind(r["tk"]), cmf_l)
     return [f"{a} {b}" for a, b in z]

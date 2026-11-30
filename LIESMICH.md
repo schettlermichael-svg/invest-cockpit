@@ -2010,3 +2010,10 @@ Messung `werkzeuge/messung/klassen.py` (long, 10 Jahre, E70): 💰 Geld der Bran
 ## 🧲 Absorption statt Kraft ohne Weg (30.11.2026)
 
 Messung `werkzeuge/messung/kow.py` (Ebene Tag): nach einem Fall an einer Stütze viel Volumen bei enger Spanne → Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88) (auch ohne Corona-Tief 2020); die Spiegelung oben drehte nicht (E10 0,98) und ist raus. `zeichen.kraft_ohne_weg` heißt jetzt `zeichen.absorption` (nur unten): 🧲 im Chart, Stärke im Katalog, in `reiten.ende_zeichen` nur noch für Shorts. ⚡ gehört allein dem RS-Tempo (Zeichenliste angepasst).
+
+## Robust nachgeprüft, Note A neu, Stärke in der Schwäche raus (30.11.2026)
+
+Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief; `werkzeuge/messung/robust_30112026.txt`) und Zukunftstest bestanden (`zukunftstest.py`: Kurse abgeschnitten, 0 Abweichungen bei Setups, Notizbuch, Feldern, RS-Tempo, Rang, Momentum, Überhang).
+- Note long: A+ = 🚀 und Rang ≥ 70 (1,51) · **A = 🦈 oder ⚡** (1,35) · B (1,21); Rang ≥ 70 allein lag bei 1,23 und ist nicht mehr in A (bleibt in A+ und in der Front der Klassen).
+- Stärke in der Schwäche (Katalog-Regel `zeichen.tage_gegen_markt`, ≥ 60 % der −1-%-Indextage im Plus) raus: robust 1,25 gegen 1,55 an denselben Korrekturtagen; auch drei andere Fassungen schlagen das Feld nicht. Die Zeichen von `zeichen.relativ` (hält, führt, nah, RS-Hoch in der Korrektur) bleiben vorerst – offen.
+- App-Texte auf die robusten Zahlen umgestellt (Zirkel, Regelkarte, Rückenwind, Systemseite).

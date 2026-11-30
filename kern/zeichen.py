@@ -25,7 +25,7 @@ doppelt so schwer wie die Gegenseite; Prüf-Agent 13.11.2026: vorher genügte da
                     „Reaktion leise“ sagt dasselbe.)
                     Freitag (Micky 13.11.2026): nach einer Woche von mindestens 2 Wochen-ATR keine Gewinnmitnahme
                     (Schluss oben, Woche nahe am Hoch) – gespiegelt keine Eindeckung nach einer schwachen Woche.
-  RS gegen Markt    siehe relativ(), divergenz(), divergenz_short(), tage_gegen_markt(), rs_linie().
+  RS gegen Markt    siehe relativ(), divergenz(), divergenz_short(), rs_linie().
   Reaktion          letzte Zahlenmeldung (höchstens 60 Handelstage; Reaktionstag und Schwelle 3 % wie
                     zahlen_reaktion): Überraschung gegen Kursreaktion, Lücke gegen Schluss im Tag, Kurs heute unter dem
                     Schluss vor den Zahlen nach positivem Tag 1 = Zahlen verworfen (wie die Kachel, O'Neil).
@@ -84,10 +84,6 @@ DIV_FENSTER = 60            # Divergenz short: in den letzten 60 Tagen
 DIV_ANSTIEG = 0.10          # … der Titel stieg mindestens 10 % bis zu seinem Hoch
 DIV_INDEX_HOEHER = 1.005    # … der Index macht ein um mindestens 0,5 % höheres Hoch
 DIV_UNTER_HOCH = 0.95       # … der Titel bleibt 5 % unter seinem Hoch
-GEGEN_TAGE = 20             # Tage gegen den Markt: die letzten 20 Tage
-GEGEN_INDEX_TAG = 0.01      # … Indextage mit −1 % oder schwächer (gespiegelt +1 %)
-GEGEN_MIN_TAGE = 4          # … an mindestens 4 solchen Tagen …
-GEGEN_ANTEIL = 0.6          # … und an mindestens 60 % davon im Plus geschlossen
 RS_LINIE_FENSTER = 60       # RS-Linie in der Base: Schwungpunkte der 60 Tage
 RS_LINIE_N = 3              # … mit 3 Tagen davor und danach
 NAH_ANTEIL = 0.5            # „nah“: höchstens halb so weit vom eigenen Hoch wie der Index
@@ -576,22 +572,6 @@ def divergenz_short(df, idx):
                      f"darunter; seitdem {_z(t_, '+.1f')} %, der S&P 500 {_z(i_, '+.1f')} %", 2, t2) | {"auch_struktur": True}]
 
 
-def tage_gegen_markt(df, idx, tage=GEGEN_TAGE):
-    """Versteckte Stärke: an mindestens 4 (und 60 %) der Indextage mit −1 % oder weniger im Plus geschlossen (20 Tage).
-    Der Spiegel (Schwäche in der Stärke) ist raus: gemessen ohne Vorteil (E-Messung 29.11.2026, Musterung)."""
-    if df is None or len(df) < tage + 2:
-        return []
-    c = df["Close"]
-    ic = idx["Close"].reindex(df.index).ffill()
-    r, ir = (c / c.shift() - 1).iloc[-tage:], (ic / ic.shift() - 1).iloc[-tage:]
-    aus = []
-    schwach = ir <= -GEGEN_INDEX_TAG
-    if (r[schwach] > 0).sum() >= max(GEGEN_MIN_TAGE, GEGEN_ANTEIL * schwach.sum()):
-        aus.append(_zeichen("stärke", "rs", f"an {int((r[schwach] > 0).sum())} von {int(schwach.sum())} schwachen "
-                            "Indextagen (−1 % und mehr, 20 Tage) im Plus geschlossen – versteckte Stärke"))
-    return aus
-
-
 def rs_linie(df, idx):
     """RS-Linie in der Base: steigt in 20 Tagen um mindestens 2 %, während der Kurs nachgibt; höheres Tief der RS-Linie
     bei tieferem Kurstief (60 Tage, Schwungpunkte n = 3). Gespiegelt für die Schwäche."""
@@ -872,7 +852,6 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
         rel = relativ(df, idx, start)
         if rel:
             zs += rel["zeichen"]
-        zs += tage_gegen_markt(df, idx)
         zs += rs_linie(df, idx)
     if gewinne is not None:
         zs += reaktion(df, gewinne)
@@ -1020,7 +999,6 @@ KLARTEXT = (
     ("keine Eindeckung", "schwäche", "Verkäufer halten übers Wochenende"),
     ("höheres Tief gegen den Index", "stärke", "stärker als der Markt"),
     ("tieferes Hoch gegen den Index", "schwäche", "schwächer als der Markt"),
-    ("schwachen", "stärke", "steigt an schwachen Markttagen"),
     ("starken", "schwäche", "fällt an starken Markttagen"),
     ("RS-Linie steigt", "stärke", "RS steigt, der Kurs nicht"),
     ("RS-Linie fällt", "schwäche", "RS fällt, der Kurs nicht"),

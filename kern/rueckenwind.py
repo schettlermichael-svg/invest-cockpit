@@ -47,7 +47,7 @@ GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
 from masse import DATUM, JAHR_TAGE, MONAT_TAGE, QUARTALE_JAHR, VOL_TAGE, VORJAHR_ZURUECK, ZWEI_JAHRE_ZURUECK  # noqa: E402
 HOCH_MITTEL = 25.0                      # Abstand zum 52-Wochen-Hoch: bis 25 % „mittel“ (Minervini), darüber „fern“
-RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Messung 29.11.2026, wie zirkel.NOTE_RANG)
+RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Klassen: Front; wie zirkel.NOTE_RANG)
 
 
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
@@ -132,7 +132,7 @@ MOMENTUM_FENSTER = {"1M": 22, "3M": 67, "6M": 126}   # Kullamägi: Scanner über
 MOMENTUM_SPITZE = 0.98         # Kullamägi: die besten 1–2 % des Reviers in einem Fenster = 🚀
 MOMENTUM_BODEN = 1 - MOMENTUM_SPITZE   # gespiegelt: die schwächsten 2 % = abgestürzt (Note D short, Messung 29.11.2026)
 RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
-                               # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B von E70 1,15 auf 1,45)
+                               # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B robust von E70 1,19 auf 1,33)
 KLASSEN = ("Garde", "Angriff", "Einzelkämpfer", "Vorhut", "Rückzug")   # Schlachtordnung (Micky 21.11., neu 30.11.2026)
 ANGRIFF_KLASSEN = (1, 2)       # Garde und Angriff: Truppe und Nachschub vorn
 VORNE_KLASSEN = (1, 2, 3, 4)   # alle, deren Front nicht zurückweicht (Messung 30.11.: alle über Rückzug)
@@ -152,11 +152,11 @@ def vorne(x):
 
 
 def klasse(x):
-    """Klasse 1–5 aus Front und Nachschub (Micky 30.11.2026, gemessen: Setups E70 1,49 · 1,31 · 1,23 · 1,15 · 1,06),
+    """Klasse 1–5 aus Front und Nachschub (Micky 30.11.2026, gemessen robust: Setups E70 1,39 · 1,24 · 1,22 · 1,19 · 1,15),
     keine Punkte: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS steigt mit 💰 grün · 3 Einzelkämpfer
     = vorne, 💰 rot · 4 Vorhut = RS steigt, 💰 gelb oder rot · 5 Rückzug = RS-Linie dreht nach unten oder fällt.
     Front: vorne (vorne()) oder Richtung der RS-Linie; Nachschub: Geld der Branche (Sektor, Branche, Thema). Das Volumen
-    des Titels zählt nicht mehr (gemessen verkehrt: Abfluss 1,34 gegen Zufluss 1,21). None = ohne RS-Linie."""
+    des Titels zählt nicht mehr (gemessen verkehrt, robust: Abfluss 1,31 gegen Zufluss 1,22). None = ohne RS-Linie."""
     r = x.get("richtung") or richtung(x.get("rs_tempo"), x.get("rs_vortempo"))
     v = vorne(x)
     if r is None and not v:

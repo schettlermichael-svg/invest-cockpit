@@ -368,13 +368,14 @@ def dreifach(tk, t, rw=None):
     return "▲▲▲" if rueckenwind.dreifach(rw.get(tk)) else ""
 
 
-# ── Die Note (E-Messung 29.11.2026, Micky): der Vorteil kommt aus der Stärke der Truppe, nicht aus dem Tor. Gemessen über
-# 1.911 Titel und 10 Jahre (E70, Zufall long 1,35): long A+ 1,77–2,04 · A 1,25–1,43 · Rest 1,11–1,31; short (Zufall 0,74)
-# A+ 0,87–1,03 · D 0,60–0,66. Woche (Zirkel) und Tag (RS, Rang, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
-NOTE_RANG = 70             # RS-Rang ab 70 = die Truppe steht vorne (gemessen +0,21 auf E70)
+# ── Die Note (E-Messung 29./30.11.2026, Micky): der Vorteil kommt aus der Stärke der Truppe, nicht aus dem Tor. Robust
+# gemessen (1.911 Titel, 10 Jahre, Läufe bei 15 ATR gekappt, ohne Corona-Tief; E70, Zufall long 1,31): long A+ 1,51 ·
+# A (🦈 oder ⚡) 1,35 · B 1,21; Rang ≥ 70 allein 1,23 = B. Short (ungekappt, Zufall 0,74): A+ 0,87–1,03 · D 0,60–0,66.
+# Woche (Zirkel) und Tag (RS, Rang, RS-Tempo, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
+NOTE_RANG = 70             # RS-Rang ab 70: zusammen mit 🚀 die Garde (A+); allein kaum Vorteil (robust +0,04 bis +0,06)
 NOTE = {"A+": "🟢", "A": "🟢", "B": "🟡", "D": "🔴"}
 NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70",
-                 "A": "Truppe vorne oder holt auf: 🦈 RS vor dem Kurs, RS-Rang ≥ 70 oder ⚡ RS-Tempo",
+                 "A": "Truppe sammelt Kraft oder holt auf: 🦈 RS vor dem Kurs oder ⚡ RS-Tempo",
                  "B": "die Linie: Tor offen, Truppe durchschnittlich – kein gemessener Vorteil"},
              -1: {"A+": "Zirkel ✓ und RS am Tief: der große Trend kippt, der Titel ist schwach", "A": "Zirkel ✓ oder RS am Tief",
                   "B": "kein gemessener Vorteil", "D": "abgestürzt (Momentum unten): Gegenstoß droht"}}
@@ -382,8 +383,8 @@ NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70",
 
 def note(tk, t, rw=None):
     """Note des Setups → (Stufe, Grund) oder None ohne Setup. Long: A+ = 🚀 (beste 2 % über 1/3/6 Monate) und RS-Rang ≥ 70 ·
-    A = 🦈 RS vor dem Kurs, RS-Rang ≥ 70 oder ⚡ RS-Tempo (Messung 30.11.2026; in A+ gemessen verwässernd, nicht dort) ·
-    B = Rest. Short: D = Momentum unten (schwächste 2 %) · A+ = Zirkel ✓ und
+    A = 🦈 RS vor dem Kurs oder ⚡ RS-Tempo (robust 30.11.2026: 1,35; Rang ≥ 70 allein 1,23 = B, darum nicht mehr in A;
+    Tempo in A+ verwässernd) · B = Rest. Short: D = Momentum unten (schwächste 2 %) · A+ = Zirkel ✓ und
     RS am Tief · A = eines davon · B = Rest. Gezeigt, nicht gefiltert."""
     if not t:
         return None
@@ -393,7 +394,7 @@ def note(tk, t, rw=None):
     if t["richtung"] > 0:
         rakete = any(v[1] for v in (x.get("momentum") or {}).values())
         stark = (x.get("rang") or 0) >= NOTE_RANG
-        st = "A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or stark or x.get("rs_tempo_spitze") else "B"
+        st = "A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") else "B"
     else:
         zk, tief = t.get("zirkel") == "✓", bool(x.get("rs_tief"))
         st = "D" if x.get("momentum_unten") else "A+" if zk and tief else "A" if zk or tief else "B"
