@@ -20,3 +20,12 @@ Einzelkämpfer (Setups)          1,20 gegen 1,29 in Branche vorne
 Absorption unten                E20 1,38 gegen 1,19 · oben 0,92 gegen 0,87
 Abgefangen                      E20 1,39, E70 1,32 (Zufall 1,19 / 1,31)
 Marken (Abprall)                unverändert – zählt Anteile, keine Läufe
+
+Nachmessung 30.11.2026 (Micky: „Andere Fassung messen“, „Erst als Kombination messen“)
+Note A als Kombination (note_a_robust.py, Setups long, E70):
+  heute A (🦈, ⚡ oder Rang ≥ 70) 1,26 · heute B 1,19 · A+ 1,51
+  neu A (🦈 oder ⚡) 1,35 · neu B 1,21 · nur Rang ≥ 70 (ohne 🦈/⚡/A+) 1,23 – Rang allein ist B-Niveau
+Stärke in der Schwäche, andere Fassungen (sis2_robust.py, alle Tage, Korrektur = SPY ≥ 5 % unter 52W-Hoch):
+  alle Tage E70 1,31 · Korrektur, alle Titel 1,46 (E120 1,63)
+  K Katalog 1,26 (1,35) · R RS steigt, SPY fällt 1,48 (1,63) · H hält am Hoch 1,23 (1,38) · S 🦈 1,41 (1,53)
+  → keine Fassung schlägt das Feld an denselben Korrekturtagen; Kaufen in der Korrektur trägt für sich (1,46 gegen 1,31)
