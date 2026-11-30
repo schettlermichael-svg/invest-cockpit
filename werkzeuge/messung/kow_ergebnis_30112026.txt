@@ -1,0 +1,10 @@
+Kraft ohne Weg – Messung 30.11.2026 (kow.py, 1.912 Titel, Tageskerzen, E in Richtung der erwarteten Umkehr)
+oben | Kontrolle                 n= 1624844  E5 0.93  E10 0.90  E20 0.86
+oben | Kraft ohne Weg            n=    4889  E5 0.91  E10 0.98  E20 0.93
+unten | Kontrolle                n= 1383240  E5 1.11  E10 1.14  E20 1.18
+unten | Kraft ohne Weg           n=    6707  E5 1.29  E10 1.31  E20 1.88
+Ohne 15.02.–31.05.2020 (Corona-Tief):
+oben | Kontrolle                 n= 1583854  E5 0.93  E10 0.90  E20 0.86
+oben | Kraft ohne Weg            n=    4727  E5 0.91  E10 0.98  E20 0.92
+unten | Kontrolle                n= 1350677  E5 1.12  E10 1.16  E20 1.21
+unten | Kraft ohne Weg           n=    6412  E5 1.26  E10 1.29  E20 1.88

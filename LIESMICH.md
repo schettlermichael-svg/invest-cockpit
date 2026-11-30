@@ -1998,3 +1998,11 @@ Messung `werkzeuge/messung/rs_tempo.py` (Ebene Tag, 10 Jahre, long, E70; Zufall 
 - `zirkel.note`: long A = 🦈 RS vor dem Kurs, RS-Rang ≥ 70 **oder** ⚡ RS-Tempo; A+ unverändert.
 - `zirkel.tempo_zeichen` → „⚡“ an jedem Titel, auch bei B (Micky: so sieht man, welche B-Titel interessant werden): an der Note (Titelseite, Morgenmeldung, Setup-Spalte, Schlagbereit), in der RS-Spalte, in den Mitgliederlisten, in ⏳/🏃 und unter „Story und Strömung“.
 - Rückenwind, ▲▲▲ Schlagbereit: zuerst nach Note sortiert (A+ oben), dann Klasse, Rang.
+
+## Schlachtordnung neu: Front × Geld der Branche (30.11.2026)
+
+Messung `werkzeuge/messung/klassen.py` (long, 10 Jahre, E70): 💰 Geld der Branche trägt auf jeder Stufe (Zufall grün 1,49 / rot 1,28; Note A 1,45 / 1,20; A+ 2,01 / 1,70); 🐺 Einzelkämpfer zu Recht hinten (1,20 gegen 1,40); das Volumen des Titels (Zufluss/Abfluss) läuft verkehrt (Abfluss 1,34 gegen Zufluss 1,21 bei Setups) und ordnet nicht mehr.
+- `rueckenwind.vorne(x)`: 🦈, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70 (`RANG_VORNE`).
+- `rueckenwind.klasse(x)`: 1 Garde (vorne, 💰 grün) · 2 Angriff (vorne + gelb, oder RS steigt + grün) · 3 🐺 Einzelkämpfer (vorne, 💰 rot) · 4 Vorhut (steigt, gelb/rot) · 5 Rückzug. Setups E70 1,49 · 1,31 · 1,23 · 1,15 · 1,06.
+- Im Nachtlauf erst ⚡ (Quantil), dann Klasse, Einzelkämpfer (= Klasse 3) und Zahlen. `VORNE_KLASSEN` = 1–4 (Morgenmeldung, Zahlen holen), `ANGRIFF_KLASSEN` = 1–2 (Lage „Spitze“, ▲▲▲, Anführer, ⚔️ grün).
+- Liste: in der Klasse 🚀 mit Rang ≥ 70, dann vorne, dann 💰, dann Rang. ⚔️ Kraft: 🟢 1–2 · 🟡 3–4 · 🔴 5.
