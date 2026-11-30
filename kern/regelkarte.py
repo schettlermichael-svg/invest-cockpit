@@ -320,14 +320,18 @@ BEREICHE = [
                "Wochenziel)^Woche; Unterwasser = Abstand zum bisherigen Hoch, ab 10 % rot wie die Verlustbremse.",
          messung=["performance.rechnen"], pruefer=[],
          luecke="kein Prüfer – gerechnet wird am eigenen Konto"),
-    dict(name="Rückenwind: Schlachtordnung der Titel", quelle="O'Neil/IBD (RS-Rang), Micky 09.11.2026 (Stufen)",
+    dict(name="Rückenwind: Schlachtordnung der Titel", quelle="O'Neil/IBD (RS-Rang), Micky 09.11.2026 (Stufen), Messung 30.11.2026 (Klassen)",
          regel="RS-Rang 1–99 wie IBD (letztes Quartal 40 %, die drei davor je 20 %). Läuft: Rang ab 85 und Tempo nicht "
                "schlechter als −5 in 4 Wochen; Entsteht: Rang 50 bis unter 85, mindestens +15 in 4 Wochen und "
                "positive Beschleunigung; Ermüdet: Rang ab 80 und Tempo −10 oder schlechter – oder Beschleunigung −15 "
                "und Tempo höchstens +5; Abfluss: vor 4 Wochen ab 70, seitdem 20 Punkte verloren. Zufluss ab 1,1, "
                "Abfluss unter 0,9 (Volumen steigender ÷ fallender Tage, 50 Tage); Gruppe stabil: führt seit 8 Wochen, "
                "Rückschlag höchstens 8 %; Kurs am Hoch: höchstens 3 % darunter. Qualität: Eigenkapitalrendite ab 17 %, "
-               "Jahresgewinn ab 25 %; Reaktion auf Zahlen: Lücke mit 1,5-fachem Volumen, Abverkauf ab −3 %.",
+               "Jahresgewinn ab 25 %; Reaktion auf Zahlen: Lücke mit 1,5-fachem Volumen, Abverkauf ab −3 %. Klassen (30.11.2026, "
+               "gemessen, Front × Nachschub): 1 Garde = vorne (🦈, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70) mit 💰 grün · 2 Angriff = "
+               "vorne mit 💰 gelb oder RS-Linie steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne mit 💰 rot · 4 Vorhut = "
+               "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 1,49 · 1,31 · 1,23 · 1,15 · 1,06. Das Volumen "
+               "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse: 🚀 mit Rang ≥ 70, vorne, 💰, Rang.",
          messung=["rueckenwind.rechnen", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten",
                   "rueckenwind_seite.dreifach_block"], pruefer=[],
@@ -467,7 +471,7 @@ BEREICHE = [
          messung=["livermore.abpraller", "livermore.gruppen"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Morgenmeldung: Setups", quelle="Micky 17.11.2026, umgestellt 22.11.2026 (Schlachtordnung, Zirkel)",
          regel="Nach dem Nachtlauf eine Meldung aufs Handy: bis 5 Long (Aufbruch, Fortsetzung oder Rücktest an der Front, im "
-               "Ausbruch oder Rücktest, aus Garde, Angriff oder Vorhut; Klasse vor Rang) und bis 5 Short (Abbruch, "
+               "Ausbruch oder Rücktest, aus Klasse 1–4 – Front nicht im Rückzug; Klasse vor Rang) und bis 5 Short (Abbruch, "
                "Fortsetzung abwärts; Rückzug zuerst), je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗), je "
                "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Klasse, Setup mit ✓/✗, Lage (🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug), Note, Position 1 · Position 2 bei 📒 (beim Rücktest der Einstieg), Stopp eng/weit mit Risiko-Ampel, ✈️ und Halt der Jahreszeit; ohne Setup sagt "
                "die Meldung das.",

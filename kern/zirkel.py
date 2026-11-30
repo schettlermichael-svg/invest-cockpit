@@ -436,7 +436,7 @@ def gegenwind(tk, t):
 
 def heisse(n=MELDUNG_JE_SEITE):
     """Die Morgenmeldung (Micky 22.11.2026: Schlachtordnung, Zirkel, ✈️): Long = Titel an der Front, frisch ausgebrochen
-    (in der Kaufzone) oder im Rücktest – ▲▲▲ dreifacher Rückenwind zuerst, dann Garde und Angriff vor der Vorhut,
+    (in der Kaufzone) oder im Rücktest – ▲▲▲ dreifacher Rückenwind zuerst, dann nach Klasse (1 Garde … 4 Vorhut),
     dann nach Rang; Short = Bruch der Unterkante
     mit Volumen, Rückzug zuerst; je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗). Spannen im Aufbau kommen
     nicht in die Meldung (sie stehen in der Liste).

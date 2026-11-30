@@ -82,6 +82,14 @@ def main():
     klasse[jetzt.isna() & ~hai] = 0
     R = pd.read_pickle(H + '/rang.pkl')
     R = R[R.count(axis=1) > 500].reindex(C.index)
+    # Neue Ordnung (Entwurf 30.11.2026): Front vorne = 🦈, ⚡, 🚀 (beste 2 % über 1/3/6 Monate) oder Rang ≥ 70
+    rak = None
+    for nn in (22, 67, 126):
+        m = (C / C.shift(nn) - 1).rank(axis=1, pct=True) >= 0.98
+        rak = m if rak is None else (rak | m)
+    vorne_f = hai | tempo_spitze | rak | (R.reindex(columns=C.columns) >= 70)
+    NEU = {('vorne', 'grün'): '1 Garde', ('vorne', 'gelb'): '2 Angriff', ('vorne', 'rot'): '4 Einzelkämpfer',
+           ('steigt', 'grün'): '2 Angriff', ('steigt', 'gelb'): '3 Vorhut', ('steigt', 'rot'): '4 Ohne Nachschub'}
     S = {}
 
     def add(g, w):
@@ -131,8 +139,11 @@ def main():
                     w += [max(h[i + 1:i + N + 1].max() - c[i], 0) / a, max(c[i] - l[i + 1:i + N + 1].min(), 0) / a]
                 w = np.array(w)
                 kn = KLASSEN[k - 1]
+                fr = 'vorne' if bool(vorne_f.at[tag, tk]) else 'steigt' if bool(steigt.at[tag, tk]) else 'fällt'
+                neu = '5 Rückzug' if fr == 'fällt' else NEU[(fr, geld)]
                 gruppen = []
                 if d['i'] % 5 == 0:
+                    gruppen += [f'Neu Zufall | {neu}', f'Neu Zufall | {neu} · {fr}']
                     gruppen += ['Zufall | alle', f'Zufall | Klasse {kn}', f'Zufall | 💰 {geld}', f'Zufall | Volumen {tr}',
                                 f'Zufall | Klasse {kn} · 💰 {geld}']
                     if k in (1, 2):
@@ -142,6 +153,7 @@ def main():
                     tp = bool(tempo_spitze.at[tag, tk])
                     note = ('A+' if ja(d.get('mom_auf')) and rang >= 70 else
                             'A' if ja(d.get('rs_vor_kurs')) or rang >= 70 or tp else 'B')
+                    gruppen += [f'Neu Setups | {neu}', f'Neu Note {note} | {neu}']
                     for pre in ('Setups', f'Note {note}'):
                         gruppen += [f'{pre} | alle', f'{pre} | Klasse {kn}', f'{pre} | 💰 {geld}', f'{pre} | Volumen {tr}']
                         if k in (1, 2):

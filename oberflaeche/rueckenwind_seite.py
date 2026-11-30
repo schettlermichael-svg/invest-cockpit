@@ -114,7 +114,7 @@ def _mitglieder(erg, art, g, setup, drei):
               '⚡ RS-Linie in 4 Wochen unter den besten 10 %</p></div>')
 
 
-KLASSEN_FARBE = (GRUEN, GRUEN, GELB, ROT, ROT)   # Garde, Angriff grün · Vorhut gelb · Ohne Nachschub, Rückzug rot
+KLASSEN_FARBE = (GRUEN, GRUEN, GELB, GELB, ROT)   # Garde, Angriff grün · Einzelkämpfer, Vorhut gelb · Rückzug rot
 MITGLIEDER_STIL = (
     f"<style>.mg{{margin:4px 0 12px 12px;padding:8px 12px;border-left:2px solid {RAND};font-size:13px}}"
     f".mg>div{{display:grid;grid-template-columns:110px 140px 70px 80px 1fr 90px;gap:8px;align-items:center;"
@@ -277,7 +277,8 @@ def dreifach_block(erg):
         zeilen = []
         def _folge(p, sym=sym):                    # Schlagbereit zuerst nach Note (A+ oben, 30.11.2026), dann Klasse, Rang
             n_ = zirkel.note(p[0], (feld.get(p[0]) or {}).get("trade"), (erg or {}).get("titel")) if sym == "🎯" else None
-            return (zirkel.NOTE_FOLGE.get(n_[0], 9) if n_ else 9, klasse(p[1]) or len(KLASSEN) + 1, -p[1]["rang"])
+            ohne = len(zirkel.NOTE_FOLGE)          # ohne Note hinter allen Noten
+            return (zirkel.NOTE_FOLGE.get(n_[0], ohne) if n_ else ohne, klasse(p[1]) or len(KLASSEN) + 1, -p[1]["rang"])
         for tk, x in sorted(liste_, key=_folge):
             f = feld.get(tk) or {}
             t_, piv, kurs = f.get("trade"), f.get("pivot"), f.get("kurs")
@@ -362,16 +363,18 @@ AMPEL_ORDNUNG = {"grün": 0, "gelb": 1, "rot": 2}
 
 
 def _ordnung(x):
-    """Schlachtordnung (Micky 21.11.2026): Klasse aus Front und Truppen; in der Klasse 🦈 zuerst, dann das Geld der
-    Branche (Einzelkämpfer hinter Titeln mit gleicher Ampel), dann die Zahlen, dann der Rang als Kraft."""
+    """Schlachtordnung (Micky 30.11.2026, gemessen): Klasse aus Front und Nachschub; in der Klasse zuerst die Stärke der
+    Truppe (🚀 mit Rang ≥ 70, dann vorne: ⚡, 🦈 oder Rang ≥ 70, dann der Rest), dann das Geld der Branche, dann der
+    Rang. Zahlen und Volumen des Titels ordnen nicht (ungemessen bzw. gemessen verkehrt) – sie stehen als Ampel da."""
+    import rueckenwind
     k = klasse(x)
-    return (k or len(KLASSEN) + 1, not x.get("rs_hoch_vor_kurs"), AMPEL_ORDNUNG.get(x.get("geld_ampel"), len(AMPEL_ORDNUNG)),
-            bool(x.get("einzelkaempfer")), AMPEL_ORDNUNG.get((x.get("zahlen") or {}).get("ampel"), len(AMPEL_ORDNUNG)),
-            -x["rang"])
+    rakete = any(v[1] for v in (x.get("momentum") or {}).values()) and (x.get("rang") or 0) >= rueckenwind.RANG_VORNE
+    staerke = 0 if rakete else 1 if rueckenwind.vorne(x) else 2
+    return (k or len(KLASSEN) + 1, staerke, AMPEL_ORDNUNG.get(x.get("geld_ampel"), len(AMPEL_ORDNUNG)), -x["rang"])
 
 
 def kraft_ampel(x):
-    """⚔️ Kraft: 🟢 Garde oder Angriff, 🟡 Vorhut, 🔴 Ohne Nachschub oder Rückzug, ⚪ ohne Klasse – eine Regel für Liste
+    """⚔️ Kraft: 🟢 Garde oder Angriff, 🟡 Einzelkämpfer oder Vorhut, 🔴 Rückzug, ⚪ ohne Klasse – eine Regel für Liste
     und Titelseite."""
     import rueckenwind
     k = klasse(x)
@@ -515,7 +518,7 @@ SPALTEN_HILFE = {"Tore": "Die drei Tore vor dem Trade (Harry Sharp): R Richtung 
                  "Momentum": "1M · 3M · 6M: ↑ im Plus, ↓ im Minus · 🚀 unter den besten 2 % des Reviers (Kullamägi)",
                  "Volumen": "Zufluss: Volumen der Aufwärtstage gegen Abwärtstage · 🟢 ab 1,1× · 🔴 unter 0,9× · 🏜️ "
                             "trocken (kaum noch Verkäufer, Minervini)",
-                 "⚔️ Kraft": "Wie stark ist der Kurs? 🟢 Garde oder Angriff · 🟡 Vorhut · 🔴 Ohne Nachschub oder Rückzug",
+                 "⚔️ Kraft": "Wie stark ist der Kurs? 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug",
                  "💰 Nachschub": "Fließt Geld hinein? Geldfluss in Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd · "
                                 "🐺 Einzelkämpfer",
                  "📊 Fundament": "Tragen die Zahlen? Fundament-Ampel · 📅 Zahlen in den nächsten 14 Tagen",

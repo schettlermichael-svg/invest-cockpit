@@ -397,10 +397,11 @@ def rueckenwind_zeigen():
             st.dataframe(rw.gruppen(erg, art), hide_index=True, use_container_width=True)
         st.markdown(gestaltung.seite("<h3 style='margin:0'>Titel mit Rückenwind</h3>"
                                      f"<p style='color:{gestaltung.TEXT_2};font-size:14px;margin:6px 0 0'>Schlachtordnung aus "
-                                     "Front (RS-Linie) und Truppen (Volumen; 🏜️ trocken zählt wie Zufluss): 1 Garde = 🦈 mit Zufluss · 2 Angriff = Linie "
-                                     "steigt mit Zufluss · 3 Vorhut = steigt, Volumen gemischt · 4 Ohne Nachschub = steigt, "
-                                     "Abfluss · 5 Rückzug = Linie dreht nach unten oder fällt. In der Klasse: 🦈, Geld der "
-                                     "Branche, Zahlen, Rang. Alle Titel, nichts gefiltert. Maus auf eine Spaltenüberschrift erklärt ihre Zeichen; "
+                                     "Front (Truppe vorne: 🦈, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ 70) und Nachschub (💰 Geld der Branche), "
+                                     "gemessen 30.11.2026: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS-Linie "
+                                     "steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne, 💰 rot · 4 Vorhut = RS-Linie steigt, 💰 gelb "
+                                     "oder rot · 5 Rückzug = Linie dreht nach unten oder fällt. In der Klasse: 🚀 mit Rang ≥ 70, "
+                                     "dann vorne, dann Geld der Branche, dann Rang. Alle Titel, nichts gefiltert. Maus auf eine Spaltenüberschrift erklärt ihre Zeichen; "
                                      "Sektor, Branche, Thema, Rang und die Zahlen im Einzelnen stehen auf der Titelseite – "
                                      "Titel anklicken."
                                      "</p>", oben=8, unten=0), unsafe_allow_html=True)

@@ -12,8 +12,9 @@ Je Titel des Reviers drei Rückenwinde als Ampeln, dazu Earnings:
          fallende Tage, 50 Tage).
   Zahlen Fundament-Ampeln (fundament.ampeln, Minervini/O'Neil) aus dem Zwischenspeicher; Termin der nächsten Zahlen,
          Reaktion auf die letzten.
-Schlachtordnung statt Stufen (Micky 21./22.11.2026): Klasse 1–5 aus Front (RS-Linie) und Truppen (Volumen-Zufluss,
-austrocknendes Volumen), in der Klasse RS-Hoch vor Kurs, Geld der Branche, Zahlen, Rang als Kraft; dazu Abstand zum 52-Wochen-Hoch (nah · mittel · fern) und das Zeichen Einzelkämpfer (stark, Branche hinten).
+Schlachtordnung (Micky 21.11., gemessen und neu 30.11.2026): Klasse 1–5 aus Front (Truppe vorne: 🦈, ⚡ RS-Tempo,
+🚀 oder RS-Rang ≥ 70; sonst RS-Linie steigt oder fällt) und Nachschub (💰 Geld der Branche); in der Klasse die Stärke
+der Truppe, dann der Rang; dazu Abstand zum 52-Wochen-Hoch (nah · mittel · fern).
 Alles aus den Massive-Tagesdateien des Nachtlaufs, gespeichert in daten/rueckenwind/.
 """
 import json
@@ -46,6 +47,7 @@ GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
 from masse import DATUM, JAHR_TAGE, MONAT_TAGE, QUARTALE_JAHR, VOL_TAGE, VORJAHR_ZURUECK, ZWEI_JAHRE_ZURUECK  # noqa: E402
 HOCH_MITTEL = 25.0                      # Abstand zum 52-Wochen-Hoch: bis 25 % „mittel“ (Minervini), darüber „fern“
+RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Messung 29.11.2026, wie zirkel.NOTE_RANG)
 
 
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
@@ -131,9 +133,9 @@ MOMENTUM_SPITZE = 0.98         # Kullamägi: die besten 1–2 % des Reviers in e
 MOMENTUM_BODEN = 1 - MOMENTUM_SPITZE   # gespiegelt: die schwächsten 2 % = abgestürzt (Note D short, Messung 29.11.2026)
 RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
                                # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B von E70 1,15 auf 1,45)
-KLASSEN = ("Garde", "Angriff", "Vorhut", "Ohne Nachschub", "Rückzug")   # Schlachtordnung (Micky 21.11.2026)
-ANGRIFF_KLASSEN = (1, 2)       # Garde und Angriff: Front und Truppen vorn
-VORNE_KLASSEN = (1, 2, 3)      # dazu die Vorhut: die Linie steigt, der Nachschub ist offen
+KLASSEN = ("Garde", "Angriff", "Einzelkämpfer", "Vorhut", "Rückzug")   # Schlachtordnung (Micky 21.11., neu 30.11.2026)
+ANGRIFF_KLASSEN = (1, 2)       # Garde und Angriff: Truppe und Nachschub vorn
+VORNE_KLASSEN = (1, 2, 3, 4)   # alle, deren Front nicht zurückweicht (Messung 30.11.: alle über Rückzug)
 STEIGT = ("steigt schneller", "steigt", "dreht nach oben")
 
 
@@ -143,20 +145,28 @@ def dreifach(x):
         and (x.get("zahlen") or {}).get("ampel") == "grün"
 
 
+def vorne(x):
+    """Die Truppe steht vorne (gemessen 29./30.11.2026): 🦈 RS vor dem Kurs, ⚡ RS-Tempo, 🚀 Momentum oder Rang ≥ 70."""
+    return bool(x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") or (x.get("rang") or 0) >= RANG_VORNE
+                or any(v[1] for v in (x.get("momentum") or {}).values()))
+
+
 def klasse(x):
-    """Klasse 1–5 aus Front (RS-Linie) und Truppen (Volumen-Zufluss oder austrocknendes Volumen), keine Punkte: 1 Garde
-    = RS-Hoch vor Kurs mit Zufluss · 2 Angriff = Linie steigt mit Zufluss · 3 Vorhut = steigt, Volumen gemischt · 4 Ohne Nachschub = steigt,
-    Abfluss · 5 Rückzug = Linie dreht nach unten oder fällt. None = ohne RS-Linie (zu wenig Daten)."""
+    """Klasse 1–5 aus Front und Nachschub (Micky 30.11.2026, gemessen: Setups E70 1,49 · 1,31 · 1,23 · 1,15 · 1,06),
+    keine Punkte: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS steigt mit 💰 grün · 3 Einzelkämpfer
+    = vorne, 💰 rot · 4 Vorhut = RS steigt, 💰 gelb oder rot · 5 Rückzug = RS-Linie dreht nach unten oder fällt.
+    Front: vorne (vorne()) oder Richtung der RS-Linie; Nachschub: Geld der Branche (Sektor, Branche, Thema). Das Volumen
+    des Titels zählt nicht mehr (gemessen verkehrt: Abfluss 1,34 gegen Zufluss 1,21). None = ohne RS-Linie."""
     r = x.get("richtung") or richtung(x.get("rs_tempo"), x.get("rs_vortempo"))
-    hoch = x.get("rs_hoch_vor_kurs")
-    if r is None and not hoch:
+    v = vorne(x)
+    if r is None and not v:
         return None
-    if not hoch and r not in STEIGT:
+    if not v and r not in STEIGT:
         return 5                          # Technik: Klassennummer (Rückzug)
-    z = x.get("zufluss")
-    if x.get("trocken") or (z is not None and z >= ZUFLUSS[0]):   # trocken zählt wie Zufluss (Micky 22.11.2026)
-        return 1 if hoch else 2
-    return 4 if z is not None and z < ZUFLUSS[1] else 3   # Technik: Klassennummern (Ohne Nachschub, Vorhut)
+    g = x.get("geld_ampel")
+    if v:
+        return 1 if g == "grün" else 3 if g == "rot" else 2   # Technik: Klassennummern (Garde, Einzelkämpfer, Angriff)
+    return 2 if g == "grün" else 4                        # Technik: Klassennummern (Angriff, Vorhut)
 
 
 def _trocken(vol):
@@ -508,8 +518,14 @@ def rechnen(netz=False):
              "thema": th["name"] if th else None, "thema_feld": th["feld"] if th else None,
              "geld_ampel": _geld_ampel(sek, bra, th), "kurs": round(float(c.iloc[-1]), 2)}
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
-        x["klasse"] = klasse(x)                  # Schlachtordnung statt Stufe (Micky 22.11.2026)
-        if x["klasse"] in VORNE_KLASSEN and netz:   # neue Zahlen holen nur für Garde, Angriff und Vorhut …
+        titel[tk] = x
+    werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
+    grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None
+    for tk, x in titel.items():                  # ⚡ zuerst (Quantil über das Revier), dann die Klasse, die es braucht
+        x["rs_tempo_spitze"] = bool(grenze is not None and x.get("rs_tempo") is not None and x["rs_tempo"] >= grenze)
+        x["klasse"] = klasse(x)                  # Schlachtordnung Front × Nachschub (Micky 30.11.2026)
+        x["einzelkaempfer"] = x["klasse"] == 3   # Technik: Klassennummer – 🐺 Truppe vorne, Branche ohne Geld
+        if x["klasse"] in VORNE_KLASSEN and netz:   # neue Zahlen holen nur, wo die Front nicht zurückweicht …
             try:
                 import quellen
                 quellen.laden(tk)
@@ -519,14 +535,6 @@ def rechnen(netz=False):
         if z:                                    # sonst ohne Zahlen da)
             z["reaktion"] = _reaktion(tk, z.pop("letzte"), (C, O, H, V))
         x["zahlen"] = z
-        # Einzelkämpfer (Micky 21.11.2026): stark (Garde oder Angriff), die Branche hinten
-        x["einzelkaempfer"] = bool(x["klasse"] in ANGRIFF_KLASSEN
-                                   and bra and bra["feld"] not in VORNE)
-        titel[tk] = x
-    werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
-    grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None
-    for x in titel.values():                     # ⚡ die Truppe holt im Laufschritt auf (Micky 30.11.2026)
-        x["rs_tempo_spitze"] = bool(grenze is not None and x.get("rs_tempo") is not None and x["rs_tempo"] >= grenze)
     for g in gruppen:                            # Anführer und Verfolger je Gruppe: folgen die Schwestern?
         anfuehrer_verfolger(g, titel)
     import tpo_daten                             # das Lagebild von heute (Spitze aus den Klassen dieses Laufs) zuerst,
