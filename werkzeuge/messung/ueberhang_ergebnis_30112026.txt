@@ -1,0 +1,19 @@
+Overhead Supply – Messung 30.11.2026 (ueberhang.py, 1.912 Titel, Tageskerzen, long, E = MGA/MUA in ATR)
+Überhang = Anteil des Volumens der letzten 252 Tage über dem Schluss.
+
+Teil 1 (feste Stufen, NICHT gegen den Zeitpunkt bereinigt – hoher Überhang häuft sich nach Markteinbrüchen):
+Zufall long  Überhang 0–10 % E70 1.27 · 10–30 % 1.33 · 30–50 % 1.36 · über 50 % 1.44
+
+Teil 2 (Querschnitt: Drittel des Überhangs unter allen Titeln am selben Tag, jeder 5. Handelstag):
+Zufall long  1 wenig Überhang   n=  211503  Ø Überhang   8.0 %  E20 1.12  E50 1.21  E70 1.26
+Zufall long  2 mittel           n=  211099  Ø Überhang  34.3 %  E20 1.16  E50 1.26  E70 1.31
+Zufall long  3 viel Überhang    n=  211228  Ø Überhang  74.4 %  E20 1.20  E50 1.27  E70 1.31
+Note A+      1 wenig Überhang   n=     646  Ø Überhang   4.2 %  E20 1.24  E50 1.59  E70 1.75
+Note A+      2 mittel           n=      89  Ø Überhang  22.1 %  E20 1.80  E50 1.73  E70 2.00
+Note A+      3 viel Überhang    n=       8  Ø Überhang  49.1 %  E20 2.24  E50 1.19  E70 1.54
+Note A       1 wenig Überhang   n=    6107  Ø Überhang   4.4 %  E20 1.09  E50 1.16  E70 1.19
+Note A       2 mittel           n=     760  Ø Überhang  19.4 %  E20 1.24  E50 1.31  E70 1.33
+Note A       3 viel Überhang    n=      58  Ø Überhang  38.3 %  E20 1.11  E50 1.47  E70 1.58
+Note B       1 wenig Überhang   n=    3598  Ø Überhang   5.9 %  E20 1.18  E50 1.15  E70 1.15
+Note B       2 mittel           n=    5370  Ø Überhang  33.5 %  E20 1.16  E50 1.17  E70 1.21
+Note B       3 viel Überhang    n=    4315  Ø Überhang  64.8 %  E20 1.05  E50 1.08  E70 1.11
