@@ -418,7 +418,7 @@ def umkehr(df, tage=MARKEN_TAGE):
 
 def absorption(df, tage=KOW_TAGE, unten=None, alle=False):
     """🧲 Absorption (Wyckoff, Aufwand ohne Ergebnis): nach einem Fall an der Stütze viel Volumen bei enger Spanne – die
-    Käufer schlucken das Angebot. Gemessen 30.11.2026 (werkzeuge/messung/kow.py): Umkehr nach oben E20 1,88 gegen 1,18
+    Käufer schlucken das Angebot. Gemessen 30.11.2026 (werkzeuge/messung/kow.py): Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88)
     ohne das Volumen; die Spiegelung oben (nach Anstieg am Widerstand) drehte nicht (E10 0,98) und ist raus.
     Marken wie bei den Umkehrkerzen, dazu die Unterkante des Aufrufers.
     → jüngster Tag {tag, rand, seite, marke, volumen (Vielfaches), spanne (Anteil am 20-Tage-Schnitt)} oder None;

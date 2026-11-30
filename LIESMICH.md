@@ -2009,4 +2009,4 @@ Messung `werkzeuge/messung/klassen.py` (long, 10 Jahre, E70): 💰 Geld der Bran
 
 ## 🧲 Absorption statt Kraft ohne Weg (30.11.2026)
 
-Messung `werkzeuge/messung/kow.py` (Ebene Tag): nach einem Fall an einer Stütze viel Volumen bei enger Spanne → Umkehr nach oben E20 1,88 gegen 1,18 (auch ohne Corona-Tief 2020); die Spiegelung oben drehte nicht (E10 0,98) und ist raus. `zeichen.kraft_ohne_weg` heißt jetzt `zeichen.absorption` (nur unten): 🧲 im Chart, Stärke im Katalog, in `reiten.ende_zeichen` nur noch für Shorts. ⚡ gehört allein dem RS-Tempo (Zeichenliste angepasst).
+Messung `werkzeuge/messung/kow.py` (Ebene Tag): nach einem Fall an einer Stütze viel Volumen bei enger Spanne → Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88) (auch ohne Corona-Tief 2020); die Spiegelung oben drehte nicht (E10 0,98) und ist raus. `zeichen.kraft_ohne_weg` heißt jetzt `zeichen.absorption` (nur unten): 🧲 im Chart, Stärke im Katalog, in `reiten.ende_zeichen` nur noch für Shorts. ⚡ gehört allein dem RS-Tempo (Zeichenliste angepasst).

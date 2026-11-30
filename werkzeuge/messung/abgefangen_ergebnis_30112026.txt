@@ -1,0 +1,18 @@
+🧲 Absorption als Long-Setup „Abgefangen" – Messung 30.11.2026 (abgefangen.py, Ebene Tag, E in ATR, long)
+Ungekappt (von Ausreißern, v. a. Corona-Tief 2020, verzerrt):
+alle  n=6333  E20 1.94  E50 2.15  E70 2.05 · Note A+ n=145 E70 2.15 · A n=1050 1.58 · B n=5138 2.14
+Robust (ohne 15.02.–31.05.2020, Lauf je Signal bei 15 ATR gekappt):
+Abgefangen | Klasse 1 Garde           n=   442  E20 1.42  E50 1.60  E70 1.55  ausgestoppt 2 ATR 27.1 %  3 ATR 14.3 %
+Abgefangen | Klasse 2 Angriff         n=   555  E20 1.44  E50 1.61  E70 1.49  ausgestoppt 2 ATR 30.5 %  3 ATR 16.8 %
+Abgefangen | Klasse 3 Einzelkämpfer   n=   394  E20 1.36  E50 1.37  E70 1.30  ausgestoppt 2 ATR 24.1 %  3 ATR 14.2 %
+Abgefangen | Klasse 4 Vorhut          n=   319  E20 1.45  E50 1.35  E70 1.20  ausgestoppt 2 ATR 34.2 %  3 ATR 20.1 %
+Abgefangen | Klasse 5 Rückzug         n=  4065  E20 1.38  E50 1.34  E70 1.28  ausgestoppt 2 ATR 28.7 %  3 ATR 15.4 %
+Abgefangen | Note A                   n=  1019  E20 1.39  E50 1.45  E70 1.38  ausgestoppt 2 ATR 27.6 %  3 ATR 15.9 %
+Abgefangen | Note A+                  n=   140  E20 1.68  E50 1.90  E70 1.92  ausgestoppt 2 ATR 17.9 %  3 ATR  7.9 %
+Abgefangen | Note B                   n=  4885  E20 1.39  E50 1.37  E70 1.29  ausgestoppt 2 ATR 29.3 %  3 ATR 15.8 %
+Abgefangen | alle                     n=  6044  E20 1.39  E50 1.39  E70 1.32  ausgestoppt 2 ATR 28.7 %  3 ATR 15.6 %
+Abgefangen | 💰 gelb                   n=  1464  E20 1.34  E50 1.24  E70 1.22
+Abgefangen | 💰 grün                   n=  1983  E20 1.37  E50 1.53  E70 1.45
+Abgefangen | 💰 rot                    n=  2328  E20 1.45  E50 1.38  E70 1.27
+Vergleich Zufall long (alle Tage): E20 1.19 · E50 1.30 · E70 1.36
+kow.py robust (gekappt, ohne 2020): unten Kraft ohne Weg E20 1.38 gegen Kontrolle 1.19; oben 0.92 gegen 0.87

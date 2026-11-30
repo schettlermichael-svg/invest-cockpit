@@ -485,7 +485,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         if x["tag"] >= d.index[0]:
             leiste.setdefault(pos(x["tag"]), []).append(
                 ("🧲", f'Absorption an {x["marke"]}: {zahl(x["volumen"], 1)}-faches Volumen, enge Spanne – die Käufer '
-                       f'schlucken das Angebot (Wyckoff; gemessen: Umkehr nach oben E20 1,88 gegen 1,18)'))
+                       f'schlucken das Angebot (Wyckoff; gemessen: Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88))'))
     a_b = (ba or {}).get("ausbruch") if e["name"] not in tiefe.INTRADAY else None
     if a_b:                                                                         # 🦬 Ausbruch, 🦊 Fehlausbruch
         for tag_, z_, text in ((a_b["tag"], "🦬", "Ausbruch über die Front"

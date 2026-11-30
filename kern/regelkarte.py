@@ -228,7 +228,7 @@ ZEICHEN = [
     dict(name="🧲 Absorption", art="Volumen", meister="Wyckoff (Aufwand ohne Ergebnis)",
          regel="Volumen ab 2-fach des 50-Tage-Schnitts bei einer Spanne von höchstens 70 % der Spanne der 20 Tage "
                "davor, nach einem Fall, in den letzten 10 Tagen an einer Marke (wie die Umkehrkerzen): die Käufer "
-               "schlucken das Angebot – Stärke. Gemessen 30.11.2026: Umkehr nach oben E20 1,88 gegen 1,18 ohne das "
+               "schlucken das Angebot – Stärke. Gemessen 30.11.2026: Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88) ohne das "
                "Volumen; die Spiegelung nach einem Anstieg (Kraft ohne Weg oben) drehte nicht (E10 0,98) und ist raus. "
                "Im Chart 🧲, im Katalog Stärke, nach dem Kauf Warnzeichen für Shorts.",
          messung=["zeichen.absorption", "zeichen.kreislauf"], pruefer=["Test am Rand: Zeichen"]),
