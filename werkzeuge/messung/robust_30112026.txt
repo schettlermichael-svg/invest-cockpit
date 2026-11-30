@@ -29,3 +29,9 @@ Stärke in der Schwäche, andere Fassungen (sis2_robust.py, alle Tage, Korrektur
   alle Tage E70 1,31 · Korrektur, alle Titel 1,46 (E120 1,63)
   K Katalog 1,26 (1,35) · R RS steigt, SPY fällt 1,48 (1,63) · H hält am Hoch 1,23 (1,38) · S 🦈 1,41 (1,53)
   → keine Fassung schlägt das Feld an denselben Korrekturtagen; Kaufen in der Korrektur trägt für sich (1,46 gegen 1,31)
+
+Zukunftstest (zukunftstest.py, 30.11.2026): Kurse abgeschnitten, neu gerechnet, mit dem vollen Lauf verglichen.
+  Schnitt 03.01.2023 (AAPL, HWM, XOM) und 01.06.2020 (NVDA, JPM, CELH):
+  Setups 3.825 + 1.866 Tage – 0 Abweichungen · Notizbuch-Pivotal-Points – 0 · Felder der Branchen 28.656 + 16.488 – 0 ·
+  RS-Tempo 3,0 + 1,8 Mio. Werte – 0 · Überhang – 0 · RS-Rang und Momentum (Schnitt 01.06.2022) je 2,7 Mio. Werte – 0
+  → keine Rechnung schaut in die Zukunft
