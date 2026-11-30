@@ -368,6 +368,45 @@ def dreifach(tk, t, rw=None):
     return "▲▲▲" if rueckenwind.dreifach(rw.get(tk)) else ""
 
 
+# ── Die Note (E-Messung 29.11.2026, Micky): der Vorteil kommt aus der Stärke der Truppe, nicht aus dem Tor. Gemessen über
+# 1.911 Titel und 10 Jahre (E70, Zufall long 1,35): long A+ 1,77–2,04 · A 1,25–1,43 · Rest 1,11–1,31; short (Zufall 0,74)
+# A+ 0,87–1,03 · D 0,60–0,66. Woche (Zirkel) und Tag (RS, Rang, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
+NOTE_RANG = 70             # RS-Rang ab 70 = die Truppe steht vorne (gemessen +0,21 auf E70)
+NOTE = {"A+": "🟢", "A": "🟢", "B": "🟡", "D": "🔴"}
+NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70", "A": "Truppe vorne: 🦈 RS vor dem Kurs oder RS-Rang ≥ 70",
+                 "B": "die Linie: Tor offen, Truppe durchschnittlich – kein gemessener Vorteil"},
+             -1: {"A+": "Zirkel ✓ und RS am Tief: der große Trend kippt, der Titel ist schwach", "A": "Zirkel ✓ oder RS am Tief",
+                  "B": "kein gemessener Vorteil", "D": "abgestürzt (Momentum unten): Gegenstoß droht"}}
+
+
+def note(tk, t, rw=None):
+    """Note des Setups → (Stufe, Grund) oder None ohne Setup. Long: A+ = 🚀 (beste 2 % über 1/3/6 Monate) und RS-Rang ≥ 70 ·
+    A = 🦈 RS vor dem Kurs oder RS-Rang ≥ 70 · B = Rest. Short: D = Momentum unten (schwächste 2 %) · A+ = Zirkel ✓ und
+    RS am Tief · A = eines davon · B = Rest. Gezeigt, nicht gefiltert."""
+    if not t:
+        return None
+    import rueckenwind
+    rw = rw if rw is not None else (rueckenwind.laden() or {}).get("titel") or {}
+    x = rw.get(tk) or {}
+    if t["richtung"] > 0:
+        rakete = any(v[1] for v in (x.get("momentum") or {}).values())
+        stark = (x.get("rang") or 0) >= NOTE_RANG
+        st = "A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or stark else "B"
+    else:
+        zk, tief = t.get("zirkel") == "✓", bool(x.get("rs_tief"))
+        st = "D" if x.get("momentum_unten") else "A+" if zk and tief else "A" if zk or tief else "B"
+    return st, NOTE_WORT[1 if t["richtung"] > 0 else -1][st]
+
+
+def note_wort(tk, t, rw=None):
+    """„Note A+“ mit Ampel oder ""."""
+    n = note(tk, t, rw)
+    return f"{NOTE[n[0]]} Note {n[0]}" if n else ""
+
+
+NOTE_FOLGE = {"A+": 0, "A": 1, "B": 2, "D": 3}
+
+
 GEGEN = {1: (P_VERTEILUNG, P_AB), -1: (P_BASIS, P_AUF)}   # Phasen der Branche gegen long bzw. short …
 MIT = {1: (P_AUF,), -1: (P_VERTEILUNG, P_AB)}               # … außer der Wechsel läuft schon in die Richtung
 
@@ -407,7 +446,7 @@ def heisse(n=MELDUNG_JE_SEITE):
         zk = zeichen.zirkel(zeichen.von(tk))
         kl = x.get("klasse")
         nm = daten.kurzname(tk)                                                     # Name hinter dem Kürzel (26.11.)
-        teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", trade_wort(f_[tk]),
+        teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), note_wort(tk, t, rw), f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", trade_wort(f_[tk]),
                  dreifach(tk, t, rw), gegenwind(tk, t),
                  " ".join(livermore.lage(spalte(f_[tk]))) if spalte(f_[tk]) else "",      # Lage (26.11.)
                  (f'½ antasten {zahl(t["einstieg"])} $ · ½ aufstocken bei 📒 {zahl(t["aufstocken"])} $'
@@ -424,11 +463,12 @@ def heisse(n=MELDUNG_JE_SEITE):
 
     mit = [tk for tk, x in f_.items() if x.get("trade") and x.get("phase") in HEISS]
     lang = sorted((tk for tk in mit if f_[tk]["trade"]["richtung"] > 0 and klasse_nr(tk) in rueckenwind.VORNE_KLASSEN),
-                  key=lambda tk: (f_[tk]["trade"].get("zirkel") == "✗",                # ✓ zuerst (25.11.)
+                  key=lambda tk: (NOTE_FOLGE[note(tk, f_[tk]["trade"], rw)[0]],       # Note zuerst (30.11.)
+                                  f_[tk]["trade"].get("zirkel") == "✗",                # ✓ zuerst (25.11.)
                                   not dreifach(tk, f_[tk]["trade"], rw), klasse_nr(tk),   # ▲▲▲ zuerst (23.11.)
                                   -((rw.get(tk) or {}).get("rang") or 0)))[:n]
     kurz = sorted((tk for tk in mit if f_[tk]["trade"]["richtung"] < 0),
-                  key=lambda tk: (f_[tk]["trade"].get("zirkel") == "✗", -klasse_nr(tk),
+                  key=lambda tk: (NOTE_FOLGE[note(tk, f_[tk]["trade"], rw)[0]], f_[tk]["trade"].get("zirkel") == "✗", -klasse_nr(tk),
                                   (rw.get(tk) or {}).get("rang") or 0))[:n]
     zeilen = ([zeile(tk, "🦬") for tk in lang] or ["⚪ Long: heute kein Setup an der Front, im Ausbruch oder Rücktest"]) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein Abbruch und keine Fortsetzung abwärts"])

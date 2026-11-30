@@ -32,7 +32,8 @@ def mindest(fenster=JAHR_TAGE):
 
 
 def hoch(kurs, index, fenster=JAHR_TAGE):
-    """RS-Linie heute gegen ihr Hoch → {rs, am_hoch, kurs_hoch, vor_kurs, abstand (%), tag} oder None (zu jung)."""
+    """RS-Linie heute gegen ihr Hoch und Tief → {rs, am_hoch, am_tief, kurs_hoch, vor_kurs, abstand (%), tag} oder None
+    (zu jung). am_tief gespiegelt: höchstens 1 % über dem Tief der 52 Wochen."""
     rs = linie(kurs, index)
     if len(rs) < mindest(fenster):
         return None
@@ -40,7 +41,7 @@ def hoch(kurs, index, fenster=JAHR_TAGE):
     h = rs.iloc[-fenster:]
     am = bool(rs.iloc[-1] >= RS_HOCH * h.max())
     kh = bool(c.iloc[-1] >= KURS_NAH * c.iloc[-fenster:].max())
-    return {"rs": rs, "am_hoch": am, "kurs_hoch": kh, "vor_kurs": am and not kh,
+    return {"rs": rs, "am_hoch": am, "am_tief": bool(rs.iloc[-1] <= h.min() / RS_HOCH), "kurs_hoch": kh, "vor_kurs": am and not kh,
             "abstand": float(rs.iloc[-1] / h.max() - 1) * 100, "tag": h.idxmax()}
 
 

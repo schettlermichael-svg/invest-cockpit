@@ -480,8 +480,16 @@ BEREICHE = [
                "oder Wechsel zu 2 und in 2 Aufwärts ohne 🍂 (Rücktest in 2 bzw. 1→2), short ✓ in 3 Verteilung mit 🍂 oder "
                "Wechsel zu 4 und in 4 Abwärts ohne 🌱; junge Titel ohne Zirkel long ✓. Nichts wird weggelassen; ✓ zuerst. "
                "Geldführung (26.11.2026): ½ antasten beim Schluss jenseits der Kante, ½ aufstocken bei 📒 (1 ATR "
-               "jenseits) – Livermores Probe und Bestätigung als ein Ablauf. Stückzahl aus dem 1-%-Risiko ist noch offen.",
+               "jenseits) – Livermores Probe und Bestätigung als ein Ablauf. Die Note A+ bis D steht in einem eigenen Eintrag.",
          messung=["zirkel.setup", "zirkel.bestaetigt", "zonen.trade"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Note A+ bis D", quelle="E-Messung 29.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29.11.2026",
+         regel="Die Note sagt, wie stark die Truppe am offenen Tor ist (Woche: Zirkel; Tag: RS, RS-Rang, Momentum). Long: "
+               "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs "
+               "oder RS-Rang ≥ 70 · B = der Rest. Short: D = abgestürzt (schwächste 2 % über 1, 3 oder 6 Monate) · A+ = "
+               "Zirkel ✓ und RS am Tief · A = eines davon · B = der Rest. Gemessen über 1.911 Titel und 10 Jahre (E70; "
+               "Zufall long 1,35, short 0,74): long A+ 1,77–2,04, A 1,25–1,43, Rest 1,11–1,31; short A+ 0,87–1,03, D "
+               "0,60–0,66. Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
+         messung=["zirkel.note", "zirkel.note_wort", "rueckenwind.rechnen", "rs.hoch"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Zirkel-Lauf", quelle="Micky 22.11.2026 (löst den Kartentisch ab)",
          regel="Jede Nacht für Revier und Watchlist aus den Tageskursen: Kreislauf (Phase, Zeichen, Keime), Setup aus Spanne der "
                "Tagesebene im Einklang mit dem Zirkel (Setup), 52-Wochen-Hoch bzw. -Tief (Hochs gegen Tiefs) und der "

@@ -94,10 +94,13 @@ def _setup_html(r):
     z = [f'<span title="Livermore: erst eine Probe, nur im Gewinn nachlegen, nie verbilligen – kommt der Fehlausbruch, '
          f'ist nur die Hälfte im Feuer">{t(ein_)}</span> · Stopp {zahl(tr["stopp"])} · {tr["ampel"]} Risiko '
          f'{zahl(tr["risiko"], 1)} %']
+    import zirkel
+    n_ = zirkel.note(r["tk"], tr)
+    if n_:                                         # die Note: Stärke der Truppe (E-Messung 29.11.2026)
+        z.insert(0, f'<span style="color:{ {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]]}"><b>Note {n_[0]}</b> – {t(n_[1])}</span>')
     if tr.get("zirkel"):
         z.append(f'<span style="color:{GRUEN if tr["zirkel"] == "✓" else GELB}">{tr["zirkel"]} '
                  f'{"der Zirkel trägt" if tr["zirkel"] == "✓" else "gegen den Zirkel"}: {t(tr["zirkel_grund"])}</span>')
-    import zirkel
     if zirkel.dreifach(r["tk"], tr):               # Kurs, Geld und Zahlen grün (Micky 23.11.2026)
         z.append(f'<span style="color:{GRUEN}">▲▲▲ dreifacher Rückenwind – Kurs, Geld und Zahlen grün</span>')
     gw = zirkel.gegenwind(r["tk"], tr)              # die Branche steht gegen die Richtung (Weinstein)
@@ -133,6 +136,13 @@ def _urteil(r, be):
                      GRUEN if to["a"].startswith("✓") else BLAU, "unser Setup: ½ antasten an der Kante, ½ aufstocken bei 📒")
     else:
         m_a = _marke("Auslöser: keiner – kein Setup", TEXT_2, "kein Setup auf dem Tag")
+    m_n = ""
+    if tr:
+        import zirkel
+        n_ = zirkel.note(r["tk"], tr)
+        if n_:
+            m_n = _marke(f"Note {n_[0]}", {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]],
+                         f"{n_[1]} (E-Messung 29.11.2026; Woche: Zirkel, Tag: RS, Rang, Momentum)")
     satz = []
     if ri:
         k_ = ri["kerzen"]
@@ -142,7 +152,7 @@ def _urteil(r, be):
         satz.append("⬆ Einigkeit: Vormarsch auf allen Ebenen." if ei["alle"] == "auf" else
                     "⬇ Einigkeit: Rückzug auf allen Ebenen.")
     return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · DREI TORE</div>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_r}{m_o}{m_a}</div>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_r}{m_o}{m_a}{m_n}</div>'
             f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' + _setup_html(r))
 
 

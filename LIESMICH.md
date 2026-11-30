@@ -1973,3 +1973,11 @@ Nach der E-Messung vom 29.11. (`werkzeuge/messung`, Konzept-Doc „E-Messung Stu
 - **Schwäche in der Stärke** (Short-Spiegel in `zeichen.tage_gegen_markt`): E70 0,52 gegen 0,58 beim Zufall an denselben Rallytagen.
 
 Bleibt: **Stärke in der Schwäche long** (−1-%-Indextage, 20 Tage) – E70 2,31 gegen 1,75 an denselben Korrekturtagen. Die Treppe heißt beim Dreieck schon seit dem 29.11. „die Spanne verengt sich".
+
+## Die Note A+ bis D (30.11.2026)
+
+`zirkel.note(tk, t)` gibt jedem Setup eine Note nach der E-Messung vom 29.11. – Woche (Zirkel, nur short) und Tag (RS, RS-Rang, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
+- **Long:** A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 (`NOTE_RANG`) · A = 🦈 RS vor dem Kurs oder RS-Rang ≥ 70 · B = der Rest.
+- **Short:** D = abgestürzt (schwächste 2 %, `rueckenwind.MOMENTUM_BODEN`) · A+ = Zirkel ✓ und RS am Tief (`rs.hoch` → `am_tief`) · A = eines davon · B = der Rest.
+- Zu sehen als Marke im Urteil der Titelseite und als erste Zeile unter dem Setup, in der Morgenmeldung (dort zuerst nach Note sortiert) und in der Setup-Spalte des Rückenwinds. Gezeigt, nicht gefiltert.
+- Der Rückenwind speichert dafür neu `rs_tief` und `momentum_unten` je Titel; bis zum nächsten Nachtlauf fehlen sie im Stand, Short-Noten sind bis dahin zu niedrig.

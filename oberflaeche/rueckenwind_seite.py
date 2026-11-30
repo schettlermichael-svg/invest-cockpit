@@ -85,7 +85,7 @@ def setups():
     Tagesebene im Einklang mit dem Zirkel, dieselbe Regel wie Titelseite und Chart (Micky 22.11.2026)."""
     import zirkel
     rw = (laden() or {}).get("titel") or {}
-    return {tk: " · ".join(x for x in (zirkel.trade_wort(f), zirkel.dreifach(tk, f["trade"], rw),
+    return {tk: " · ".join(x for x in (zirkel.note_wort(tk, f["trade"], rw), zirkel.trade_wort(f), zirkel.dreifach(tk, f["trade"], rw),
                                        zirkel.gegenwind(tk, f["trade"])) if x)
             for tk, f in zirkel.feld().items() if f.get("trade")}
 
