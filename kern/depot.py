@@ -232,7 +232,7 @@ def _nach_dem_kauf(p, df):
       Front     🔴 Schluss zurück unter der Front des Setups: der Widerstand ist nicht überwunden – raus (Livermore: die
                 Aktie verhält sich nach dem Pivotal Point nicht richtig).
       Aufstocken ½ beim Kauf, ½ bei 📒 (1 ATR jenseits der Front, ATR am Kauftag) – nur im Gewinn (26.11.2026).
-      Zeichen   der Zirkel (Phase, Keim, Wechsel) und die Reibung (Mauer, Kraft ohne Weg, Klimax) – sie bestätigen
+      Zeichen   der Zirkel (Phase, Keim, Wechsel) und die Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax) – sie bestätigen
                 (✓) oder warnen (⚠), entscheiden aber nicht."""
     import pandas as pd
     import reiten

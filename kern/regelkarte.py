@@ -225,12 +225,13 @@ ZEICHEN = [
                "davon mit Abstand, Schluss über bzw. unter der Mitte des ersten Körpers). Bestätigt: der nächste Tag "
                "schließt jenseits des Körpers (Micky 17.11.2026).",
          messung=["zeichen.umkehr", "zeichen.kreislauf"], pruefer=["Test am Rand: Zeichen"]),
-    dict(name="Kraft ohne Weg", art="Volumen", meister="Wyckoff (Aufwand ohne Ergebnis)",
+    dict(name="🧲 Absorption", art="Volumen", meister="Wyckoff (Aufwand ohne Ergebnis)",
          regel="Volumen ab 2-fach des 50-Tage-Schnitts bei einer Spanne von höchstens 70 % der Spanne der 20 Tage "
-               "davor, in den letzten 10 Tagen an einer Marke (wie die Umkehrkerzen): Absorption – nach einem Anstieg "
-               "Schwäche (Verkäufer schlucken die Nachfrage), nach einem Fall Stärke (Micky 17.11.2026; vorher 1,5-fach, "
-               "Spanne unter 0,7 ATR, nur am Rand der Spanne). Eine Regel für Kasten, Zeichen und Chart.",
-         messung=["zeichen.kraft_ohne_weg", "zeichen.kreislauf"], pruefer=["Test am Rand: Zeichen"]),
+               "davor, nach einem Fall, in den letzten 10 Tagen an einer Marke (wie die Umkehrkerzen): die Käufer "
+               "schlucken das Angebot – Stärke. Gemessen 30.11.2026: Umkehr nach oben E20 1,88 gegen 1,18 ohne das "
+               "Volumen; die Spiegelung nach einem Anstieg (Kraft ohne Weg oben) drehte nicht (E10 0,98) und ist raus. "
+               "Im Chart 🧲, im Katalog Stärke, nach dem Kauf Warnzeichen für Shorts.",
+         messung=["zeichen.absorption", "zeichen.kreislauf"], pruefer=["Test am Rand: Zeichen"]),
     dict(name="Freitag ohne Gewinnmitnahme", art="Volumen", meister="Micky (13.11.2026)",
          regel="Nach einer Woche von mindestens 2 Wochen-ATR keine Gewinnmitnahme: der letzte Handelstag der Woche "
                "schließt im oberen Drittel seiner Spanne und nicht schwächer als −0,5 %, die Woche im oberen Viertel – die "
@@ -306,7 +307,7 @@ BEREICHE = [
                "Schluss darunter heißt raus. Raus auch bei Regel 10b (Aufwärtstrend vorbei) und als Notbremse ab Tag 3 bei "
                "Schluss unter dem 20er; Gefahrensignal 10e zieht den Stopp eng unter das Tief jenes Tages; Schluss zurück "
                "unter der Front – raus. Zeichen ohne Befehl: Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
-               "Reibung (Mauer, Kraft ohne Weg, Klimax). Short gespiegelt. Zwei eigenständige Positionen (29.11.2026): "
+               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short gespiegelt. Zwei eigenständige Positionen (29.11.2026): "
                "Position 1 beim Kauf, Position 2 bei 📒 – 1 ATR (am Kauftag) über der Front – nur im Gewinn, nie "
                "verbilligen (Livermore), nie gemischt; je Position Stopp eng 2 oder weit 3 ATR, Stückzahl aus 1 % Risiko. "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
@@ -422,7 +423,7 @@ BEREICHE = [
     dict(name="Freie Bahn ✈️", quelle="Livermore (Linie des geringsten Widerstands), Micky 22./25./26.11.2026",
          regel="✈️ = keine Stellung mehr über dem Kurs, auch nicht die Front (dieselbe Liste wie die Frontkarte, zwei "
                "Jahre zurück); ✈️↓ = keine darunter. Reines Zeichen ohne Schwelle; wie leicht der Kurs läuft, zeigen "
-               "Front, Volumen-Spur, 🏜️ und Kraft ohne Weg. Liste (Spalte Bahn), Rückenwind-Zeile, Lagebericht, Kopf "
+               "Front, Volumen-Spur, 🏜️ und 🧲 Absorption. Liste (Spalte Bahn), Rückenwind-Zeile, Lagebericht, Kopf "
                "und Chart der Titelseite.",
          messung=["livermore.frei", "zonen.frei", "zirkel._titel", "rueckenwind_seite.bahn"], pruefer=[],
          luecke="kein Prüfer"),

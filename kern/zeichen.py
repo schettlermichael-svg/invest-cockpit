@@ -101,7 +101,7 @@ STERN_KOERPER = 0.35        # Morning/Evening Star: Körper des Sterns höchsten
 KERZE_TREND = 5             # Trend vor der Umkehr: Schluss des Vortags gegen 5 Tage davor (Nison: etwas zum Umkehren)
 MARKE_ATR = 1.0             # an einer Marke: höchstens 1 ATR entfernt
 UMKEHR_TAGE = 5             # im Kreislauf: Umkehrkerzen der letzten 5 Tage
-# Urvater Wyckoff, Aufwand ohne Ergebnis = Kraft ohne Weg (eine Regel für Auktion, Zeichen und Chart, Micky 17.11.2026)
+# Urvater Wyckoff, Aufwand ohne Ergebnis = 🧲 Absorption (vorher Kraft ohne Weg) (eine Regel für Auktion, Zeichen und Chart, Micky 17.11.2026)
 KOW_VOL = 2.0               # Volumen ab 2-fach des 50-Tage-Schnitts …
 KOW_SPANNE = 0.7            # … Spanne höchstens 70 % der durchschnittlichen Spanne …
 KOW_SPANNE_TAGE = 20        # … der 20 Tage davor
@@ -416,10 +416,11 @@ def umkehr(df, tage=MARKEN_TAGE):
     return aus
 
 
-def kraft_ohne_weg(df, tage=KOW_TAGE, oben=None, unten=None, alle=False):
-    """Wyckoffs Aufwand ohne Ergebnis (Kraft ohne Weg): viel Volumen bei enger Spanne an einer Marke = Absorption.
-    Nach einem Anstieg am Widerstand („oben“: die Verkäufer schlucken die Nachfrage), nach einem Fall an der Stütze
-    („unten“: die Käufer schlucken das Angebot). Marken wie bei den Umkehrkerzen, dazu oben/unten der Spanne des Aufrufers.
+def absorption(df, tage=KOW_TAGE, unten=None, alle=False):
+    """🧲 Absorption (Wyckoff, Aufwand ohne Ergebnis): nach einem Fall an der Stütze viel Volumen bei enger Spanne – die
+    Käufer schlucken das Angebot. Gemessen 30.11.2026 (werkzeuge/messung/kow.py): Umkehr nach oben E20 1,88 gegen 1,18
+    ohne das Volumen; die Spiegelung oben (nach Anstieg am Widerstand) drehte nicht (E10 0,98) und ist raus.
+    Marken wie bei den Umkehrkerzen, dazu die Unterkante des Aufrufers.
     → jüngster Tag {tag, rand, seite, marke, volumen (Vielfaches), spanne (Anteil am 20-Tage-Schnitt)} oder None;
     alle=True: Liste aller Tage."""
     aus = []
@@ -432,19 +433,16 @@ def kraft_ohne_weg(df, tage=KOW_TAGE, oben=None, unten=None, alle=False):
     sp = h - l
     sp20 = pd.Series(sp).rolling(KOW_SPANNE_TAGE).mean().shift().to_numpy()
     v50 = pd.Series(v).rolling(50).mean().shift().to_numpy()
-    mk = _marken(df) + [(name, np.full(n, w)) for name, w in (("Front", oben), ("Unterkante", unten))
-                        if w]
+    mk = _marken(df) + ([("Unterkante", np.full(n, unten))] if unten else [])
     for i in range(n - 1, max(MARKEN_START, n - tage) - 1, -1):
         if not (v50[i] > 0 and sp20[i] > 0) or v[i] < KOW_VOL * v50[i] or sp[i] > KOW_SPANNE * sp20[i]:
             continue
-        stieg, fiel = c[i - 1] > c[i - 1 - KERZE_TREND], c[i - 1] < c[i - 1 - KERZE_TREND]
-        if not (stieg or fiel):
+        if not c[i - 1] < c[i - 1 - KERZE_TREND]:          # nur nach einem Fall
             continue
-        preis = h[i] if stieg else l[i]
-        marke = next((name for name, r in mk if r[i] == r[i] and abs(preis - r[i]) <= MARKE_ATR * atr[i]), None)
+        marke = next((name for name, r in mk if r[i] == r[i] and abs(l[i] - r[i]) <= MARKE_ATR * atr[i]), None)
         if not marke:
             continue
-        x = {"tag": df.index[i], "rand": "oben" if stieg else "unten", "seite": "schwäche" if stieg else "stärke",
+        x = {"tag": df.index[i], "rand": "unten", "seite": "stärke",
              "marke": marke, "volumen": v[i] / v50[i], "spanne": sp[i] / sp20[i]}
         if not alle:
             return x
@@ -857,12 +855,11 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
                                "aber Schluss im unteren Drittel (Churning, 20 Tage)"))
         if ak["pocket_pivot"]:
             zs.append(_zeichen("stärke", "volumen", f"Pocket Pivot am {ak['pocket_pivot']}"))
-    kw = kraft_ohne_weg(df)                                # Urvater Wyckoff: Aufwand ohne Ergebnis an einer Marke
+    kw = absorption(df)                                    # Urvater Wyckoff: Aufwand ohne Ergebnis an der Stütze
     if kw:
-        zs.append(_zeichen(kw["seite"], "volumen", f"Kraft ohne Weg am {kw['tag']:%d.%m.} an der Marke {kw['marke']}: "
+        zs.append(_zeichen(kw["seite"], "volumen", f"🧲 Absorption am {kw['tag']:%d.%m.} an der Marke {kw['marke']}: "
                            f"Volumen {_z(kw['volumen'], '.1f')}-fach, Spanne {_z(kw['spanne'] * 100, '.0f')} % des "
-                           f"Schnitts – {'Verkäufer schlucken die Nachfrage' if kw['rand'] == 'oben' else 'Käufer schlucken das Angebot'} "
-                           "(Wyckoff)", 2, tag=kw["tag"]))
+                           "Schnitts – die Käufer schlucken das Angebot (Wyckoff)", 2, tag=kw["tag"]))
     for u in umkehr(df, UMKEHR_TAGE):                      # Urvater Homma: Umkehrkerzen an Marken (Nison)
         stand = {True: "bestätigt", False: "nicht bestätigt", None: "Bestätigung steht aus"}[u["bestaetigt"]]
         zs.append(_zeichen(u["seite"], "struktur", f"{u['name']} am {u['tag']:%d.%m.} an der Marke {u['marke']} "

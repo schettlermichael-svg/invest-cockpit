@@ -116,7 +116,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     Der Zirkel im Chart (Micky 22.11.2026): Wendepunkte (Schwunghochs und -tiefs ab 2 ATR, vcp_zone.zigzag – dieselbe
     Rechnung wie Notizbuch und Stellungen) als Punkte; die eine Front als gestrichelte dunkle Linie (blass ohne Setup) und als Raute auf seinem Wendepunkt (Micky 23.11.2026),
     Fehlausbruch, Rücktest und Decke der Gefangenen (ba = zonen.basis), ✈️ freie Bahn als Etikett, darunter die
-    Zeichenleiste (🦬 Ausbruch, 📒 Livermores Bestätigung, 🦊 Fehlausbruch, 🏜️ leisester Tag seit 50 Kerzen, ⚡ Kraft ohne Weg, am Ende der Halt der
+    Zeichenleiste (🦬 Ausbruch, 📒 Livermores Bestätigung, 🦊 Fehlausbruch, 🏜️ leisester Tag seit 50 Kerzen, 🧲 Absorption, am Ende der Halt der
     Phase) und Momentum 🚀 am Ende der RS-Linie (tk = Ticker für Zirkel und Momentum). position = die gehaltene
     Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt, enge Linie (Depot-Seite,
     Micky 26.11.2026: derselbe Chart wie die Titelseite, mit der Frontkarte)."""
@@ -481,11 +481,11 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         g = n0 + i
         if g >= zeichen.TROCKEN_VERGLEICH and 0 < vv[g] <= vv[g - zeichen.TROCKEN_VERGLEICH:g + 1].min():
             leiste.setdefault(i, []).append(("🏜️", "leisestes Volumen seit 50 Kerzen – kaum noch Verkäufer (Minervini)"))
-    for x in zeichen.kraft_ohne_weg(df, tage=len(df), oben=hi, unten=lo, alle=True) or []:   # ⚡ Kraft ohne Weg
+    for x in zeichen.absorption(df, tage=len(df), unten=lo, alle=True) or []:   # 🧲 Absorption an der Stütze
         if x["tag"] >= d.index[0]:
             leiste.setdefault(pos(x["tag"]), []).append(
-                ("⚡", f'Kraft ohne Weg an {x["marke"]}: {zahl(x["volumen"], 1)}-faches Volumen, enge Spanne '
-                       f'({"Verkäufer schlucken die Nachfrage" if x["rand"] == "oben" else "Käufer schlucken das Angebot"}, Wyckoff)'))
+                ("🧲", f'Absorption an {x["marke"]}: {zahl(x["volumen"], 1)}-faches Volumen, enge Spanne – die Käufer '
+                       f'schlucken das Angebot (Wyckoff; gemessen: Umkehr nach oben E20 1,88 gegen 1,18)'))
     a_b = (ba or {}).get("ausbruch") if e["name"] not in tiefe.INTRADAY else None
     if a_b:                                                                         # 🦬 Ausbruch, 🦊 Fehlausbruch
         for tag_, z_, text in ((a_b["tag"], "🦬", "Ausbruch über die Front"
@@ -604,7 +604,7 @@ def legende():
              (EINSTIEG_FARBE, "Schlachtplan: grüne Fläche vom Einstieg bis zum Ziel (nächste Stellung in Richtung des Setups; "
               "freie Bahn bis zum Rand), rote Fläche bis zum Stopp (das Risiko)"),
              (GRUEN, "✈️ freie Bahn: keine Stellung über dem Kurs (✈️↓ darunter) – Livermores Linie des geringsten Widerstands"),
-             (TEXT_2, "Zeichenleiste: 🦬 Ausbruch · 📒 Livermores Bestätigung (1 ATR über der Front) · 🦊 Fehlausbruch · 🏜️ leisestes Volumen seit 50 Kerzen · ⚡ Kraft ohne Weg · "
+             (TEXT_2, "Zeichenleiste: 🦬 Ausbruch · 📒 Livermores Bestätigung (1 ATR über der Front) · 🦊 Fehlausbruch · 🏜️ leisestes Volumen seit 50 Kerzen · 🧲 Absorption · "
               "Halt der Jahreszeit (Zirkel) rechts, jetzt (🏰 hält · 🌊 Welle · ⛈️ Sturm · 🌱 Aufbruch naht) · E Zahlentag (Maus darauf: Reaktion des Kurses), rechts 📅 der "
               "nächste Termin · Momentum 🚀 am Ende der RS-Linie"),
              (SCHNITT_FARBE, "Weiße Linie im Volumen: Schnitt der letzten 50 Tage (Woche: 10 Wochen) – Balken darüber "

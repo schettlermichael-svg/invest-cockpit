@@ -2006,3 +2006,7 @@ Messung `werkzeuge/messung/klassen.py` (long, 10 Jahre, E70): 💰 Geld der Bran
 - `rueckenwind.klasse(x)`: 1 Garde (vorne, 💰 grün) · 2 Angriff (vorne + gelb, oder RS steigt + grün) · 3 🐺 Einzelkämpfer (vorne, 💰 rot) · 4 Vorhut (steigt, gelb/rot) · 5 Rückzug. Setups E70 1,49 · 1,31 · 1,23 · 1,15 · 1,06.
 - Im Nachtlauf erst ⚡ (Quantil), dann Klasse, Einzelkämpfer (= Klasse 3) und Zahlen. `VORNE_KLASSEN` = 1–4 (Morgenmeldung, Zahlen holen), `ANGRIFF_KLASSEN` = 1–2 (Lage „Spitze“, ▲▲▲, Anführer, ⚔️ grün).
 - Liste: in der Klasse 🚀 mit Rang ≥ 70, dann vorne, dann 💰, dann Rang. ⚔️ Kraft: 🟢 1–2 · 🟡 3–4 · 🔴 5.
+
+## 🧲 Absorption statt Kraft ohne Weg (30.11.2026)
+
+Messung `werkzeuge/messung/kow.py` (Ebene Tag): nach einem Fall an einer Stütze viel Volumen bei enger Spanne → Umkehr nach oben E20 1,88 gegen 1,18 (auch ohne Corona-Tief 2020); die Spiegelung oben drehte nicht (E10 0,98) und ist raus. `zeichen.kraft_ohne_weg` heißt jetzt `zeichen.absorption` (nur unten): 🧲 im Chart, Stärke im Katalog, in `reiten.ende_zeichen` nur noch für Shorts. ⚡ gehört allein dem RS-Tempo (Zeichenliste angepasst).

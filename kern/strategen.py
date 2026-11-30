@@ -60,7 +60,7 @@ Jede Zeile in Unternehmen und Quartal beginnt mit genau einem Zeichen, immer in 
 Das System: Livermore liefert die Signale (Notizbuch, Pivotal Points, Tape Reading), der Zirkel deutet und bestätigt –
 alles läuft im Zirkel, jede Phase trägt den Keim der nächsten. Ein Trend bleibt in Bewegung, bis eine Gegenkraft ihn
 bremst (Dow, Newton). In der Spanne (Balance) sind Käufer und Verkäufer einig; an der Front kippt die Waage (Livermores
-Pivotal Point). Reibung frisst Kraft: Decken mit wartenden Verkäufern, Kraft ohne Weg. Der Kurs läuft
+Pivotal Point). Reibung frisst Kraft: Decken mit wartenden Verkäufern. Der Kurs läuft
 entlang der Linie des geringsten Widerstands – freie Bahn ohne Stellung darüber, trockenes Volumen, Zufluss.
 
 Dein Auftrag: Finde die eine Disbalance, die den Kurs aus der Spanne treibt – wer ist am Rand stärker, und warum ist die

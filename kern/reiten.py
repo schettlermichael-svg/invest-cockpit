@@ -4,7 +4,7 @@ führt beim 10er und 20er; seit 23.11.2026 auch die Klimax, vorher in der Zustan
   nachgezogen(...)     Der Stopp nach dem Kauf nach Livermore (Micky 25.11.2026, vorher 10er/20er nach Kullamägi): er
                        folgt Livermores Pivotal Points unten (¼ ATR darunter), raus bei Regel 10b, Gefahrensignal 10e
                        zieht ihn eng; der 20er bleibt als Notbremse ab Tag 3. Short gespiegelt.
-  ende_zeichen(...)    Mauer, Kraft ohne Weg und Klimax – seit 25.11.2026 nur noch Zeichen (sie ziehen den Stopp nicht).
+  ende_zeichen(...)    Mauer, 🧲 Absorption (short) und Klimax – seit 25.11.2026 nur noch Zeichen (sie ziehen den Stopp nicht).
 """
 import numpy as np
 import pandas as pd
@@ -79,16 +79,17 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
 
 
 def ende_zeichen(df, seite="long", profil=None, zone=None):
-    """Die drei Ende-Zeichen (Reibung): Mauer höchstens MAUER_NAH % über dem Kurs (short: Stütze darunter), Kraft ohne
-    Weg am oberen (unteren) Rand, Kauf-Klimax (Verkaufs-Klimax). → [(art, tag)]."""
+    """Die Ende-Zeichen (Reibung): Mauer höchstens MAUER_NAH % über dem Kurs (short: Stütze darunter), 🧲 Absorption an
+    der Unterkante nur für short (die Käufer schlucken das Angebot; die Spiegelung oben für long ist gemessen ohne
+    Wirkung, 30.11.2026), Kauf-Klimax (Verkaufs-Klimax). → [(art, tag)]."""
     import vcp_zone
     import zeichen
     lang = seite != "short"
     aus = []
     z = zone or vcp_zone.zone(df)
-    kw = zeichen.kraft_ohne_weg(df, oben=z["oben"], unten=z["unten"]) if z.get("zone") else None
-    if kw and kw["rand"] == ("oben" if lang else "unten"):
-        aus.append(("Kraft ohne Weg", kw["tag"]))
+    kw = zeichen.absorption(df, unten=z["unten"]) if z.get("zone") and not lang else None
+    if kw:
+        aus.append(("🧲 Absorption", kw["tag"]))
     kl = klimax_tag(df)
     if kl and kl["art"] == ("Kauf-Klimax" if lang else "Verkaufs-Klimax"):
         aus.append((kl["art"], kl["tag"]))

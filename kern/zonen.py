@@ -32,7 +32,7 @@ Pivotal Point der letzten 2 Jahre, den kein Schluss 1 ATR jenseits durchbrochen 
 ein Boden, in Richtung des Setups das Ziel; je Richtung die 2 nächsten.
 Freie Bahn ✈️ (Micky 22.11.2026, Livermores Linie des geringsten Widerstands): über dem Kurs steht keine Stellung mehr
 (auch nicht die Front); ✈️↓ gespiegelt für den Short.
-Reines Zeichen ohne Schwelle: wie leicht der Kurs läuft, zeigen Front, Volumen-Spur, 🏜️ und Kraft ohne Weg.
+Reines Zeichen ohne Schwelle: wie leicht der Kurs läuft, zeigen Front, Volumen-Spur, 🏜️ und 🧲 Absorption.
 """
 import numpy as np
 import pandas as pd

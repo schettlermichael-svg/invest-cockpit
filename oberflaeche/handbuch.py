@@ -12,13 +12,13 @@ der Index bestätigt. Position 1 an der Front, Position 2 eigenständig bei 📒
 | --- | --- | --- | --- | --- |
 | System | sechs Spalten, Pivotal Points | Livermores Notizbuch | Livermore | 🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug, Spanne, Front, Setup, Stopp, 📒 |
 | Stärke | standhalten und überwinden (*stark* ≈ starr, fest) | Milons Kalb, Senecas Feuer | O'Neil, Minervini, Livermore | 🦈, RS-Linie, Rang, Klasse 1–2, 📒 |
-| Schwäche | unter Druck nachgeben | Laozis steifer Baum | Wyckoff, Weinstein, O'Neil, Livermore | 🍂, Kraft ohne Weg, Klasse 4–5, 🦊, 🐻, Regel 10b/10e |
+| Schwäche | unter Druck nachgeben | Laozis steifer Baum | Wyckoff, Weinstein, O'Neil, Livermore | 🍂, Klasse 5, 🦊, 🐻, Regel 10b/10e |
 | Momentum | Masse × Geschwindigkeit | Sunzis Wildbach | Kullamägi, Livermore | 🚀, 💥 Wucht (Volumen und Tage bis 📒), Volumen-Spur |
 | Trend | ein Körper in Bewegung bleibt in Bewegung | Newtons Trägheit | Livermore | Livermores Spalte je Ebene, 🧭 Einigkeit, Zirkel Jahreszeit 2, RS-Richtung |
 | Balance | die Waage mit zwei Schalen (*bilanx*) | Heraklits Bogen | Livermore, Steidlmayer, Dalton | Spanne auf jeder Ebene, Kipp-Zone um die Front, 🏜️ |
 | Disbalance | eine Schale wiegt schwerer | Kanōs gebrochenes Gleichgewicht | Livermore | 🦬 Ausbruch, Setup ✓/✗ |
 | Widerstand | was dagegen steht, formt die Stärke | Marc Aurels Hindernis | Livermore, O'Neil | stehende Pivotal Points (Front, Ziel, Boden; „· 4 Böden“) |
-| Reibung | Kraft ohne Weg; der geringste Widerstand | Laozis Wasser, das Flugzeug | Livermore, Wyckoff | ✈️ freie Bahn, 🏜️ |
+| Reibung | 🧲 Absorption; der geringste Widerstand | Laozis Wasser, das Flugzeug | Livermore, Wyckoff | ✈️ freie Bahn, 🏜️ |
 
 Zirkel: 1 Basis → 2 Aufwärts → 3 Verteilung → 4 Abwärts → 1 Basis. Ein Keim keimt nicht von selbst: Stärke trägt den
 Keim der Schwäche (🍂) erst, wenn sie Widerstand nicht mehr überwindet oder Druck nicht mehr aushält; Schwäche trägt den
