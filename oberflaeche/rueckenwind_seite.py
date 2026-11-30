@@ -279,9 +279,7 @@ def dreifach_block(erg):
             t_, piv, kurs = f.get("trade"), f.get("pivot"), f.get("kurs")
             if sym == "🎯":
                 lage_ = (f'{zirkel.trade_wort(f)} · '
-                         + (f'½ antasten {zahl(t_["einstieg"])} · ½ aufstocken bei 📒 {zahl(t_["aufstocken"])}'
-                            if t_.get("aufstocken") else f'{"Auslöser" if t_["wartet"] else "Einstieg"} {zahl(t_["einstieg"])}')
-                         + f' · Stopp {zahl(t_["stopp"])} · {t_["ampel"]} {zahl(t_["risiko"], 1)} %')
+                         + zonen.plan_kurz(t_, zahl))
                 gw = zirkel.gegenwind(tk, t_)
                 lage_ += f" · {gw}" if gw else ""
             else:

@@ -62,7 +62,7 @@ def leiste():
         wichtig = next((x for x in z if x[0] == "rot"), None) or next((x for x in z if x[0] == "gelb"), None) or z[0]
         ko = p.get("ko") or {}
         zeilen.append((p["ticker"], lang, wichtig[0],
-                       f'{"long" if lang else "short"} · {p["stueck"]} Stück{" Knock-out" if ko else ""} · Kurs {zahl(k)} {w} '
+                       f'Position {p.get("teil") or 1} · {"long" if lang else "short"} · {p["stueck"]} Stück{" Knock-out" if ko else ""} · Kurs {zahl(k)} {w} '
                        f'({"+" if g >= 0 else "−"}{zahl(abs(g), 1)} %) · Stopp '
                        + (f'{zahl(p["stopp"])} {w}, {zahl(ab, 1)} % entfernt' if ab is not None else "fehlt"),
                        wichtig[1]))
@@ -96,11 +96,12 @@ def _deepdive(tk, lang):
 
 
 def titelkarte(tk, df):
-    """Seite Depot: die gehaltene Position mit Risiko und Nach-dem-Kauf-Zeichen ("" ohne Position)."""
-    p = depot.position(tk)
+    """Seite Depot: die gehaltenen Positionen 1 und 2 mit Risiko und Nach-dem-Kauf-Zeichen ("" ohne Position)."""
+    return "".join(_karte_position(tk, p, df) for p in depot.positionen(tk))
+
+
+def _karte_position(tk, p, df):
     w = depot.zeichen_w(depot.waehrung(tk))
-    if not p:
-        return ""
     if p:
         lang = p.get("seite", "long") == "long"
         ko = p.get("ko") or {}

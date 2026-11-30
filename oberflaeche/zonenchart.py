@@ -135,7 +135,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     N = len(d)
     o, h, l, c, v = (d[k].to_numpy(float) for k in ("Open", "High", "Low", "Close", "Volume"))
     lo, hi = la["zone"] or (None, None)
-    werte = [h.max(), l.min()] + ([lo, hi] if la["zone"] else []) + ([t["einstieg"], t["stopp"]] if t else []) \
+    werte = [h.max(), l.min()] + ([lo, hi] if la["zone"] else []) + ([t["einstieg"], t["stopp"], t.get("stopp_weit") or t["stopp"]] if t else []) \
         + [x for x in ((position or {}).get(k_) for k_ in ("einstieg", "anfang", "stopp", "enger")) if x]
     pp_offen, pp_stark, front_k = [], set(), set()                                  # Livermores Pivotal Points, die noch
     if "livermore" in linien_:                                                      # stehen (Micky 25.11.2026): kräftig
@@ -386,12 +386,14 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         gegen = " · ✗ Zirkel" if t.get("zirkel") == "✗" else ""                       # der Zirkel steht dagegen (25.11.)
         x_t = X(max(0, N - 12))                                                     # Layout: die letzten 12 Kerzen
         for wert, farbe, name in ((t["einstieg"], EINSTIEG_FARBE, "Auslöser" if t["wartet"] else "Einstieg"),
-                                  (t["stopp"], ROT, "Stopp")):
-            if name != "Stopp" and am_pivot:                                        # steht schon an die Front-Linie
+                                  (t["stopp"], ROT, "Stopp eng"), (t.get("stopp_weit"), ROT, "Stopp weit")):
+            if wert is None or (not name.startswith("Stopp") and am_pivot):          # steht schon an die Front-Linie
                 continue
-            A(f'<line x1="{x_t:.1f}" x2="{ende}" y1="{Y(wert):.1f}" y2="{Y(wert):.1f}" stroke="{farbe}" stroke-width="2"/>')
-            etiketten.append((Y(wert), f"{name} {zahl(wert)}" + (f' · {t["ampel"]} Risiko {zahl(t["risiko"], 1)} %'
-                                                                 if name == "Stopp" else gegen), farbe))
+            strich = ' stroke-dasharray="6 4"' if name == "Stopp weit" else ""        # weit gestrichelt (29.11.2026)
+            A(f'<line x1="{x_t:.1f}" x2="{ende}" y1="{Y(wert):.1f}" y2="{Y(wert):.1f}" stroke="{farbe}" stroke-width="2"{strich}/>')
+            risiko_ = {"Stopp eng": (t["ampel"], t["risiko"]), "Stopp weit": (t.get("ampel_weit"), t.get("risiko_weit"))}.get(name)
+            etiketten.append((Y(wert), f"{name} {zahl(wert)}" + (f' · {risiko_[0]} {zahl(risiko_[1], 1)} %'
+                                                                 if risiko_ and risiko_[1] is not None else gegen), farbe))
     mp_an = "marketprofile" in linien_                                              # Market Profile (Zeit) nur per Schalter
     mitte_x = ende + PROFIL_W / 2 if mp_an else ende + 1                            # (Micky 26.11.2026), sonst das
     halb_w = PROFIL_W / 2 - 4 if mp_an else PROFIL_W - 6                            # Volumen über die ganze Breite (Layout)

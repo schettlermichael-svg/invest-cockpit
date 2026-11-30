@@ -23,7 +23,7 @@ from masse import JAHR_TAGE
 
 KURSE_MIN = 60                  # Technik: darunter weder Base noch Kreislauf
 TRADE_FELDER = ("art", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet", "zirkel",
-                "zirkel_grund", "aufstocken", "aufgestockt")
+                "zirkel_grund", "aufstocken", "aufgestockt", "stopp_weit", "risiko_weit", "ampel_weit", "pos2")
 MELDUNG_JE_SEITE = 5           # Morgenmeldung: die ersten 5 Long und 5 Short
 
 
@@ -429,8 +429,8 @@ def heisse(n=MELDUNG_JE_SEITE):
     dann nach Rang; Short = Bruch der Unterkante
     mit Volumen, Rückzug zuerst; je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗). Spannen im Aufbau kommen
     nicht in die Meldung (sie stehen in der Liste).
-    Je Titel: Kürzel mit Firmenname (26.11.2026), Klasse, Trade, Lage, ½ antasten · ½ aufstocken bei 📒 (sonst Einstieg),
-    Stopp mit Risiko, ✈️ und Keim.
+    Je Titel: Kürzel mit Firmenname (26.11.2026), Note, Klasse, Trade, Lage, Position 1 und 2 (bei 📒), Stopp eng/weit mit
+    Risiko, ✈️ und Keim.
     → (Text, Anzahl)."""
     import daten
     import livermore
@@ -438,6 +438,7 @@ def heisse(n=MELDUNG_JE_SEITE):
     import rueckenwind_seite
     import zeichen
     from gestaltung import zahl
+    import zonen
     rw = (rueckenwind.laden() or {}).get("titel") or {}
     f_ = feld()
 
@@ -449,11 +450,8 @@ def heisse(n=MELDUNG_JE_SEITE):
         teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), note_wort(tk, t, rw), f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", trade_wort(f_[tk]),
                  dreifach(tk, t, rw), gegenwind(tk, t),
                  " ".join(livermore.lage(spalte(f_[tk]))) if spalte(f_[tk]) else "",      # Lage (26.11.)
-                 (f'½ antasten {zahl(t["einstieg"])} $ · ½ aufstocken bei 📒 {zahl(t["aufstocken"])} $'
-                  + (" ✓" if t.get("aufgestockt") else "") if t.get("aufstocken")      # Livermore: erst die Probe,
-                  else f'Einstieg {zahl(t["einstieg"])} $')                              # nachlegen nur im Gewinn
-                 + f' · Stopp {zahl(t["stopp"])} $ {t["ampel"]} {zahl(t["risiko"], 1)} %'
-                 + (f' · 🚦 {f_[tk]["tore"]["kurz"]}' if (f_[tk].get("tore") or {}).get("kurz") else ""),
+                 zonen.plan_kurz(t, zahl)                                                # zwei Positionen, Stopp
+                 + (f' · 🚦 {f_[tk]["tore"]["kurz"]}' if (f_[tk].get("tore") or {}).get("kurz") else ""),   # eng/weit (29.11.)
                  rueckenwind_seite.bahn(f_[tk].get("frei"), ""),
                  " ".join(x for x in zeichen.halt(zk)[0::2] if x)]   # Halt der Jahreszeit in Klartext (24.11.2026)
         return " · ".join(s for s in teile if s)

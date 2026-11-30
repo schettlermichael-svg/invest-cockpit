@@ -18,6 +18,10 @@ MAUER_NAH = 3.0             # Mauer: Kurs höchstens 3 % vor dem Knoten (short: 
 NACHZIEHEN_AB_TAG = 3       # die Notbremse am 20er greift ab Tag 3 nach dem Kauf
 
 
+STOPP_ATR = 0.25             # nachgezogener Stopp ¼ ATR unter dem neuen Pivotal Point unten (Micky; der Stopp beim
+                             # Kauf ist eng 2 / weit 3 ATR, zonen.STOPP_ENG/STOPP_WEIT, 29.11.2026)
+
+
 def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
     """Nachgezogener Stopp einer Position nach Livermore (Micky 25.11.2026) → {stopp, linie, regel, raus, raus_grund,
     tag_nr, enger: {art, tag, stopp} oder None}.
@@ -31,7 +35,6 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
                  Hoch macht (short: Tief)."""
     import livermore
     import vcp_zone
-    from tiefe import STOPP_ATR
     if df is None or not len(df):
         return None
     df = df.dropna(subset=["High", "Low", "Close"])

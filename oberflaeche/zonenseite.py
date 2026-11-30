@@ -79,21 +79,32 @@ def _stunde_bezug(symbol, ebene="Stunde"):
 
 
 def _setup_html(r):
-    """Unser Setup in Zeilen (Livermores zwei Hälften, Stopp, Risiko, Zirkel, dreifacher Rückenwind, Gegenwind der
-    Gruppe) – oder "" ohne Setup."""
+    """Unser Setup in Zeilen (Note, Position 1 und 2 mit Stopp eng/weit und Stückzahl, Risiko, Zirkel, dreifacher
+    Rückenwind, Gegenwind der Gruppe) – oder "" ohne Setup."""
     tr = r["fuehrte"]["trade"]
     if not tr:
         return ""
+    import depot
     ueber_ = "über" if tr["richtung"] > 0 else "unter"
-    if tr.get("aufstocken"):
-        ein_ = ("½ antasten + ½ aufgestockt – 📒 erreicht" if tr.get("aufgestockt") else
-                f'½ antasten beim Schluss {ueber_} {zahl(tr["pivot"])}' + (" mit Volumen" if tr["wartet"] else "")
-                + f' · ½ aufstocken bei 📒 {zahl(tr["aufstocken"])}')
-    else:
-        ein_ = f'Einstieg {zahl(tr["einstieg"])}'
-    z = [f'<span title="Livermore: erst eine Probe, nur im Gewinn nachlegen, nie verbilligen – kommt der Fehlausbruch, '
-         f'ist nur die Hälfte im Feuer">{t(ein_)}</span> · Stopp {zahl(tr["stopp"])} · {tr["ampel"]} Risiko '
-         f'{zahl(tr["risiko"], 1)} %']
+
+    def _st(einstieg, stopp):                      # Stückzahl aus 1 % Risiko je Position (depot.stueck)
+        n = depot.stueck(r["tk"], einstieg, stopp)
+        return f" → {n} Stück" if n is not None else ""
+
+    z = []
+    pos = [("Position 1", f'beim Schluss {ueber_} {zahl(tr["einstieg"])} mit Volumen' if tr["wartet"]
+            else f'Einstieg {zahl(tr["einstieg"])}', tr)]
+    if tr.get("pos2"):
+        pos.append(("Position 2", f'bei 📒 {zahl(tr["pos2"]["einstieg"])}' + (" – erreicht" if tr.get("aufgestockt") else ""),
+                    tr["pos2"]))
+    for name, wann, q in pos:
+        z.append(f'<span title="Zwei eigenständige Positionen, nie gemischt (Micky 29.11.2026): jede mit eigenem Stopp und '
+                 f'1 % Risiko über die Stückzahl. Stopp nach der Schwankungsbreite: eng 2 ATR, weit 3 ATR – du wählst.">'
+                 f'<b>{name}</b> {t(wann)} · Stopp eng {zahl(q["stopp"])}{_st(q["einstieg"], q["stopp"])} · weit '
+                 f'{zahl(q["stopp_weit"])}{_st(q["einstieg"], q["stopp_weit"])}</span>')
+    z.append(f'Abstand zum Stopp: eng {tr["ampel"]} {zahl(tr["risiko"], 1)} % · weit {tr["ampel_weit"]} '
+             f'{zahl(tr["risiko_weit"], 1)} %' + ("" if depot.laden().get("konto") else
+                                                  " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"))
     import zirkel
     n_ = zirkel.note(r["tk"], tr)
     if n_:                                         # die Note: Stärke der Truppe (E-Messung 29.11.2026)
@@ -133,7 +144,7 @@ def _urteil(r, be):
                  "Lage in der Spanne, Weg voraus (3 ATR: sauber oder unruhig), Chop, weit gelaufen")
     if tr:
         m_a = _marke(f'Auslöser {to["a"]} {tr["zeichen"]} {tr["name"]} {"long" if tr["richtung"] > 0 else "short"}',
-                     GRUEN if to["a"].startswith("✓") else BLAU, "unser Setup: ½ antasten an der Kante, ½ aufstocken bei 📒")
+                     GRUEN if to["a"].startswith("✓") else BLAU, "unser Setup: Position 1 an der Kante, Position 2 eigenständig bei 📒")
     else:
         m_a = _marke("Auslöser: keiner – kein Setup", TEXT_2, "kein Setup auf dem Tag")
     m_n = ""

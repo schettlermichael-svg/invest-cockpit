@@ -9,7 +9,7 @@ gefiltert wird nichts: ein Tor gegen das Setup zeigt ✗, das Signal bleibt steh
   Ort       Lage in der Spanne, Weg voraus (sauber/unruhig), Chop, weit gelaufen – livermore.ort, auf denselben
             Stellungen wie die Frontkarte. Long: ✗ bei Chop, weit gelaufen aufwärts oder unruhigem Weg nach oben;
             short gespiegelt.
-  Auslöser  unser Setup (½ antasten an der Kante, ½ aufstocken bei 📒): ⏳ wartet, ✓ ausgelöst, ✓📒 aufgestockt.
+  Auslöser  unser Setup (Position 1 an der Kante, Position 2 bei 📒): ⏳ wartet, ✓ ausgelöst, ✓📒 aufgestockt.
 
 Sharps Auslöser (Feder, Stopp-Kauf, 50-%-Regel), sein enger Stopp, Linien am Körper und Bruch ohne Puffer sind bewusst
 nicht übernommen (Micky 26.11.2026) – dort bleibt Livermore.

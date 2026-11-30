@@ -6,7 +6,7 @@ LINK = "https://claude.ai/artifact/Kb2mfjctjSSbq5AADEA8WU"
 TEXT = f"""**Der Zirkel – alles fließt, und jedes trägt sein Gegenteil.** Nicht vorhersagen, sondern reagieren.
 Das System liefert Livermore (Notizbuch, Pivotal Points, Tape Reading), der Zirkel deutet und bestätigt jedes Signal mit
 ✓ oder steht mit ✗ dagegen – gefiltert wird nichts. Die Lage lesen Spitze und Heer (die Führer und alle Titel),
-der Index bestätigt. Antasten mit ½ an der Front, aufstocken mit ½ bei 📒 – nur im Gewinn.
+der Index bestätigt. Position 1 an der Front, Position 2 eigenständig bei 📒 – nur im Gewinn, Stopp eng 2 ATR oder weit 3 ATR, Stückzahl aus 1 % Risiko.
 
 | Wort | Bedeutung | Urbild | Meister | Zeichen |
 | --- | --- | --- | --- | --- |

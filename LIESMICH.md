@@ -1981,3 +1981,12 @@ Bleibt: **Stärke in der Schwäche long** (−1-%-Indextage, 20 Tage) – E70 2,
 - **Short:** D = abgestürzt (schwächste 2 %, `rueckenwind.MOMENTUM_BODEN`) · A+ = Zirkel ✓ und RS am Tief (`rs.hoch` → `am_tief`) · A = eines davon · B = der Rest.
 - Zu sehen als Marke im Urteil der Titelseite und als erste Zeile unter dem Setup, in der Morgenmeldung (dort zuerst nach Note sortiert) und in der Setup-Spalte des Rückenwinds. Gezeigt, nicht gefiltert.
 - Der Rückenwind speichert dafür neu `rs_tief` und `momentum_unten` je Titel; bis zum nächsten Nachtlauf fehlen sie im Stand, Short-Noten sind bis dahin zu niedrig.
+
+## Stopp eng/weit, zwei Positionen, Stückzahl (30.11.2026)
+
+Micky 29.11.: „Stopps an der Schwankungsbreite, damit ein normaler Rücksetzer nicht ausstoppt“ und „Position 2 ist eigenständig, nie mit Position 1 gemischt“. Ebene: Tag (ATR 14 Tage).
+- `zonen.trade`: Stopp **eng = 2 ATR** (`STOPP_ENG = masse.SCHWUNG`), **weit = 3 ATR** (`STOPP_WEIT = SCHWUNG + livermore.BESTAETIGUNG`) vom Einstieg; dazu `pos2` (Einstieg bei 📒 = Front + 1 ATR, eigene Stopps eng/weit). Der alte Stopp ¼ ATR hinter der Kante und die 8-%-Kappe sind weg; 8 % ist nur noch Ampel (`MAX_STOPP`). Stopp-Studie 29.11.: 2 ATR verliert 11–13 %, 3 ATR 4–7 % der später guten Trades – du wählst.
+- `zonen.plan_kurz(t)`: eine Zeile „Pos. 1 … · Pos. 2 bei 📒 … · Stopp eng … / weit … · 🟢 r %“ – in Morgenmeldung, Bericht, Strategen, Analyse und Rückenwind (statt „½ antasten · ½ aufstocken“).
+- Titelseite: Position 1 und 2 je mit Stopp eng und weit und der **Stückzahl** (`depot.stueck` = 1 % des Kontos ÷ Abstand in Euro, bei Knock-outs mal Bezug); ohne Kontostand steht der Hinweis. Chart: „Stopp eng“ durchgezogen, „Stopp weit“ gestrichelt.
+- Depot: Positionen tragen `teil` (1 oder 2); `position/setzen/schliessen/aus_setup(tk, teil[, weit])`. Formular „＋ Position 1/2“ mit Wahl eng/weit und Stück als Vorgabe; Liste „TK · 1/2“. Führung nach dem Kauf meldet 📒 nur bei Position 1: „Position 2 eigenständig eröffnen“.
+- Der nachgezogene Stopp nach dem Kauf bleibt ¼ ATR unter Livermores neuem Pivotal Point unten (`reiten.STOPP_ATR`, vorher in tiefe).

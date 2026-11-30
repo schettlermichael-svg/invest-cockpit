@@ -301,13 +301,14 @@ BEREICHE = [
          messung=["sektoren.rotation"], pruefer=["Feld (Rotation)"]),
     dict(name="Nach dem Kauf und Depot", quelle="Micky 25.11.2026 (Livermore führt, Zirkel und Reibung sind Zeichen; "
                                                 "20er als Notbremse nach Kullamägi), Minervini (Klumpen, Verlustbremse)",
-         regel="Stopp beim Kauf = der Stopp des Setups (Vorgabe im Formular, Front wird gemerkt). Jede Reaktion nach dem "
+         regel="Stopp beim Kauf = der Stopp des Setups, eng oder weit (Vorgabe im Formular mit Stückzahl, Front wird gemerkt). Jede Reaktion nach dem "
                "Kauf, die Livermore als Pivotal Point unten einträgt, hebt den Stopp auf ¼ ATR darunter; er steigt nur, "
                "Schluss darunter heißt raus. Raus auch bei Regel 10b (Aufwärtstrend vorbei) und als Notbremse ab Tag 3 bei "
                "Schluss unter dem 20er; Gefahrensignal 10e zieht den Stopp eng unter das Tief jenes Tages; Schluss zurück "
                "unter der Front – raus. Zeichen ohne Befehl: Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
-               "Reibung (Mauer, Kraft ohne Weg, Klimax). Short gespiegelt. Aufstocken (26.11.2026): ½ beim Kauf, ½ bei "
-               "📒 – 1 ATR (am Kauftag) über der Front – nur im Gewinn, nie verbilligen (Livermore). "
+               "Reibung (Mauer, Kraft ohne Weg, Klimax). Short gespiegelt. Zwei eigenständige Positionen (29.11.2026): "
+               "Position 1 beim Kauf, Position 2 bei 📒 – 1 ATR (am Kauftag) über der Front – nur im Gewinn, nie "
+               "verbilligen (Livermore), nie gemischt; je Position Stopp eng 2 oder weit 3 ATR, Stückzahl aus 1 % Risiko. "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
                "Zeichen, das Risiko je Trade zu halbieren; Depot-Hitze höchstens 6 % des Kontos.",
          messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.ende_zeichen",
@@ -349,7 +350,7 @@ BEREICHE = [
          quelle="Livermore (Market Key), Dalton (Mind Over Markets), Titel-Analyse; auf Livermore umgestellt Micky 26.11.2026",
          regel="Struktur aus derselben Fährte wie Titelseite und Chart (zonenseite.rechnen): Lage nach Livermores Spalte, "
                "Frontkarte (Front oben, Unterkante, nächste stehende Stellung darüber und darunter oder ✈️ freie Bahn, Zahl "
-               "der stehenden Pivotal Points), Spanne und Phase der Tagesebene, Setup mit ½ antasten und ½ aufstocken bei "
+               "der stehenden Pivotal Points), Spanne und Phase der Tagesebene, Setup mit Position 1 an der Kante und Position 2 bei "
                "📒, Kipp-Zone je 1 ATR um die Kante, Einigkeit der Ebenen, Fallen (Spring, Upthrust, Fehlausbruch). "
                "Gelände nach Dalton als Zeichen: das Profil der Spanne wie im Chart (ohne Spanne ab "
                "dem letzten Pivotal Point unten) mit Wertzone 70 %, Lage des Kurses, Knoten, dünnen Zonen, Einzeldrucken; "
@@ -388,9 +389,9 @@ BEREICHE = [
                "stehen, bis ein Schluss 1 ATR jenseits liegt (Regel 1, livermore.steht – dieselben wie im Lagebericht, "
                "27.11.2026); an der Front = in der Kipp-Zone. Alle vier Ebenen: Livermores Notizbuch auf ihren eigenen "
                "Kerzen ab NOTIZBUCH_MIN Kerzen, darunter zu wenig Kerzen (kein zweites Messgerät). Einigkeit der Ebenen "
-               "(zonen.einigkeit): Vormarsch bzw. Rückzug auf allen vier Ebenen = ⬆/⬇ im Urteil. Trades: Ausbruch long (Auslöser Front, Stopp ¼ ATR unter dem Pivotal Point unten, "
-               "höchstens 8 %), Rücktest (Einstieg an der Front, Stopp ¼ ATR darunter), Bruch der Unterkante short (mit Volumen "
-               "über dem 50-Tage-Schnitt, Stopp ¼ ATR über der Kante); kein festes Ziel, Risiko-Ampel bis 8 %. Ein Profil je "
+               "(zonen.einigkeit): Vormarsch bzw. Rückzug auf allen vier Ebenen = ⬆/⬇ im Urteil. Trades: Ausbruch long (Auslöser Front), Rücktest (Einstieg an der Front), Bruch der Unterkante short (mit Volumen "
+               "über dem 50-Tage-Schnitt); Stopp eng 2 ATR / weit 3 ATR vom Einstieg (29.11.2026, vorher ¼ ATR jenseits der "
+               "Kante, höchstens 8 %); kein festes Ziel, Risiko-Ampel bis 8 %. Ein Profil je "
                "Ebene ab Beginn der Spanne; ohne Spanne ab dem letzten Pivotal Point unten (26.11.2026, vorher Dalton-Balance); "
                "die eigene Balken-Nr. geht vor. Im Chart nur das Volumen, die Zeit (Market Profile) per Schalter. "
                "PbD-Kette nach Vorwald am 22.11.2026 entfernt.",
@@ -468,7 +469,7 @@ BEREICHE = [
          regel="Nach dem Nachtlauf eine Meldung aufs Handy: bis 5 Long (Aufbruch, Fortsetzung oder Rücktest an der Front, im "
                "Ausbruch oder Rücktest, aus Garde, Angriff oder Vorhut; Klasse vor Rang) und bis 5 Short (Abbruch, "
                "Fortsetzung abwärts; Rückzug zuerst), je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗), je "
-               "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Klasse, Setup mit ✓/✗, Lage (🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug), ½ antasten · ½ aufstocken bei 📒 (beim Rücktest der Einstieg), Stopp mit Risiko-Ampel, ✈️ und Halt der Jahreszeit; ohne Setup sagt "
+               "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Klasse, Setup mit ✓/✗, Lage (🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug), Note, Position 1 · Position 2 bei 📒 (beim Rücktest der Einstieg), Stopp eng/weit mit Risiko-Ampel, ✈️ und Halt der Jahreszeit; ohne Setup sagt "
                "die Meldung das.",
          messung=["zirkel.heisse", "zirkel.trade_wort", "daten.kurzname", "livermore.lage"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
     dict(name="Setup aus Livermore, bestätigt vom Zirkel", quelle="Micky 25.11.2026 (Livermore liefert das System, der "
@@ -479,8 +480,10 @@ BEREICHE = [
                "abwärts. Der Zirkel bestätigt mit ✓ (trägt) oder ✗ (steht dagegen, mit Grund): long ✓ in 1 Basis mit 🌱 "
                "oder Wechsel zu 2 und in 2 Aufwärts ohne 🍂 (Rücktest in 2 bzw. 1→2), short ✓ in 3 Verteilung mit 🍂 oder "
                "Wechsel zu 4 und in 4 Abwärts ohne 🌱; junge Titel ohne Zirkel long ✓. Nichts wird weggelassen; ✓ zuerst. "
-               "Geldführung (26.11.2026): ½ antasten beim Schluss jenseits der Kante, ½ aufstocken bei 📒 (1 ATR "
-               "jenseits) – Livermores Probe und Bestätigung als ein Ablauf. Die Note A+ bis D steht in einem eigenen Eintrag.",
+               "Geldführung (29.11.2026): Position 1 beim Schluss jenseits der Kante, Position 2 eigenständig bei 📒 (1 ATR "
+               "jenseits), nie gemischt; je Position Stopp eng 2 ATR oder weit 3 ATR vom Einstieg (Schwankungsbreite, "
+               "Stopp-Studie 29.11.: 2 ATR verliert 11–13 %, 3 ATR 4–7 % der später guten Trades), Stückzahl aus 1 % "
+               "Risiko (depot.stueck); 8 % nur noch Ampel. Die Note A+ bis D steht in einem eigenen Eintrag.",
          messung=["zirkel.setup", "zirkel.bestaetigt", "zonen.trade"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Note A+ bis D", quelle="E-Messung 29.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29.11.2026",
          regel="Die Note sagt, wie stark die Truppe am offenen Tor ist (Woche: Zirkel; Tag: RS, RS-Rang, Momentum). Long: "

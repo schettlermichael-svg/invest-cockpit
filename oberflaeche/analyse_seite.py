@@ -9,6 +9,7 @@ Woche) · AVWAP nach Shannon mit Zange · Relative Stärke · Geldfluss. Die Ein
 import pandas as pd
 
 import gestaltung
+import zonen
 from gestaltung import TEXT_2, karte, seite, t, zeilen
 
 # ── Feste Regeln der Anzeige ─────────────────────────────────────────────────────────────────────────────────────────
@@ -72,9 +73,7 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
         kante, b_ = tr["pivot"], livermore.BESTAETIGUNG * (atr or 0)
         z.append(("🦬" if tr["richtung"] > 0 else "🐻",
                   f"Setup {tr['zeichen']} {tr['name']} {'long' if tr['richtung'] > 0 else 'short'} {tr.get('zirkel') or ''}: "
-                  + (f"½ antasten {_k(tr['einstieg'])} · ½ aufstocken bei 📒 {_k(tr['aufstocken'])}"
-                     + (" (erreicht)" if tr.get("aufgestockt") else "") if tr.get("aufstocken") else f"Einstieg {_k(tr['einstieg'])}")
-                  + f" · Stopp {_k(tr['stopp'])} {tr['ampel']} {gestaltung.zahl(tr['risiko'], 1)} %"))
+                  + zonen.plan_kurz(tr, gestaltung.zahl)))
         if b_:
             z.append(("🪝", (f"Kipp-Zone um die Front {_k(kante)}: 📒 bestätigt mit einem Hoch über {_k(kante + b_)}, "
                              f"Fehlausbruch bei einem Schluss unter {_k(kante - b_)}") if tr["richtung"] > 0 else

@@ -54,7 +54,6 @@ RANG_SEITE = 3               # „fließt in … / kommt aus …“: die 3 vorde
 # ── Feste Maße der Ebenen (die PbD-Kette nach Tom Vorwald ist am 22.11.2026 entfernt) ─────────────────────────────
 IMPULS_SCHLUESSE = 3         # Mindestlänge einer Ebene: 2 × 3 Kerzen plus die alte Balance
 SCHWANZ_ZEILEN = 2           # Schwanz: mindestens 2 Preiszeilen mit nur einer Zeitmarke
-STOPP_ATR = 0.25             # Stopp ¼ ATR hinter der Kante (Rücktest, Bruch der Unterkante; Micky)
 ZEIT_VERSATZ = 3             # die feineren Kerzen beginnen höchstens 3 Tage nach dem Beginn des Profils
 
 # ── Wertwanderung (POC je Kerze) ──────────────────────────────────────────────────────────────────────────────────

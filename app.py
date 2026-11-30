@@ -116,15 +116,22 @@ def _fenster(titel_):
             else st.expander(titel_))
 
 
-def position_knopf(tk):
-    """„＋ Position“ / „● Position“: anlegen, Stopp nachziehen, schließen (bis Scalable verbunden ist, von Hand)."""
-    p = depot.position(tk)
-    su = {} if p else depot.aus_setup(tk)          # neue Position: Vorgabe aus dem Setup (Micky 23.11.2026)
-    with _fenster("● Position" if p else "＋ Position"):
-        with st.form(f"pos_{tk}"):
+def position_knopf(tk, teil=1):
+    """„＋ Position 1/2“ / „● Position 1/2“: anlegen, Stopp nachziehen, schließen (bis Scalable verbunden ist, von Hand).
+    Zwei eigenständige Positionen je Titel (Micky 29.11.2026): 1 am Auslöser, 2 bei 📒; Vorgabe aus dem Setup mit Stopp
+    eng (2 ATR) oder weit (3 ATR) und der Stückzahl aus 1 % Risiko."""
+    p = depot.position(tk, teil)
+    with _fenster(f"● Position {teil}" if p else f"＋ Position {teil}"):
+        su = {}
+        if not p:                                  # neue Position: Vorgabe aus dem Setup (Micky 23.11.2026)
+            weit = st.radio("Stopp", ["eng · 2 ATR", "weit · 3 ATR"], horizontal=True, key=f"weit_{tk}_{teil}") \
+                == "weit · 3 ATR"
+            su = depot.aus_setup(tk, teil, weit)
+        with st.form(f"pos_{tk}_{teil}"):
             seite_ = st.radio("Seite", ["long", "short"], horizontal=True,
                               index=0 if (p or su).get("seite", "long") == "long" else 1)
-            stueck = st.number_input("Stück", min_value=0, step=1, value=int(p["stueck"]) if p else 0)
+            stueck = st.number_input("Stück (Vorgabe: 1 % Risiko bis zum Stopp)", min_value=0, step=1,
+                                     value=int(p["stueck"]) if p else int(su.get("stueck") or 0))
             einstieg = st.number_input("Einstieg (Kurs des Titels)", min_value=0.0, format="%.2f",
                                        value=float((p or su).get("einstieg") or 0))
             stopp = st.number_input("Stopp (Kurs des Titels; Vorgabe: der Stopp des Setups)", min_value=0.0,
@@ -135,16 +142,16 @@ def position_knopf(tk):
             bezug = st.number_input("Bezugsverhältnis (z. B. 0,1)", min_value=0.0, format="%.3f",
                                     value=float(ko.get("bezug") or 0))
             if st.form_submit_button("Speichern", use_container_width=True):
-                depot.setzen(tk, seite=seite_, stueck=int(stueck),
+                depot.setzen(tk, teil, seite=seite_, stueck=int(stueck),
                              einstieg=einstieg or None, stopp=stopp or None,
                              ko={"schwelle": schwelle, "bezug": bezug} if schwelle and bezug else None)
                 st.rerun()
         if p:
-            with st.form(f"zu_{tk}"):
+            with st.form(f"zu_{tk}_{teil}"):
                 aus = st.number_input("Ausstiegskurs (für deine Bilanz)", min_value=0.0,
                                       format="%.2f", value=0.0)
                 if st.form_submit_button("Position schließen", use_container_width=True):
-                    depot.schliessen(tk, aus or None)
+                    depot.schliessen(tk, aus or None, teil)
                     st.rerun()
 
 
@@ -211,12 +218,12 @@ def depot_zeigen():
     with k_:
         konto_knopf()
     st.markdown(gestaltung.seite(depotleiste.leiste(), oben=0, unten=12), unsafe_allow_html=True)
-    pos = [p["ticker"] for p in depot.laden()["positionen"]]
+    pos = {f'{p["ticker"]} · {p.get("teil") or 1}': (p["ticker"], p.get("teil") or 1) for p in depot.laden()["positionen"]}
     if not pos:
         return
     with st.container(key="depot_wahl"):
-        tk = st.radio("Position", pos, horizontal=True, key="depot_tk")
-    p = depot.position(tk)
+        tk, teil = pos[st.radio("Position", list(pos), horizontal=True, key="depot_tk")]
+    p = depot.position(tk, teil)
     _, df = depotleiste._kurs(tk)                 # dieselben Kurse wie die Liste darüber
     if df is None or not len(df):
         st.warning(f"Keine Kurse für {tk}")
@@ -228,7 +235,10 @@ def depot_zeigen():
     with b_:
         st.link_button("Deep Dive →", f"?seite=Titelseite&t={tk}", use_container_width=True)
     with c_:
-        position_knopf(tk)
+        position_knopf(tk, teil)
+    if teil == 1 and not depot.position(tk, 2):  # Position 2 eigenständig bei 📒 (Micky 29.11.2026)
+        with _:
+            position_knopf(tk, 2)
     try:                                          # derselbe Zonenchart wie die Titelseite, mit der Frontkarte und
                                                   # den Linien der Position (Micky 26.11.2026)
         teile = zonenseite.abgelegt(tk) or _gebaut("zonen", _codestand(), tk)

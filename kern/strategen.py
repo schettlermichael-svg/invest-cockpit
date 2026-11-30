@@ -40,7 +40,7 @@ Die Sprache der App (Micky 26.11.2026): Lage = Livermores Spalte – 🟢 Vormar
 Frontkarte: die Front (Livermores letzter Pivotal Point oben) und die Unterkante, die nächste stehende Stellung darüber und darunter (ein Pivotal Point
 fällt erst mit einem Schluss 1 ATR jenseits). Die Kipp-Zone liegt je 1 ATR um die Kante: jenseits bestätigt 📒
 (Livermores 3 Punkte), ein Schluss zurück auf der falschen Seite ist der 🦊 Fehlausbruch. Livermore baut die Position
-in zwei Hälften: ½ antasten an der Kante, ½ aufstocken bei 📒 – nachgelegt wird nur im Gewinn, nie verbilligt. Einigkeit
+in zwei eigenständigen Positionen: Position 1 an der Kante, Position 2 bei 📒 – nachgelegt wird nur im Gewinn, nie verbilligt. Einigkeit
 der Ebenen (Woche, Tag, Stunde alle im Vormarsch oder alle im Rückzug) ist eigene Kraft. Der Markt ist das Lagebild:
 Spitze (Garde und Angriff) und Heer (alle Titel) bestimmen, der Index bestätigt ✓ oder steht ✗ dagegen.
 Vor jedem Trade drei Tore (Harry Sharp): Richtung (letzte abgeschlossene Wochen- und Tageskerze, bei gemischt
@@ -119,6 +119,7 @@ def _z(x, f=".2f"):
 def material(tk, r, kurs, atr=None, rw=None, markt=None, termin=None, tiefe=None):
     """Nummerierte Felder → (Text, {F-Nummer: Text}); r = zonenseite.rechnen (dieselbe Fährte wie Titelseite und Chart)."""
     import zeichen
+    import zonen
     felder = []
 
     def f(text):
@@ -178,9 +179,7 @@ def material(tk, r, kurs, atr=None, rw=None, markt=None, termin=None, tiefe=None
     if t:
         f(f"Setup der App (Livermore, der Zirkel bestätigt {t.get('zirkel') or '–'}): {t['name']} "
           f"{'long' if t['richtung'] > 0 else 'short'}, "
-          + (f"½ antasten {_z(t['einstieg'])} $, ½ aufstocken bei 📒 {_z(t['aufstocken'])} $"
-             + (" (erreicht)" if t.get("aufgestockt") else "") if t.get("aufstocken") else f"Einstieg {_z(t['einstieg'])} $")
-          + f", Stopp {_z(t['stopp'])} $, Risiko {_z(t['risiko'], '.1f')} %" + (" – wartet auf den Auslöser" if t["wartet"] else ""))
+          + zonen.plan_kurz(t) + (" – wartet auf den Auslöser" if t["wartet"] else ""))
         kante = t.get("pivot")
         if kante and atr:
             b_ = livermore.BESTAETIGUNG * atr

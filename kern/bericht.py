@@ -191,10 +191,8 @@ def beobachten(be, tr=None):
             z.append(f'Erster Schritt: Stundenschluss {"über" if sg > 0 else "unter"} {_zahl(naechst["preis"])}.')
         linie = tr["pivot"] if tr and (tr["richtung"] > 0) == (sg > 0) else kante
         if tr and (tr["richtung"] > 0) == (sg > 0):
-            z.append(f'Unser Setup {tr["zeichen"]} {tr["name"]}: ½ antasten beim Schluss '
-                     f'{"über" if sg > 0 else "unter"} {_zahl(tr["pivot"])}'
-                     + (f', ½ aufstocken bei 📒 {_zahl(tr["aufstocken"])}' if tr.get("aufstocken") else "")
-                     + f' · Stopp {_zahl(tr["stopp"])}.')
+            import zonen
+            z.append(f'Unser Setup {tr["zeichen"]} {tr["name"]}: {zonen.plan_kurz(tr, _zahl)}.')
         elif kante:
             dazw = [g for g in t_["gruppen"] if sg * (g["preis"] - kurs) > 0 and sg * (kante - g["preis"]) > 0]
             z.append(f'Auslöser: Tagesschluss {wort} {_zahl(kante)} ({_pz(kante, kurs)})'
