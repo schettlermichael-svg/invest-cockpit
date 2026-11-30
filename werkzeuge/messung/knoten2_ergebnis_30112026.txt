@@ -1,0 +1,21 @@
+Reaktion an AUFFÄLLIGEN Marken – Messung 30.11.2026 (knoten2.py, 1.912 Titel, 2017-11 bis 2026-11, Tageskerzen)
+1.060.721 Berührungen. Definitionen wie knoten.py.
+
+== DECKE (Kurs kommt von unten)
+  hoch52    Marke     n=  76706  Abprall  34.8 %  Durchbruch  62.1 %  nach Durchbruch E5 1.03  E10 1.07
+  hoch52    Kontrolle n=  53170  Abprall  36.4 %  Durchbruch  60.8 %  nach Durchbruch E5 1.13  E10 1.10
+  rekord    Marke     n=  58412  Abprall  35.1 %  Durchbruch  61.8 %  nach Durchbruch E5 1.02  E10 1.02
+  rekord    Kontrolle n=  47247  Abprall  36.2 %  Durchbruch  60.7 %  nach Durchbruch E5 1.04  E10 1.04
+  rund      Marke     n= 122198  Abprall  33.4 %  Durchbruch  62.4 %  nach Durchbruch E5 1.06  E10 1.14
+  rund      Kontrolle n=  58499  Abprall  35.0 %  Durchbruch  61.9 %  nach Durchbruch E5 1.08  E10 1.16
+  mehrfach  Marke     n= 177139  Abprall  32.8 %  Durchbruch  62.9 %  nach Durchbruch E5 1.03  E10 1.08
+  mehrfach  Kontrolle n=  52504  Abprall  34.2 %  Durchbruch  62.8 %  nach Durchbruch E5 1.07  E10 1.11
+== BODEN (Kurs kommt von oben)
+  tief52    Marke     n=  30115  Abprall  35.3 %  Durchbruch  61.5 %  nach Durchbruch E5 1.04  E10 1.04
+  tief52    Kontrolle n=  13838  Abprall  35.2 %  Durchbruch  61.8 %  nach Durchbruch E5 1.03  E10 1.01
+  boden_alt Marke     n=   7914  Abprall  34.4 %  Durchbruch  61.4 %  nach Durchbruch E5 1.13  E10 1.10
+  boden_alt Kontrolle n=   6207  Abprall  34.8 %  Durchbruch  61.9 %  nach Durchbruch E5 1.09  E10 0.91
+  rund      Marke     n= 106043  Abprall  38.1 %  Durchbruch  58.8 %  nach Durchbruch E5 0.99  E10 0.93
+  rund      Kontrolle n=  47046  Abprall  38.4 %  Durchbruch  59.1 %  nach Durchbruch E5 0.96  E10 0.88
+  mehrfach  Marke     n= 155921  Abprall  37.8 %  Durchbruch  59.5 %  nach Durchbruch E5 1.05  E10 1.03
+  mehrfach  Kontrolle n=  47762  Abprall  37.7 %  Durchbruch  60.1 %  nach Durchbruch E5 1.01  E10 0.97
