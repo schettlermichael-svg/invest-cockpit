@@ -1,0 +1,22 @@
+Robustheitsprüfung aller Messungen – 30.11.2026 (Micky: „alles nachprüfen“)
+Gleiche Programme, aber: Lauf und Rücksetzer je Signal bei 15 ATR gekappt, 15.02.–31.05.2020 (Corona-Tief) ausgelassen.
+Varianten auf dem Mac: rs_tempo_robust.py, klassen_robust.py, ueberhang_robust.py, abgefangen_robust.py, kow_robust.py,
+bau_robust.py (Bausteine an Setups), sis_robust.py (Stärke in der Schwäche an allen Tagen). E70 long, wenn nicht anders.
+
+Zufall long alle Tage           1,31 (vorher 1,36)
+Note A+                         1,51 (vorher 1,83)   · A 1,25 (1,29) · B 1,20 (1,17)
+RS-Tempo: B mit/ohne            1,33 / 1,19 (vorher 1,45 / 1,15) · A 1,37 / 1,23 · A+ 1,57 / 1,45 · Zufall 1,39 / 1,30
+A+ nur über Tempo (Weg 2)       1,37 (vorher 1,49) – weiter A-Niveau
+Bausteine an Setups mit/ohne    Momentum 🚀 1,52/1,22 · 🦈 1,43/1,23 · Rang ≥ 70 1,27/1,21 · RS am Hoch 1,27/1,22 ·
+                                Zirkel ✓ 1,25/1,22 · Einquetschung 1,09/1,24 · Knoten voraus 1,27/1,22 · altes Hoch 1,24/1,22 ·
+                                SiS (an Setup-Tagen) 1,14/1,23
+SiS long an allen Tagen         1,25 gegen 1,55 an denselben Korrekturtagen (vorher 2,31 gegen 1,75) – fällt durch
+💰 Geld der Branche             Zufall grün/gelb/rot 1,38/1,27/1,27 · Setups 1,30/1,20/1,20 · A 1,37/1,21/1,21 ·
+                                A+ 1,61/1,41/1,46 · B 1,23/1,18/1,18
+Klassen (Setups)                Garde 1,39 · Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,20 / Ohne Nachschub 1,18 · Rückzug 1,15
+Volumen des Titels (Setups)     Abfluss 1,31 · gemischt 1,22 · Zufluss 1,22 – weiter verkehrt
+Einzelkämpfer (Setups)          1,20 gegen 1,29 in Branche vorne
+Überhang (Querschnitt)          Zufall 1,29/1,33/1,29 · B 1,23/1,21/1,10 · A+ 87 % im untersten Drittel
+Absorption unten                E20 1,38 gegen 1,19 · oben 0,92 gegen 0,87
+Abgefangen                      E20 1,39, E70 1,32 (Zufall 1,19 / 1,31)
+Marken (Abprall)                unverändert – zählt Anteile, keine Läufe
