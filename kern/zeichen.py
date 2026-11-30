@@ -7,7 +7,7 @@ Spanne brechen lassen, und erspüren starke und schwache Zeichen – auch verste
 1 Basis → 2 Aufwärts → 3 Verteilung → 4 Abwärts; die Phase je Woche rechnet phase.py, die Wechselzeichen kommen von hier.
 
 Die App misst, der Stratege deutet. Jedes Zeichen ist eine feste Regel und hat eine Art – Struktur (Schwungpunkte, Spring,
-Einquetschung, Bruch), Volumen (Kauf- und Abgabetage, Pocket Pivot), RS (gegen den Markt, auch die Divergenz)
+Bruch), Volumen (Kauf- und Abgabetage, Pocket Pivot), RS (gegen den Markt, auch die Divergenz)
 oder Ereignis (Zahlen, Wertzone). Ein Wechsel der Phase zeichnet sich erst ab, wenn ein Zeichen der Struktur UND eines
 aus Volumen oder RS auf derselben Seite stehen und die Seite klar überwiegt (Gewicht mindestens 4 und
 doppelt so schwer wie die Gegenseite; Prüf-Agent 13.11.2026: vorher genügte das bloße Zählen).
@@ -16,8 +16,6 @@ doppelt so schwer wie die Gegenseite; Prüf-Agent 13.11.2026: vorher genügte da
                     15 % breit), Schluss innerhalb von 3 Tagen wieder darüber mit Volumen über dem Schnitt = Spring
                     (Wyckoff; O'Neil „undercut and rally“). Upthrust: Hoch über der Oberkante mit Volumen über dem
                     Schnitt, Schluss im unteren Drittel des Tages und wieder in der Spanne.
-  Einquetschung     60 Tage: mindestens 2 Schwunghochs innerhalb ±1,5 % der Oberkante, mindestens 3 steigende Tiefs
-                    (ein Spring bricht die Reihe nicht), Spanne und Volumen werden kleiner. Gespiegelt.
   Volumen           20 Tage: Kauftag = Schluss über dem Vortag, Volumen über dem 50-Tage-Schnitt, Schluss im oberen
                     Drittel; Abgabetag = Schluss unter dem Vortag, Volumen über dem Schnitt, Schluss im unteren Drittel; Saldo ≥ 3 und doppelt so
                     viele = Akkumulation, gespiegelt Distribution. Verdeckte Abgabe (Churning): mindestens 3 Tage im Plus mit Volumen, die im
@@ -298,18 +296,6 @@ def spring(df, tage=SPRING_TAGE):
                         2, su["tag"])
     return _zeichen("schwäche", "struktur", f"Upthrust am {su['tag']:%d.%m.}: Hoch über der Front "
                     f"{_z(su['einstieg'], '.2f')} $, {zur} zurück in der Spanne{vol} – die Käufer sind erschöpft", 2, su["tag"])
-
-
-# ── Einquetschung ─────────────────────────────────────────────────────────────────────────────────────────────────
-def einquetschung(df, zahltag=None):
-    """Einquetschung nach der Regel der Titel-Analyse (Micky 21.11.2026, vorher Dreieck über 60/120 Tage): seit dem
-    Anker des Profils (Zahlentag, der die Balance auslöste, sonst ihr Beginn – tiefe.anker) steigen die Tiefs der drei
-    Drittel, ihre Hochs liegen höchstens 2 % auseinander; gespiegelt fallende Hochs über flachen Tiefs. → {art,
-    oberkante|unterkante, tiefs, hochs, tage, ab} oder None (tiefe.quetschung)."""
-    import tiefe
-    if df is None or len(df) < JUNG_TAGE:
-        return None
-    return tiefe.quetschung(df, tiefe.anker(df, zahltag, zone_start=tiefe.zone_beginn(df))[0])
 
 
 # ── Volumen ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -593,8 +579,8 @@ def divergenz_short(df, idx):
 
 
 def tage_gegen_markt(df, idx, tage=GEGEN_TAGE):
-    """Versteckte Stärke: an mindestens 4 (und 60 %) der Indextage mit −1 % oder weniger im Plus geschlossen (20 Tage); gespiegelt
-    Schwäche: an mindestens 3 Indextagen mit +1 % oder mehr im Minus."""
+    """Versteckte Stärke: an mindestens 4 (und 60 %) der Indextage mit −1 % oder weniger im Plus geschlossen (20 Tage).
+    Der Spiegel (Schwäche in der Stärke) ist raus: gemessen ohne Vorteil (E-Messung 29.11.2026, Musterung)."""
     if df is None or len(df) < tage + 2:
         return []
     c = df["Close"]
@@ -605,10 +591,6 @@ def tage_gegen_markt(df, idx, tage=GEGEN_TAGE):
     if (r[schwach] > 0).sum() >= max(GEGEN_MIN_TAGE, GEGEN_ANTEIL * schwach.sum()):
         aus.append(_zeichen("stärke", "rs", f"an {int((r[schwach] > 0).sum())} von {int(schwach.sum())} schwachen "
                             "Indextagen (−1 % und mehr, 20 Tage) im Plus geschlossen – versteckte Stärke"))
-    stark = ir >= GEGEN_INDEX_TAG
-    if (r[stark] < 0).sum() >= max(GEGEN_MIN_TAGE, GEGEN_ANTEIL * stark.sum()):
-        aus.append(_zeichen("schwäche", "rs", f"an {int((r[stark] < 0).sum())} von {int(stark.sum())} starken "
-                            "Indextagen (+1 % und mehr, 20 Tage) im Minus geschlossen – versteckte Schwäche"))
     return aus
 
 
@@ -827,7 +809,7 @@ def avwap_zahltag(df, gewinne):
 
 def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None):
     """Phase, Wechsel und Zeichen eines Titels → dict mit phase (0 jung, 1–4), ziel, wort, satz, zeichen (Liste),
-    staerke/schwaeche (Texte, stärkste zuerst), einquetschung, akkumulation, relativ, trend,
+    staerke/schwaeche (Texte, stärkste zuerst), akkumulation, relativ, trend,
     kurve, tiefs, index_kurve, phasen (52 Wochen; 21 = Rückschlag, 22 = Rücksetzer in Phase 2), wechsel_wochen, rueckschlag,
     ruecksetzer, ausbruch_basis (Hoch der Basis, solange der Wechsel 1 → 2 läuft), jung."""
     import phase as phase_mod
@@ -862,12 +844,6 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
     sp = spring(df)
     if sp:
         zs.append(sp)
-    eq = einquetschung(df, avwap_zahltag(df, gewinne))
-    if eq:
-        zs.append(_zeichen("stärke", "struktur", f"Einquetschung: steigende Tiefs unter der Front "
-                           f"{_z(eq['oberkante'], '.2f')} $ (Drittel seit {eq['ab']:%d.%m.}: Tiefs {' → '.join(_z(x, '.2f') for x in eq['tiefs'])})", 2) if eq["art"] == "aufsteigend" else
-                  _zeichen("schwäche", "struktur", f"Einquetschung: fallende Hochs über der Unterkante "
-                           f"{_z(eq['unterkante'], '.2f')} $ (Drittel seit {eq['ab']:%d.%m.}: Hochs {' → '.join(_z(x, '.2f') for x in eq['hochs'])})", 2))
     ak = akkumulation(df)
     if ak:
         if ak["bild"] == "Akkumulation":
@@ -964,8 +940,6 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
         wort += " · Rücksetzer"
     if not jung and zusatz == "Ausbruch" and p == 1:
         wort += " · Ausbruch"
-    if eq:
-        wort += " · Einquetschung"
     # seit wann sich der Wechsel abzeichnet (Kurve ab dort hell)
     wechsel_wochen = None
     pps_ = (nb_ or {}).get("pivotal") or []
@@ -1006,7 +980,7 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
             i_w = [round(float(x), 2) for x in iw]
     return {"phase": p, "ziel": ziel, "wort": wort, "satz": satz, "zeichen": st_ + sw_,
             "staerke": [x["text"] for x in st_], "schwaeche": [x["text"] for x in sw_],
-            "einquetschung": eq, "akkumulation": ak, "relativ": rel,
+            "akkumulation": ak, "relativ": rel,
             "trend": trendqualitaet(df), "jung": jung, "rueckschlag": rueckschlag,
             "ruecksetzer": ruecksetzer, "ausbruch_basis": basis if p == 1 and zusatz == "Ausbruch" else None,
             "kurve": [round(float(x), 2) for x in kurve], "tiefs": [round(float(x), 2) for x in w["Low"].iloc[-JAHR_WOCHEN:]],
@@ -1062,8 +1036,6 @@ KLARTEXT = (
     ("Käufer erschöpft", "schwäche", "Käufer erschöpft"),
     ("Market Profile", "stärke", "Käufer übernehmen das Profil"),
     ("Market Profile", "schwäche", "Verkäufer übernehmen das Profil"),
-    ("Einquetschung", "stärke", "wird nach oben gequetscht"),
-    ("Einquetschung", "schwäche", "wird nach unten gedrückt"),
     ("Akkumulation", "stärke", "große Käufer sammeln"),
     ("Distribution", "schwäche", "große Verkäufer steigen aus"),
     ("verdeckte Abgabe", "schwäche", "verdeckter Verkauf"),

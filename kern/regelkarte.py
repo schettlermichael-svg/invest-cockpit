@@ -204,11 +204,6 @@ ZEICHEN = [
                "Hoch höchstens 1 ATR über der Front und Schluss zurück = Upthrust; ein Fehlausbruch zählt auch. Zeichen "
                "in den letzten 10 Tagen; Volumen am Schluss zurück steht dabei (Zeichen, keine Bedingung).",
          messung=["zeichen.spring", "vcp_zone.spring_upthrust"], pruefer=["Test am Rand: Zeichen", "abgelehnt/angenommen"]),
-    dict(name="Einquetschung", art="Struktur", meister="Micky (Titel-Analyse, 21.11.2026)",
-         regel="Seit dem Anker des Profils (Zahlentag, der die Balance auslöste, sonst ihr Beginn) steigen die Tiefs der "
-               "drei Drittel, ihre Hochs liegen höchstens 2 % auseinander. Gespiegelt: fallende Hochs über Tiefs, die "
-               "höchstens 2 % auseinanderliegen.",
-         messung=["zeichen.einquetschung", "tiefe.quetschung", "tiefe.anker", "zeichen.kreislauf"], pruefer=["Einquetschung"]),
     dict(name="Bruch der Phase", art="Struktur", meister="Weinstein",
          regel="Schluss unter dem Tief der Basis bzw. über dem Hoch der Verteilung.",
          messung=["zeichen.kreislauf"], pruefer=["Kreislauf/Phase", "abgelehnt/angenommen"]),
@@ -355,12 +350,12 @@ BEREICHE = [
          regel="Struktur aus derselben Fährte wie Titelseite und Chart (zonenseite.rechnen): Lage nach Livermores Spalte, "
                "Frontkarte (Front oben, Unterkante, nächste stehende Stellung darüber und darunter oder ✈️ freie Bahn, Zahl "
                "der stehenden Pivotal Points), Spanne und Phase der Tagesebene, Setup mit ½ antasten und ½ aufstocken bei "
-               "📒, Kipp-Zone je 1 ATR um die Kante, Einigkeit der Ebenen, Fallen (Spring, Upthrust, Fehlausbruch) und "
-               "Mickys Einquetschen. Gelände nach Dalton als Zeichen: das Profil der Spanne wie im Chart (ohne Spanne ab "
+               "📒, Kipp-Zone je 1 ATR um die Kante, Einigkeit der Ebenen, Fallen (Spring, Upthrust, Fehlausbruch). "
+               "Gelände nach Dalton als Zeichen: das Profil der Spanne wie im Chart (ohne Spanne ab "
                "dem letzten Pivotal Point unten) mit Wertzone 70 %, Lage des Kurses, Knoten, dünnen Zonen, Einzeldrucken; "
                "alte Wertzone = letzte Balance ab 10 Kerzen vor dem Anker.",
          messung=["analyse_seite.livermore_zeilen", "analyse_seite.gelaende_zeilen", "analyse_seite.rechnen",
-                  "zonen.profil_details", "tiefe.alte_balance", "tiefe.quetschung"], pruefer=[],
+                  "zonen.profil_details", "tiefe.alte_balance"], pruefer=[],
          luecke="kein Prüfer – Anzeige"),
     dict(name="Tiefenanalyse: Wertwanderung", quelle="Dalton (überlappender Wert), Titel-Analyse",
          regel="POC und Wertzone je Kerze aus feineren Kerzen (Tag aus 30 Minuten, Woche aus Stunden), 6 Klassen zur "
@@ -373,7 +368,7 @@ BEREICHE = [
                "einer AVWAP = nächster Deckel. Stärke in der Schwäche: besser als der S&P 500 an seinen Distributionstagen der "
                "letzten 25 Sitzungen, an der Mehrheit 🦈. CMF 20 Tage, über +0,05 Zufluss, unter −0,05 Abfluss. Sektor-Rang "
                "der 11 Sektor-ETFs über 1M/3M/6M, im Mittel bis 3,5 🌞, ab 8 ❄️.",
-         messung=["tiefe.avwap_liste", "tiefe.staerke_in_schwaeche", "tiefe.cmf", "tiefe.sektor_rang", "tiefe.leistung",
+         messung=["tiefe.avwap_liste", "tiefe.cmf", "tiefe.sektor_rang", "tiefe.leistung",
                   "analyse_seite.avwap_zeilen", "analyse_seite.rs_zeilen", "analyse_seite.geld_zeilen",
                   "analyse_seite.seite_analyse", "analyse_seite.material"], pruefer=[],
          luecke="kein Prüfer – neu aus der Titel-Analyse"),

@@ -14,7 +14,6 @@ from gestaltung import TEXT_2, karte, seite, t, zeilen
 # ── Feste Regeln der Anzeige ─────────────────────────────────────────────────────────────────────────────────────────
 WANDER_LETZTE = 5            # Wertwanderung: die letzten 5 Kerzen
 WANDER_SEITE = 4             # … ab 4 von 5 höher bzw. tiefer: 🦬 bzw. 🐻
-SIS_ZEIGEN = 4               # Stärke in der Schwäche: die letzten 4 Abgabetage nennen
 RS_UNTER_HOCH = -10          # RS-Linie bis 10 % unter ihrem Hoch: gemischt (🟡), darunter Schwäche (🔴)
 PFEIL_TAGE = ("1W", "1M", "3M")   # RS gegen den Index über 1W, 1M, 3M
 
@@ -92,13 +91,6 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
         z.append(("🦊", f))
     if not fallen:
         z.append(("🟢", "Keine Falle: kein Spring, Upthrust oder Fehlausbruch nach den Regeln des Cockpits"))
-    q = (e_ or {}).get("struktur", {}).get("quetsch")
-    if q:                                         # Mickys Zeichen: steigende Tiefs bei gleichen Hochs (gespiegelt)
-        auf_ = q["art"] == "aufsteigend"
-        z.append(("🦈", (f"Einquetschen seit {_d(q['ab'])}: Tiefs der Drittel steigen {' → '.join(_k(x) for x in q['tiefs'])}, "
-                         f"Hochs bleiben bei {_k(min(q['hochs']))}–{_k(max(q['hochs']))}") if auf_ else
-                        (f"Einquetschen nach unten seit {_d(q['ab'])}: Hochs der Drittel fallen "
-                         f"{' → '.join(_k(x) for x in q['hochs'])}, Tiefs bleiben bei {_k(min(q['tiefs']))}–{_k(max(q['tiefs']))}")))
     return z
 
 
@@ -213,7 +205,7 @@ def avwap_zeilen(av, zange, pr):
 
 
 # ── Relative Stärke und Geldfluss ────────────────────────────────────────────────────────────────────────────────
-def rs_zeilen(df, idx, sis, rel, gegen):
+def rs_zeilen(df, idx, rel, gegen):
     import tiefe
     z = []
     t_, s_ = tiefe.leistung(df["Close"]), tiefe.leistung(idx["Close"])
@@ -222,13 +214,6 @@ def rs_zeilen(df, idx, sis, rel, gegen):
             d = t_[k] - s_[k]
             z.append(("🟢" if d > 0 else "🔴", f"{k}: {_p(d)[:-2]} Prozentpunkte gegenüber dem S&P 500 (Titel {_p(t_[k])}, "
                                                 f"S&P 500 {_p(s_[k])})"))
-    if sis and sis["n"]:
-        z.append(("🦈" if sis["besser"] * 2 > sis["n"] else "🟡" if sis["besser"] else "🔴",
-                  f"Stärke in der Schwäche (Abgabetage): an {sis['besser']} von {sis['n']} Distributionstagen des S&P 500 "
-                  "(25 Sitzungen) besser als der Index – " + ", ".join(
-                      f"{_d(x['tag'])} {_p(x['titel'])} vs. {_p(x['index'])}" for x in sis["tage"][-SIS_ZEIGEN:])))
-    elif sis is not None:
-        z.append(("🟢", "Keine Distributionstage des S&P 500 in den letzten 25 Sitzungen"))
     for x in gegen:
         z.append(("🦈" if x["seite"] == "stärke" else "🐻", f"Stärke in der Schwäche (schwere Tage): {x['text']}"
                   if x["seite"] == "stärke" else f"Schwäche in der Stärke: {x['text']}"))
@@ -339,7 +324,7 @@ def rechnen(tk):
     av, zange = tiefe.avwap_liste(df, zt)
     return {"tk": tk, "df": df, "idx": idx, "sb": sb, "rz": rz, "ebenen": rz["ebenen"], "avwap": av,
             "zange": zange, "sek": sek, "bra": bra, "alle": alle,
-            "fallen": fallen_texte(df), "sis": tiefe.staerke_in_schwaeche(df, idx),
+            "fallen": fallen_texte(df),
             "rang": tiefe.sektor_rang({s: alle[s] for s in sektoren.SEKTOREN if alle.get(s) is not None})}
 
 
@@ -397,7 +382,7 @@ def seite_analyse(tk):
         rel = zeichen.relativ(df, idx)
     except Exception:  # noqa: BLE001
         rel = None
-    teile.append(karte(rs_tabelle(tab) + zeilen(rs_zeilen(df, idx, r["sis"], rel, zeichen.tage_gegen_markt(df, idx))),
+    teile.append(karte(rs_tabelle(tab) + zeilen(rs_zeilen(df, idx, rel, zeichen.tage_gegen_markt(df, idx))),
                        "Relative Stärke"))
     cmf_l = [("Sektor", r["sek"], tiefe.cmf(r["alle"][r["sek"]]) if r["sek"] and r["alle"].get(r["sek"]) is not None else None),
              ("Branche", r["bra"], tiefe.cmf(r["alle"][r["bra"]]) if r["bra"] and r["alle"].get(r["bra"]) is not None else None),
@@ -428,7 +413,7 @@ def material(tk):
         rel = zeichen.relativ(df, idx)
     except Exception:  # noqa: BLE001
         rel = None
-    z += rs_zeilen(df, idx, r["sis"], rel, zeichen.tage_gegen_markt(df, idx))
+    z += rs_zeilen(df, idx, rel, zeichen.tage_gegen_markt(df, idx))
     cmf_l = [("Titel", r["tk"], tiefe.cmf(df))]
     z += geld_zeilen(r["rang"], r["sek"], titel._rueckenwind(r["tk"]), cmf_l)
     return [f"{a} {b}" for a, b in z]

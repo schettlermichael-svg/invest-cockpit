@@ -11,18 +11,10 @@ Quelle: TitelAnalyse/kern/rechnen.py (Stand 20.11.2026), dort mit Herkunft. Übe
   Alte Wertzone      Titel-Analyse: Profil der letzten Balance von mindestens 10 Tagen vor dem Anker.
   Pivot              beide: der Rand der Balance (höchstes Hoch, Tests bis 1 % darunter; short tiefstes Tief) neben dem
                      Pivot der Enge (vcp_zone).
-  Quetschung         Titel-Analyse (zeichen.einquetschung rechnet mit quetschung() hier): Tiefs der drei Drittel seit dem
-                     Anker steigen, ihre Hochs liegen höchstens 2 % auseinander; gespiegelt für Short (Claude, 21.11.2026:
-                     das Cockpit handelt beide Seiten): Hochs fallen, Tiefs höchstens 2 % auseinander.
   Spring/Upthrust,   Cockpit (vcp_zone.spring_upthrust, vcp_zone.ausbruch) – hier nur gelesen.
   Fehlausbruch
   AVWAP              Anker des Cockpits (avwap.anker); dazu Shannons Zange gemessen: Abstand der AVWAP vom letzten Hoch
                      und vom Tief der Bewegung vor 5 Tagen → heute, Kurs über, unter oder zwischen den Linien.
-  Stärke in Schwäche beide: an den Druck-Tagen des S&P 500 (O'Neils Distributionstage) der letzten 25
-                     Sitzungen besser als der Index – neben zeichen.tage_gegen_markt.
-  Geldfluss          Rückenwind bleibt das Urteil; dazu die Rangtabelle der 11 Sektor-ETFs über 1M/3M/6M.
-  CMF                Chaikin Money Flow 20 Tage: Geldfluss je Kerze = ((C−L)−(H−C))/(H−L) × Volumen, mit den Treibern.
-Die Wertwanderung (POC je Kerze) siehe dort. ATR: die eine ATR der App (atr.reihe).
 """
 import numpy as np
 import pandas as pd
@@ -41,9 +33,6 @@ ANKER_VOR = 10               # … höchstens 10 Handelstage vor dem Beginn der 
 BALANCE_MIN = 5              # ohne erkannte Balance: die letzten 5 Tage
 STUNDEN_MIN = 10             # Profil aus Stundenkerzen erst ab 10 Kerzen, sonst Tageskerzen
 PIVOT_TEST = 0.01            # Test der Kante: Hoch höchstens 1 % unter dem Pivot (short: Tief 1 % darüber)
-QUETSCH_HOCHS = 0.02         # Quetschung: Hochs der drei Drittel höchstens 2 % auseinander
-QUETSCH_MIN = 6              # … ab 6 Tagen seit dem Anker (drei Drittel zu je 2 Tagen)
-DRITTEL = 3                  # … drei Teilstücke
 ALT_MIN = 10                 # alte Balance: mindestens 10 Tage
 ALT_SUCHE = 40               # … gesucht bis 40 Tage vor dem Anker
 NAH_PCT = 0.08               # alte Wertzone „in Reichweite“: POC höchstens 8 % vom Kurs (🪝)
@@ -266,33 +255,6 @@ def profil_ab(df, stunden, i0):
     return pr
 
 
-def drittel(df, i0):
-    """(Tiefs, Hochs) der drei Drittel seit dem Anker, oder None bei weniger als 6 Kerzen."""
-    teil = df.iloc[i0:]
-    if len(teil) < QUETSCH_MIN:
-        return None
-    teile = np.array_split(np.arange(len(teil)), DRITTEL)
-    return [float(teil["Low"].iloc[x].min()) for x in teile], [float(teil["High"].iloc[x].max()) for x in teile]
-
-
-def quetschung(df, i0):
-    """Einquetschen seit dem Anker (Titel-Analyse, Micky 21.11.2026): die Tiefs der drei Drittel steigen, ihre Hochs
-    liegen höchstens 2 % auseinander (aufsteigend); gespiegelt: Hochs fallen, Tiefs höchstens 2 % auseinander
-    (absteigend). → {art, tiefs, hochs, oberkante|unterkante, tage} oder None."""
-    d = drittel(df, i0)
-    if d is None:
-        return None
-    tiefs, hochs = d
-    teil = df.iloc[i0:]
-    if tiefs[0] < tiefs[1] < tiefs[2] and max(hochs) / min(hochs) <= 1 + QUETSCH_HOCHS:
-        return {"art": "aufsteigend", "tiefs": tiefs, "hochs": hochs, "oberkante": round(max(hochs), 2),
-                "tage": len(teil), "ab": df.index[i0]}
-    if hochs[0] > hochs[1] > hochs[2] and max(tiefs) / min(tiefs) <= 1 + QUETSCH_HOCHS:
-        return {"art": "absteigend", "tiefs": tiefs, "hochs": hochs, "unterkante": round(min(tiefs), 2),
-                "tage": len(teil), "ab": df.index[i0]}
-    return None
-
-
 def struktur(df, stunden, zahltag=None, zone_start=None):
     """Anker, Profil ab Anker, Rand der Balance als Pivot long und short mit Tests, Quetschung seit dem Anker."""
     a_serie = atr_modul.reihe(df)
@@ -306,8 +268,7 @@ def struktur(df, stunden, zahltag=None, zone_start=None):
             "pivot": hoch, "pivot_tag": bal["High"].idxmax(),
             "tests_oben": [d for d, h in bal["High"].items() if h >= hoch * (1 - PIVOT_TEST)],
             "short_pivot": tief, "short_pivot_tag": bal["Low"].idxmin(),
-            "tests_unten": [d for d, l in bal["Low"].items() if l <= tief * (1 + PIVOT_TEST)],
-            "quetsch": quetschung(df, i0), "drittel": drittel(df, i0)}
+            "tests_unten": [d for d, l in bal["Low"].items() if l <= tief * (1 + PIVOT_TEST)]}
 
 
 def alte_balance(df, vor_index):
@@ -354,35 +315,6 @@ def avwap_liste(df, zahltag=None):
 
 
 # ── Relative Stärke und Geldfluss ─────────────────────────────────────────────────────────────────────────────────
-DRUCK_SCHWELLE = -0.2   # Druck-Tag des Index (O'Neils Distributionstag): Schluss mindestens 0,2 % tiefer bei höherem
-DRUCK_FENSTER = 25      # Volumen als am Vortag, in den letzten 25 Sitzungen
-
-
-def abgabetage(index):
-    """Druck-Tage des Index in den letzten 25 Sitzungen (O'Neils Distributionstage) – dort zeigt sich, wer Druck
-    aushält (Stärke in der Schwäche)."""
-    c, v = index["Close"], index["Volume"]
-    n = len(c)
-    return [c.index[i] for i in range(max(1, n - DRUCK_FENSTER), n)
-            if (c.iloc[i] / c.iloc[i - 1] - 1) * 100 <= DRUCK_SCHWELLE and v.iloc[i] > v.iloc[i - 1]]
-
-
-def staerke_in_schwaeche(df, index):
-    """An jedem Distributionstag des Index: Veränderung des Titels gegen die des Index (Titel-Analyse, Micky
-    21.11.2026 neben zeichen.tage_gegen_markt) → {tage: [...], besser, n}."""
-    if index is None or "Volume" not in index:
-        return None
-    zeilen = []
-    for d in abgabetage(index):
-        if d in df.index and d in index.index:
-            i, j = df.index.get_loc(d), index.index.get_loc(d)
-            if i < 1 or j < 1:
-                continue
-            zeilen.append({"tag": d, "titel": round(float(df["Close"].iloc[i] / df["Close"].iloc[i - 1] - 1) * 100, 2),
-                           "index": round(float(index["Close"].iloc[j] / index["Close"].iloc[j - 1] - 1) * 100, 2)})
-    return {"tage": zeilen, "besser": sum(1 for z in zeilen if z["titel"] > z["index"]), "n": len(zeilen)}
-
-
 def cmf(df, n=CMF_TAGE):
     """Chaikin Money Flow über n Tage mit den Kerzen, die ihn treiben."""
     t = df.iloc[-n:]

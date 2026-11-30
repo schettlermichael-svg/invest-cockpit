@@ -1964,3 +1964,12 @@ Micky: „Die Systemseite ist der feste Bezugspunkt – Einheitlichkeit schaffen
 **Offen in Schritt B:** Stärke in der Schwäche hat zwei Regeln (Katalog: −1-%-Indextage; Analyse: O'Neils Distributionstage) – Micky: per E-Messung entscheiden. Einquetschung (ein Wort für zwei Dinge) – Fassung wird mit Micky abgestimmt. RS-Rang ab 70 als Stärke bei Setups ohne eigene Regel – per E-Messung.
 
 **Überall SPY (29.11.2026, Micky).** Die RS-Linie maß sich an zwei Bezügen: Rückenwind und Revier an SPY (Fonds mit Dividenden), Titelseite, Analyse und Katalog am Index ^GSPC (ohne Dividenden). Unsere Titelkurse sind um Dividenden bereinigt, gegen ^GSPC stand jeder Titel um seine Dividende besser da. Jetzt ist `daten.INDEX = "SPY"` die eine Quelle (auch `rueckenwind.MARKT`, der Kalender in `tpo_daten`). Wirkung, Stichprobe 77 Titel: RS-Zeichen anders bei 4, Zirkel anders bei 1. Die Markt-Ampel (`lage`, `marktdaten`) liest den Index selbst weiter als ^GSPC – sie misst den Markt, nicht einen Titel gegen ihn.
+
+## Musterung umgesetzt, Teil 1: raus, was gemessen nichts bringt (30.11.2026)
+
+Nach der E-Messung vom 29.11. (`werkzeuge/messung`, Konzept-Doc „E-Messung Stufe 2, Musterung und Beschlüsse") entfernt:
+- **Einquetschung** (Zeichen ●● im Katalog, Gewicht im Zirkel, Zusatz „· Einquetschung" am Zirkelwort, Zeile in der Analyse, Karteneintrag): E70 mit ihr 0,94–1,00 gegen 1,22–1,27 ohne, also schlechter. Mit ihr gingen `zeichen.einquetschung`, `tiefe.quetschung`, `tiefe.drittel` und ihre Maße.
+- **Stärke in der Schwäche nach O'Neils Distributionstagen** (Analyse, `tiefe.staerke_in_schwaeche`, `tiefe.abgabetage`): bei über 12.000 Fällen keine Wirkung.
+- **Schwäche in der Stärke** (Short-Spiegel in `zeichen.tage_gegen_markt`): E70 0,52 gegen 0,58 beim Zufall an denselben Rallytagen.
+
+Bleibt: **Stärke in der Schwäche long** (−1-%-Indextage, 20 Tage) – E70 2,31 gegen 1,75 an denselben Korrekturtagen. Die Treppe heißt beim Dreieck schon seit dem 29.11. „die Spanne verengt sich".
