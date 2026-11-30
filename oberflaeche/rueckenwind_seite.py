@@ -278,7 +278,8 @@ def dreifach_block(erg):
             f = feld.get(tk) or {}
             t_, piv, kurs = f.get("trade"), f.get("pivot"), f.get("kurs")
             if sym == "🎯":
-                lage_ = (f'{zirkel.trade_wort(f)} · '
+                nw = zirkel.note_wort(tk, t_, (erg or {}).get("titel"))      # die Note zuerst (30.11.2026)
+                lage_ = (f'{nw + " · " if nw else ""}{zirkel.trade_wort(f)} · '
                          + zonen.plan_kurz(t_, zahl))
                 gw = zirkel.gegenwind(tk, t_)
                 lage_ += f" · {gw}" if gw else ""
