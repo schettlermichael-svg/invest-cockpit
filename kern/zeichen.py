@@ -41,7 +41,8 @@ MIN_RUECKGANG = 3.0       # Index mindestens 3 % unter seinem Hoch (bzw. über s
 HAELT_PUNKTE = 15.0      # „hält“: am Indextief mindestens 15 Punkte vor dem Index (Messung 13.11.: mit 10 Punkten
                           # schlug jeder zweite Titel den S&P 500 – der Rückgang war eng von wenigen Riesen getragen)
 FUEHRT_PUNKTE = 10.0      # „führt“, Divergenz: mindestens 10 Prozentpunkte vor (bzw. hinter) dem Index
-FUEHRT_NAH_HOCH = 15.0    # „führt“ und „nah“ nur höchstens 15 % unter dem 52-Wochen-Hoch
+FUEHRT_NAH_HOCH = 15.0    # „führt“ nur höchstens 15 % unter dem 52-Wochen-Hoch
+BAERENMARKT = 20.0        # „hält“ nur, wenn der Index bis zu seinem Tief mindestens 20 % fiel (robust 30.11.2026)
 NACHWIRKUNG_TAGE = 45     # Stärke in der Korrektur bleibt nach dem Tief des Index 45 Handelstage stehen
 KEIN = "kein"             # Startdatum schon gesucht, kein Fenster (statt None = noch nicht gesucht)
 from rs import RS_HOCH  # noqa: E402  RS-Linie „am Hoch“ – eine Quelle (rs)
@@ -86,8 +87,7 @@ DIV_INDEX_HOEHER = 1.005    # … der Index macht ein um mindestens 0,5 % höher
 DIV_UNTER_HOCH = 0.95       # … der Titel bleibt 5 % unter seinem Hoch
 RS_LINIE_FENSTER = 60       # RS-Linie in der Base: Schwungpunkte der 60 Tage
 RS_LINIE_N = 3              # … mit 3 Tagen davor und danach
-NAH_ANTEIL = 0.5            # „nah“: höchstens halb so weit vom eigenen Hoch wie der Index
-RS_HOCH_TAGE = 5            # RS-Linie am 52-Wochen-Hoch bzw. -Tief: in den letzten 5 Tagen
+RS_HOCH_TAGE = 5            # Schwäche in der Stärke: RS-Linie in den letzten 5 Tagen am 52-Wochen-Tief
 INDEX_TIEF_FENSTER = 60     # Schwäche in der Stärke: Tief des Index in den letzten 60 Tagen
 REAKTION_MAX_TAGE = 60      # Reaktion auf die Zahlen: höchstens 60 Handelstage her
 # Urvater Homma (Micky 17.11.2026): Umkehrkerzen, Regeln nach Nison – nur an Marken
@@ -613,16 +613,37 @@ def _fenster(start, idx):
     return pd.Timestamp(f), None
 
 
+def fuehrt(c, i_c, f, hoch52):
+    """„führt aus der Korrektur“ → (Indextief, Titel % seit dem Tief, Index % seit dem Tief) oder None. c, i_c:
+    Schlusskurse von Titel und Index auf denselben Tagen; f: Korrekturfenster (start, ende); hoch52: 52-Wochen-Hoch
+    des Titels. Seit dem Indextief mindestens FUEHRT_PUNKTE vor dem Index, Kurs höchstens FUEHRT_NAH_HOCH unter dem
+    Hoch (robust 30.11.2026: E70 1,63 gegen 1,46; an Setups 1,60 – darum ein Weg zu Note A)."""
+    if f is None or not (c.index >= f[0]).any():
+        return None
+    s = c.index[c.index >= f[0]][0]
+    bis = c.index[c.index <= f[1]][-1] if f[1] is not None and (c.index <= f[1]).any() else c.index[-1]
+    tief_tag = i_c.loc[s:bis].idxmin()
+    if tief_tag >= c.index[-1] or (1 - float(i_c.loc[tief_tag]) / float(i_c.loc[s])) * 100 < MIN_RUECKGANG:
+        return None
+    t3 = float(c.iloc[-1] / c.loc[tief_tag] - 1) * 100
+    i3 = float(i_c.iloc[-1] / i_c.loc[tief_tag] - 1) * 100
+    if t3 - i3 >= FUEHRT_PUNKTE and (1 - float(c.iloc[-1]) / hoch52) * 100 <= FUEHRT_NAH_HOCH:
+        return tief_tag, t3, i3
+    return None
+
+
 def relativ(df, idx, start=None):
     """Stärke in der Schwäche und Schwäche in der Stärke → {staerke: [Text], schwaeche: [Text], zeichen: [Zeichen],
     seit, titel_pct, index_pct, vorbei}.
     Stärke in der Schwäche (Fenster der Korrektur, auch bis 45 Handelstage nach ihrem Tief):
-      hält      der Index fiel bis zu seinem Tief mindestens 3 %, der Titel steht an diesem Tag mindestens
-                so weit im Plus wie der Index im Minus und mindestens 15 Punkte vor ihm (Beta-Abgleich, Prüf-Agent 13.11.2026);
-      führt     seit dem Indextief mindestens 10 Punkte vor dem Index, Kurs höchstens 15 % unter dem 52-Wochen-Hoch;
-      nah       am Indextief höchstens halb so weit vom eigenen Hoch wie der Index und höchstens 15 %;
-      RS-Linie  in den letzten 5 Tagen des Fensters am 52-Wochen-Hoch (höchstens 1 % darunter);
+      führt     seit dem Indextief mindestens 10 Punkte vor dem Index, Kurs höchstens 15 % unter dem 52-Wochen-Hoch
+                (fuehrt(); robust 30.11.2026: E70 1,63 gegen 1,46 an denselben Tagen, an Setups 1,60 gegen 1,33);
+      hält      nur im Bärenmarkt – der Index fiel bis zu seinem Tief mindestens 20 %, der Titel steht an diesem Tag
+                mindestens so weit im Plus wie der Index im Minus und mindestens 15 Punkte vor ihm (gemessen nur in
+                einem Bärenmarkt: 1,98 gegen 1,17, n = 660 Titeltage; in flacheren Korrekturen ohne Vorteil);
       Divergenz siehe divergenz().
+    Gestrichen 30.11.2026 (robust gemessen, schwächer als das Feld): „nah am Hoch am Indextief“ (1,16 gegen 1,46) und
+    „RS-Linie am 52-Wochen-Hoch, während der Index fällt“ (1,39; die RS am Hoch zählt über 🦈).
     Schwäche in der Stärke (Index ≥ 3 % über dem Tief der 60 Tage): Titel seit dem Indextief im Minus; RS-Linie am
     52-Wochen-Tief; tieferes Hoch gegen den Index (divergenz_short)."""
     if df is None or idx is None or len(df) < JUNG_TAGE:
@@ -646,26 +667,13 @@ def relativ(df, idx, start=None):
         i_fall = (1 - float(i_c.loc[tief_tag]) / float(i_c.loc[s])) * 100
         if i_pct < 0 and i_fall >= MIN_RUECKGANG:
             t_tief = float(c.loc[tief_tag] / c.loc[s] - 1) * 100       # gemessen am Tiefpunkt der Schwäche
-            if t_tief >= i_fall and t_tief + i_fall >= HAELT_PUNKTE:
+            if i_fall >= BAERENMARKT and t_tief >= i_fall and t_tief + i_fall >= HAELT_PUNKTE:
                 z_.append(_zeichen("stärke", "rs", f"{vor}vom Indexhoch {s:%d.%m.} bis zum Indextief {tief_tag:%d.%m.} "
-                                   f"{_z(t_tief, '+.1f')} %, der S&P 500 {_z(-i_fall, '+.1f')} % (hält in der Schwäche)", 2))
-            hoch52_jetzt = float(df["High"].iloc[-JAHR_TAGE:].max())
-            if tief_tag < c.index[-1]:
-                t3 = float(c.iloc[-1] / c.loc[tief_tag] - 1) * 100
-                i3 = float(i_c.iloc[-1] / i_c.loc[tief_tag] - 1) * 100
-                if t3 - i3 >= FUEHRT_PUNKTE and (1 - float(c.iloc[-1]) / hoch52_jetzt) * 100 <= FUEHRT_NAH_HOCH:
-                    z_.append(_zeichen("stärke", "rs", f"seit dem Indextief {tief_tag:%d.%m.} {_z(t3, '+.1f')} %, "
-                                       f"der S&P 500 {_z(i3, '+.1f')} % (führt aus der Korrektur)", 2))
-            hoch52 = float(df["High"].loc[:tief_tag].iloc[-JAHR_TAGE:].max())
-            i_hoch52 = float(idx["High"].loc[:tief_tag].iloc[-JAHR_TAGE:].max())
-            abst = (1 - float(c.loc[tief_tag]) / hoch52) * 100
-            i_abst = (1 - float(i_c.loc[tief_tag]) / i_hoch52) * 100
-            if abst <= NAH_ANTEIL * i_abst and abst <= FUEHRT_NAH_HOCH:
-                z_.append(_zeichen("stärke", "rs", f"{vor}am Indextief {tief_tag:%d.%m.} {_z(abst, '.0f')} % unter dem "
-                                   f"eigenen Hoch, der Index {_z(i_abst, '.0f')} %"))
-            r_bis = rs.loc[:bis]
-            if len(r_bis) > 5 and float(r_bis.iloc[-RS_HOCH_TAGE:].max()) >= float(r_bis.iloc[-JAHR_TAGE:].max()) * RS_HOCH:
-                z_.append(_zeichen("stärke", "rs", f"{vor}RS-Linie am 52-Wochen-Hoch, während der Index fällt", 2))
+                                   f"{_z(t_tief, '+.1f')} %, der S&P 500 {_z(-i_fall, '+.1f')} % (hält im Bärenmarkt)", 2))
+            fu = fuehrt(c, i_c, (s, ende), float(df["High"].iloc[-JAHR_TAGE:].max()))
+            if fu:
+                z_.append(_zeichen("stärke", "rs", f"seit dem Indextief {fu[0]:%d.%m.} {_z(fu[1], '+.1f')} %, "
+                                   f"der S&P 500 {_z(fu[2], '+.1f')} % (führt aus der Korrektur)", 2))
             z_ += divergenz(df, idx, s, ende)
     tief = i_c.iloc[-INDEX_TIEF_FENSTER:].idxmin()
     if (float(i_c.iloc[-1]) / float(i_c.loc[tief]) - 1) * 100 >= MIN_RUECKGANG:
@@ -1059,7 +1067,7 @@ def halt(z):
 
 
 def kurz(text):
-    """Kurzform eines Zeichens für die Liste: die Klammer am Ende („hält in der Schwäche“), sonst der Text vor dem
+    """Kurzform eines Zeichens für die Liste: die Klammer am Ende („hält im Bärenmarkt“), sonst der Text vor dem
     Doppelpunkt bzw. vor der ersten Zahl („erstes höheres Tief“, „Zahlen“, „Pocket Pivot“)."""
     import re
     m = re.search(r"\(([^()]{" + str(KURZ_MIN) + "," + str(KURZ_KLAMMER) + r"})\)\s*$", text)

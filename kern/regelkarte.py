@@ -240,11 +240,13 @@ ZEICHEN = [
     dict(name="Stärke in der Schwäche", art="RS", meister="Micky, Minervini, O'Neil",
          regel="Das Fenster der Korrektur öffnet sich, wenn das Lagebild von heute (Spitze und Heer; der Nachtlauf rechnet es vorab) nicht auf "
                "🟢 steht oder der Index ≥ 3 % unter dem Hoch der 60 Tage liegt; es wirkt bis 45 Handelstage nach dem Tief "
-               "nach. Darin hält = der Index fiel mindestens 3 %, der "
-               "Titel steht am Indextief mindestens so weit im Plus wie der Index im Minus und mindestens 15 Punkte vor "
-               "ihm; führt = seit dem Indextief mindestens 10 Punkte vor dem Index, Kurs höchstens 15 % unter dem "
-               "52-Wochen-Hoch; nah = am Indextief höchstens halb so weit vom eigenen Hoch wie der Index und höchstens "
-               "15 %; RS-Linie am 52-Wochen-Hoch, während der Index fällt. Gespiegelt Schwäche in der Stärke (Index ≥ 3 % "
+               "nach. Darin führt = seit dem Indextief mindestens 10 Punkte vor dem Index, Kurs höchstens 15 % unter dem "
+               "52-Wochen-Hoch (robust 30.11.2026: E70 1,63 gegen 1,46 an denselben Tagen, an Setups 1,60 gegen 1,33 – "
+               "ein Weg zu Note A); hält = nur im Bärenmarkt: der Index fiel bis zu seinem Tief mindestens 20 %, der "
+               "Titel steht dort mindestens so weit im Plus wie der Index im Minus und mindestens 15 Punkte vor ihm "
+               "(gemessen nur in einem Bärenmarkt, 1,98 gegen 1,17 bei n = 660 Titeltagen; in flacheren Korrekturen "
+               "ohne Vorteil). Gestrichen nach Messung: nah am Hoch am Indextief (1,16) und RS-Linie am Hoch, während "
+               "der Index fällt (1,39). Gespiegelt Schwäche in der Stärke (Index ≥ 3 % "
                "über dem Tief der 60 Tage): Titel seit dem Indextief im Minus, RS-Linie am 52-Wochen-Tief.",
          messung=["zeichen.relativ", "zeichen.korrekturfenster"], pruefer=["Test am Rand: Zeichen", "Eigen oder geliehen"]),
     dict(name="Höheres Tief gegen den Index", art="RS", meister="O'Neil, Minervini (Divergenz)",
@@ -488,12 +490,13 @@ BEREICHE = [
          messung=["zirkel.setup", "zirkel.bestaetigt", "zonen.trade"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Note A+ bis D", quelle="E-Messung 29. und 30.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29./30.11.2026",
          regel="Die Note sagt, wie stark die Truppe am offenen Tor ist (Woche: Zirkel; Tag: RS, RS-Rang, RS-Tempo, Momentum). Long: "
-               "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs "
-               "oder ⚡ RS-Tempo (RS-Linie in 4 Wochen unter den besten 10 % des Reviers; robust: hebt B von 1,19 auf 1,33; "
-               "in A+ verwässernd – 1,37 statt 1,51 –, darum nur in A; Rang ≥ 70 allein 1,23 = B, seit 30.11. nicht mehr "
-               "in A) · B = der Rest. ⚡ steht an jedem Titel, auch bei B. Short: D = abgestürzt (schwächste 2 % über 1, 3 oder 6 Monate) · A+ = "
+               "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs, "
+               "⚡ RS-Tempo (RS-Linie in 4 Wochen unter den besten 10 % des Reviers; robust: hebt B von 1,19 auf 1,33; "
+               "in A+ verwässernd – 1,37 statt 1,51 –, darum nur in A) oder führt aus der Korrektur (seit dem Indextief "
+               "≥ 10 Punkte vor dem Index, ≤ 15 % unter dem Hoch; nur führt 1,59, in allen vier Zeitabschnitten über B); "
+               "Rang ≥ 70 allein 1,23 = B, seit 30.11. nicht mehr in A · B = der Rest. ⚡ steht an jedem Titel, auch bei B. Short: D = abgestürzt (schwächste 2 % über 1, 3 oder 6 Monate) · A+ = "
                "Zirkel ✓ und RS am Tief · A = eines davon · B = der Rest. Gemessen über 1.911 Titel und 10 Jahre (E70; "
-               "robust: Läufe bei 15 ATR gekappt, ohne Corona-Tief; Zufall long 1,31): long A+ 1,51, A 1,35, B 1,21; short "
+               "robust: Läufe bei 15 ATR gekappt, ohne Corona-Tief; Zufall long 1,31): long A+ 1,51, A 1,43, B 1,18; short "
                "(ungekappt, Zufall 0,74) A+ 0,87–1,03, D 0,60–0,66. Zukunftstest bestanden (zukunftstest.py). Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
          messung=["zirkel.note", "zirkel.note_wort", "zirkel.tempo_zeichen", "rueckenwind.rechnen", "rs.hoch"], pruefer=[],
          luecke="kein Prüfer"),

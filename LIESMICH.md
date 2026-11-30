@@ -2017,3 +2017,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Note long: A+ = 🚀 und Rang ≥ 70 (1,51) · **A = 🦈 oder ⚡** (1,35) · B (1,21); Rang ≥ 70 allein lag bei 1,23 und ist nicht mehr in A (bleibt in A+ und in der Front der Klassen).
 - Stärke in der Schwäche (Katalog-Regel `zeichen.tage_gegen_markt`, ≥ 60 % der −1-%-Indextage im Plus) raus: robust 1,25 gegen 1,55 an denselben Korrekturtagen; auch drei andere Fassungen schlagen das Feld nicht. Die Zeichen von `zeichen.relativ` (hält, führt, nah, RS-Hoch in der Korrektur) bleiben vorerst – offen.
 - App-Texte auf die robusten Zahlen umgestellt (Zirkel, Regelkarte, Rückenwind, Systemseite).
+
+### 30.11.2026 · Stärke in der Korrektur gemessen (relativ4.py, fuehrt_note.py)
+- Die vier Zeichen aus `zeichen.relativ()` robust gemessen gegen alle Titel an denselben Korrekturtagen (E70 1,46):
+  führt 1,63 · hält 1,41 · RS-Hoch in der Korrektur 1,39 · nah 1,16.
+- **führt** bleibt, eigene Funktion `zeichen.fuehrt()`, im Rückenwind als `x["fuehrt"]`, und ist **dritter Weg zu Note A**
+  (A = 🦈, ⚡ oder führt): A+ 1,51 · A 1,43 · B 1,18; nur führt 1,59, in allen vier Zeitabschnitten über B.
+- **hält** nur noch im Bärenmarkt (Index bis zum Tief ≥ 20 %, `BAERENMARKT`): 1,98 gegen 1,17, aber nur n = 660.
+- **nah** und **RS-Linie am Hoch, während der Index fällt** gestrichen (`NAH_ANTEIL` entfernt).
+- Grenze: Die Lagebild-Ampel gibt es rückwirkend nicht, das Messfenster hängt nur am Abstand des Index zum Hoch.

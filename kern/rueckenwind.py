@@ -479,6 +479,11 @@ def rechnen(netz=False):
     # Titel
     titel = {}
     spy = C[MARKT]
+    import zeichen                                # „führt aus der Korrektur“ – dasselbe Fenster wie der Katalog
+    try:
+        fenster = zeichen._fenster(None, pd.DataFrame({"Close": spy.dropna()}))
+    except Exception:  # noqa: BLE001 – ohne Fenster kein „führt“
+        fenster = None
     for tk in r0.index:
         r, a4, a8 = float(r0[tk]), r4.get(tk), r8.get(tk)
         if a4 is None or a8 is None or a4 != a4 or a8 != a8:
@@ -516,7 +521,8 @@ def rechnen(netz=False):
              "branche_feld": bra["feld"] if bra else None,
              "jung": round(len(c) / MONAT_TAGE) if len(c) < 252 + 2 * WOCHEN4 else None, "herkunft": zusatz[tk]["herkunft"] if tk in zusatz else "Revier",
              "thema": th["name"] if th else None, "thema_feld": th["feld"] if th else None,
-             "geld_ampel": _geld_ampel(sek, bra, th), "kurs": round(float(c.iloc[-1]), 2)}
+             "geld_ampel": _geld_ampel(sek, bra, th), "kurs": round(float(c.iloc[-1]), 2),
+             "fuehrt": bool(zeichen.fuehrt(c, spy.reindex(c.index).ffill(), fenster, float(c.iloc[-JAHR_TAGE:].max())))}
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
