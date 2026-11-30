@@ -92,8 +92,23 @@ def _setup_html(r):
         return f" → {n} Stück" if n is not None else ""
 
     z = []
-    pos = [("Position 1", f'beim Schluss {ueber_} {zahl(tr["einstieg"])} mit Volumen' if tr["wartet"]
-            else f'Einstieg {zahl(tr["einstieg"])}', tr)]
+    import zirkel
+    if tr["art"] == "anfuehrer":                   # Short: gefallener Anführer, eine Position, kurz (Micky 30.11.2026)
+        z.append(f'<span title="Gemessen 30.11.2026: der Ausstieg am Schluss von Tag 5 schlägt Ausverkauf, Gegenbewegung '
+                 f'und 20-Tage-Linie; länger halten kostet, weil die Gegenoffensive meist früher kommt.">'
+                 f'<b>Position</b> Einstieg {zahl(tr["einstieg"])} · Stopp über dem Erholungshoch {zahl(tr["stopp"])}'
+                 f'{_st(tr["einstieg"], tr["stopp"])} · <b>raus am Schluss {tr["frist"]}</b> '
+                 + (f'(Tag {tr["frist_tag"]} von 5)' if tr.get("frist_tag") else "(heute Einstieg)") + '</span>')
+        z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + ("" if depot.laden().get("konto") else
+                 " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"))
+        ge = zirkel.short_gelaende()
+        if ge:
+            z.append(f'<span style="color:{GRUEN if ge[0] == "🟢" else ROT}">{ge[0]} Gelände: {t(ge[1])} '
+                     f'(S&P 500 {zahl(ge[2], 1)} % unter dem Hoch; im Plus nur in der Korrektur, 10–20 %)</span>')
+        pos = []
+    else:
+        pos = [("Position 1", f'beim Schluss {ueber_} {zahl(tr["einstieg"])} mit Volumen' if tr["wartet"]
+                else f'Einstieg {zahl(tr["einstieg"])}', tr)]
     if tr.get("pos2"):
         pos.append(("Position 2", f'bei 📒 {zahl(tr["pos2"]["einstieg"])}' + (" – erreicht" if tr.get("aufgestockt") else ""),
                     tr["pos2"]))
@@ -102,13 +117,13 @@ def _setup_html(r):
                  f'1 % Risiko über die Stückzahl. Stopp nach der Schwankungsbreite: eng 2 ATR, weit 3 ATR – du wählst.">'
                  f'<b>{name}</b> {t(wann)} · Stopp eng {zahl(q["stopp"])}{_st(q["einstieg"], q["stopp"])} · weit '
                  f'{zahl(q["stopp_weit"])}{_st(q["einstieg"], q["stopp_weit"])}</span>')
-    z.append(f'Abstand zum Stopp: eng {tr["ampel"]} {zahl(tr["risiko"], 1)} % · weit {tr["ampel_weit"]} '
-             f'{zahl(tr["risiko_weit"], 1)} %' + ("" if depot.laden().get("konto") else
-                                                  " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"))
-    import zirkel
+    if pos:
+        z.append(f'Abstand zum Stopp: eng {tr["ampel"]} {zahl(tr["risiko"], 1)} % · weit {tr["ampel_weit"]} '
+                 f'{zahl(tr["risiko_weit"], 1)} %' + ("" if depot.laden().get("konto") else
+                                                      " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"))
     n_ = zirkel.note(r["tk"], tr)
     if n_:                                         # die Note: Stärke der Truppe (E-Messung 29.11.2026)
-        z.insert(0, f'<span style="color:{ {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]]}"><b>Note {n_[0]}</b> – {t(n_[1])}</span>'
+        z.insert(0, f'<span style="color:{ {"A+": GRUEN, "A": GRUEN, "B": GELB}[n_[0]]}"><b>Note {n_[0]}</b> – {t(n_[1])}</span>'
                  + (" · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen unter den besten 10 % des Reviers"
                     if zirkel.tempo_zeichen(r["tk"]) else ""))
     if tr.get("zirkel"):
@@ -155,7 +170,7 @@ def _urteil(r, be):
         n_ = zirkel.note(r["tk"], tr)
         if n_:
             m_n = _marke(f"Note {n_[0]}" + (" ⚡" if zirkel.tempo_zeichen(r["tk"]) else ""),
-                         {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]],
+                         {"A+": GRUEN, "A": GRUEN, "B": GELB}[n_[0]],
                          f"{n_[1]} (E-Messung 29./30.11.2026; Woche: Zirkel, Tag: RS, Rang, RS-Tempo, Momentum)")
     satz = []
     if ri:

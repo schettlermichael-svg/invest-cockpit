@@ -386,12 +386,13 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         gegen = " · ✗ Zirkel" if t.get("zirkel") == "✗" else ""                       # der Zirkel steht dagegen (25.11.)
         x_t = X(max(0, N - 12))                                                     # Layout: die letzten 12 Kerzen
         for wert, farbe, name in ((t["einstieg"], EINSTIEG_FARBE, "Auslöser" if t["wartet"] else "Einstieg"),
-                                  (t["stopp"], ROT, "Stopp eng"), (t.get("stopp_weit"), ROT, "Stopp weit")):
+                                  (t["stopp"], ROT, "Stopp" if t.get("art") == "anfuehrer" else "Stopp eng"),
+                                  (t.get("stopp_weit"), ROT, "Stopp weit")):
             if wert is None or (not name.startswith("Stopp") and am_pivot):          # steht schon an die Front-Linie
                 continue
             strich = ' stroke-dasharray="6 4"' if name == "Stopp weit" else ""        # weit gestrichelt (29.11.2026)
             A(f'<line x1="{x_t:.1f}" x2="{ende}" y1="{Y(wert):.1f}" y2="{Y(wert):.1f}" stroke="{farbe}" stroke-width="2"{strich}/>')
-            risiko_ = {"Stopp eng": (t["ampel"], t["risiko"]), "Stopp weit": (t.get("ampel_weit"), t.get("risiko_weit"))}.get(name)
+            risiko_ = {"Stopp eng": (t["ampel"], t["risiko"]), "Stopp": (t["ampel"], t["risiko"]), "Stopp weit": (t.get("ampel_weit"), t.get("risiko_weit"))}.get(name)
             etiketten.append((Y(wert), f"{name} {zahl(wert)}" + (f' · {risiko_[0]} {zahl(risiko_[1], 1)} %'
                                                                  if risiko_ and risiko_[1] is not None else gegen), farbe))
     mp_an = "marketprofile" in linien_                                              # Market Profile (Zeit) nur per Schalter

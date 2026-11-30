@@ -2026,3 +2026,16 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - **hält** nur noch im Bärenmarkt (Index bis zum Tief ≥ 20 %, `BAERENMARKT`): 1,98 gegen 1,17, aber nur n = 660.
 - **nah** und **RS-Linie am Hoch, während der Index fällt** gestrichen (`NAH_ANTEIL` entfernt).
 - Grenze: Die Lagebild-Ampel gibt es rückwirkend nicht, das Messfenster hängt nur am Abstand des Index zum Hoch.
+
+### 30.11.2026 · Short neu gemessen und umgebaut (werkzeuge/messung/short_*.py, luftholen.py, hoch_*.py)
+- Short-Note robust: RS am Tief trägt (E70 0,80 gegen 0,68), Zirkel ✓ allein (0,66) und D/Momentum unten (0,69) nicht →
+  Note short nur noch **A+ = RS am Tief · B**; `momentum_unten`/`MOMENTUM_BODEN` entfernt.
+- Gelände: short trägt nur kurz (E5 > 1) und nur in der Korrektur; Luftholen nach Parabel und Kauf-Klimax ≈ 0 R
+  (Stopp 1 und 2 ATR); Nähe zum 52W-Hoch für sich ohne Vorteil (= Zufall), in der Korrektur Decke.
+- **Abbruch ersetzt durch „gefallener Anführer“** (`zonen.anfuehrer_short`, Art `anfuehrer`): Anführer (Hoch ≥ 2×
+  Jahrestief, letzte 9 Monate), Stufe 4 (unter fallender 150-Tage-Linie), Erholung an fallende 20/50-Tage-Linie, Schluss
+  unter Vortagestief; Stopp = Hoch der 10 Tage; eine Position, raus am Schluss von Tag 5 (`SHORT_FRIST`).
+  Realisiert nach 5 Tagen: Zufall −0,038 R · Abbruch −0,066 · Anführer −0,003 · in der Korrektur +0,136 (vor allem 2022).
+- `zirkel.short_gelaende()`: 🟢 nur bei S&P 500 10–20 % unter dem 52W-Hoch; auf der Titelseite am Short-Setup.
+- Durchgefallen und nicht gebaut: verworfene Zahlen (B), früher Einstieg an der rechten Schulter, Ausstieg bei
+  Ausverkauf/Gegenbewegung/20-Tage-Linie, Parabel-Short.

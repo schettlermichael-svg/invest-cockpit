@@ -74,7 +74,7 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
         z.append(("🦬" if tr["richtung"] > 0 else "🐻",
                   f"Setup {tr['zeichen']} {tr['name']} {'long' if tr['richtung'] > 0 else 'short'} {tr.get('zirkel') or ''}: "
                   + zonen.plan_kurz(tr, gestaltung.zahl)))
-        if b_:
+        if b_ and tr["art"] != "anfuehrer":       # der Anführer hat keine Kante, sondern eine Frist (5 Tage)
             z.append(("🪝", (f"Kipp-Zone um die Front {_k(kante)}: 📒 bestätigt mit einem Hoch über {_k(kante + b_)}, "
                              f"Fehlausbruch bei einem Schluss unter {_k(kante - b_)}") if tr["richtung"] > 0 else
                             (f"Kipp-Zone um die Unterkante {_k(kante)}: 📒 bestätigt mit einem Tief unter {_k(kante - b_)}, "

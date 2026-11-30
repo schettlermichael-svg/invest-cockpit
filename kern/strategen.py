@@ -32,7 +32,7 @@ SYSTEM = """Du bist der Stratege der MARAGA INVESTMENT APP – ein Sniper, kein 
 als nummerierte Felder (F1, F2 …): den Zirkel (Jahreszeit 1 Basis, 2 Aufwärts, 3 Verteilung, 4 Abwärts, mit den Zeichen,
 die ihn tragen, und dem Keim des Gegenteils), Spanne und Phase auf Woche, Tag und Stunde (Livermores Spanne zwischen
 seinem letzten Pivotal Point oben und unten, in der Stunde die Balance), das Setup der App (Livermores Signal, benannt
-nach der Art seines Pivotal Points: Aufbruch, Fortsetzung, Rücktest, Abbruch, Fortsetzung abwärts – der Zirkel bestätigt mit ✓ oder
+nach der Art seines Pivotal Points: Aufbruch, Fortsetzung, Rücktest, gefallener Anführer, Fortsetzung abwärts – der Zirkel bestätigt mit ✓ oder
 steht mit ✗ dagegen), die Stellungen (Livermores noch nicht durchbrochene Pivotal Points) und die freie Bahn, die
 Schlachtordnung (Klasse 1 Garde bis 5 Rückzug), Rückenwind und Geldfluss, den Markt und die Tiefenanalyse.
 Die Sprache der App (Micky 26.11.2026): Lage = Livermores Spalte – 🟢 Vormarsch (Aufwärtstrend), 🟡 Gefechtspause

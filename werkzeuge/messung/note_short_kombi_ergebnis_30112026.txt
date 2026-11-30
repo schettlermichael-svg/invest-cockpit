@@ -1,0 +1,8 @@
+Kombi -- ---- ---          n=   25111  E20 0.77  E70 0.68
+Kombi -- ---- R30          n=    6432  E20 0.78  E70 0.68
+Kombi -- Tief ---          n=     721  E20 0.89  E70 0.73
+Kombi -- Tief R30          n=    6636  E20 0.90  E70 0.80
+Kombi Zk ---- ---          n=    4986  E20 0.82  E70 0.66
+Kombi Zk ---- R30          n=    3346  E20 0.82  E70 0.71
+Kombi Zk Tief ---          n=     551  E20 0.79  E70 0.66
+Kombi Zk Tief R30          n=    6257  E20 0.87  E70 0.82

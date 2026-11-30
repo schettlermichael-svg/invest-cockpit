@@ -130,7 +130,6 @@ def richtung(jetzt, davor):
 
 MOMENTUM_FENSTER = {"1M": 22, "3M": 67, "6M": 126}   # Kullamägi: Scanner über 1, 3 und 6 Monate (Handelstage)
 MOMENTUM_SPITZE = 0.98         # Kullamägi: die besten 1–2 % des Reviers in einem Fenster = 🚀
-MOMENTUM_BODEN = 1 - MOMENTUM_SPITZE   # gespiegelt: die schwächsten 2 % = abgestürzt (Note D short, Messung 29.11.2026)
 RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
                                # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B robust von E70 1,19 auf 1,33)
 KLASSEN = ("Garde", "Angriff", "Einzelkämpfer", "Vorhut", "Rückzug")   # Schlachtordnung (Micky 21.11., neu 30.11.2026)
@@ -475,7 +474,6 @@ def rechnen(netz=False):
     # Momentum (Kullamägi, 22.11.2026): Rendite über 1, 3, 6 Monate; die besten 2 % des Reviers je Fenster = 🚀
     mom = {k: C.iloc[-1] / C.iloc[-1 - n] - 1 for k, n in MOMENTUM_FENSTER.items()}
     spitze = {k: float(r_.reindex(rv.index).quantile(MOMENTUM_SPITZE)) for k, r_ in mom.items()}
-    boden = {k: float(r_.reindex(rv.index).quantile(MOMENTUM_BODEN)) for k, r_ in mom.items()}
     # Titel
     titel = {}
     spy = C[MARKT]
@@ -506,8 +504,6 @@ def rechnen(netz=False):
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
              "rs_hoch_vor_kurs": rs_hoch and not kurs_hoch, "rs_tief": bool(rh and rh["am_tief"]),
-             "momentum_unten": any(bool(mom[k][tk] <= boden[k]) for k in MOMENTUM_FENSTER
-                                   if tk in mom[k] and mom[k][tk] == mom[k][tk]),
              "abstand_hoch": round(abstand, 1),
              "momentum": {k: [round(float(mom[k][tk]) * 100, 1), bool(mom[k][tk] >= spitze[k])]
                           for k in MOMENTUM_FENSTER if tk in mom[k] and mom[k][tk] == mom[k][tk]},

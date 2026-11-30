@@ -1,0 +1,12 @@
+Aufwärts  | 0–2 % unter 52W-Hoch               n=  240862  +1 ATR zuerst  68 %  −2 ATR zuerst  30 %  Ø +0.032 R
+Aufwärts  | 10–20 % unter 52W-Hoch             n=  731042  +1 ATR zuerst  68 %  −2 ATR zuerst  29 %  Ø +0.045 R
+Aufwärts  | jeder Tag                          n= 2902047  +1 ATR zuerst  68 %  −2 ATR zuerst  29 %  Ø +0.039 R
+Aufwärts  | neues 52W-Hoch (Schluss darüber)   n=   92936  +1 ATR zuerst  67 %  −2 ATR zuerst  31 %  Ø +0.017 R
+Korrektur | 0–2 % unter 52W-Hoch               n=    9649  +1 ATR zuerst  60 %  −2 ATR zuerst  37 %  Ø -0.082 R
+Korrektur | 10–20 % unter 52W-Hoch             n=  103465  +1 ATR zuerst  70 %  −2 ATR zuerst  27 %  Ø +0.073 R
+Korrektur | jeder Tag                          n=  461798  +1 ATR zuerst  71 %  −2 ATR zuerst  26 %  Ø +0.082 R
+Korrektur | neues 52W-Hoch (Schluss darüber)   n=    3420  +1 ATR zuerst  59 %  −2 ATR zuerst  38 %  Ø -0.096 R
+alle      | 0–2 % unter 52W-Hoch               n=  257806  +1 ATR zuerst  67 %  −2 ATR zuerst  31 %  Ø +0.025 R
+alle      | 10–20 % unter 52W-Hoch             n=  887108  +1 ATR zuerst  69 %  −2 ATR zuerst  29 %  Ø +0.047 R
+alle      | jeder Tag                          n= 3562973  +1 ATR zuerst  68 %  −2 ATR zuerst  29 %  Ø +0.042 R
+alle      | neues 52W-Hoch (Schluss darüber)   n=   99313  +1 ATR zuerst  66 %  −2 ATR zuerst  32 %  Ø +0.011 R

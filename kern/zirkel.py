@@ -3,7 +3,8 @@ Reviers und der Watchlist aus den gespeicherten Tageskursen
 
   · den Kreislauf (Phase 1–4, Zeichen der Stärke und Schwäche, Keime – zeichen.fuer_titel),
   · das Setup: Livermores Trade der Tagesebene (zonen.basis, lage, trade), benannt nach der Art seines Pivotal Points, vom Zirkel
-    mit ✓/✗ bestätigt (setup) – Aufbruch, Fortsetzung, Rücktest, Abbruch, Fortsetzung abwärts,
+    mit ✓/✗ bestätigt (setup) – Aufbruch, Fortsetzung, Rücktest, Fortsetzung abwärts, dazu der gefallene Anführer
+    (short, zonen.anfuehrer_short),
   · ob der Titel heute am 52-Wochen-Hoch oder -Tief steht (Zeichen unter der Markt-Ampel: Hochs gegen Tiefs),
   · die Markt-Ampel: Livermores Notizbuch auf S&P 500 und Nasdaq, der Zirkel der Indizes bestätigt (Micky 25.11.2026),
     dazu die Führer (Garde und Angriff) im Aufwärts- bzw. Abwärtstrend des Notizbuchs.
@@ -23,7 +24,8 @@ from masse import JAHR_TAGE
 
 KURSE_MIN = 60                  # Technik: darunter weder Base noch Kreislauf
 TRADE_FELDER = ("art", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet", "zirkel",
-                "zirkel_grund", "aufstocken", "aufgestockt", "stopp_weit", "risiko_weit", "ampel_weit", "pos2")
+                "zirkel_grund", "aufstocken", "aufgestockt", "stopp_weit", "risiko_weit", "ampel_weit", "pos2", "frist",
+                "frist_tag")
 MELDUNG_JE_SEITE = 5           # Morgenmeldung: die ersten 5 Long und 5 Short
 
 
@@ -282,13 +284,14 @@ def barometer():
 #   Ausbruch über den Pivotal Point oben, Trend aufwärts   → Fortsetzung (long, Fortsetzungs-Pivotal-Point)
 #   Ausbruch über den Pivotal Point oben, Trend abwärts    → Aufbruch (long, Umkehr – Regel 10d)
 #   Rücktest der Front nach dem Ausbruch                   → Rücktest (long)
-#   Bruch des Pivotal Points unten, Trend aufwärts          → Abbruch (short, Umkehr – Regel 10b)
 #   Bruch des Pivotal Points unten, Trend abwärts           → Fortsetzung abwärts (short)
+#   Erholung eines gefallenen Anführers scheitert an der fallenden 20-/50-Tage-Linie → Gefallener Anführer (short; ersetzt
+#   seit 30.11.2026 den Abbruch = Bruch im Aufwärtstrend: robust gemessen −0,066 R gegen −0,003 R nach 5 Tagen)
 # Der Zirkel (Woche) bestätigt mit ✓ (trägt) oder ✗ (steht dagegen, mit Grund) – nichts wird weggelassen. ✓ wie bis
 # 25.11.2026 die Bedingung des Setups: long 1 Basis mit 🌱 oder Wechsel zu 2, 2 Aufwärts ohne 🍂 (Rücktest: 2, oder 1
 # mit Wechsel zu 2); short 3 Verteilung mit 🍂 oder Wechsel zu 4, 4 Abwärts ohne 🌱; junge Titel ohne Zirkel: long ✓.
 SETUP = {"aufbruch": ("🦬", "Aufbruch"), "fortsetzung": ("🦬", "Fortsetzung"), "ruecktest": ("🪝", "Rücktest"),
-         "abbruch": ("🐻", "Abbruch"), "abwaerts": ("🐻", "Fortsetzung abwärts")}
+         "anfuehrer": ("🐻", "Gefallener Anführer"), "abwaerts": ("🐻", "Fortsetzung abwärts")}
 
 
 def bestaetigt(t, zk):
@@ -315,8 +318,8 @@ def setup(t, zk):
     if not t:
         return None
     auf = t.get("zone_trend", "AT") == "AT"
-    art = {"ausbruch": "fortsetzung" if auf else "aufbruch", "ruecktest": "ruecktest",
-           "short": "abbruch" if auf else "abwaerts"}[t["art"]]
+    art = {"ausbruch": "fortsetzung" if auf else "aufbruch", "ruecktest": "ruecktest", "short": "abwaerts",
+           "anfuehrer": "anfuehrer"}[t["art"]]
     ja, grund = bestaetigt(t, zk)
     return dict(t, art=art, zeichen=SETUP[art][0], name=SETUP[art][1], zirkel="✓" if ja else "✗", zirkel_grund=grund)
 
@@ -326,12 +329,15 @@ HEISS = ("kante", "ausbruch", "ruecktest", "bruch")   # Morgenmeldung: an der Fr
 
 def trade_wort(f):
     """Setup eines Titels aus dem Feld in Worten mit der Bestätigung des Zirkels: „🦬 Fortsetzung ✓ · an der Front“,
-    „🦬 Aufbruch ✗ · Spanne im Aufbau“, „🐻 Abbruch ✓“; ohne Setup ""."""
+    „🦬 Aufbruch ✗ · Spanne im Aufbau“, „🐻 Gefallener Anführer ✓ · Tag 2 von 5“; ohne Setup ""."""
     import zonen
     t = (f or {}).get("trade")
     if not t:
         return ""
     z = f' {t["zirkel"]}' if t.get("zirkel") else ""
+    if t["art"] == "anfuehrer":
+        return f'{t["zeichen"]} {t["name"]}{z} · ' + (f'Tag {t["frist_tag"]} von {zonen.SHORT_FRIST}' if t.get("frist_tag")
+                                                      else "heute Einstieg")
     if t["art"] not in ("aufbruch", "fortsetzung"):
         return f'{t["zeichen"]} {t["name"]}{z}'
     return f'{t["zeichen"]} {t["name"]}{z} · ' + ("läuft" if not t["wartet"] else zonen.PHASE[f["phase"]][1])
@@ -370,23 +376,23 @@ def dreifach(tk, t, rw=None):
 
 # ── Die Note (E-Messung 29./30.11.2026, Micky): der Vorteil kommt aus der Stärke der Truppe, nicht aus dem Tor. Robust
 # gemessen (1.911 Titel, 10 Jahre, Läufe bei 15 ATR gekappt, ohne Corona-Tief; E70, Zufall long 1,31): long A+ 1,51 ·
-# A (🦈, ⚡ oder führt aus der Korrektur) 1,43 · B 1,18; Rang ≥ 70 allein 1,23 = B. Short (ungekappt, Zufall 0,74): A+ 0,87–1,03 · D 0,60–0,66.
+# A (🦈, ⚡ oder führt aus der Korrektur) 1,43 · B 1,18; Rang ≥ 70 allein 1,23 = B. Short (robust, Zufall 0,76): RS am Tief
+# 0,80 gegen 0,68 = A+; Zirkel ✓ allein 0,66 und Momentum unten (D) 0,69 trennen nicht – gestrichen 30.11.2026.
 # Woche (Zirkel) und Tag (RS, Rang, RS-Tempo, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
 NOTE_RANG = 70             # RS-Rang ab 70: zusammen mit 🚀 die Garde (A+); allein kaum Vorteil (robust +0,04 bis +0,06)
-NOTE = {"A+": "🟢", "A": "🟢", "B": "🟡", "D": "🔴"}
+NOTE = {"A+": "🟢", "A": "🟢", "B": "🟡"}
 NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70",
                  "A": "Truppe sammelt Kraft oder holt auf: 🦈 RS vor dem Kurs, ⚡ RS-Tempo oder führt aus der Korrektur",
                  "B": "die Linie: Tor offen, Truppe durchschnittlich – kein gemessener Vorteil"},
-             -1: {"A+": "Zirkel ✓ und RS am Tief: der große Trend kippt, der Titel ist schwach", "A": "Zirkel ✓ oder RS am Tief",
-                  "B": "kein gemessener Vorteil", "D": "abgestürzt (Momentum unten): Gegenstoß droht"}}
+             -1: {"A+": "RS am Tief: die Truppe ist ausgeblutet", "B": "kein gemessener Vorteil"}}
 
 
 def note(tk, t, rw=None):
     """Note des Setups → (Stufe, Grund) oder None ohne Setup. Long: A+ = 🚀 (beste 2 % über 1/3/6 Monate) und RS-Rang ≥ 70 ·
     A = 🦈 RS vor dem Kurs, ⚡ RS-Tempo oder „führt aus der Korrektur“ (zeichen.fuehrt) (robust 30.11.2026: A 1,43, nur führt 1,59,
     in allen vier Zeitabschnitten über B; Rang ≥ 70 allein 1,23 = B, darum nicht in A; Tempo in A+ verwässernd) ·
-    B = Rest (1,18). Short: D = Momentum unten (schwächste 2 %) · A+ = Zirkel ✓ und
-    RS am Tief · A = eines davon · B = Rest. Gezeigt, nicht gefiltert."""
+    B = Rest (1,18). Short: A+ = RS-Linie am 52-Wochen-Tief (robust E70 0,80 gegen 0,68) · B = Rest. Das Gelände steht
+    daneben (short_gelaende). Gezeigt, nicht gefiltert."""
     if not t:
         return None
     import rueckenwind
@@ -398,9 +404,30 @@ def note(tk, t, rw=None):
         st = ("A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") or x.get("fuehrt")
               else "B")
     else:
-        zk, tief = t.get("zirkel") == "✓", bool(x.get("rs_tief"))
-        st = "D" if x.get("momentum_unten") else "A+" if zk and tief else "A" if zk or tief else "B"
+        st = "A+" if x.get("rs_tief") else "B"
     return st, NOTE_WORT[1 if t["richtung"] > 0 else -1][st]
+
+
+GELAENDE_KORREKTUR = (10.0, 20.0)   # Short-Gelände: S&P 500 10–20 % unter dem 52-Wochen-Hoch (robust 30.11.2026)
+
+
+def short_gelaende(idx=None):
+    """Gelände für Short (Tag): (Ampel, Wort, Abstand des S&P 500 zum 52-Wochen-Hoch in %) oder None. 🟢 nur in der
+    Korrektur (10–20 % darunter) – dort war der gefallene Anführer im Plus (+0,136 R nach 5 Tagen, vor allem 2022);
+    darüber steigt der Markt (kein gemessener Vorteil), darunter ist es zu spät (tiefer Bärenmarkt, alle Fassungen im Minus)."""
+    if idx is None:
+        import daten
+        idx = daten.kurse_gespeichert(daten.INDEX)
+    if idx is None or len(idx) < JAHR_TAGE // 2:
+        return None
+    c = idx["Close"]
+    ab = float((1 - c.iloc[-1] / idx["High"].iloc[-JAHR_TAGE:].max()) * 100)
+    lo, hi = GELAENDE_KORREKTUR
+    if ab < lo:
+        return "🔴", "Markt nahe am Hoch – Short ohne gemessenen Vorteil", ab
+    if ab <= hi:
+        return "🟢", "Markt in der Korrektur – Gelände für Short", ab
+    return "🔴", "tiefer Bärenmarkt – Short kommt zu spät", ab
 
 
 def tempo_zeichen(tk, rw=None):
@@ -418,7 +445,7 @@ def note_wort(tk, t, rw=None):
     return f"{NOTE[n[0]]} Note {n[0]}" + (f" {z}" if z else "") if n else ""
 
 
-NOTE_FOLGE = {"A+": 0, "A": 1, "B": 2, "D": 3}
+NOTE_FOLGE = {"A+": 0, "A": 1, "B": 2}
 
 
 GEGEN = {1: (P_VERTEILUNG, P_AB), -1: (P_BASIS, P_AUF)}   # Phasen der Branche gegen long bzw. short …
@@ -473,7 +500,7 @@ def heisse(n=MELDUNG_JE_SEITE):
     def klasse_nr(tk):
         return (rw.get(tk) or {}).get("klasse") or len(rueckenwind.KLASSEN) + 1   # ohne Klasse ganz hinten
 
-    mit = [tk for tk, x in f_.items() if x.get("trade") and x.get("phase") in HEISS]
+    mit = [tk for tk, x in f_.items() if x.get("trade") and (x.get("phase") in HEISS or x["trade"].get("art") == "anfuehrer")]
     lang = sorted((tk for tk in mit if f_[tk]["trade"]["richtung"] > 0 and klasse_nr(tk) in rueckenwind.VORNE_KLASSEN),
                   key=lambda tk: (NOTE_FOLGE[note(tk, f_[tk]["trade"], rw)[0]],       # Note zuerst (30.11.)
                                   f_[tk]["trade"].get("zirkel") == "✗",                # ✓ zuerst (25.11.)
@@ -483,5 +510,5 @@ def heisse(n=MELDUNG_JE_SEITE):
                   key=lambda tk: (NOTE_FOLGE[note(tk, f_[tk]["trade"], rw)[0]], f_[tk]["trade"].get("zirkel") == "✗", -klasse_nr(tk),
                                   (rw.get(tk) or {}).get("rang") or 0))[:n]
     zeilen = ([zeile(tk, "🦬") for tk in lang] or ["⚪ Long: heute kein Setup an der Front, im Ausbruch oder Rücktest"]) + \
-             ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein Abbruch und keine Fortsetzung abwärts"])
+             ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer und keine Fortsetzung abwärts"])
     return "\n".join(zeilen), len(lang) + len(kurz)

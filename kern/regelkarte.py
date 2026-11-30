@@ -470,8 +470,8 @@ BEREICHE = [
          messung=["livermore.abpraller", "livermore.gruppen"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Morgenmeldung: Setups", quelle="Micky 17.11.2026, umgestellt 22.11.2026 (Schlachtordnung, Zirkel)",
          regel="Nach dem Nachtlauf eine Meldung aufs Handy: bis 5 Long (Aufbruch, Fortsetzung oder Rücktest an der Front, im "
-               "Ausbruch oder Rücktest, aus Klasse 1–4 – Front nicht im Rückzug; Klasse vor Rang) und bis 5 Short (Abbruch, "
-               "Fortsetzung abwärts; Rückzug zuerst), je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗), je "
+               "Ausbruch oder Rücktest, aus Klasse 1–4 – Front nicht im Rückzug; Klasse vor Rang) und bis 5 Short (gefallener "
+               "Anführer, Fortsetzung abwärts; Rückzug zuerst), je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗), je "
                "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Klasse, Setup mit ✓/✗, Lage (🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug), Note, Position 1 · Position 2 bei 📒 (beim Rücktest der Einstieg), Stopp eng/weit mit Risiko-Ampel, ✈️ und Halt der Jahreszeit; ohne Setup sagt "
                "die Meldung das.",
          messung=["zirkel.heisse", "zirkel.trade_wort", "daten.kurzname", "livermore.lage"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
@@ -479,25 +479,40 @@ BEREICHE = [
          "Zirkel bestätigt nur; vorher 22.11.2026: das Setup ergab sich aus dem Zirkel)",
          regel="Jedes Signal aus Livermores Spanne ist ein Setup, benannt nach der Art seines Pivotal Points (Livermores "
                "Trend der Spanne): Ausbruch im Aufwärtstrend = Fortsetzung, im Abwärtstrend = Aufbruch (Umkehr, Regel "
-               "10d); Rücktest; Bruch unten im Aufwärtstrend = Abbruch (Umkehr, Regel 10b), im Abwärtstrend = Fortsetzung "
-               "abwärts. Der Zirkel bestätigt mit ✓ (trägt) oder ✗ (steht dagegen, mit Grund): long ✓ in 1 Basis mit 🌱 "
+               "10d); Rücktest; Bruch unten im Abwärtstrend = Fortsetzung abwärts. Der Bruch im "
+               "Aufwärtstrend (Abbruch) ist seit 30.11.2026 ersetzt durch den gefallenen Anführer (eigener Eintrag). Der Zirkel bestätigt mit ✓ (trägt) oder ✗ (steht dagegen, mit Grund): long ✓ in 1 Basis mit 🌱 "
                "oder Wechsel zu 2 und in 2 Aufwärts ohne 🍂 (Rücktest in 2 bzw. 1→2), short ✓ in 3 Verteilung mit 🍂 oder "
                "Wechsel zu 4 und in 4 Abwärts ohne 🌱; junge Titel ohne Zirkel long ✓. Nichts wird weggelassen; ✓ zuerst. "
                "Geldführung (29.11.2026): Position 1 beim Schluss jenseits der Kante, Position 2 eigenständig bei 📒 (1 ATR "
                "jenseits), nie gemischt; je Position Stopp eng 2 ATR oder weit 3 ATR vom Einstieg (Schwankungsbreite, "
                "Stopp-Studie 29.11.: 2 ATR verliert 11–13 %, 3 ATR 4–7 % der später guten Trades), Stückzahl aus 1 % "
-               "Risiko (depot.stueck); 8 % nur noch Ampel. Die Note A+ bis D steht in einem eigenen Eintrag.",
+               "Risiko (depot.stueck); 8 % nur noch Ampel. Die Note steht in einem eigenen Eintrag.",
          messung=["zirkel.setup", "zirkel.bestaetigt", "zonen.trade"], pruefer=[], luecke="kein Prüfer"),
-    dict(name="Note A+ bis D", quelle="E-Messung 29. und 30.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29./30.11.2026",
+    dict(name="Short: gefallener Anführer", quelle="O'Neil/Morales (How to Make Money Selling Stocks Short; Short-Selling with "
+         "the O'Neil Disciples), Weinstein (Stufe 4); Micky 30.11.2026",
+         regel="Ebene Tag, Stufe 4 an der 150-Tage-Linie (30 Wochen). Anführer: an einem Tag der letzten 9 Monate stand das Hoch "
+               "mindestens doppelt so hoch wie das tiefste Tief der 252 Tage davor · Stufe 4: Schluss unter der 150-Tage-"
+               "Linie, die tiefer liegt als vor 20 Tagen · Erholung: in den letzten 10 Tagen ein Hoch bis 1 % an die fallende "
+               "20- oder 50-Tage-Linie · Auslöser: Schluss unter dem Vortagestief und unter dieser Linie (der erste binnen 10 "
+               "Tagen) · Stopp über dem höchsten Hoch der 10 Tage · eine Position, raus am Schluss von Tag 5. Gelände daneben: "
+               "🟢 nur, wenn der S&P 500 10–20 % unter seinem 52-Wochen-Hoch steht (zirkel.short_gelaende). Robust gemessen "
+               "(realisiert in R nach 5 Tagen, vor Kosten): Zufall short −0,038, Abbruch −0,066, Anführer −0,003; in der "
+               "Korrektur +0,136 (vor allem 2022, in den kurzen Korrekturen 2018, 2020, 2025 besser als Zufall, aber im Minus). "
+               "Durchgefallen: früher Einstieg an der rechten Schulter (−0,12), Ausstieg bei Ausverkauf, Gegenbewegung oder "
+               "20-Tage-Linie (alle schwächer als Tag 5), verworfene Zahlen (−0,05), Short nach parabolischem Anstieg im "
+               "steigenden Markt (≈ 0) und nahe am Hoch.",
+         messung=["zonen.anfuehrer_short", "zonen.trade", "zirkel.short_gelaende"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Note A+ bis B", quelle="E-Messung 29. und 30.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29./30.11.2026",
          regel="Die Note sagt, wie stark die Truppe am offenen Tor ist (Woche: Zirkel; Tag: RS, RS-Rang, RS-Tempo, Momentum). Long: "
                "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs, "
                "⚡ RS-Tempo (RS-Linie in 4 Wochen unter den besten 10 % des Reviers; robust: hebt B von 1,19 auf 1,33; "
                "in A+ verwässernd – 1,37 statt 1,51 –, darum nur in A) oder führt aus der Korrektur (seit dem Indextief "
                "≥ 10 Punkte vor dem Index, ≤ 15 % unter dem Hoch; nur führt 1,59, in allen vier Zeitabschnitten über B); "
-               "Rang ≥ 70 allein 1,23 = B, seit 30.11. nicht mehr in A · B = der Rest. ⚡ steht an jedem Titel, auch bei B. Short: D = abgestürzt (schwächste 2 % über 1, 3 oder 6 Monate) · A+ = "
-               "Zirkel ✓ und RS am Tief · A = eines davon · B = der Rest. Gemessen über 1.911 Titel und 10 Jahre (E70; "
+               "Rang ≥ 70 allein 1,23 = B, seit 30.11. nicht mehr in A · B = der Rest. ⚡ steht an jedem Titel, auch bei B. Short: A+ = RS-Linie am 52-Wochen-"
+               "Tief (robust E70 0,80 gegen 0,68) · B = der Rest; Zirkel ✓ allein (0,66) und Momentum unten (0,69) trennen "
+               "nicht und sind seit 30.11. gestrichen. Gemessen über 1.911 Titel und 10 Jahre (E70; "
                "robust: Läufe bei 15 ATR gekappt, ohne Corona-Tief; Zufall long 1,31): long A+ 1,51, A 1,43, B 1,18; short "
-               "(ungekappt, Zufall 0,74) A+ 0,87–1,03, D 0,60–0,66. Zukunftstest bestanden (zukunftstest.py). Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
+               "Zufall 0,76. Zukunftstest bestanden (zukunftstest.py). Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
          messung=["zirkel.note", "zirkel.note_wort", "zirkel.tempo_zeichen", "rueckenwind.rechnen", "rs.hoch"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="Zirkel-Lauf", quelle="Micky 22.11.2026 (löst den Kartentisch ab)",

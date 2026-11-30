@@ -40,7 +40,7 @@ import pandas as pd
 import tiefe
 import vcp_zone
 MAX_STOPP = 0.08           # Minervini: 8 % – nur noch die Ampel des Risikos, der Stopp geht nach der ATR (29.11.2026)
-from masse import NOTIZBUCH_MIN, SCHWUNG, VOL_TAGE   # Volumen über dem 50-Tage-Schnitt (Micky: reicht für den Ausbruch) – eine Quelle
+from masse import JAHR_TAGE, NOTIZBUCH_MIN, SCHWUNG, VOL_TAGE   # Volumen über dem 50-Tage-Schnitt (Micky: reicht für den Ausbruch) – eine Quelle
 from livermore import BESTAETIGUNG     # Kipp-Zone: 1 ATR um die Kante – eine Quelle
 STOPP_ENG = SCHWUNG                    # Stopp eng: ein Schwung (2 ATR) gegen den Einstieg (Turtles 2 N, Micky 29.11.2026)
 STOPP_WEIT = SCHWUNG + BESTAETIGUNG    # Stopp weit: ein ganzer Zug (3 ATR) – Micky wählt je Trade
@@ -51,8 +51,21 @@ PHASE = {"aufbau": ("🟡", "Spanne im Aufbau"), "kante": ("🦬", "an der Front
          "bruch": ("🐻", "Bruch der Unterkante"), "gefallen": ("🔴", "Unterkante gefallen – keine Spanne"),
          "hoch": ("⚪", "keine Spanne – Kurs läuft am Hoch")}
 RICHTUNG = {"ausbruch": 1, "ruecktest": 1, "fehl": -1, "bruch": -1, "gefallen": -1}
-TRADE_NAME = {"ausbruch": "Ausbruch", "ruecktest": "Rücktest", "short": "Bruch der Unterkante"}
-TRADE_ZEICHEN = {"ausbruch": "🦬", "ruecktest": "🪝", "short": "🐻"}
+TRADE_NAME = {"ausbruch": "Ausbruch", "ruecktest": "Rücktest", "short": "Bruch der Unterkante",
+              "anfuehrer": "Gefallener Anführer"}
+TRADE_ZEICHEN = {"ausbruch": "🦬", "ruecktest": "🪝", "short": "🐻", "anfuehrer": "🐻"}
+
+# Short · gefallener Anführer, Rücktest von unten (O'Neil, Morales/Kacher, Weinstein; Micky 30.11.2026). Robust gemessen
+# (relativ zu Zufall short −0,038 R und Abbruch −0,066 R nach 5 Tagen): A −0,003 R über alle Tage, +0,136 R in der
+# Korrektur (SPY 10–20 % unter Hoch, vor allem 2022); früherer Einstieg (rechte Schulter) und längeres Halten schwächer.
+ANFUEHRER_FAKTOR = 2.0     # Anführer: Hoch mindestens das Doppelte des tiefsten Tiefs der 252 Tage davor …
+ANFUEHRER_TAGE = 189       # … an einem Tag der letzten 9 Monate (Claudes Übersetzung von „ehemaliger Anführer“)
+STUFE4_LINIE = 150         # Weinsteins 30-Wochen-Linie auf Tageskerzen
+LINIE_VERGLEICH = 20       # Linie fällt: tiefer als vor 20 Tagen
+ERHOLUNG_LINIEN = (20, 50)  # die Erholung läuft an die fallende 20- oder 50-Tage-Linie (Morales: zweiter Einstieg)
+LINIE_NAH = 0.99           # die Erholung reicht bis höchstens 1 % unter die fallende 20- oder 50-Tage-Linie
+ERHOLUNG_TAGE = 10         # Erholung und Stopp: die letzten 10 Tage
+SHORT_FRIST = 5            # Haltedauer: raus am Schluss von Tag 5 (gemessen bester Ausstieg, 30.11.2026)
 
 
 SPANNE = {"Woche": pd.Timedelta(days=7), "Tag": pd.Timedelta(days=1), "4 Stunden": pd.Timedelta(hours=4),
@@ -187,10 +200,49 @@ def _stopps(t, einstieg, atr):
     return aus
 
 
+def anfuehrer_short(df):
+    """Letzter Auslöser „gefallener Anführer, Rücktest von unten“ der Tageskerzen in den letzten SHORT_FRIST Tagen →
+    {einstieg, stopp, tag, tage_her} oder None. Anführer: Hoch ≥ 2× das tiefste Tief der 252 Tage davor, in den letzten
+    9 Monaten · Stufe 4: Schluss unter der fallenden 150-Tage-Linie · Erholung in den letzten 10 Tagen an die fallende
+    20- oder 50-Tage-Linie · Auslöser: Schluss unter dem Vortagestief und unter dieser Linie (der erste binnen 10 Tagen) ·
+    Stopp über dem höchsten Hoch der 10 Tage."""
+    if df is None or len(df) < JAHR_TAGE + STUFE4_LINIE:
+        return None
+    h, l, c = (df[k].to_numpy(float) for k in ("High", "Low", "Close"))
+    S = pd.Series
+    m20, m50, m150 = (S(c).rolling(k).mean().to_numpy() for k in (*ERHOLUNG_LINIEN, STUFE4_LINIE))
+
+    def vor(x):
+        return np.r_[np.full(LINIE_VERGLEICH, np.nan), x[:-LINIE_VERGLEICH]]
+    with np.errstate(all="ignore"):
+        tief = S(l).rolling(JAHR_TAGE, min_periods=JAHR_TAGE * 4 // 5).min().to_numpy()   # Technik: 4/5 des Jahres reichen
+        anf = S(h / tief).rolling(ANFUEHRER_TAGE, min_periods=1).max().to_numpy() >= ANFUEHRER_FAKTOR
+        st4 = (c < m150) & (m150 < vor(m150))
+        t20 = S((h >= LINIE_NAH * m20) & (m20 < vor(m20))).rolling(ERHOLUNG_TAGE, min_periods=1).max().to_numpy() > 0
+        t50 = S((h >= LINIE_NAH * m50) & (m50 < vor(m50))).rolling(ERHOLUNG_TAGE, min_periods=1).max().to_numpy() > 0
+        a = anf & st4 & (c < np.r_[np.nan, l[:-1]]) & ((t20 & (c < m20)) | (t50 & (c < m50)))
+    a &= ~(S(a.astype(float)).rolling(ERHOLUNG_TAGE, min_periods=1).max().shift().fillna(0).to_numpy() > 0)
+    i = np.nonzero(a[-SHORT_FRIST:])[0]
+    if not len(i):
+        return None
+    j = len(c) - SHORT_FRIST + int(i[-1])
+    return {"einstieg": float(c[j]), "stopp": float(h[max(0, j - ERHOLUNG_TAGE + 1):j + 1].max()),
+            "tag": df.index[j], "tage_her": len(c) - 1 - j}
+
+
 def trade(e, la, ba):
     """Der eine Trade der Tagesebene → {art, richtung, einstieg, stopp (eng), stopp_weit, risiko, risiko_weit, ampel,
     ampel_weit, pos2 {einstieg, stopp, stopp_weit} (Position 2 bei 📒), wartet, name, zeichen} oder None; pivot = die
     Kante, die der Trade überwinden bzw. brechen muss (long die Front, short die Unterkante)."""
+    fa = anfuehrer_short(ba["df"]) if ba is not None and e else None
+    if fa:                                                   # frischer Auslöser geht vor (Stufe 4, kein Long-Setup)
+        risiko = round((fa["stopp"] - fa["einstieg"]) / fa["einstieg"] * 100, 1)
+        ende = pd.bdate_range(fa["tag"], periods=SHORT_FRIST + 1)[-1]          # Technik: Handelstage ohne Feiertage
+        return {"art": "anfuehrer", "richtung": -1, "einstieg": fa["einstieg"], "wartet": False,
+                "pivot": fa["einstieg"],                         # die Linie des Auslösers: der Schluss am Tag
+                "stopp": fa["stopp"], "risiko": risiko, "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴",
+                "name": TRADE_NAME["anfuehrer"], "zeichen": TRADE_ZEICHEN["anfuehrer"], "zone_trend": "AB",
+                "frist": f'{ende:%d.%m.}', "frist_tag": fa["tage_her"]}
     if not e or not la or la.get("zone") is None or ba is None or ba["z"] is None:
         return None
     a = ba["ausbruch"]
@@ -202,9 +254,9 @@ def trade(e, la, ba):
             t = {"art": "ausbruch", "richtung": 1, "einstieg": pivot, "wartet": la["phase"] != "ausbruch"}
     elif la["phase"] == "ruecktest":
         t = {"art": "ruecktest", "richtung": 1, "einstieg": pivot, "wartet": False}
-    elif la["phase"] == "bruch" and _volumen_hoch(ba["df"]):
-        t = {"art": "short", "richtung": -1, "einstieg": kurs, "wartet": False}
-    if t and atr:
+    elif la["phase"] == "bruch" and _volumen_hoch(ba["df"]) and (ba["z"].get("trend") or "AT") != "AT":
+        t = {"art": "short", "richtung": -1, "einstieg": kurs, "wartet": False}   # Fortsetzung abwärts; der Abbruch
+    if t and atr:                                            # (Bruch im Aufwärtstrend) ist ersetzt durch den Anführer
         t["pivot"] = pivot if t["richtung"] > 0 else lo
         st_ = _stopps(t, t["einstieg"], atr)
         t.update(stopp=st_["eng"]["stopp"], risiko=st_["eng"]["risiko"], ampel=st_["eng"]["ampel"],
@@ -229,10 +281,15 @@ def trade(e, la, ba):
 
 
 def plan_kurz(t, zahl=None):
-    """Der Plan in einer Zeile: „Pos. 1 über 226,05 · Pos. 2 bei 📒 234,74 · Stopp eng 208,69 / weit 200,01 · 🟢 7,7 %“."""
+    """Der Plan in einer Zeile: „Pos. 1 über 226,05 · Pos. 2 bei 📒 234,74 · Stopp eng 208,69 / weit 200,01 · 🟢 7,7 %“;
+    beim gefallenen Anführer: „Einstieg 222,59 · Stopp 226,06 · 🟢 1,6 % · raus am Schluss 14.10. (Tag 2 von 5)“."""
     if not t:
         return ""
     z = zahl or (lambda x: f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", "."))
+    if t.get("art") == "anfuehrer":
+        return (f'Einstieg {z(t["einstieg"])} · Stopp {z(t["stopp"])} · {t["ampel"]} '
+                + f'{t["risiko"]:.1f} %'.replace(".", ",") + f' · raus am Schluss {t["frist"]} '
+                + (f'(Tag {t["frist_tag"]} von {SHORT_FRIST})' if t.get("frist_tag") else "(heute Einstieg)"))
     wo = "über" if t["richtung"] > 0 else "unter"
     teile = [f'Pos. 1 {"beim Schluss " + wo + " " if t["wartet"] else "Einstieg "}{z(t["einstieg"])}']
     if t.get("pos2"):
