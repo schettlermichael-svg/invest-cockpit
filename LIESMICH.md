@@ -1990,3 +1990,11 @@ Micky 29.11.: „Stopps an der Schwankungsbreite, damit ein normaler Rücksetzer
 - Titelseite: Position 1 und 2 je mit Stopp eng und weit und der **Stückzahl** (`depot.stueck` = 1 % des Kontos ÷ Abstand in Euro, bei Knock-outs mal Bezug); ohne Kontostand steht der Hinweis. Chart: „Stopp eng“ durchgezogen, „Stopp weit“ gestrichelt.
 - Depot: Positionen tragen `teil` (1 oder 2); `position/setzen/schliessen/aus_setup(tk, teil[, weit])`. Formular „＋ Position 1/2“ mit Wahl eng/weit und Stück als Vorgabe; Liste „TK · 1/2“. Führung nach dem Kauf meldet 📒 nur bei Position 1: „Position 2 eigenständig eröffnen“.
 - Der nachgezogene Stopp nach dem Kauf bleibt ¼ ATR unter Livermores neuem Pivotal Point unten (`reiten.STOPP_ATR`, vorher in tiefe).
+
+## ⚡ RS-Tempo in der Note (30.11.2026)
+
+Messung `werkzeuge/messung/rs_tempo.py` (Ebene Tag, 10 Jahre, long, E70; Zufall 1,36): steigt die RS-Linie in 4 Wochen (20 Handelstage) unter den besten 10 % des Reviers, hebt das Note B von 1,15 auf 1,45, A von 1,26 auf 1,49, A+ von 1,66 auf 1,96. Der Rang-Sprung (+20 Plätze in 4 Wochen) trägt nichts Eigenes bei. In A+ eingebaut (A+ = (🚀 oder Tempo) und Rang ≥ 70) verwässert es A+ von 1,83 auf 1,62 – die nur über Tempo aufgestiegenen liegen bei 1,49, also A-Niveau.
+- `rueckenwind.RS_TEMPO_SPITZE = 0.90`; je Titel `rs_tempo_spitze` (Quantil über das Revier, im Nachtlauf).
+- `zirkel.note`: long A = 🦈 RS vor dem Kurs, RS-Rang ≥ 70 **oder** ⚡ RS-Tempo; A+ unverändert.
+- `zirkel.tempo_zeichen` → „⚡“ an jedem Titel, auch bei B (Micky: so sieht man, welche B-Titel interessant werden): an der Note (Titelseite, Morgenmeldung, Setup-Spalte, Schlagbereit), in der RS-Spalte, in den Mitgliederlisten, in ⏳/🏃 und unter „Story und Strömung“.
+- Rückenwind, ▲▲▲ Schlagbereit: zuerst nach Note sortiert (A+ oben), dann Klasse, Rang.

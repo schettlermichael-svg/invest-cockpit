@@ -373,7 +373,8 @@ def dreifach(tk, t, rw=None):
 # A+ 0,87–1,03 · D 0,60–0,66. Woche (Zirkel) und Tag (RS, Rang, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
 NOTE_RANG = 70             # RS-Rang ab 70 = die Truppe steht vorne (gemessen +0,21 auf E70)
 NOTE = {"A+": "🟢", "A": "🟢", "B": "🟡", "D": "🔴"}
-NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70", "A": "Truppe vorne: 🦈 RS vor dem Kurs oder RS-Rang ≥ 70",
+NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70",
+                 "A": "Truppe vorne oder holt auf: 🦈 RS vor dem Kurs, RS-Rang ≥ 70 oder ⚡ RS-Tempo",
                  "B": "die Linie: Tor offen, Truppe durchschnittlich – kein gemessener Vorteil"},
              -1: {"A+": "Zirkel ✓ und RS am Tief: der große Trend kippt, der Titel ist schwach", "A": "Zirkel ✓ oder RS am Tief",
                   "B": "kein gemessener Vorteil", "D": "abgestürzt (Momentum unten): Gegenstoß droht"}}
@@ -381,7 +382,8 @@ NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70", "
 
 def note(tk, t, rw=None):
     """Note des Setups → (Stufe, Grund) oder None ohne Setup. Long: A+ = 🚀 (beste 2 % über 1/3/6 Monate) und RS-Rang ≥ 70 ·
-    A = 🦈 RS vor dem Kurs oder RS-Rang ≥ 70 · B = Rest. Short: D = Momentum unten (schwächste 2 %) · A+ = Zirkel ✓ und
+    A = 🦈 RS vor dem Kurs, RS-Rang ≥ 70 oder ⚡ RS-Tempo (Messung 30.11.2026; in A+ gemessen verwässernd, nicht dort) ·
+    B = Rest. Short: D = Momentum unten (schwächste 2 %) · A+ = Zirkel ✓ und
     RS am Tief · A = eines davon · B = Rest. Gezeigt, nicht gefiltert."""
     if not t:
         return None
@@ -391,17 +393,26 @@ def note(tk, t, rw=None):
     if t["richtung"] > 0:
         rakete = any(v[1] for v in (x.get("momentum") or {}).values())
         stark = (x.get("rang") or 0) >= NOTE_RANG
-        st = "A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or stark else "B"
+        st = "A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or stark or x.get("rs_tempo_spitze") else "B"
     else:
         zk, tief = t.get("zirkel") == "✓", bool(x.get("rs_tief"))
         st = "D" if x.get("momentum_unten") else "A+" if zk and tief else "A" if zk or tief else "B"
     return st, NOTE_WORT[1 if t["richtung"] > 0 else -1][st]
 
 
+def tempo_zeichen(tk, rw=None):
+    """„⚡“, wenn die RS-Linie in 4 Wochen unter den besten 10 % des Reviers steigt (rueckenwind.RS_TEMPO_SPITZE) –
+    an jedem Titel gezeigt, auch bei B: so sieht man, wer interessant wird (Micky 30.11.2026); sonst ""."""
+    import rueckenwind
+    rw = rw if rw is not None else (rueckenwind.laden() or {}).get("titel") or {}
+    return "⚡" if (rw.get(tk) or {}).get("rs_tempo_spitze") else ""
+
+
 def note_wort(tk, t, rw=None):
-    """„Note A+“ mit Ampel oder ""."""
+    """„Note A+“ mit Ampel (und ⚡ beim RS-Tempo) oder ""."""
     n = note(tk, t, rw)
-    return f"{NOTE[n[0]]} Note {n[0]}" if n else ""
+    z = tempo_zeichen(tk, rw)
+    return f"{NOTE[n[0]]} Note {n[0]}" + (f" {z}" if z else "") if n else ""
 
 
 NOTE_FOLGE = {"A+": 0, "A": 1, "B": 2, "D": 3}

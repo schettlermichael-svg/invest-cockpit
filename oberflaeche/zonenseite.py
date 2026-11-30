@@ -108,7 +108,9 @@ def _setup_html(r):
     import zirkel
     n_ = zirkel.note(r["tk"], tr)
     if n_:                                         # die Note: Stärke der Truppe (E-Messung 29.11.2026)
-        z.insert(0, f'<span style="color:{ {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]]}"><b>Note {n_[0]}</b> – {t(n_[1])}</span>')
+        z.insert(0, f'<span style="color:{ {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]]}"><b>Note {n_[0]}</b> – {t(n_[1])}</span>'
+                 + (" · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen unter den besten 10 % des Reviers"
+                    if zirkel.tempo_zeichen(r["tk"]) else ""))
     if tr.get("zirkel"):
         z.append(f'<span style="color:{GRUEN if tr["zirkel"] == "✓" else GELB}">{tr["zirkel"]} '
                  f'{"der Zirkel trägt" if tr["zirkel"] == "✓" else "gegen den Zirkel"}: {t(tr["zirkel_grund"])}</span>')
@@ -152,8 +154,9 @@ def _urteil(r, be):
         import zirkel
         n_ = zirkel.note(r["tk"], tr)
         if n_:
-            m_n = _marke(f"Note {n_[0]}", {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]],
-                         f"{n_[1]} (E-Messung 29.11.2026; Woche: Zirkel, Tag: RS, Rang, Momentum)")
+            m_n = _marke(f"Note {n_[0]}" + (" ⚡" if zirkel.tempo_zeichen(r["tk"]) else ""),
+                         {"A+": GRUEN, "A": GRUEN, "B": GELB, "D": ROT}[n_[0]],
+                         f"{n_[1]} (E-Messung 29./30.11.2026; Woche: Zirkel, Tag: RS, Rang, RS-Tempo, Momentum)")
     satz = []
     if ri:
         k_ = ri["kerzen"]

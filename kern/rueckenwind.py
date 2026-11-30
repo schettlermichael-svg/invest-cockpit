@@ -129,6 +129,8 @@ def richtung(jetzt, davor):
 MOMENTUM_FENSTER = {"1M": 22, "3M": 67, "6M": 126}   # Kullamägi: Scanner über 1, 3 und 6 Monate (Handelstage)
 MOMENTUM_SPITZE = 0.98         # Kullamägi: die besten 1–2 % des Reviers in einem Fenster = 🚀
 MOMENTUM_BODEN = 1 - MOMENTUM_SPITZE   # gespiegelt: die schwächsten 2 % = abgestürzt (Note D short, Messung 29.11.2026)
+RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
+                               # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B von E70 1,15 auf 1,45)
 KLASSEN = ("Garde", "Angriff", "Vorhut", "Ohne Nachschub", "Rückzug")   # Schlachtordnung (Micky 21.11.2026)
 ANGRIFF_KLASSEN = (1, 2)       # Garde und Angriff: Front und Truppen vorn
 VORNE_KLASSEN = (1, 2, 3)      # dazu die Vorhut: die Linie steigt, der Nachschub ist offen
@@ -521,6 +523,10 @@ def rechnen(netz=False):
         x["einzelkaempfer"] = bool(x["klasse"] in ANGRIFF_KLASSEN
                                    and bra and bra["feld"] not in VORNE)
         titel[tk] = x
+    werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
+    grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None
+    for x in titel.values():                     # ⚡ die Truppe holt im Laufschritt auf (Micky 30.11.2026)
+        x["rs_tempo_spitze"] = bool(grenze is not None and x.get("rs_tempo") is not None and x["rs_tempo"] >= grenze)
     for g in gruppen:                            # Anführer und Verfolger je Gruppe: folgen die Schwestern?
         anfuehrer_verfolger(g, titel)
     import tpo_daten                             # das Lagebild von heute (Spitze aus den Klassen dieses Laufs) zuerst,

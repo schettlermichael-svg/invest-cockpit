@@ -88,6 +88,14 @@ def main():
                     continue
                 rang = pd.to_numeric(d.get('rang'), errors='coerce')
                 note = 'A+' if ja(d.get('mom_auf')) and rang >= 70 else 'A' if ja(d.get('rs_vor_kurs')) or rang >= 70 else 'B'
+                neu = ('A+' if (ja(d.get('mom_auf')) or schnell) and rang >= 70 else
+                       'A' if ja(d.get('rs_vor_kurs')) or rang >= 70 or schnell else 'B')     # Weg 1 + 2 (30.11.)
+                add(f'Neu Note {neu} | alle', w)
+                add(f'Neu {s.capitalize()} Note {neu} | alle', w)
+                if neu == 'A+' and not (ja(d.get('mom_auf')) and rang >= 70):
+                    add('Neu Note A+ | nur über Tempo', w)
+                if neu == 'A' and note == 'B':
+                    add('Neu Note A | aus B aufgestiegen', w)
                 for pre in (f'Note {note}', f'{s.capitalize()} Note {note}'):
                     add(f'{pre} | alle', w)
                     add(f'{pre} | RS-Tempo ' + ('ja' if schnell else 'nein'), w)

@@ -103,14 +103,15 @@ def _mitglieder(erg, art, g, setup, drei):
     for tk, x in liste:
         k = klasse(x)
         s_ = setup.get(tk)
-        zeilen.append(f'<div><b>{_marke(tk, wl, " ")}{tk}{" ▲▲▲" if tk in drei else ""}</b>'
+        zeilen.append(f'<div><b>{_marke(tk, wl, " ")}{tk}{" ▲▲▲" if tk in drei else ""}{" ⚡" if x.get("rs_tempo_spitze") else ""}</b>'
                       f'<span class="k{k or ""}">{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</span><span>{x["rang"]}</span>'
                       f'<span>{"+" if x["tempo"] >= 0 else ""}{x["tempo"]}</span>'
                       f'<span{"" if s_ else " class=o"}>{t(s_.replace(" · ▲▲▲", "")) if s_ else "kein Setup"}</span>'
                       f'<a href="?seite=Titelseite&t={tk}" target="_blank">Titelseite →</a></div>')
     return ('<div class="mg"><div class="k"><span>Titel</span><span>Klasse</span><span>RS-Rang</span><span>Tempo</span>'
             '<span>Setup</span><span></span></div>' + "".join(zeilen)
-            + '<p>nach RS-Rang · Tempo = RS-Rang heute gegen vor 4 Wochen · ◆ Watchlist · ▲▲▲ dreifacher Rückenwind</p></div>')
+            + '<p>nach RS-Rang · Tempo = RS-Rang heute gegen vor 4 Wochen · ◆ Watchlist · ▲▲▲ dreifacher Rückenwind · '
+              '⚡ RS-Linie in 4 Wochen unter den besten 10 %</p></div>')
 
 
 KLASSEN_FARBE = (GRUEN, GRUEN, GELB, ROT, ROT)   # Garde, Angriff grün · Vorhut gelb · Ohne Nachschub, Rückzug rot
@@ -258,8 +259,8 @@ def _drei_gruppe(f):
 
 def dreifach_block(erg):
     """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026): alle Titel mit Kurs, Geld und Zahlen grün in drei
-    Gruppen – 🎯 schlagbereit (mit Einstieg, Stopp, Risiko), ⏳ auf der Lauer (Front und Abstand), 🏃 enteilt oder ohne
-    Base. In der Gruppe nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
+    Gruppen – 🎯 schlagbereit (mit Note, Einstieg, Stopp, Risiko; zuerst nach Note), ⏳ auf der Lauer (Front und
+    Abstand), 🏃 enteilt oder ohne Base. In der Gruppe nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
     import watchlists
     import zeichen
     import zirkel
@@ -274,7 +275,10 @@ def dreifach_block(erg):
     teile = []
     for (sym, name, erkl), liste_ in zip(DREI_GRUPPEN, gruppen_):
         zeilen = []
-        for tk, x in sorted(liste_, key=lambda p: (klasse(p[1]) or len(KLASSEN) + 1, -p[1]["rang"])):
+        def _folge(p, sym=sym):                    # Schlagbereit zuerst nach Note (A+ oben, 30.11.2026), dann Klasse, Rang
+            n_ = zirkel.note(p[0], (feld.get(p[0]) or {}).get("trade"), (erg or {}).get("titel")) if sym == "🎯" else None
+            return (zirkel.NOTE_FOLGE.get(n_[0], 9) if n_ else 9, klasse(p[1]) or len(KLASSEN) + 1, -p[1]["rang"])
+        for tk, x in sorted(liste_, key=_folge):
             f = feld.get(tk) or {}
             t_, piv, kurs = f.get("trade"), f.get("pivot"), f.get("kurs")
             if sym == "🎯":
@@ -292,7 +296,8 @@ def dreifach_block(erg):
             lage_ += f" · {b_}" if b_ else ""
             phase, halt_ = _zirkel(tk, kreis)
             k = klasse(x)
-            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
+            blitz = " ⚡" if x.get("rs_tempo_spitze") and sym != "🎯" else ""   # bei 🎯 steht ⚡ an der Note
+            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{blitz}{t(_marke(tk, wl))}</td>'
                           f'<td>{_lage(f)}</td><td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(phase)}</td>'
                           f'<td>{t(lage_)}</td><td>{t(halt_)}</td></tr>')
         teile.append(f'<details{" open" if sym != "🏃" else ""}><summary style="cursor:pointer;font-size:16px;'
@@ -388,7 +393,8 @@ def titel_karten(tk, frei=None):
     import zirkel
     b_ = bahn(frei if frei is not None else zirkel.feld(tk).get("frei"))
     front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse") + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
-             f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip(),
+             f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
+             + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers" if x.get("rs_tempo_spitze") else ""),
              f'Rang {x["rang_vor4"]} → {x["rang"]}',
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
              (f"{HOCH_PUNKT[wort]} Hoch {wort} −{zahl(ab, 0)} %" if wort else "Hoch –") + (f" · {b_}" if b_ else "")]
@@ -462,9 +468,11 @@ def _marke(tk, w, vorn=""):
 
 
 def _rs(x):
-    """RS als Zeichen: 🦈 RS-Hoch vor Kurs, Pfeil der Richtung, Steigung in 4 Wochen – „🦈 ⏫ +6,2 %“."""
+    """RS als Zeichen: 🦈 RS-Hoch vor Kurs, ⚡ RS-Tempo (beste 10 %), Pfeil der Richtung, Steigung in 4 Wochen –
+    „🦈 ⚡ ⏫ +6,2 %“."""
     r, a = _richtung(x), x.get("rs_tempo")
-    return " ".join(s_ for s_ in ("🦈" if x.get("rs_hoch_vor_kurs") else "", PFEIL.get(r, ""),
+    return " ".join(s_ for s_ in ("🦈" if x.get("rs_hoch_vor_kurs") else "", "⚡" if x.get("rs_tempo_spitze") else "",
+                                  PFEIL.get(r, ""),
                                   f'{"+" if a >= 0 else "−"}{zahl(abs(a), 1)} %' if a is not None else "") if s_) or "–"
 
 
