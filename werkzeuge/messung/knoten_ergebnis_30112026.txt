@@ -1,0 +1,18 @@
+Reaktion an der Marke – Messung 30.11.2026 (knoten.py, 1.912 Titel, 2017-11 bis 2026-11, Tageskerzen, jeder 5. Tag)
+1.206.106 Berührungen. Abprall = 1 ATR zurück binnen 5 Tagen, bevor ein Schluss 0,25 ATR jenseits liegt.
+E5/E10 = MFE/MAE in ATR nach dem Durchbruch in Durchbruchsrichtung.
+
+== DECKE (Kurs kommt von unten)
+  knoten  Marke     n=  70558  Abprall  33.7 %  Durchbruch  63.0 %  offen   3.3 %  nach Durchbruch E5 1.11  E10 1.15
+  knoten  Kontrolle n=  29699  Abprall  34.2 %  Durchbruch  63.2 %  offen   2.7 %  nach Durchbruch E5 1.10  E10 1.14
+  hoch    Marke     n= 203297  Abprall  33.1 %  Durchbruch  62.5 %  offen   4.4 %  nach Durchbruch E5 1.03  E10 1.07
+  hoch    Kontrolle n=  85016  Abprall  34.5 %  Durchbruch  62.4 %  offen   3.1 %  nach Durchbruch E5 1.08  E10 1.12
+  tief    Marke     n= 183312  Abprall  32.9 %  Durchbruch  62.6 %  offen   4.6 %  nach Durchbruch E5 1.01  E10 1.08
+  tief    Kontrolle n=  54944  Abprall  34.2 %  Durchbruch  62.4 %  offen   3.4 %  nach Durchbruch E5 1.05  E10 1.15
+== BODEN (Kurs kommt von oben)
+  knoten  Marke     n=  75381  Abprall  38.3 %  Durchbruch  59.4 %  offen   2.3 %  nach Durchbruch E5 0.94  E10 0.85
+  knoten  Kontrolle n=  33627  Abprall  39.2 %  Durchbruch  58.8 %  offen   2.0 %  nach Durchbruch E5 0.91  E10 0.78
+  hoch    Marke     n= 175518  Abprall  38.3 %  Durchbruch  59.1 %  offen   2.6 %  nach Durchbruch E5 1.05  E10 1.00
+  hoch    Kontrolle n=  64035  Abprall  38.1 %  Durchbruch  59.6 %  offen   2.3 %  nach Durchbruch E5 1.00  E10 0.92
+  tief    Marke     n= 167011  Abprall  37.5 %  Durchbruch  59.9 %  offen   2.6 %  nach Durchbruch E5 1.06  E10 1.01
+  tief    Kontrolle n=  63708  Abprall  37.3 %  Durchbruch  60.5 %  offen   2.2 %  nach Durchbruch E5 0.98  E10 0.91
