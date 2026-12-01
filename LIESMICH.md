@@ -2069,3 +2069,13 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   beliebiger Tag +0,29 · ✓ Setup +0,24 · Wendetag +0,24 · Rücksetzer an die 20er +0,24 · überdehnt +0,23 ·
   neues 20-Tage-Hoch +0,21 · am 52W-Hoch +0,15 (in 4 von 4 Abschnitten unter dem beliebigen Tag).
 - Kein Einstieg schlägt den beliebigen Tag stabil; Einstiege an der Stärke (Hoch, Ausbruch, Auslöser) liegen darunter.
+
+### 01.12.2026 · Einstieg mit Edge gesucht (einstieg2.py, einstieg3.py, einstieg4.py)
+- Regel vorab: Kandidaten nur aus der Literatur; Edge = vor dem beliebigen Tag derselben Truppe in ≥ 3 von 4 Abschnitten.
+  Kauf am Schluss, Stopp 3 ATR, 10/20/70 Tage.
+- Im steigenden Gelände (S&P über steigender 200er), Truppe Kraft, 70 Tage (beliebiger Tag +0,36 R):
+  Enge ATR5/ATR50 < 0,6 +0,72 (20 T: 4 von 4) · Gap ≥ 10 % mit 3× Volumen (EP) +0,59 · RSI 2 < 10 über der 200er
+  +0,48 (20 T: 4 von 4) · Zahlen-Reaktion mit Überraschung ≥ 5 % +0,43 · Rückeroberung der 50er +0,43.
+- Enge: je enger, desto mehr (0,8 → +0,30 · 0,7 → +0,40 · 0,6 → +0,60 · 0,5 → +0,82, alle Gelände).
+- Ohne Edge: NR7, Innenstab, Pocket Pivot, Wochenschluss stark, eingequetscht, Wendetag, Hoch, Ausbruch, Auslöser.
+- Außerhalb des steigenden Geländes trägt kein Einstieg (beliebiger Tag Kraft +0,03 R).
