@@ -2124,3 +2124,9 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   100/350 + Rang ≥ 90 +0,86 (20 T +0,43, Treffer 62 %; 3 von 4, 2022–23 −0,38) · Enge + Rang ≥ 90 +0,83 · leiser
   Rücksetzer + Rang ≥ 90 +0,54 · an die 50er +0,47 · RSI 2 +0,44 · Rücksetzer 1,5–3 ATR + Rang ≥ 90 +0,43.
 - Erster Rücksetzer nach 100/350 ohne Rang +0,65 (gegen Zufall +0,34: 4 von 4). Nach 20/70: +0,41.
+
+### 02.12.2026 · Kreuzung 100/350 ohne Rücksetzer (einstieg10.py, kreuz_ohne.py)
+- Nach 92 % der Kreuzungen kommt in 60 Tagen ein Rücksetzer (1,5–3 ATR). Die übrigen 8 % sind fast alle gescheitert
+  (Stopp oder unter die 50er; direkter Einstieg dort −0,87 R, Treffer 7 %). Durchgestartet ohne Rücksetzer: 1 von 5.840.
+- Direkt am Kreuzungstag (alle Titel, 70 T): +0,38 · + Rang ≥ 90 +0,49; erster Rücksetzer + Rang ≥ 90 +0,62
+  (Vergleich beliebiger Tag + Rang ≥ 90 +0,33). Kraft · steigt: direkt + Rang +0,65, erster Rücksetzer + Rang +0,85.
