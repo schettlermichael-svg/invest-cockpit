@@ -487,9 +487,9 @@ BEREICHE = [
          regel="Nach dem Nachtlauf eine Meldung aufs Handy: bis 5 Long (Aufbruch, Fortsetzung oder Rücktest an der Front, im "
                "Ausbruch oder Rücktest, aus Klasse 1–4 – Front nicht im Rückzug; Klasse vor Rang) und bis 5 Short (gefallener "
                "Anführer, Fortsetzung abwärts; Rückzug zuerst), je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗), je "
-               "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Klasse, Setup mit ✓/✗, Lage (🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug), Note, Position 1 · Position 2 bei 📒 (beim Rücktest der Einstieg), Stopp eng/weit mit Risiko-Ampel, ✈️ und Halt der Jahreszeit; ohne Setup sagt "
+               "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Note, Klasse, Setup mit ✓/✗, ▲▲▲, Gegenwind, Position 1 · Position 2 bei 📒 (beim Rücktest der Einstieg), Stopp eng/weit mit Risiko-Ampel; Lage, Tore R/O, ✈️ und Halt seit 01.12.2026 raus (gemessen ohne Unterschied); ohne Setup sagt "
                "die Meldung das.",
-         messung=["zirkel.heisse", "zirkel.trade_wort", "daten.kurzname", "livermore.lage"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
+         messung=["zirkel.heisse", "zirkel.trade_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
     dict(name="Setup aus Livermore, bestätigt vom Zirkel", quelle="Micky 25.11.2026 (Livermore liefert das System, der "
          "Zirkel bestätigt nur; vorher 22.11.2026: das Setup ergab sich aus dem Zirkel)",
          regel="Jedes Signal aus Livermores Spanne ist ein Setup, benannt nach der Art seines Pivotal Points (Livermores "

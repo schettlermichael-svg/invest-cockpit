@@ -465,19 +465,15 @@ def gegenwind(tk, t):
 
 
 def heisse(n=MELDUNG_JE_SEITE):
-    """Die Morgenmeldung (Micky 22.11.2026: Schlachtordnung, Zirkel, ✈️): Long = Titel an der Front, frisch ausgebrochen
+    """Die Morgenmeldung (Micky 22.11.2026: Schlachtordnung, Zirkel): Long = Titel an der Front, frisch ausgebrochen
     (in der Kaufzone) oder im Rücktest – ▲▲▲ dreifacher Rückenwind zuerst, dann nach Klasse (1 Garde … 4 Vorhut),
-    dann nach Rang; Short = Bruch der Unterkante
-    mit Volumen, Rückzug zuerst; je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗). Spannen im Aufbau kommen
+    dann nach Rang; Short = gefallener Anführer und Fortsetzung abwärts, Rückzug zuerst; je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗). Spannen im Aufbau kommen
     nicht in die Meldung (sie stehen in der Liste).
-    Je Titel: Kürzel mit Firmenname (26.11.2026), Note, Klasse, Trade, Lage, Position 1 und 2 (bei 📒), Stopp eng/weit mit
-    Risiko, ✈️ und Keim.
+    Je Titel: Kürzel mit Firmenname (26.11.2026), Note, Klasse, Trade, Position 1 und 2 (bei 📒), Stopp eng/weit mit
+    Risiko (Lage, Tore R/O, ✈️ und Keim seit 01.12.2026 raus: gemessen ohne Unterschied).
     → (Text, Anzahl)."""
     import daten
-    import livermore
     import rueckenwind
-    import rueckenwind_seite
-    import zeichen
     from gestaltung import zahl
     import zonen
     rw = (rueckenwind.laden() or {}).get("titel") or {}
@@ -485,16 +481,12 @@ def heisse(n=MELDUNG_JE_SEITE):
 
     def zeile(tk, sym):
         x, t = rw.get(tk) or {}, f_[tk]["trade"]
-        zk = zeichen.zirkel(zeichen.von(tk))
         kl = x.get("klasse")
         nm = daten.kurzname(tk)                                                     # Name hinter dem Kürzel (26.11.)
+        # nur Gemessenes (Micky 01.12.2026): Lage, Tore R/O, ✈️ und Halt sind raus – gemessen ohne Unterschied
         teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), note_wort(tk, t, rw), f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", trade_wort(f_[tk]),
                  dreifach(tk, t, rw), gegenwind(tk, t),
-                 " ".join(livermore.lage(spalte(f_[tk]))) if spalte(f_[tk]) else "",      # Lage (26.11.)
-                 zonen.plan_kurz(t, zahl)                                                # zwei Positionen, Stopp
-                 + (f' · 🚦 {f_[tk]["tore"]["kurz"]}' if (f_[tk].get("tore") or {}).get("kurz") else ""),   # eng/weit (29.11.)
-                 rueckenwind_seite.bahn(f_[tk].get("frei"), ""),
-                 " ".join(x for x in zeichen.halt(zk)[0::2] if x)]   # Halt der Jahreszeit in Klartext (24.11.2026)
+                 zonen.plan_kurz(t, zahl)]                                               # zwei Positionen, Stopp
         return " · ".join(s for s in teile if s)
 
     def klasse_nr(tk):

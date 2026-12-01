@@ -39,14 +39,14 @@ STABIL_WOCHEN, STABIL_RUECKSCHLAG = 8, 8.0   # stabil: führt seit 8 Wochen und 
 ZUFLUSS = (1.1, 0.9)           # Volumen an steigenden ÷ fallenden Tagen: ab 1,1 Zufluss, unter 0,9 Abfluss
 from zeichen import TROCKEN_TAGE, TROCKEN_VERGLEICH  # noqa: E402  Volumen trocken: eine Quelle (zeichen)
 import rs as rs_  # noqa: E402  RS-Linie und ihr Hoch – eine Rechnung (Schritt B, 29.11.2026)
-from rs import JUNG_MIN, KURS_NAH, QUARTAL  # noqa: E402  eine Quelle (rs)
+from rs import JUNG_MIN, QUARTAL  # noqa: E402  eine Quelle (rs)
 # RS-Rang wie das RS-Rating von IBD: ein Quartal in Handelstagen (rs.QUARTAL),
 Q3, Q4 = 3, 4          # das dritte und vierte Quartal zurück,
 GEWICHT_LETZTES = 0.4  # das letzte Quartal zählt 40 % …
 GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
 from masse import DATUM, JAHR_TAGE, MONAT_TAGE, QUARTALE_JAHR, VOL_TAGE, VORJAHR_ZURUECK, ZWEI_JAHRE_ZURUECK  # noqa: E402
-HOCH_MITTEL = 25.0                      # Abstand zum 52-Wochen-Hoch: bis 25 % „mittel“ (Minervini), darüber „fern“
+HOCH_MITTEL = 25.0                      # 🏜️ trocken zählt nur bis 25 % unter dem 52-Wochen-Hoch (Minervini: Konsolidierung)
 RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Klassen: Front; wie zirkel.NOTE_RANG)
 
 
@@ -178,13 +178,6 @@ def _trocken(vol):
     if len(v) <= TROCKEN_VERGLEICH + TROCKEN_TAGE:
         return False
     return any(v.iloc[i] <= v.iloc[i - TROCKEN_VERGLEICH:i + 1].min() for i in range(len(v) - TROCKEN_TAGE, len(v)))
-
-
-def abstand_wort(abstand):
-    """Abstand zum 52-Wochen-Hoch in % → nah (bis 3 %, wie der Chart), mittel (bis 25 %, Minervini), fern."""
-    if abstand is None:
-        return None
-    return "nah" if abstand <= (1 - KURS_NAH) * 100 else "mittel" if abstand <= HOCH_MITTEL else "fern"
 
 
 def _ud(kurs, vol):

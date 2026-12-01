@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HIER, "..", "kern"))
 
 from gestaltung import BLAU, GELB, GRUEN, KARTE, RAND, ROT, TEXT, TEXT_2, TEXT_3, seite, t, zahl  # noqa: E402
 
-from rueckenwind import KLASSEN, ZUFLUSS, abstand_wort, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
+from rueckenwind import KLASSEN, ZUFLUSS, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
 FELD_FARBE = {"Führend": GRUEN, "Erstarkend": BLAU, "Ermüdend": GELB, "Abgehängt": ROT}
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
 KOPF_SCHRIFT = 12        # Schriftgröße der Kopfzeile
@@ -230,12 +230,9 @@ def _rs_linie(x):
 
 
 def _zufluss(z, trocken=False):
-    """Volumen-Zufluss als Ampel; austrocknendes Volumen ist grün (Minervini: kaum noch Verkäufer, Micky 22.11.2026)."""
-    if trocken:
-        return "🟢 🏜️ trocken" + (f" · {zahl(z, 2)}-fach" if z else "")
-    if not z:
-        return ""
-    return ("🟢 " if z >= ZUFLUSS[0] else "🔴 " if z < ZUFLUSS[1] else "🟡 ") + zahl(z, 2) + "-fach"
+    """Volumen für die Karte der Titelseite als Beschreibung ohne Farbe (01.12.2026: die Zufluss-Ampel ist gemessen
+    verkehrt – Abfluss 1,31, Zufluss 1,22): „🏜️ trocken · Zufluss 1,12-fach“."""
+    return " · ".join(x for x in ("🏜️ trocken" if trocken else "", f"Zufluss {zahl(z, 2)}-fach" if z else "") if x)
 
 
 def dreifach_liste(erg):
@@ -346,7 +343,6 @@ def _punkte_text(x):
 
 
 PFEIL = {"steigt schneller": "⏫", "dreht nach oben": "↗️", "steigt": "⬆️", "dreht nach unten": "↘️", "fällt": "⬇️"}
-HOCH_PUNKT = {"nah": "🟢", "mittel": "🟡", "fern": "🔴"}
 
 
 def _richtung(x):
@@ -386,7 +382,7 @@ def titel_karten(tk, frei=None):
     if not x:
         return []
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
-    wort, z = abstand_wort(ab), x.get("zahlen") or {}
+    z = x.get("zahlen") or {}
     termin, warn = _termin(x, erg["stand"])
     import zirkel
     b_ = bahn(frei if frei is not None else zirkel.feld(tk).get("frei"))
@@ -395,7 +391,7 @@ def titel_karten(tk, frei=None):
              + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers" if x.get("rs_tempo_spitze") else ""),
              f'Rang {x["rang_vor4"]} → {x["rang"]}',
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
-             (f"{HOCH_PUNKT[wort]} Hoch {wort} −{zahl(ab, 0)} %" if wort else "Hoch –") + (f" · {b_}" if b_ else "")]
+             (f"Hoch −{zahl(ab, 0)} %" if ab is not None else "Hoch –") + (f" · {b_}" if b_ else "")]   # ohne Punkt (01.12.)
     zb = _branche_zirkel(tk)
     nachschub = ["Volumen " + (_zufluss(x.get("zufluss"), x.get("trocken")) or "–"),
                  f'Sektor {x["sektor"]} ({_fn(x["sektor_feld"]) or "–"}{", stabil" if x.get("sektor_stabil") else ""})',
