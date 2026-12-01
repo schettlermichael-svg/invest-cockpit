@@ -1,0 +1,57 @@
+--- 20 Tage · Ø R (gekappt 10 R), Kraft · steigendes Gelände ---
+e                 E1 Rücksetzer nach Kreuzung  E2 Enge  E3 EP-Gap  E5 leiser Rücksetzer  Zufall
+g                                                                                              
+Rang 70–79                               0.18     0.34       0.23                  0.18    0.14
+Rang 80–89                               0.22     0.15       0.32                  0.20    0.13
+Rang < 70                                0.15     0.02       0.10                  0.13    0.11
+Rang steigt ≥ 15                         0.21     0.15       0.31                  0.18    0.13
+Rang ≥ 90                                0.43     0.33       0.33                  0.25    0.16
+⚡ RS-Tempo                               0.25     0.10       0.28                  0.18    0.15
+
+Fälle
+e                 E1 Rücksetzer nach Kreuzung  E2 Enge  E3 EP-Gap  E5 leiser Rücksetzer  Zufall
+g                                                                                              
+Rang 70–79                                613     2903        136                  6883   33115
+Rang 80–89                                595     2470        228                  7513   34173
+Rang < 70                                 972     6289        411                 15244   66839
+Rang steigt ≥ 15                          761     2882        733                  7413   40196
+Rang ≥ 90                                 540     1506        612                  7966   32000
+⚡ RS-Tempo                                577     1766       1119                  5540   35730
+
+vorn gegen Zufall derselben Gruppe (von 4)
+                  E1 Rücksetzer nach Kreuzung  E2 Enge  E3 EP-Gap  E5 leiser Rücksetzer
+Rang 70–79                                  3        3          1                     3
+Rang 80–89                                  4        2          3                     4
+Rang < 70                                   2        1          2                     3
+Rang steigt ≥ 15                            4        1          3                     4
+Rang ≥ 90                                   3        4          4                     3
+⚡ RS-Tempo                                  4        2          4                     3
+
+--- 70 Tage · Ø R (gekappt 10 R), Kraft · steigendes Gelände ---
+e                 E1 Rücksetzer nach Kreuzung  E2 Enge  E3 EP-Gap  E5 leiser Rücksetzer  Zufall
+g                                                                                              
+Rang 70–79                               0.65     0.68       0.48                  0.42    0.34
+Rang 80–89                               0.65     0.42       0.39                  0.44    0.31
+Rang < 70                                0.52     0.35       0.39                  0.37    0.34
+Rang steigt ≥ 15                         0.51     0.54       0.57                  0.42    0.35
+Rang ≥ 90                                0.86     0.83       0.66                  0.54    0.38
+⚡ RS-Tempo                               0.61     0.30       0.55                  0.49    0.38
+
+Fälle
+e                 E1 Rücksetzer nach Kreuzung  E2 Enge  E3 EP-Gap  E5 leiser Rücksetzer  Zufall
+g                                                                                              
+Rang 70–79                                613     2903        136                  6883   33115
+Rang 80–89                                595     2470        228                  7513   34173
+Rang < 70                                 972     6289        411                 15244   66839
+Rang steigt ≥ 15                          761     2882        733                  7413   40196
+Rang ≥ 90                                 540     1506        612                  7966   32000
+⚡ RS-Tempo                                577     1766       1119                  5540   35730
+
+vorn gegen Zufall derselben Gruppe (von 4)
+                  E1 Rücksetzer nach Kreuzung  E2 Enge  E3 EP-Gap  E5 leiser Rücksetzer
+Rang 70–79                                  4        4          2                     2
+Rang 80–89                                  4        2          2                     3
+Rang < 70                                   2        1          3                     2
+Rang steigt ≥ 15                            4        3          3                     2
+Rang ≥ 90                                   3        3          4                     3
+⚡ RS-Tempo                                  4        3          3                     2

@@ -2142,3 +2142,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   +0,64 (4 von 4, 126 Fälle) · Stärke in der Schwäche +0,54 · Zahlen-Reaktion +0,49 · Gelände dreht +0,39.
 - Alle Titel, jedes Gelände · 70 T (Vergleich +0,33): 🩸 VIX-Rang ≥ 80 + Rang +0,49 (3 von 4) · erstes 52W-Hoch nach
   Base + Rang +0,50 (4 von 4) · EP-Gap + Rang +0,59.
+
+### 02.12.2026 · Welche Elite? Rang-Stufen und RS-Beschleunigung (einstieg13.py)
+- Kraft · steigt · 70 T, Ø R (beliebiger Tag der Gruppe): Rang ≥ 90: E1 +0,86 · E2 +0,83 · E3 +0,66 · E5 +0,54 (+0,38) ·
+  Rang 80–89: +0,65 · +0,42 · +0,39 · +0,44 (+0,31) · Rang 70–79: +0,65 · +0,68 · +0,48 · +0,42 (+0,34) ·
+  Rang < 70: +0,52 · +0,35 · +0,39 · +0,37 (+0,34) · ⚡: +0,61 · +0,30 · +0,55 · +0,49 (+0,38) · Rang steigt ≥ 15:
+  +0,51 · +0,54 · +0,57 · +0,42 (+0,35).
+- Rang ≥ 90 am stärksten; ab 70 tragen E1 und E2 noch; unter 70 kein Edge. Beschleunigung (⚡, Rang steigt) ersetzt
+  den Rang nicht; Enge + ⚡ trägt nicht.
