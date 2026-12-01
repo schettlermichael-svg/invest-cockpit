@@ -2047,3 +2047,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - `rueckenwind_seite.liste`: Spalten Titel · Setup · Tore (nur A) · Kraft · RS · Momentum (🚀) · Nachschub · Volumen
   (🏜️ 🧲) · 📅 Zahlen; `_zirkel`, `_lage` entfernt; ▲▲▲-Tabelle: Titel · Klasse · Stand.
 - `uebersicht.blut`: 🩸 in der Kachel Markt ab VIX-Rang 80; Angstindex aus den Pendel-Ampeln raus.
+
+### 01.12.2026 · ▲▲▲ neu: Kraft, Geld und führt (dreifach.py, dreifach2.py)
+- Gemessen in Kraft + Geld (n 31.442, E70 1,32 gegen 1,19 im Rest): führt 1,73/1,27 (4 von 4 Abschnitten), 🚀 1,61,
+  ⚡ 1,50, Rang ≥ 90 1,48, 🦈 1,39, Zahlen grün 1,35/1,32 (1 von 4), 🏜️ 1,27.
+- `rueckenwind.dreifach`: Klasse 1–2, Geld grün, `fuehrt`; Zahlen raus. ▲▲▲ nur bei offenem Korrekturfenster.
+- Kraft-Karte der Titelseite: Zeile „führt aus der Korrektur“; Titelkarten: Volumen und Hoch ohne Urteilsfarbe,
+  `abstand_wort` und `HOCH_PUNKT` entfernt; Morgenmeldung ohne Lage, Tore R/O, ✈️, Halt.
+- Volumen-Zufluss der Gruppe (Branche/Sektor, Up/Down 50 Tage) gemessen verkehrt: alle Setups rein 1,21/1,19,
+  raus 1,32/1,42 – Entscheidung offen.

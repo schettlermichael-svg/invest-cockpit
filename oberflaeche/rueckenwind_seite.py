@@ -255,7 +255,7 @@ def _drei_gruppe(f):
 
 
 def dreifach_block(erg):
-    """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026): alle Titel mit Kurs, Geld und Zahlen grün in drei
+    """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026; seit 01.12.2026 Kraft, Geld grün und führt): alle in drei
     Gruppen – 🎯 schlagbereit (mit Note, Einstieg, Stopp, Risiko; zuerst nach Note), ⏳ auf der Lauer (Front und
     Abstand), 🏃 enteilt oder ohne Base. In der Gruppe nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
     import watchlists
@@ -267,7 +267,7 @@ def dreifach_block(erg):
         gruppen_[_drei_gruppe(feld.get(tk))].append((tk, x))
     if not any(gruppen_):
         return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind</h3><p style="color:{TEXT_3}">heute kein Titel mit '
-                     f'Kurs, Geld und Zahlen grün</p>', oben=8, unten=0)   # Layout
+                     f'Kraft, Geld grün und führt – ▲▲▲ gibt es nur nach einer Korrektur des Markts</p>', oben=8, unten=0)   # Layout
     teile = []
     for (sym, name, erkl), liste_ in zip(DREI_GRUPPEN, gruppen_):
         zeilen = []
@@ -301,9 +301,9 @@ def dreifach_block(erg):
                         f'{"".join(zeilen)}</table>' if zeilen else
                         f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
     return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind · {sum(map(len, gruppen_))} Titel</h3>'
-                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kurs (Garde oder Angriff), Geld (Sektor, '
-                 f'Branche, Thema) und Zahlen zugleich grün – die stärkste Truppe. Am stärksten mit einem Setup am '
-                 f'Front (🎯).</p>' + "".join(teile), oben=8, unten=0)   # Layout
+                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kraft (Garde oder Angriff), Geld (Sektor und '
+                 f'Branche) grün und führt aus der Korrektur – die stärkste Truppe (Setups E70 1,73 gegen 1,27). '
+                 f'Gibt es nur nach einer Korrektur des Markts.</p>' + "".join(teile), oben=8, unten=0)   # Layout
 
 
 def _termin(x, stand):
@@ -375,7 +375,8 @@ def kraft_ampel(x):
 
 def titel_karten(tk, frei=None):
     """Rückenwind eines Titels für den Kopf der Titelseite (Micky 23.11.2026: statt einer langen Zeile drei Karten, je
-    eine Frage mit eigener Ampel und einer Angabe pro Zeile – drei Mal grün ist ▲▲▲; nichts weggelassen):
+    eine Frage mit eigener Ampel und einer Angabe pro Zeile; nichts weggelassen. ▲▲▲ seit 01.12.2026: Kraft und Nachschub
+    grün und „führt“ – das steht in der Kraft-Karte):
     ⚔️ Kraft (Kurs), 💰 Nachschub (Geld), 📊 Fundament (Zahlen). → [(Titel, Ampel, [Zeilen])]; leer ohne Stand."""
     erg = laden() or {}
     x = (erg.get("titel") or {}).get(tk)
@@ -384,12 +385,15 @@ def titel_karten(tk, frei=None):
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
     z = x.get("zahlen") or {}
     termin, warn = _termin(x, erg["stand"])
+    import rueckenwind
     import zirkel
     b_ = bahn(frei if frei is not None else zirkel.feld(tk).get("frei"))
     front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse") + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
              f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
              + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers" if x.get("rs_tempo_spitze") else ""),
              f'Rang {x["rang_vor4"]} → {x["rang"]}',
+             *(["führt aus der Korrektur: seit dem Markttief klar vor dem Index, nahe am Hoch"
+                + (" · ▲▲▲" if rueckenwind.dreifach(x) else "")] if x.get("fuehrt") else []),
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
              (f"Hoch −{zahl(ab, 0)} %" if ab is not None else "Hoch –") + (f" · {b_}" if b_ else "")]   # ohne Punkt (01.12.)
     zb = _branche_zirkel(tk)

@@ -129,8 +129,8 @@ def _setup_html(r):
     if tr.get("zirkel"):
         z.append(f'<span style="color:{GRUEN if tr["zirkel"] == "✓" else GELB}">{tr["zirkel"]} '
                  f'{"der Zirkel trägt" if tr["zirkel"] == "✓" else "gegen den Zirkel"}: {t(tr["zirkel_grund"])}</span>')
-    if zirkel.dreifach(r["tk"], tr):               # Kurs, Geld und Zahlen grün (Micky 23.11.2026)
-        z.append(f'<span style="color:{GRUEN}">▲▲▲ dreifacher Rückenwind – Kurs, Geld und Zahlen grün</span>')
+    if zirkel.dreifach(r["tk"], tr):               # Kraft, Geld und führt (gemessen 01.12.2026)
+        z.append(f'<span style="color:{GRUEN}">▲▲▲ dreifacher Rückenwind – Kraft, Geld grün und führt aus der Korrektur</span>')
     gw = zirkel.gegenwind(r["tk"], tr)              # die Branche steht gegen die Richtung (Weinstein)
     if gw:
         z.append(f'<span style="color:{GELB}">{t(gw)} – Gegenwind der Gruppe</span>')

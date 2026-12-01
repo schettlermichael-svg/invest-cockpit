@@ -365,8 +365,8 @@ def branche(tk):
 
 
 def dreifach(tk, t, rw=None):
-    """▲▲▲ am Long-Setup (Micky 23.11.2026): der Titel hat dreifachen Rückenwind – Kurs, Geld und Zahlen grün
-    (rueckenwind.dreifach). rw = Titel des Rückenwinds, sonst aus dem letzten Lauf. Short-Setups: leer."""
+    """▲▲▲ am Long-Setup (Micky 23.11.2026, neu 01.12.2026): dreifacher Rückenwind – Kraft, Geld grün und führt aus der
+    Korrektur (rueckenwind.dreifach). rw = Titel des Rückenwinds, sonst aus dem letzten Lauf. Short-Setups: leer."""
     if not t or t["richtung"] <= 0:
         return ""
     import rueckenwind

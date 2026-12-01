@@ -139,9 +139,11 @@ STEIGT = ("steigt schneller", "steigt", "dreht nach oben")
 
 
 def dreifach(x):
-    """Dreifacher Rückenwind ▲▲▲: Kurs (Garde oder Angriff), Geld (Geld-Ampel grün) und Zahlen (Ampel grün) zugleich."""
-    return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" \
-        and (x.get("zahlen") or {}).get("ampel") == "grün"
+    """Dreifacher Rückenwind ▲▲▲ (neu 01.12.2026, gemessen): Kraft (Garde oder Angriff), Geld (Geld-Ampel grün) und
+    „führt“ aus der Korrektur (zeichen.fuehrt) zugleich. Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen
+    1,19; darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn. Zahlen grün trug nicht (1,35 gegen 1,32) und ist raus.
+    ▲▲▲ gibt es darum nur nach einer Korrektur des Markts, solange das Fenster offen ist."""
+    return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" and bool(x.get("fuehrt"))
 
 
 def vorne(x):

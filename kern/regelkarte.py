@@ -344,6 +344,14 @@ BEREICHE = [
          regel="Nächste Zahlen in höchstens 7 Tagen rot, 8–14 Tage gelb, später grün.",
          messung=["gestaltung.termin_ampel"], pruefer=[],
          luecke="kein Prüfer – eine Kalenderregel"),
+    dict(name="▲▲▲ Dreifacher Rückenwind", quelle="Micky 23.11.2026; neu gemessen 01.12.2026 (dreifach.py, dreifach2.py)",
+         regel="Kraft (Klasse 1 Garde oder 2 Angriff) und 💰 Geld grün und „führt“ aus der Korrektur (seit dem Markttief "
+               "klar vor dem Index, nahe am Hoch). Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen 1,19; "
+               "darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn (🚀 1,61, ⚡ 1,50, Rang ≥ 90 1,48, 🦈 1,39, "
+               "Zahlen grün 1,35, 🏜️ 1,27 – jeweils gegen die übrigen). Zahlen grün ist darum raus. ▲▲▲ gibt es nur, "
+               "solange nach einer Korrektur des Markts das Fenster offen ist.",
+         messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_block",
+                  "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
          "machen, einheitlich",
          regel="Titel · Setup mit Note · Tore (nur der Auslöser ⏳/✓/✓📒) · ⚔️ Kraft (Klasse) · RS (🦈 ⚡ Pfeil) · Momentum "
