@@ -2055,4 +2055,4 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Kraft-Karte der Titelseite: Zeile „führt aus der Korrektur“; Titelkarten: Volumen und Hoch ohne Urteilsfarbe,
   `abstand_wort` und `HOCH_PUNKT` entfernt; Morgenmeldung ohne Lage, Tore R/O, ✈️, Halt.
 - Volumen-Zufluss der Gruppe (Branche/Sektor, Up/Down 50 Tage) gemessen verkehrt: alle Setups rein 1,21/1,19,
-  raus 1,32/1,42 – Entscheidung offen.
+  raus 1,32/1,42 – raus aus Branchen-Tabelle und Zirkel-Übersicht (Zahl beim Darüberfahren); `ZUFLUSS` entfernt.

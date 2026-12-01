@@ -358,7 +358,7 @@ BEREICHE = [
                "(🚀) · 💰 Nachschub · Volumen (🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
-               "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
+               "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt, beim Titel und bei der Gruppe (Branche/Sektor: Zufluss 1,21/1,19, Abfluss 1,32/1,42 – darum auch aus Branchen-Tabelle und Zirkel-Übersicht raus, 01.12.2026) · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
                "O ohne Vorteil · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter.",
          messung=["rueckenwind_seite.liste", "rueckenwind_seite.dreifach_block"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",

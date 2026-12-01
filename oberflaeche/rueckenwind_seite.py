@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HIER, "..", "kern"))
 
 from gestaltung import BLAU, GELB, GRUEN, KARTE, RAND, ROT, TEXT, TEXT_2, TEXT_3, seite, t, zahl  # noqa: E402
 
-from rueckenwind import KLASSEN, ZUFLUSS, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
+from rueckenwind import KLASSEN, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
 FELD_FARBE = {"Führend": GRUEN, "Erstarkend": BLAU, "Ermüdend": GELB, "Abgehängt": ROT}
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
 KOPF_SCHRIFT = 12        # Schriftgröße der Kopfzeile
@@ -139,15 +139,17 @@ def _zirkel_pille(z):
 
 def wetterkarte(erg, art):
     """Wetterkarte der Strömung (10.11.2026, ersetzt die Punktwolke): je Gruppe eine Zeile mit dem Feld der letzten
-    fünf Wochen als Kästchen, der Phase des Zirkels heute in Worten und dem Geldfluss. Alle Gruppen, geordnet nach Feld heute –
-    Erstarkend zuerst (dort entsteht die Strömung), dann Führend offen, Schwächelnd und Zurückfallend zugeklappt."""
+    fünf Wochen als Kästchen und der Phase des Zirkels heute in Worten. Alle Gruppen, geordnet nach Feld heute –
+    Erstarkend zuerst (dort entsteht die Strömung), dann Führend offen, Schwächelnd und Zurückfallend zugeklappt.
+    Die Geld-Pille (Up/Down-Volumen der Gruppe) ist seit 01.12.2026 raus: gemessen verkehrt (dreifach2.py: Setups in
+    Gruppen mit Zufluss 1,21, mit Abfluss 1,32); die Zahl steht beim Darüberfahren."""
     ordnung = ("Erstarkend", "Führend", "Ermüdend", "Abgehängt")
     gr = [g for g in erg["gruppen"] if g["art"] == art]
     setup, drei = setups(), {tk for tk, _ in dreifach_liste(erg)}
-    kopf = (f'<div style="display:grid;grid-template-columns:minmax(140px,260px) repeat(5,30px) 1fr 120px;gap:6px;'
+    kopf = (f'<div style="display:grid;grid-template-columns:minmax(140px,260px) repeat(5,30px) 1fr;gap:6px;'
             f'font-size:11px;color:{TEXT_3};padding:0 0 4px">'
             f'<span>{art}</span><span>−4</span><span>−3</span><span>−2</span><span>−1</span><span>heute</span>'
-            f'<span>Jahreszeit</span><span>Geld</span></div>')
+            f'<span>Jahreszeit</span></div>')
     teile = []
     for feld in ordnung:
         liste = sorted((g for g in gr if g["feld"] == feld),
@@ -167,23 +169,17 @@ def wetterkarte(erg, art):
             if g.get("vorne"):
                 lage += f' · vorne {g["vorne"][0]} von {g["vorne"][1]}'
             lage = _zirkel_pille(g.get("zirkel")) + " " + t(lage)
-            z = g.get("zufluss")
-            if z:
-                fz, wz = ((GRUEN, "rein") if z >= ZUFLUSS[0] else (ROT, "raus") if z < ZUFLUSS[1] else (TEXT_2, "gleich"))
-                geld = (f'<span style="border:1px solid {fz};color:{fz};border-radius:6px;padding:1px 8px;'
-                        f'font-size:13px;text-align:center">{wz} {zahl(z, 2)}×</span>')
-            else:
-                geld = f'<span style="color:{TEXT_3}">–</span>'
             info = (f'{_name(g)} · {g["anzahl"]} Titel · Stärke {zahl(g["staerke"], 1)} · Tempo {zahl(g["schwung"], 1)} · '
                     f'Rückschlag 8 Wochen {zahl(g.get("rueckschlag"), 1)} %'
+                    + (f' · Volumen-Zufluss {zahl(g["zufluss"], 2)}-fach' if g.get("zufluss") else "")
                     + (f' · Mitglieder: {g["name"]}' if art == "Thema" else ""))
             zeilen.append(f'<details><summary title="{t(info)}" style="display:grid;cursor:pointer;'
-                          f'grid-template-columns:minmax(140px,260px) repeat(5,30px) 1fr 120px;gap:6px;'
+                          f'grid-template-columns:minmax(140px,260px) repeat(5,30px) 1fr;gap:6px;'
                           f'align-items:center;padding:5px 0;border-bottom:1px solid {RAND};font-size:15px">'
                           f'<span style="color:{TEXT};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
                           f'{t(_name(g))} <span style="color:{BLAU};font-size:12px;border:1px solid {RAND};'
                           f'border-radius:6px;padding:0 5px">{g["anzahl"]} ▾</span></span>'
-                          f'{kaestchen}<span style="color:{TEXT_2};font-size:14px">{lage}</span>{geld}</summary>'
+                          f'{kaestchen}<span style="color:{TEXT_2};font-size:14px">{lage}</span></summary>'
                           f'{_mitglieder(erg, art, g, setup, drei)}</details>')
         if not zeilen:
             continue
@@ -196,7 +192,7 @@ def wetterkarte(erg, art):
     return seite(MITGLIEDER_STIL + f'<div class="wk" style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:14px 18px">'
                  + "".join(teile)
                  + f'<div style="color:{TEXT_3};font-size:13px;margin-top:8px">{legende_} · je Kästchen eine Woche · '
-                   f'Geld = Volumen an Kauf- gegen Abgabetagen der letzten 50 Handelstage (Up/Down-Volumen nach O’Neil) · Zahl hinter dem Namen = Titel im Revier, '
+                   f'Zahl hinter dem Namen = Titel im Revier, '
                    f'Klick auf die Zeile zeigt sie · Zahlen beim Darüberfahren</div>'
                  + "</div>", oben=KARTE_RAND, unten=KARTE_RAND)
 
@@ -207,16 +203,13 @@ def gruppen(erg, art):
     ordnung = {"Führend": 0, "Erstarkend": 1, "Ermüdend": 2, "Abgehängt": 3}
     for g in sorted((g for g in erg["gruppen"] if g["art"] == art),
                     key=lambda g: (ordnung[g["feld"]], g["seit_wochen"] if g["feld"] == "Erstarkend" else -g["staerke"])):
-        z = g["zufluss"]
         reihen.append({"Feld": PUNKT[{"Führend": "grün", "Erstarkend": "grün", "Ermüdend": "gelb",
                                       "Abgehängt": "rot"}[g["feld"]]] + " " + FELD_TEXT[g["feld"]].split(" · ")[0],
                        art: g["name"], "seit Wochen": g["seit_wochen"],
                        "stabil": "◇ stabil" if g.get("stabil") else "",
                        "Rückschlag 8 Wo. %": g.get("rueckschlag"),
                        "vor 4 Wochen": FELD_TEXT[g["feld_vor4"]].split(" · ")[0],
-                       "Volumen-Zufluss": (("🟢 " if z >= ZUFLUSS[0] else "🔴 " if z < ZUFLUSS[1] else "🟡 ")
-                                           + zahl(z, 2) + "-fach")
-                       if z else "–", "Titel": g["anzahl"]})
+                       "Titel": g["anzahl"]})   # Volumen-Zufluss raus (01.12.2026: gemessen verkehrt)
     return pd.DataFrame(reihen)
 
 

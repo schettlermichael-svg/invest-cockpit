@@ -36,7 +36,6 @@ WOCHEN4 = 20                   # Handelstage in 4 Wochen
 STARK = 85                     # Anführer einer Gruppe: Rang ab 85 (IBD: Ø 87 vor den großen Läufen)
 VORNE = ("Führend", "Erstarkend")
 STABIL_WOCHEN, STABIL_RUECKSCHLAG = 8, 8.0   # stabil: führt seit 8 Wochen und größter Rückschlag (8 Wochen) ≤ 8 %
-ZUFLUSS = (1.1, 0.9)           # Volumen an steigenden ÷ fallenden Tagen: ab 1,1 Zufluss, unter 0,9 Abfluss
 from zeichen import TROCKEN_TAGE, TROCKEN_VERGLEICH  # noqa: E402  Volumen trocken: eine Quelle (zeichen)
 import rs as rs_  # noqa: E402  RS-Linie und ihr Hoch – eine Rechnung (Schritt B, 29.11.2026)
 from rs import JUNG_MIN, QUARTAL  # noqa: E402  eine Quelle (rs)
