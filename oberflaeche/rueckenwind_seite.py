@@ -488,14 +488,22 @@ def _momentum_zeichen(x):
     return ("🚀 " if any(top for _, top in m.values()) else "") + "".join("↑" if r > 0 else "↓" for r, _ in m.values())
 
 
-def _volumen_zeichen(x):
-    """Volumen als Zeichen: Ampel des Zuflusses (grün ab 1,1-fach, rot unter 0,9-fach), 🏜️ trocken zählt grün."""
-    z = x.get("zufluss")
+def _absorption(tk, kreis):
+    """True, wenn der gespeicherte Kreislauf des Titels 🧲 Absorption trägt (zeichen.absorption: die letzten 10 Tage,
+    nach einem Fall an der Stütze; Ebene Tag)."""
+    k = (kreis.get("titel") or {}).get(tk) or {}
+    return any(str(z_.get("text", "")).startswith("🧲") for z_ in k.get("zeichen") or [] if isinstance(z_, dict))
+
+
+def _volumen_zeichen(x, absorption=False):
+    """Volumen als Zeichen: Ampel des Zuflusses (grün ab 1,1-fach, rot unter 0,9-fach), 🏜️ trocken zählt grün, dahinter
+    🧲, wenn in den letzten 10 Tagen an einer Stütze Absorption war (Micky 01.12.2026)."""
+    z, m = x.get("zufluss"), " 🧲" if absorption else ""
     if x.get("trocken"):
-        return "🟢 🏜️"
+        return "🟢 🏜️" + m
     if not z:
-        return "–"
-    return ("🟢 " if z >= ZUFLUSS[0] else "🔴 " if z < ZUFLUSS[1] else "🟡 ") + zahl(z, 1) + "×"
+        return "🧲" if absorption else "–"
+    return ("🟢 " if z >= ZUFLUSS[0] else "🔴 " if z < ZUFLUSS[1] else "🟡 ") + zahl(z, 1) + "×" + m
 
 
 TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
@@ -513,11 +521,14 @@ SPALTEN_HILFE = {"Tore": "Die drei Tore vor dem Trade (Harry Sharp): R Richtung 
                                "des Gegenteils (🌱/🍂)",
                  "Lage": "Livermores Notizbuch des Titels: 🟢 Vormarsch (Aufwärtstrend) · 🟡 Gefechtspause (Rally oder "
                          "Reaktion) · 🔴 Rückzug (Abwärtstrend) – dieselbe Sprache wie Lagebericht und Markt",
-                 "RS": "🦈 RS-Hoch vor Kurs · Pfeil = Richtung der RS-Linie (⏫ schneller, ⬆️ steigt, ↗️ dreht hoch, ↘️ "
+                 "RS": "🦈 RS-Hoch vor Kurs · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
+                       "besten 10 % des Reviers (Weg zu Note A) · Pfeil = Richtung der RS-Linie (⏫ schneller, ⬆️ steigt, ↗️ dreht hoch, ↘️ "
                        "dreht runter, ⬇️ fällt) · Steigung in 4 Wochen",
                  "Momentum": "1M · 3M · 6M: ↑ im Plus, ↓ im Minus · 🚀 unter den besten 2 % des Reviers (Kullamägi)",
                  "Volumen": "Zufluss: Volumen der Aufwärtstage gegen Abwärtstage · 🟢 ab 1,1× · 🔴 unter 0,9× · 🏜️ "
-                            "trocken (kaum noch Verkäufer, Minervini)",
+                            "trocken (kaum noch Verkäufer, Minervini) · 🧲 Absorption in den letzten 10 Tagen: nach einem "
+                            "Fall an der Stütze viel Volumen bei enger Spanne, die Käufer schlucken das Angebot (Wyckoff; "
+                            "gemessen nur kurzfristig: E20 1,38 gegen 1,19)",
                  "⚔️ Kraft": "Wie stark ist der Kurs? 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug",
                  "💰 Nachschub": "Fließt Geld hinein? Geldfluss in Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd · "
                                 "🐺 Einzelkämpfer",
@@ -568,7 +579,7 @@ def liste(erg, nur=None):
             "Jahreszeit": phase, "Setup": trades.get(tk, "").replace(" · ▲▲▲", ""), "Halt": halt_,
             "⚔️ Kraft": PUNKT[kraft_ampel(x)], "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]] + (" 🐺" if x.get("einzelkaempfer") else ""),
-            "Volumen": _volumen_zeichen(x),
+            "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),
             "📊 Fundament": PUNKT[z.get("ampel") or "grau"] + (f' 📅 {termin.split(" (")[0]}' if warn else ""),
             "Hoch": f'{HOCH_PUNKT[wort]} −{zahl(ab, 0)} %' if wort else "–", "Bahn": bahn((feld_.get(tk) or {}).get("frei"), "")})
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
