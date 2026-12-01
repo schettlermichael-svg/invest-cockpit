@@ -2118,3 +2118,9 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   negativ. Je Titel: Kaufen und Halten +133 % · nur long +33 % · long + short −48 %.
 - Gegenprobe Rang: Enge + Rang ≥ 90 schlägt den beliebigen Tag mit Rang ≥ 90 deutlich (Kraft · steigt, 70 T: +0,90 gegen
   +0,41). 100/350 + Rang ≥ 90 über 150 T +0,88 gegen +0,48 (alle Titel).
+
+### 02.12.2026 · Rücksetzer gegen die Spitzengruppe und nach der Kreuzung (einstieg9.py)
+- Kraft · steigendes Gelände · 70 T, Vergleich beliebiger Tag + Rang ≥ 90 (+0,38): erster Rücksetzer nach Kreuzung
+  100/350 + Rang ≥ 90 +0,86 (20 T +0,43, Treffer 62 %; 3 von 4, 2022–23 −0,38) · Enge + Rang ≥ 90 +0,83 · leiser
+  Rücksetzer + Rang ≥ 90 +0,54 · an die 50er +0,47 · RSI 2 +0,44 · Rücksetzer 1,5–3 ATR + Rang ≥ 90 +0,43.
+- Erster Rücksetzer nach 100/350 ohne Rang +0,65 (gegen Zufall +0,34: 4 von 4). Nach 20/70: +0,41.
