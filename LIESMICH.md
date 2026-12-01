@@ -2090,3 +2090,9 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   (4 von 4) · RSI 2 +0,43.
 - Enger Stopp am 5-Tage-Tief: schlechter (Lücken laufen durch). Kaufstopp über der Enge (+0,42) nicht besser als
   der Kauf in der Enge selbst.
+
+### 01.12.2026 · Rücksetzer im selben Maßstab (einstieg6.py)
+- Kraft · steigendes Gelände · Stopp 3 ATR · Gewinne bei 10 R gekappt. 70 Tage (Zufall +0,34): Enge + Rang ≥ 90 +0,83 ·
+  Rücksetzer in der Enge +0,65 · leiser Rücksetzer + Rang ≥ 90 +0,54 · an die 50er + Rang ≥ 90 +0,47 (4 von 4) ·
+  RSI 2 < 5 +0,45 · Rücksetzer 1,5–3 ATR +0,38 · an die 20er +0,31 (kein Edge).
+- 20 Tage (Zufall +0,13): fast alle Rücksetzer vorn (meist 4 von 4), aber klein (+0,02 bis +0,12); Enge + Rang ≥ 90 +0,33.
