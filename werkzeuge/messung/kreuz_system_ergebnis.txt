@@ -1,0 +1,17 @@
+long · alle (mit offenen)                    n=  6040  Ø   +27.8 %  Median   +0.8 %  Treffer  51 %  Ø Tage  310  Ø tiefster Stand  -18.9 %  schlimmster 10 %  -41.3 %
+long · nur geschlossene                      n=  4824  Ø   +14.4 %  Median   -4.6 %  Treffer  43 %  Ø Tage  298  Ø tiefster Stand  -20.8 %  schlimmster 10 %  -44.8 %
+long · Rang ≥ 90                             n=   721  Ø   +70.3 %  Median   +8.9 %  Treffer  55 %  Ø Tage  365  Ø tiefster Stand  -26.7 %  schlimmster 10 %  -52.2 %
+long · Einstieg 17-19                        n=  1014  Ø   +13.3 %  Median   -9.4 %  Treffer  36 %  Ø Tage  292  Ø tiefster Stand  -30.9 %  schlimmster 10 %  -57.6 %
+long · Einstieg 20-21                        n=  1450  Ø   +29.3 %  Median   +6.9 %  Treffer  59 %  Ø Tage  369  Ø tiefster Stand  -16.4 %  schlimmster 10 %  -41.2 %
+long · Einstieg 22-23                        n=  1476  Ø   +42.3 %  Median   +1.5 %  Treffer  52 %  Ø Tage  381  Ø tiefster Stand  -16.5 %  schlimmster 10 %  -32.6 %
+long · Einstieg 24-26                        n=  2100  Ø   +23.4 %  Median   +1.7 %  Treffer  53 %  Ø Tage  229  Ø tiefster Stand  -16.4 %  schlimmster 10 %  -33.5 %
+short · alle (mit offenen)                   n=  6132  Ø   -17.0 %  Median  -12.9 %  Treffer  24 %  Ø Tage  198  Ø tiefster Stand  -30.9 %  schlimmster 10 %  -63.5 %
+short · nur geschlossene                     n=  5567  Ø   -19.7 %  Median  -14.5 %  Treffer  20 %  Ø Tage  201  Ø tiefster Stand  -32.4 %  schlimmster 10 %  -66.3 %
+short · Rang ≤ 10                            n=  1185  Ø   -24.7 %  Median  -15.7 %  Treffer  34 %  Ø Tage  267  Ø tiefster Stand  -49.2 %  schlimmster 10 % -104.5 %
+short · Einstieg 17-19                       n=  1163  Ø   -11.9 %  Median  -11.0 %  Treffer  22 %  Ø Tage  220  Ø tiefster Stand  -23.7 %  schlimmster 10 %  -44.5 %
+short · Einstieg 20-21                       n=  1259  Ø   -32.5 %  Median  -23.5 %  Treffer  17 %  Ø Tage  193  Ø tiefster Stand  -46.7 %  schlimmster 10 %  -96.1 %
+short · Einstieg 22-23                       n=  1753  Ø   -11.1 %  Median  -11.4 %  Treffer  27 %  Ø Tage  234  Ø tiefster Stand  -25.1 %  schlimmster 10 %  -49.0 %
+short · Einstieg 24-26                       n=  1957  Ø   -15.3 %  Median  -11.2 %  Treffer  27 %  Ø Tage  158  Ø tiefster Stand  -30.1 %  schlimmster 10 %  -62.1 %
+
+Je Titel ab der ersten Kreuzung (n=1789): Kaufen und Halten Median +105.7 % · System nur long Median +32.0 % · System long + short Median -26.0 %
+  Anteil Titel, bei denen das System (long + short) Kaufen und Halten schlägt: 17 % · nur long: 21 %

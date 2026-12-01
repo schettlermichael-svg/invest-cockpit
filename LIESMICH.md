@@ -2102,3 +2102,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Alle Titel, jedes Gelände: 20 T +0,10 (Zufall +0,11, kein Edge) · 70 T +0,38 (+0,26) · 150 T +0,63 (+0,39, 3 von 4).
   Mit Rang ≥ 90: 150 T +0,88 (4 von 4, 591 Fälle). Der Zustand „100 über steigender 350“ trägt nicht – nur der Moment.
 - Kraft · steigendes Gelände, 150 T: Kreuzung +0,83 · + Rang ≥ 90 +1,17 · Enge + Rang ≥ 90 +0,99 · Zufall +0,48.
+
+### 01.12.2026 · Kreuzungs-System 100/350 ohne Stopp, long und short (kreuz_system.py)
+- Long bis zur Kreuzung von oben: Ø +27,8 %, Median +0,8 %, Treffer 51 %, Ø 310 Tage, Ø tiefster Stand −19 %
+  (schlimmste 10 %: −41 %). Rang ≥ 90: Ø +70 %, Median +8,9 %, schlimmste 10 % −52 %.
+- Short bis zur Kreuzung von unten: Ø −17 %, Treffer 24 %, in allen 4 Abschnitten negativ (auch 2022–23: −11 %);
+  Rang ≤ 10: schlimmste 10 % über −100 %.
+- Je Titel ab der ersten Kreuzung: Kaufen und Halten Median +106 % · System nur long +32 % · long + short −26 %.
+- Der Edge sitzt im Einstieg (einstieg7.py), nicht im Ausstieg an der Gegenkreuzung; der Short daran trägt nicht.
