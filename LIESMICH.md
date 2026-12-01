@@ -2110,3 +2110,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Rang ≤ 10: schlimmste 10 % über −100 %.
 - Je Titel ab der ersten Kreuzung: Kaufen und Halten Median +106 % · System nur long +32 % · long + short −26 %.
 - Der Edge sitzt im Einstieg (einstieg7.py), nicht im Ausstieg an der Gegenkreuzung; der Short daran trägt nicht.
+
+### 02.12.2026 · Kreuzung 20/70 (einstieg8.py, einstieg8b.py, kreuz_system_20_70.py) und Gegenprobe Rang (einstieg7b.py)
+- 20/70 als Einstieg allein: kein Edge (alle Titel 70 T +0,25 R gegen Zufall +0,26). Mit Rang ≥ 90: +0,44 gegen
+  beliebigen Tag mit Rang ≥ 90 +0,33 (3 von 4); Kraft · steigendes Gelände +0,62 gegen +0,41.
+- 20/70 als System ohne Stopp: long Median −2,5 %, Treffer 41 %; short Ø −4,4 %, Treffer 28 %, in allen 4 Abschnitten
+  negativ. Je Titel: Kaufen und Halten +133 % · nur long +33 % · long + short −48 %.
+- Gegenprobe Rang: Enge + Rang ≥ 90 schlägt den beliebigen Tag mit Rang ≥ 90 deutlich (Kraft · steigt, 70 T: +0,90 gegen
+  +0,41). 100/350 + Rang ≥ 90 über 150 T +0,88 gegen +0,48 (alle Titel).
