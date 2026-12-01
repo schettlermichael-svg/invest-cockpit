@@ -1,0 +1,8 @@
+Absorption | VIX 50–80           n=    2112  E5 1.20  E10 1.26  E20 1.28
+Absorption | VIX < 50            n=    2560  E5 1.26  E10 1.23  E20 1.34
+Absorption | VIX ≥ 80            n=    1740  E5 1.35  E10 1.41  E20 1.59
+Absorption | alle                n=    6412  E5 1.26  E10 1.29  E20 1.38
+Kontrolle | VIX 50–80            n=  532478  E5 1.07  E10 1.10  E20 1.14
+Kontrolle | VIX < 50             n=  458968  E5 1.09  E10 1.09  E20 1.11
+Kontrolle | VIX ≥ 80             n=  359231  E5 1.23  E10 1.33  E20 1.43
+Kontrolle | alle                 n= 1350677  E5 1.12  E10 1.15  E20 1.19

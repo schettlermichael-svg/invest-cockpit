@@ -2039,3 +2039,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - `zirkel.short_gelaende()`: 🟢 nur bei S&P 500 10–20 % unter dem 52W-Hoch; auf der Titelseite am Short-Setup.
 - Durchgefallen und nicht gebaut: verworfene Zahlen (B), früher Einstieg an der rechten Schulter, Ausstieg bei
   Ausverkauf/Gegenbewegung/20-Tage-Linie, Parabel-Short.
+
+### 01.12.2026 · Spalten nur noch mit Gemessenem, 🩸 statt VIX-Ampel (kalender_vix.py, kow_vix.py, bausteine3.py)
+- Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70; alle 1,23): Lage, Jahreszeit, Halt, Fundament-Ampel ohne
+  Unterschied; 🏜️ an Setups 1,50/1,23; Wochentag und Monatswechsel ohne Unterschied, Monate = Marktzeit;
+  VIX-Rang ≥ 80 1,62 (marktweit); 🧲 bei Angst nicht stärker als sonst.
+- `rueckenwind_seite.liste`: Spalten Titel · Setup · Tore (nur A) · Kraft · RS · Momentum (🚀) · Nachschub · Volumen
+  (🏜️ 🧲) · 📅 Zahlen; `_zirkel`, `_lage` entfernt; ▲▲▲-Tabelle: Titel · Klasse · Stand.
+- `uebersicht.blut`: 🩸 in der Kachel Markt ab VIX-Rang 80; Angstindex aus den Pendel-Ampeln raus.

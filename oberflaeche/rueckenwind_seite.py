@@ -262,10 +262,9 @@ def dreifach_block(erg):
     Gruppen – 🎯 schlagbereit (mit Note, Einstieg, Stopp, Risiko; zuerst nach Note), ⏳ auf der Lauer (Front und
     Abstand), 🏃 enteilt oder ohne Base. In der Gruppe nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
     import watchlists
-    import zeichen
     import zirkel
     import zonen
-    feld, kreis, wl = zirkel.feld(), zeichen.laden(), watchlists.laden()
+    feld, wl = zirkel.feld(), watchlists.laden()
     gruppen_ = [[], [], []]
     for tk, x in dreifach_liste(erg):
         gruppen_[_drei_gruppe(feld.get(tk))].append((tk, x))
@@ -293,20 +292,16 @@ def dreifach_block(erg):
                 if piv and kurs:
                     lage_ += (f" · Front {zahl(piv)} · noch {zahl((piv / kurs - 1) * 100, 1)} %" if kurs < piv else
                               f" · {zahl((kurs / piv - 1) * 100, 1)} % über der Front {zahl(piv)}")
-            b_ = bahn(f.get("frei"))
-            lage_ += f" · {b_}" if b_ else ""
-            phase, halt_ = _zirkel(tk, kreis)
             k = klasse(x)
             blitz = " ⚡" if x.get("rs_tempo_spitze") and sym != "🎯" else ""   # bei 🎯 steht ⚡ an der Note
             zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{blitz}{t(_marke(tk, wl))}</td>'
-                          f'<td>{_lage(f)}</td><td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(phase)}</td>'
-                          f'<td>{t(lage_)}</td><td>{t(halt_)}</td></tr>')
+                          f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(lage_)}</td></tr>')
         teile.append(f'<details{" open" if sym != "🏃" else ""}><summary style="cursor:pointer;font-size:16px;'
                      f'font-weight:600;padding:6px 0">{sym} {name} ({len(liste_)}) <span style="font-weight:400;'
                      f'font-size:13px;color:{TEXT_3}">{erkl}</span></summary>'
                      + (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
-                        f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th title="Livermores Notizbuch: 🟢 Vormarsch · '
-                        f'🟡 Gefechtspause · 🔴 Rückzug">Lage</th><th>Klasse</th><th>Jahreszeit</th><th>Stand</th><th>Halt</th></tr>{"".join(zeilen)}</table>' if zeilen else
+                        f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Stand</th></tr>'
+                        f'{"".join(zeilen)}</table>' if zeilen else
                         f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
     return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind · {sum(map(len, gruppen_))} Titel</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kurs (Garde oder Angriff), Geld (Sektor, '
@@ -441,19 +436,6 @@ def _momentum(x):
     return " · ".join(f'{"🚀 " if top else ""}{k} {"+" if r > 0 else ""}{zahl(r, 0)} %' for k, (r, top) in m.items())
 
 
-def _zirkel(tk, kreis):
-    """(Phase, Halt) für die Liste aus dem gespeicherten Kreislauf (zeichen.laden). Halt (Micky 24.11.2026, statt der
-    Fachnamen des Keims): 🏰 hält · 🌊 Welle · ⛈️ Sturm mit einem Wort in Klartext (zeichen.halt)."""
-    import zeichen
-    z = zeichen.zirkel((kreis.get("titel") or {}).get(tk))
-    if not z:
-        return "–", ""
-    phase = (f'{z["phase"]} {z["name"]}' + (f' · {z["wochen"]} Wo.' if z["wochen"] else "")
-             + (f' → {z["ziel"]}' if z["ziel"] else "")) if z["phase"] else "jung"
-    sym, wort, grund = zeichen.halt(z)
-    return phase, (f"{sym} {grund or wort}" if sym else "")
-
-
 def _link(tk, text):
     """Titel als Verweis auf seine Titelseite (Micky 22.11.2026: Titel anklicken → Titelseite); die App zeigt nach
     TITEL_TEXT nur den Text hinter „&z=“."""
@@ -480,12 +462,10 @@ def _rs(x):
 
 
 def _momentum_zeichen(x):
-    """Momentum als Zeichen: je Fenster 1M, 3M, 6M ein Pfeil (↑ im Plus, ↓ im Minus), 🚀 wenn der Titel in einem
-    Fenster unter den besten 2 % des Reviers ist (Kullamägi) – „🚀 ↑↑↑“. Die Prozente stehen auf der Titelseite."""
-    m = x.get("momentum") or {}
-    if not m:
-        return "–"
-    return ("🚀 " if any(top for _, top in m.values()) else "") + "".join("↑" if r > 0 else "↓" for r, _ in m.values())
+    """Momentum als Zeichen: 🚀, wenn der Titel über 1, 3 oder 6 Monate unter den besten 2 % des Reviers ist
+    (Kullamägi; gemessen 1,52 gegen 1,22), sonst „–“. Die Pfeile je Fenster sind seit 01.12.2026 raus (ungemessen);
+    die Prozente stehen auf der Titelseite."""
+    return "🚀" if any(top for _, top in (x.get("momentum") or {}).values()) else "–"
 
 
 def _absorption(tk, kreis):
@@ -496,57 +476,35 @@ def _absorption(tk, kreis):
 
 
 def _volumen_zeichen(x, absorption=False):
-    """Volumen als Zeichen: Ampel des Zuflusses (grün ab 1,1-fach, rot unter 0,9-fach), 🏜️ trocken zählt grün, dahinter
-    🧲, wenn in den letzten 10 Tagen an einer Stütze Absorption war (Micky 01.12.2026)."""
-    z, m = x.get("zufluss"), " 🧲" if absorption else ""
-    if x.get("trocken"):
-        return "🟢 🏜️" + m
-    if not z:
-        return "🧲" if absorption else "–"
-    return ("🟢 " if z >= ZUFLUSS[0] else "🔴 " if z < ZUFLUSS[1] else "🟡 ") + zahl(z, 1) + "×" + m
+    """Volumen als Zeichen (01.12.2026, nur Gemessenes): 🏜️ trocken (leisester Tag seit 50 in den letzten 10, nahe am
+    Hoch; an Setups E70 1,50 gegen 1,23) und 🧲 Absorption (letzte 10 Tage an der Stütze; E20 1,38 gegen 1,19), sonst
+    „–“. Die Zufluss-Ampel ist raus: gemessen verkehrt (Abfluss 1,31, Zufluss 1,22)."""
+    return " ".join(z for z, ja in (("🏜️", x.get("trocken")), ("🧲", absorption)) if ja) or "–"
 
 
 TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
-BREITE = {"Titel": 120, "Lage": 45, "Jahreszeit": 100, "Setup": 125, "Tore": 75, "Halt": 105, "⚔️ Kraft": 65, "RS": 75,
-          "Momentum": 65, "Hoch": 60, "Bahn": 40, "💰 Nachschub": 85, "Volumen": 60, "📊 Fundament": 80}   # Layout: px, 1100
-SPALTEN = ("Titel", "Lage", "Jahreszeit", "Setup", "Tore", "Halt", "⚔️ Kraft", "RS", "Momentum", "Hoch", "Bahn", "💰 Nachschub", "Volumen",
-           "📊 Fundament")   # nach den drei Fragen der Titelseite geordnet (Micky 24.11.2026)
-SPALTEN_HILFE = {"Tore": "Die drei Tore vor dem Trade (Harry Sharp): R Richtung (Zwei-Kerzen-Regel Woche + Tag), "
-                         "O Ort (Drittel, Weg voraus, Chop, weit gelaufen), A Auslöser (⏳ wartet, ✓ ausgelöst, ✓📒 "
-                         "aufgestockt) – ✗ heißt: dieses Tor steht gegen das Setup, gefiltert wird nichts",
-                 "Jahreszeit": "Zirkel des Titels: 1 Basis · 2 Aufwärts · 3 Verteilung · 4 Abwärts – dazu der Keim "
-                               "des Gegenteils (🌱/🍂)",
-                 "Lage": "Livermores Notizbuch des Titels: 🟢 Vormarsch (Aufwärtstrend) · 🟡 Gefechtspause (Rally oder "
-                         "Reaktion) · 🔴 Rückzug (Abwärtstrend) – dieselbe Sprache wie Lagebericht und Markt",
-                 "RS": "🦈 RS-Hoch vor Kurs · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
-                       "besten 10 % des Reviers (Weg zu Note A) · Pfeil = Richtung der RS-Linie (⏫ schneller, ⬆️ steigt, ↗️ dreht hoch, ↘️ "
-                       "dreht runter, ⬇️ fällt) · Steigung in 4 Wochen",
-                 "Momentum": "1M · 3M · 6M: ↑ im Plus, ↓ im Minus · 🚀 unter den besten 2 % des Reviers (Kullamägi)",
-                 "Volumen": "Zufluss: Volumen der Aufwärtstage gegen Abwärtstage · 🟢 ab 1,1× · 🔴 unter 0,9× · 🏜️ "
-                            "trocken (kaum noch Verkäufer, Minervini) · 🧲 Absorption in den letzten 10 Tagen: nach einem "
-                            "Fall an der Stütze viel Volumen bei enger Spanne, die Käufer schlucken das Angebot (Wyckoff; "
-                            "gemessen nur kurzfristig: E20 1,38 gegen 1,19)",
-                 "⚔️ Kraft": "Wie stark ist der Kurs? 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug",
-                 "💰 Nachschub": "Fließt Geld hinein? Geldfluss in Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd · "
-                                "🐺 Einzelkämpfer",
-                 "📊 Fundament": "Tragen die Zahlen? Fundament-Ampel · 📅 Zahlen in den nächsten 14 Tagen",
-                 "Halt": "Hält die Jahreszeit? 🏰 hält · 🌊 Welle: ein Riss, sie trägt aber mehr · ⛈️ Sturm (🌱 Aufbruch naht in Basis und Abwärts): der Riss "
-                         "wiegt so schwer wie das, was trägt, oder der Wechsel zeichnet sich ab – dahinter der stärkste "
-                         "Grund in Klartext (alle Zeichen auf der Titelseite)",
-                 "Hoch": "Abstand zum 52-Wochen-Hoch",
-                 "Bahn": "✈️ freie Bahn: keine Stellung über dem Kurs (✈️↓ keine darunter) – Livermores Linie des "
-                         "geringsten Widerstands"}
-
-
-def _lage(f):
-    """Ampel der Lage aus Livermores Spalte im Feld (livermore.lage); ohne Notizbuch ⚪."""
-    import livermore
-    import zirkel
-    sp = zirkel.spalte(f or {})
-    return livermore.lage(sp)[0] if sp else "⚪"
+BREITE = {"Titel": 120, "Setup": 200, "Tore": 45, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
+          "Volumen": 65, "📅 Zahlen": 95}   # Layout: px
+SPALTEN = ("Titel", "Setup", "Tore", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
+# Micky 01.12.2026: in den Spalten nur Zeichen, die gemessen tragen und einen Unterschied machen (Long-Setups, Tag, 10
+# Jahre, robust). Raus: Lage, Jahreszeit, Halt, Fundament-Ampel (je ohne Unterschied), Zufluss-Ampel (verkehrt), Hoch,
+# Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R und O – auf der Titelseite stehen sie weiter als Beschreibung.
+SPALTEN_HILFE = {
+    "Setup": "Setup mit Note (A+ · A · B), Zirkel ✓/✗ und Plan – long A+ 1,51 · A 1,43 · B 1,18 (E70, robust)",
+    "Tore": "Auslöser (Harry Sharp): ⏳ wartet auf den Schluss jenseits der Kante · ✓ ausgelöst · ✓📒 bestätigt, "
+            "Position 2. Richtung und Ort stehen auf der Titelseite (gemessen ohne Vorteil)",
+    "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
+                "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15",
+    "RS": "🦈 RS-Hoch vor Kurs (1,43 gegen 1,23) · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
+          "besten 10 % des Reviers (Weg zu Note A) · Pfeil = Richtung der RS-Linie (entscheidet die Klasse) · Steigung in 4 Wochen",
+    "Momentum": "🚀 unter den besten 2 % des Reviers über 1, 3 oder 6 Monate (Kullamägi; 1,52 gegen 1,22)",
+    "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (1,30 gegen 1,20)",
+    "Volumen": "🏜️ trocken: kaum noch Verkäufer vor dem Ausbruch (Minervini; an Setups 1,50 gegen 1,23) · 🧲 Absorption in "
+               "den letzten 10 Tagen an der Stütze (Wyckoff; nur kurzfristig: E20 1,38 gegen 1,19)",
+    "📅 Zahlen": "Zahlentermin in den nächsten 14 Tagen – kein Signal, sondern Risiko (🔴 bis 7 Tage · 🟡 bis 14 Tage)"}
 
 
 def liste(erg, nur=None):
@@ -565,28 +523,21 @@ def liste(erg, nur=None):
     for tk, x in sorted(erg["titel"].items(), key=lambda p: _ordnung(p[1])):
         if nur and tk not in wl[nur]:
             continue
-        z = x.get("zahlen") or {}
         termin, warn = _termin(x, erg["stand"])
-        ab = x.get("abstand_hoch")
-        wort = abstand_wort(ab)
         k = klasse(x)
-        phase, halt_ = _zirkel(tk, kreis)
         drei = " ▲▲▲" if tk in drei_ else ""
         abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append({
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
-            "Lage": _lage(feld_.get(tk)),
-            "Tore": ((feld_.get(tk) or {}).get("tore") or {}).get("kurz", ""),
-            "Jahreszeit": phase, "Setup": trades.get(tk, "").replace(" · ▲▲▲", ""), "Halt": halt_,
+            "Setup": trades.get(tk, "").replace(" · ▲▲▲", ""),
+            "Tore": ((feld_.get(tk) or {}).get("tore") or {}).get("a") or "",
             "⚔️ Kraft": PUNKT[kraft_ampel(x)], "RS": _rs(x), "Momentum": _momentum_zeichen(x),
-            "💰 Nachschub": PUNKT[x["geld_ampel"]] + (" 🐺" if x.get("einzelkaempfer") else ""),
+            "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),
-            "📊 Fundament": PUNKT[z.get("ampel") or "grau"] + (f' 📅 {termin.split(" (")[0]}' if warn else ""),
-            "Hoch": f'{HOCH_PUNKT[wort]} −{zahl(ab, 0)} %' if wort else "–", "Bahn": bahn((feld_.get(tk) or {}).get("frei"), "")})
+            "📅 Zahlen": (f'{"🔴" if warn == "rot" else "🟡"} {termin.split(" (")[0]}' if warn else "")})
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
         if nur and o["tk"] not in wl[nur]:
             continue
-        abschnitte["ohne Daten"].append({"Titel": _link(o["tk"], o["tk"] + _marke(o["tk"], wl)), "Jahreszeit": o["grund"],
-                                         "⚔️ Kraft": PUNKT["grau"], "💰 Nachschub": PUNKT["grau"],
-                                         "📊 Fundament": PUNKT["grau"]})
+        abschnitte["ohne Daten"].append({"Titel": _link(o["tk"], o["tk"] + _marke(o["tk"], wl)), "Setup": o["grund"],
+                                         "⚔️ Kraft": PUNKT["grau"], "💰 Nachschub": PUNKT["grau"]})
     return {n: pd.DataFrame(r, columns=SPALTEN) for n, r in abschnitte.items() if r}
 

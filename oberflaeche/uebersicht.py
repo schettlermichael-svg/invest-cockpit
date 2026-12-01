@@ -78,15 +78,29 @@ def _markt_spalten(mm):
             f'<div style="display:flex;gap:16px;flex-wrap:wrap">{"".join(spalten)}</div>' + hochs)
 
 
+BLUT_RANG = 80   # 🩸 ab VIX-Rang 80 von 100 (10 Jahre): gemessen 01.12.2026, Setups E70 1,62 gegen 1,10 bei Rang < 50
+
+
+def blut(m):
+    """🩸 Blut auf den Straßen (Rothschild; Marks: gierig, wenn andere ängstlich sind) – ein Zeichen statt einer Ampel
+    (Micky 01.12.2026): nur wenn der VIX-Rang in 10 Jahren ab 80 steht, sonst "". Gemessen (Ebene Tag, Long-Setups,
+    robust): VIX-Rang ab 80 E70 1,62 · 50–80 1,25 · unter 50 1,10; in 3 von 4 Zeitabschnitten vorn, 2022 nicht
+    (die Angst hielt monatelang an). Wirkt auf den ganzen Markt, nicht auf einzelne Titel."""
+    if not m or m.get("vix_rang") is None or m["vix_rang"] < BLUT_RANG:
+        return ""
+    return (f'🩸 Blut auf den Straßen: Angstindex {zahl(m["vix"], 1)}, Rang {zahl(m["vix_rang"], 0)} von 100 in 10 Jahren '
+            f'– die Herde hat Angst. Gemessen war das in 3 von 4 Zeitabschnitten die beste Einstiegszeit (Setups 1,62 '
+            f'gegen 1,10 bei Ruhe); 2022 hielt die Angst monatelang an.')
+
+
 def _pendel_instrumente(m):
-    """Die vier Instrumente des Pendels als Ampeln: Name → (Ampel, Text)."""
+    """Die Instrumente des Pendels als Ampeln: Name → (Ampel, Text). Der Angstindex steht seit 01.12.2026 nicht mehr
+    als Ampel hier (gemessen ist hohe Angst eher Chance als Gefahr), sondern als Zeichen 🩸 (blut)."""
     stress = lambda rang: "grün" if rang >= STRESS_GRUEN else "gelb" if rang >= STRESS_GELB else "rot"   # noqa: E731
     return {
         "Kreditrisiko": (stress(m["kredit_rang"]),
                          f'Hochzins gegen Staatsanleihen: Rang {zahl(m["kredit_rang"], 0)} von 100 in 10 Jahren '
                          f'(100 = ruhig), {"+" if m["kredit_4w"] >= 0 else "−"}{zahl(abs(m["kredit_4w"]), 1)} Punkte in 4 Wochen'),
-        "Angstindex (VIX)": (stress(100 - m["vix_rang"]),
-                             f'{zahl(m["vix"], 1)} · Rang {zahl(m["vix_rang"], 0)} von 100 in 10 Jahren (100 = höchste Angst)'),
         "Marktbreite": ("grün" if m["breite"] >= BREITE_GRUEN else "gelb" if m["breite"] >= BREITE_GELB else "rot",
                         f'{zahl(m["breite"], 0)} % über GD200, vor 4 Wochen {zahl(m["breite"] - m["breite_4w"], 0)} %'),
         "Überdehnung (Levy)": ("gelb" if m["levy"] >= LEVY_HEISS else "grün" if m["levy"] >= 1.0 else "rot",
@@ -189,7 +203,9 @@ def seite_uebersicht():
                          for n, x in ((mm or {}).get("indizes") or {}).items())
     pendel = "".join(ampelzeile(n, a, x) for n, (a, x) in instr.items())
     kacheln = [
-        _kachel("Markt", mm["ampel"], mm["wort"], "", "", markt_mehr, _markt_spalten(mm))
+        _kachel("Markt", mm["ampel"], mm["wort"], "", "", markt_mehr,
+                (f'<div style="font-size:14px;color:{TEXT};line-height:1.5">{t(blut(m))}</div>' if blut(m) else "")
+                + _markt_spalten(mm))
         if mm else "",   # eine Ampel (Micky 12.11.2026), seit 26.11.2026 Spitze und Heer
         _kachel("Moral der Truppe", pendel_ampel, p["zone"], "", pendel_zeile, pendel),
         _kachel("Wirtschaftswetter", "gelb" if q["wechsel_moeglich"] else QUAD_AMPEL[q["quad"]],

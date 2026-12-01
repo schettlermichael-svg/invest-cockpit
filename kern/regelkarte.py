@@ -344,8 +344,23 @@ BEREICHE = [
          regel="Nächste Zahlen in höchstens 7 Tagen rot, 8–14 Tage gelb, später grün.",
          messung=["gestaltung.termin_ampel"], pruefer=[],
          luecke="kein Prüfer – eine Kalenderregel"),
+    dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
+         "machen, einheitlich",
+         regel="Titel · Setup mit Note · Tore (nur der Auslöser ⏳/✓/✓📒) · ⚔️ Kraft (Klasse) · RS (🦈 ⚡ Pfeil) · Momentum "
+               "(🚀) · 💰 Nachschub · Volumen (🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
+               "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
+               "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
+               "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
+               "O ohne Vorteil · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter.",
+         messung=["rueckenwind_seite.liste", "rueckenwind_seite.dreifach_block"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",
+         regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
+               "nichts. Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70): VIX-Rang ab 80 1,62 · 50–80 1,25 · unter 50 1,10; "
+               "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). Wirkt auf den ganzen Markt "
+               "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
+         messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Pendel der Übersicht", quelle="Marks (Pendel), Levy (Überdehnung)",
-         regel="Kreditrisiko und Angstindex (gespiegelt): Rang ab 60 von 100 grün, ab 30 gelb. Marktbreite: ab 60 % über "
+         regel="Kreditrisiko: Rang ab 60 von 100 grün, ab 30 gelb (der Angstindex steht seit 01.12.2026 als 🩸 da). Marktbreite: ab 60 % über "
                "GD200 grün, ab 40 % gelb. Überdehnung (Levy): S&P 500 ab 10 % über dem 26-Wochen-Schnitt gelb, darunter "
                "bis zum Schnitt grün, unter dem Schnitt rot.",
          messung=["uebersicht._pendel_instrumente"], pruefer=[], luecke="kein Prüfer – die Seite Übersicht"),
@@ -421,8 +436,8 @@ BEREICHE = [
     dict(name="Freie Bahn ✈️", quelle="Livermore (Linie des geringsten Widerstands), Micky 22./25./26.11.2026",
          regel="✈️ = keine Stellung mehr über dem Kurs, auch nicht die Front (dieselbe Liste wie die Frontkarte, zwei "
                "Jahre zurück); ✈️↓ = keine darunter. Reines Zeichen ohne Schwelle; wie leicht der Kurs läuft, zeigen "
-               "Front, Volumen-Spur, 🏜️ und 🧲 Absorption. Liste (Spalte Bahn), Rückenwind-Zeile, Lagebericht, Kopf "
-               "und Chart der Titelseite.",
+               "Front, Volumen-Spur, 🏜️ und 🧲 Absorption. Rückenwind-Zeile, Lagebericht, Kopf und Chart der "
+               "Titelseite; aus der Liste seit 01.12.2026 raus (Überhang gemessen ohne eigenen Beitrag).",
          messung=["livermore.frei", "zonen.frei", "zirkel._titel", "rueckenwind_seite.bahn"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="Drei Tore: Richtung → Ort → Auslöser", quelle="Harry Sharp (Interview IQCapital 06.11.2026), auf "
