@@ -1,0 +1,25 @@
+--- 20 Tage (Kraft, steigendes Gelände, Stopp 3 ATR, Gewinne bei 10 R gekappt; „vorn“ = gegen beliebigen Tag + Rang ≥ 90) ---
+ab                                         17-19  20-21  22-23  24-26       n  Titel   Ø R  Treffer %  vorn
+name                                                                                                       
+leise · 0–1 ATR über der 50er               0.44   0.39  -0.13   0.28    1810    530  0.29       53.0     3
+leise an die 50er + Rang ≥ 90               0.29   0.48  -0.17   0.32    2610    622  0.28       53.0     3
+leise · über 4 ATR über der 50er            0.10   0.36   0.02   0.40     803    352  0.27       58.0     3
+leise · 2–4 ATR über der 50er               0.21   0.29  -0.03   0.32    3060    713  0.25       55.0     4
+leiser Rücksetzer + Rang ≥ 90 (alle)        0.25   0.29  -0.09   0.32    7966    915  0.25       54.0     3
+an die 50er + Rang ≥ 90 (laut oder leise)   0.15   0.32  -0.17   0.31    9514    950  0.20       51.0     3
+leise · 1–2 ATR über der 50er               0.23   0.20  -0.16   0.32    2293    637  0.20       54.0     3
+Zufall + Rang ≥ 90                          0.11   0.18  -0.04   0.24   32000   1301  0.16       51.0     0
+Zufall                                      0.11   0.20  -0.09   0.17  166127   1700  0.13       52.0     1
+
+--- 70 Tage (Kraft, steigendes Gelände, Stopp 3 ATR, Gewinne bei 10 R gekappt; „vorn“ = gegen beliebigen Tag + Rang ≥ 90) ---
+ab                                         17-19  20-21  22-23  24-26       n  Titel   Ø R  Treffer %  vorn
+name                                                                                                       
+leise · 0–1 ATR über der 50er               0.61   0.80  -0.07   0.77    1810    530  0.64       43.0     3
+leise · über 4 ATR über der 50er            0.21   1.04   0.04   0.87     803    352  0.62       41.0     2
+leise an die 50er + Rang ≥ 90               0.44   0.71   0.06   0.76    2610    622  0.56       42.0     3
+leiser Rücksetzer + Rang ≥ 90 (alle)        0.40   0.73  -0.16   0.71    7966    915  0.54       42.0     3
+leise · 1–2 ATR über der 50er               0.40   0.61  -0.24   0.83    2293    637  0.53       43.0     3
+leise · 2–4 ATR über der 50er               0.35   0.73  -0.18   0.56    3060    713  0.48       42.0     3
+an die 50er + Rang ≥ 90 (laut oder leise)   0.36   0.57   0.02   0.69    9514    950  0.47       43.0     3
+Zufall + Rang ≥ 90                          0.26   0.40   0.14   0.52   32000   1301  0.38       40.0     0
+Zufall                                      0.22   0.54   0.00   0.39  166127   1700  0.34       41.0     1

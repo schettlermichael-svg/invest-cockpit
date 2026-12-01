@@ -2130,3 +2130,8 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   (Stopp oder unter die 50er; direkter Einstieg dort −0,87 R, Treffer 7 %). Durchgestartet ohne Rücksetzer: 1 von 5.840.
 - Direkt am Kreuzungstag (alle Titel, 70 T): +0,38 · + Rang ≥ 90 +0,49; erster Rücksetzer + Rang ≥ 90 +0,62
   (Vergleich beliebiger Tag + Rang ≥ 90 +0,33). Kraft · steigt: direkt + Rang +0,65, erster Rücksetzer + Rang +0,85.
+
+### 02.12.2026 · Leiser Rücksetzer nach Abstand zur 50er (einstieg11.py)
+- Kraft · steigt · Rang ≥ 90 · 70 T (beliebiger Tag + Rang +0,38): 0–1 ATR über der 50er +0,64 · 1–2 ATR +0,53 ·
+  2–4 ATR +0,48 · über 4 ATR +0,62 · alle +0,54 · leise an die 50er +0,56. Keine Ordnung nach Nähe – die Stille
+  trägt, nicht der Ort.
