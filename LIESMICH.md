@@ -2063,3 +2063,9 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   vorn. Der Vorteil sitzt in der Truppe, nicht im Moment des Auslösers (ungemessen: nachgezogener Stopp).
 - `rueckenwind_seite.liste`: Spalte „Tore“ raus (der Stand „läuft“ steht im Setup); Titelseite zeigt die Tore weiter.
 - Offen und erst zu besprechen: was daraus für den Einstieg folgt.
+
+### 01.12.2026 · Welcher Einstieg trägt? (einstieg.py)
+- Kraft (Klasse 1–2), Stopp 3 ATR, 70 Tage, Ø R: Rücksetzer 1,5–3 ATR +0,30 · Luft holen (3 rote Tage) +0,30 ·
+  beliebiger Tag +0,29 · ✓ Setup +0,24 · Wendetag +0,24 · Rücksetzer an die 20er +0,24 · überdehnt +0,23 ·
+  neues 20-Tage-Hoch +0,21 · am 52W-Hoch +0,15 (in 4 von 4 Abschnitten unter dem beliebigen Tag).
+- Kein Einstieg schlägt den beliebigen Tag stabil; Einstiege an der Stärke (Hoch, Ausbruch, Auslöser) liegen darunter.
