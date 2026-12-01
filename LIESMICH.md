@@ -2096,3 +2096,9 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Rücksetzer in der Enge +0,65 · leiser Rücksetzer + Rang ≥ 90 +0,54 · an die 50er + Rang ≥ 90 +0,47 (4 von 4) ·
   RSI 2 < 5 +0,45 · Rücksetzer 1,5–3 ATR +0,38 · an die 20er +0,31 (kein Edge).
 - 20 Tage (Zufall +0,13): fast alle Rücksetzer vorn (meist 4 von 4), aber klein (+0,02 bis +0,12); Enge + Rang ≥ 90 +0,33.
+
+### 01.12.2026 · Kreuzung 100/350 als Einstieg (einstieg7.py)
+- Tag, an dem die 100-Tage-Linie die 350-Tage-Linie von unten kreuzt; Stopp 3 ATR, Gewinne bei 10 R gekappt.
+- Alle Titel, jedes Gelände: 20 T +0,10 (Zufall +0,11, kein Edge) · 70 T +0,38 (+0,26) · 150 T +0,63 (+0,39, 3 von 4).
+  Mit Rang ≥ 90: 150 T +0,88 (4 von 4, 591 Fälle). Der Zustand „100 über steigender 350“ trägt nicht – nur der Moment.
+- Kraft · steigendes Gelände, 150 T: Kreuzung +0,83 · + Rang ≥ 90 +1,17 · Enge + Rang ≥ 90 +0,99 · Zufall +0,48.
