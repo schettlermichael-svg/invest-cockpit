@@ -2079,3 +2079,14 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Enge: je enger, desto mehr (0,8 → +0,30 · 0,7 → +0,40 · 0,6 → +0,60 · 0,5 → +0,82, alle Gelände).
 - Ohne Edge: NR7, Innenstab, Pocket Pivot, Wochenschluss stark, eingequetscht, Wendetag, Hoch, Ausbruch, Auslöser.
 - Außerhalb des steigenden Geländes trägt kein Einstieg (beliebiger Tag Kraft +0,03 R).
+
+### 01.12.2026 · Bester Einstiegspunkt (einstieg5.py, einstieg5d.py – robust, Ausreißer gekappt)
+- Prüfung auf Ausreißer: einzelne Titel (z. B. DFTX 2020, +315 R) trieben die Mittelwerte. Darum gilt nur noch der
+  Schnitt mit Gewinnen gekappt bei 10 R. Korrektur: die „Dosis-Wirkung“ der Enge war ausreißergetrieben
+  (Enge < 0,5 robust +0,19 R, unter dem Zufall).
+- Kraft · steigendes Gelände · Kauf am Schluss · Stopp 3 ATR · 70 Tage, robust (Zufall +0,34 R):
+  Enge + Rang ≥ 90 +0,83 (4 von 4: 0,26/0,22 · 1,05/0,54 · 1,33/0,00 · 1,08/0,39; 1.506 Fälle, 440 Titel) ·
+  Enge + 🚀 +0,73 (3 von 4) · Enge ≤ 10 % unter dem Hoch +0,58 · EP-Gap +0,52 · Enge +0,49 · RSI 2 + 🚀/⚡ +0,45
+  (4 von 4) · RSI 2 +0,43.
+- Enger Stopp am 5-Tage-Tief: schlechter (Lücken laufen durch). Kaufstopp über der Enge (+0,42) nicht besser als
+  der Kauf in der Enge selbst.

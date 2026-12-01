@@ -1,0 +1,38 @@
+Kaufstopp | 5-Tage-Tief | Ausbruch 5-Tage-Hoch (jeder)   n= 284736 Titel= 1700  Ø +0.34  Median -1.00  gekappt 10R +0.28  ohne beste 1 % +0.19  Treffer  32 %
+Kaufstopp | 5-Tage-Tief | Ausbruch aus der Enge          n=   5317 Titel= 1346  Ø +0.60  Median -1.00  gekappt 10R +0.42  ohne beste 1 % +0.37  Treffer  25 %
+Schluss   | 3 ATR       | EP-Gap ≥ 10 % mit 3× Volumen   n=   1387 Titel=  667  Ø +0.60  Median -0.51  gekappt 10R +0.52  ohne beste 1 % +0.42  Treffer  44 %
+Schluss   | 3 ATR       | Enge + Rang ≥ 90               n=   1506 Titel=  440  Ø +2.28  Median -0.90  gekappt 10R +0.83  ohne beste 1 % +0.75  Treffer  46 %
+      DFTX   31.01.2020 +315.0 R
+      DFTX   03.02.2020 +315.0 R
+      DFTX   04.02.2020 +306.4 R
+      DFTX   30.01.2020 +287.8 R
+      DFTX   28.01.2020 +286.2 R
+      DFTX   27.01.2020 +273.0 R
+      DFTX   24.01.2020 +266.0 R
+      DFTX   10.01.2020 +36.6 R
+Schluss   | 3 ATR       | Enge + ⚡                       n=   1766 Titel=  588  Ø +0.41  Median -1.00  gekappt 10R +0.30  ohne beste 1 % +0.20  Treffer  40 %
+Schluss   | 3 ATR       | Enge + 🚀                       n=    664 Titel=  185  Ø +4.01  Median -1.00  gekappt 10R +0.73  ohne beste 1 % +0.93  Treffer  44 %
+      DFTX   31.01.2020 +315.0 R
+      DFTX   03.02.2020 +315.0 R
+      DFTX   04.02.2020 +306.4 R
+      DFTX   30.01.2020 +287.8 R
+      DFTX   28.01.2020 +286.2 R
+      DFTX   27.01.2020 +273.0 R
+      DFTX   24.01.2020 +266.0 R
+      DFTX   10.01.2020 +36.6 R
+Schluss   | 3 ATR       | Enge < 0,5                     n=   2700 Titel=  690  Ø +1.25  Median -1.00  gekappt 10R +0.19  ohne beste 1 % +0.18  Treffer  43 %
+Schluss   | 3 ATR       | Enge < 0,6                     n=  13168 Titel= 1523  Ø +0.72  Median -1.00  gekappt 10R +0.49  ohne beste 1 % +0.39  Treffer  42 %
+Schluss   | 3 ATR       | Enge ≤ 10 % unter dem Hoch     n=   7613 Titel= 1214  Ø +0.67  Median -1.00  gekappt 10R +0.58  ohne beste 1 % +0.48  Treffer  45 %
+Schluss   | 3 ATR       | RSI 2 < 10                     n=  50364 Titel= 1692  Ø +0.48  Median -1.00  gekappt 10R +0.43  ohne beste 1 % +0.35  Treffer  44 %
+Schluss   | 3 ATR       | RSI 2 < 10 + 🚀 oder ⚡          n=   6950 Titel= 1218  Ø +0.75  Median -0.46  gekappt 10R +0.45  ohne beste 1 % +0.36  Treffer  44 %
+Schluss   | 3 ATR       | Zufall                         n= 166127 Titel= 1700  Ø +0.36  Median -1.00  gekappt 10R +0.34  ohne beste 1 % +0.25  Treffer  41 %
+Schluss   | 5-Tage-Tief | EP-Gap ≥ 10 % mit 3× Volumen   n=   1387 Titel=  667  Ø +0.53  Median -0.10  gekappt 10R +0.41  ohne beste 1 % +0.32  Treffer  47 %
+Schluss   | 5-Tage-Tief | Enge + Rang ≥ 90               n=   1506 Titel=  440  Ø +8.78  Median -1.00  gekappt 10R -0.07  ohne beste 1 % +0.36  Treffer  17 %
+Schluss   | 5-Tage-Tief | Enge + ⚡                       n=   1766 Titel=  588  Ø -0.17  Median -1.00  gekappt 10R -0.78  ohne beste 1 % -0.65  Treffer  15 %
+Schluss   | 5-Tage-Tief | Enge + 🚀                       n=    664 Titel=  185  Ø +18.88  Median -1.00  gekappt 10R -0.16  ohne beste 1 % +0.37  Treffer  17 %
+Schluss   | 5-Tage-Tief | Enge < 0,5                     n=   2700 Titel=  690  Ø +3.56  Median -1.00  gekappt 10R -3.70  ohne beste 1 % -2.54  Treffer  16 %
+Schluss   | 5-Tage-Tief | Enge < 0,6                     n=  13168 Titel= 1523  Ø +1.22  Median -1.00  gekappt 10R -0.70  ohne beste 1 % -0.41  Treffer  16 %
+Schluss   | 5-Tage-Tief | Enge ≤ 10 % unter dem Hoch     n=   7613 Titel= 1214  Ø +0.71  Median -1.00  gekappt 10R -0.61  ohne beste 1 % -0.24  Treffer  18 %
+Schluss   | 5-Tage-Tief | RSI 2 < 10                     n=  50364 Titel= 1692  Ø +0.88  Median -1.00  gekappt 10R -0.17  ohne beste 1 % +0.18  Treffer  11 %
+Schluss   | 5-Tage-Tief | RSI 2 < 10 + 🚀 oder ⚡          n=   6950 Titel= 1218  Ø +2.46  Median -1.00  gekappt 10R -0.12  ohne beste 1 % +0.23  Treffer  11 %
+Schluss   | 5-Tage-Tief | Zufall                         n= 166127 Titel= 1700  Ø +0.39  Median -1.00  gekappt 10R +0.09  ohne beste 1 % +0.06  Treffer  22 %
