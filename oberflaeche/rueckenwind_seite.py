@@ -479,16 +479,15 @@ TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
-BREITE = {"Titel": 120, "Setup": 200, "Tore": 45, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
+BREITE = {"Titel": 120, "Setup": 200, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
           "Volumen": 65, "📅 Zahlen": 95}   # Layout: px
-SPALTEN = ("Titel", "Setup", "Tore", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
+SPALTEN = ("Titel", "Setup", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
 # Micky 01.12.2026: in den Spalten nur Zeichen, die gemessen tragen und einen Unterschied machen (Long-Setups, Tag, 10
 # Jahre, robust). Raus: Lage, Jahreszeit, Halt, Fundament-Ampel (je ohne Unterschied), Zufluss-Ampel (verkehrt), Hoch,
-# Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R und O – auf der Titelseite stehen sie weiter als Beschreibung.
+# Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R, O und A (A: ausloeser_r.py, ✓-Tag mit Stopp +0,24 R gegen
+# beliebigen Tag +0,30 R; der Stand „läuft“ steht schon im Setup) – auf der Titelseite stehen sie weiter als Beschreibung.
 SPALTEN_HILFE = {
     "Setup": "Setup mit Note (A+ · A · B), Zirkel ✓/✗ und Plan – long A+ 1,51 · A 1,43 · B 1,18 (E70, robust)",
-    "Tore": "Auslöser (Harry Sharp): ⏳ wartet auf den Schluss jenseits der Kante · ✓ ausgelöst · ✓📒 bestätigt, "
-            "Position 2. Richtung und Ort stehen auf der Titelseite (gemessen ohne Vorteil)",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
                 "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15",
     "RS": "🦈 RS-Hoch vor Kurs (1,43 gegen 1,23) · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
@@ -509,7 +508,6 @@ def liste(erg, nur=None):
     import zeichen
     wl = watchlists.laden()
     kreis = zeichen.laden()
-    feld_ = kreis.get("feld") or {}
     trades, drei_ = setups(), {t_ for t_, _ in dreifach_liste(erg)}
     abschnitte = {f"{i} · {n}": [] for i, n in enumerate(KLASSEN, 1)}
     abschnitte["ohne Klasse"], abschnitte["ohne Daten"] = [], []
@@ -522,7 +520,6 @@ def liste(erg, nur=None):
         abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append({
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
             "Setup": trades.get(tk, "").replace(" · ▲▲▲", ""),
-            "Tore": ((feld_.get(tk) or {}).get("tore") or {}).get("a") or "",
             "⚔️ Kraft": PUNKT[kraft_ampel(x)], "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),

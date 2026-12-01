@@ -354,12 +354,12 @@ BEREICHE = [
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
          "machen, einheitlich",
-         regel="Titel · Setup mit Note · Tore (nur der Auslöser ⏳/✓/✓📒) · ⚔️ Kraft (Klasse) · RS (🦈 ⚡ Pfeil) · Momentum "
+         regel="Titel · Setup mit Note · ⚔️ Kraft (Klasse) · RS (🦈 ⚡ Pfeil) · Momentum "
                "(🚀) · 💰 Nachschub · Volumen (🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
                "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt, beim Titel und bei der Gruppe (Branche/Sektor: Zufluss 1,21/1,19, Abfluss 1,32/1,42 – darum auch aus Branchen-Tabelle und Zirkel-Übersicht raus, 01.12.2026) · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
-               "O ohne Vorteil · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter.",
+               "O ohne Vorteil · Tor A (Auslöser) mit Stopp gemessen ohne Vorteil: ✓-Tag +0,24 R gegen beliebigen Tag derselben Klasse +0,30 R, in 4 von 4 Abschnitten dahinter (ausloeser_r.py, 01.12.2026); der Stand steht im Setup · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter.",
          messung=["rueckenwind_seite.liste", "rueckenwind_seite.dreifach_block"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",
          regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "

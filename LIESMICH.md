@@ -2056,3 +2056,10 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   `abstand_wort` und `HOCH_PUNKT` entfernt; Morgenmeldung ohne Lage, Tore R/O, ✈️, Halt.
 - Volumen-Zufluss der Gruppe (Branche/Sektor, Up/Down 50 Tage) gemessen verkehrt: alle Setups rein 1,21/1,19,
   raus 1,32/1,42 – raus aus Branchen-Tabelle und Zirkel-Übersicht (Zahl beim Darüberfahren); `ZUFLUSS` entfernt.
+
+### 01.12.2026 · Tor A mit Stopp gemessen, Spalte Tore raus (ausloeser_r.py)
+- Long-Setups, Einstieg am Schluss, Stopp oder Ausstieg nach 70 Tagen, Kraft (Garde + Angriff): ✓-Tag mit Kanten-Stopp
+  (Ø 3,3 ATR) +0,25 R, mit 3 ATR +0,24 R; beliebiger Tag derselben Klasse mit 3 ATR +0,30 R – in 4 von 4 Abschnitten
+  vorn. Der Vorteil sitzt in der Truppe, nicht im Moment des Auslösers (ungemessen: nachgezogener Stopp).
+- `rueckenwind_seite.liste`: Spalte „Tore“ raus (der Stand „läuft“ steht im Setup); Titelseite zeigt die Tore weiter.
+- Offen und erst zu besprechen: was daraus für den Einstieg folgt.
