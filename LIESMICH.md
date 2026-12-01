@@ -2135,3 +2135,10 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Kraft · steigt · Rang ≥ 90 · 70 T (beliebiger Tag + Rang +0,38): 0–1 ATR über der 50er +0,64 · 1–2 ATR +0,53 ·
   2–4 ATR +0,48 · über 4 ATR +0,62 · alle +0,54 · leise an die 50er +0,56. Keine Ordnung nach Nähe – die Stille
   trägt, nicht der Ort.
+
+### 02.12.2026 · Weitere Einstiege gesucht (einstieg12.py)
+- Kraft · steigt · 70 T (beliebiger Tag + Rang ≥ 90 +0,41): Enge + Rang +0,90 bleibt vorn · EP-Gap + Rang +0,71
+  (4 von 4; 20 T +0,32, 4 von 4) · erstes 52W-Hoch nach Base ≥ 120 T + Rang +0,66 · erste Enge nach Kreuzung + Rang
+  +0,64 (4 von 4, 126 Fälle) · Stärke in der Schwäche +0,54 · Zahlen-Reaktion +0,49 · Gelände dreht +0,39.
+- Alle Titel, jedes Gelände · 70 T (Vergleich +0,33): 🩸 VIX-Rang ≥ 80 + Rang +0,49 (3 von 4) · erstes 52W-Hoch nach
+  Base + Rang +0,50 (4 von 4) · EP-Gap + Rang +0,59.
