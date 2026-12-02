@@ -2150,3 +2150,8 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   +0,51 · +0,54 · +0,57 · +0,42 (+0,35).
 - Rang ≥ 90 am stärksten; ab 70 tragen E1 und E2 noch; unter 70 kein Edge. Beschleunigung (⚡, Rang steigt) ersetzt
   den Rang nicht; Enge + ⚡ trägt nicht.
+
+### 02.12.2026 · Welcher Stopp-Abstand? (einstieg14.py)
+- Rang ≥ 90 · Kraft · steigt · 70 T, Ø R bei 1,5 / 2 / 3 / 4 / 5 ATR: E1 0,85 / 0,98 / 0,86 / 0,69 / 0,57 · E2 Enge
+  0,65 / 0,76 / 0,83 / 0,76 / 0,66 · E3 0,65 / 0,70 / 0,66 / 0,59 / 0,51 · E5 0,47 / 0,54 / 0,54 / 0,47 / 0,41 ·
+  beliebiger Tag 0,30 / 0,37 / 0,38 / 0,35 / 0,31. Bestes Feld 2–3 ATR; enger und weiter schlechter.
