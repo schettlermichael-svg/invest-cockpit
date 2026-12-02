@@ -242,7 +242,7 @@ ZEICHEN = [
                "🟢 steht oder der Index ≥ 3 % unter dem Hoch der 60 Tage liegt; es wirkt bis 45 Handelstage nach dem Tief "
                "nach. Darin führt = seit dem Indextief mindestens 10 Punkte vor dem Index, Kurs höchstens 15 % unter dem "
                "52-Wochen-Hoch (robust 30.11.2026: E70 1,63 gegen 1,46 an denselben Tagen, an Setups 1,60 gegen 1,33 – "
-               "ein Weg zu Note A); hält = nur im Bärenmarkt: der Index fiel bis zu seinem Tief mindestens 20 %, der "
+               "heute Teil von ▲▲▲); hält = nur im Bärenmarkt: der Index fiel bis zu seinem Tief mindestens 20 %, der "
                "Titel steht dort mindestens so weit im Plus wie der Index im Minus und mindestens 15 Punkte vor ihm "
                "(gemessen nur in einem Bärenmarkt, 1,98 gegen 1,17 bei n = 660 Titeltagen; in flacheren Korrekturen "
                "ohne Vorteil). Gestrichen nach Messung: nah am Hoch am Indextief (1,16) und RS-Linie am Hoch, während "
@@ -300,14 +300,14 @@ BEREICHE = [
          messung=["sektoren.rotation"], pruefer=["Feld (Rotation)"]),
     dict(name="Nach dem Kauf und Depot", quelle="Micky 25.11.2026 (Livermore führt, Zirkel und Reibung sind Zeichen; "
                                                 "20er als Notbremse nach Kullamägi), Minervini (Klumpen, Verlustbremse)",
-         regel="Stopp beim Kauf = der Stopp des Setups, eng oder weit (Vorgabe im Formular mit Stückzahl, Front wird gemerkt). Jede Reaktion nach dem "
+         regel="Stopp beim Kauf = 3 ATR unter dem Kauf (Einstieg E1–E5; beim gefallenen Anführer über dem Erholungshoch; Vorgabe im Formular mit Stückzahl). Jede Reaktion nach dem "
                "Kauf, die Livermore als Pivotal Point unten einträgt, hebt den Stopp auf ¼ ATR darunter; er steigt nur, "
                "Schluss darunter heißt raus. Raus auch bei Regel 10b (Aufwärtstrend vorbei) und als Notbremse ab Tag 3 bei "
                "Schluss unter dem 20er; Gefahrensignal 10e zieht den Stopp eng unter das Tief jenes Tages; Schluss zurück "
                "unter der Front – raus. Zeichen ohne Befehl: Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
-               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short gespiegelt. Zwei eigenständige Positionen (29.11.2026): "
-               "Position 1 beim Kauf, Position 2 bei 📒 – 1 ATR (am Kauftag) über der Front – nur im Gewinn, nie "
-               "verbilligen (Livermore), nie gemischt; je Position Stopp eng 2 oder weit 3 ATR, Stückzahl aus 1 % Risiko. "
+               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short gespiegelt. Zwei eigenständige Positionen (Micky 29.11.2026), "
+               "nie gemischt; die Vorgabe je Position kommt aus dem Einstieg (Stopp 3 ATR, Stückzahl aus dem Risiko je "
+               "Trade) – ob eine zweite Position trägt, ist ungemessen (seit 02.12.2026 kein Aufstocken bei 📒 mehr). "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
                "Zeichen, das Risiko je Trade zu halbieren; Depot-Hitze höchstens 6 % des Kontos.",
          messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.ende_zeichen",
@@ -331,7 +331,7 @@ BEREICHE = [
                "vorne mit 💰 gelb oder RS-Linie steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne mit 💰 rot · 4 Vorhut = "
                "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 robust 1,39 · 1,24 · 1,22 · 1,19 · 1,15. Das Volumen "
                "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse: 🚀 mit Rang ≥ 70, vorne, 💰, Rang.",
-         messung=["rueckenwind.rechnen", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
+         messung=["rueckenwind.rechnen", "rs.hoch", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten",
                   "rueckenwind_seite.dreifach_block"], pruefer=[],
          luecke="kein Prüfer sieht die Rückenwind-Seite (der Gruppen-Prüfer sieht nur Geldfluss und Feld der Gruppen)"),
@@ -354,7 +354,7 @@ BEREICHE = [
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
          "machen, einheitlich",
-         regel="Titel · Setup mit Note · ⚔️ Kraft (Klasse) · RS (🦈 ⚡ Pfeil) · Momentum "
+         regel="Titel · Einstieg mit Stufe · ⚔️ Kraft (Klasse, 🎖️ Elite) · RS (🦈 ⚡ Pfeil) · Momentum "
                "(🚀) · 💰 Nachschub · Volumen (🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
@@ -415,9 +415,9 @@ BEREICHE = [
                "stehen, bis ein Schluss 1 ATR jenseits liegt (Regel 1, livermore.steht – dieselben wie im Lagebericht, "
                "27.11.2026); an der Front = in der Kipp-Zone. Alle vier Ebenen: Livermores Notizbuch auf ihren eigenen "
                "Kerzen ab NOTIZBUCH_MIN Kerzen, darunter zu wenig Kerzen (kein zweites Messgerät). Einigkeit der Ebenen "
-               "(zonen.einigkeit): Vormarsch bzw. Rückzug auf allen vier Ebenen = ⬆/⬇ im Urteil. Trades: Ausbruch long (Auslöser Front), Rücktest (Einstieg an der Front), Bruch der Unterkante short (mit Volumen "
-               "über dem 50-Tage-Schnitt); Stopp eng 2 ATR / weit 3 ATR vom Einstieg (29.11.2026, vorher ¼ ATR jenseits der "
-               "Kante, höchstens 8 %); kein festes Ziel, Risiko-Ampel bis 8 %. Ein Profil je "
+               "(zonen.einigkeit): Vormarsch bzw. Rückzug auf allen vier Ebenen = ⬆/⬇ im Urteil. Die Spanne beschreibt nur noch (02.12.2026): "
+               "der Trade kommt aus den Einstiegen E1–E5 bzw. dem gefallenen Anführer (zonen.trade, eigene Einträge) – Ausbruch, "
+               "Rücktest und Bruch der Unterkante lösen nichts mehr aus (gemessen ohne Vorteil); Risiko-Ampel bis 8 %. Ein Profil je "
                "Ebene ab Beginn der Spanne; ohne Spanne ab dem letzten Pivotal Point unten (26.11.2026, vorher Dalton-Balance); "
                "die eigene Balken-Nr. geht vor. Im Chart nur das Volumen, die Zeit (Market Profile) per Schalter. "
                "PbD-Kette nach Vorwald am 22.11.2026 entfernt.",
@@ -448,20 +448,15 @@ BEREICHE = [
                "Titelseite; aus der Liste seit 01.12.2026 raus (Überhang gemessen ohne eigenen Beitrag).",
          messung=["livermore.frei", "zonen.frei", "zirkel._titel", "rueckenwind_seite.bahn"], pruefer=[],
          luecke="kein Prüfer"),
-    dict(name="Drei Tore: Richtung → Ort → Auslöser", quelle="Harry Sharp (Interview IQCapital 06.11.2026), auf "
-         "unser System übertragen von Micky 26.11.2026",
-         regel="Richtung: letzte abgeschlossene Wochenkerze und letzte Tageskerze (Sharps Zwei-Kerzen-Regel eine "
-               "Stufe höher – wir halten Wochen): beide grün aufwärts, beide rot abwärts, sonst gemischt; bei gemischt "
-               "entscheidet die Lage der Woche nach Livermore, ruht auch sie, die Tageskerze. Die Treppe ist Livermores "
-               "Lage je Ebene. Ort: Drittel der Spanne (unten, Mitte, oben, über der Front, unter der Unterkante; auch "
-               "auf der Stunde), Weg voraus = Stellungen und alte Plattformen in den nächsten 3 ATR (keine = sauber, ab 2 = unruhig; die Plattform zählt wie eine Stellung, Micky 26.11.2026), ⚪ Chop "
-               "= Gefechtspause und ab 3 Stellungen zwischen Front und Unterkante, ⚠ weit gelaufen = oberes Drittel "
-               "bzw. über der Front und ≥ 3 Schwünge (6 ATR) über dem letzten Pivotal Point unten (gespiegelt). "
-               "Auslöser = unser Setup (⏳ wartet, ✓ ausgelöst, ✓📒 aufgestockt). Tor ✗ = gegen das Setup, gefiltert "
-               "wird nichts. Story: 💰 Geld und 📊 Zahlen als Ampel, 📅 nächster Termin. Nicht übernommen: Sharps "
-               "Auslöser (Feder, Stopp-Kauf, 50-%-Regel), enger Stopp, Linien am Körper, Bruch ohne Puffer, 1:1-Ziele.",
-         messung=["tore.zwei_kerzen", "tore.richtung", "tore.tore", "tore.zeile", "livermore.ort",
-                  "zonenseite._urteil"], pruefer=[], luecke="kein Prüfer – ungemessen, gesetzte Voreinstellungen"),
+    dict(name="Kerzenfarben (Rest der drei Tore)", quelle="Harry Sharp (Zwei-Kerzen-Regel), Micky 26.11.2026; Tore entfallen 02.12.2026",
+         regel="Die Zwei-Kerzen-Regel (letzte abgeschlossene Wochen- und Tageskerze: beide grün aufwärts, beide rot "
+               "abwärts, bei gemischt entscheidet die Lage der Woche, ruht sie, die Tageskerze) dient nur noch dem "
+               "Lagebericht: Farbe der letzten Kerze je Ebene und Gegenzeichen. Die drei Tore (Richtung → Ort → Auslöser) "
+               "sind entfallen: gemessen (Long-Setups, Tag, 10 Jahre, robust) trugen Richtung und Ort nicht, und der "
+               "Auslöser an der Kante brachte mit Stopp keinen Vorteil (✓-Tag +0,24 R gegen beliebigen Tag derselben "
+               "Truppe +0,30 R, in 4 von 4 Abschnitten dahinter; ausloeser_r.py).",
+         messung=["tore.zwei_kerzen", "tore.richtung", "bericht.gegenzeichen", "livermore.ort"], pruefer=[],
+         luecke="kein Prüfer"),
     dict(name="Lagebericht über vier Ebenen", quelle="Micky 26.11.2026 (Analyse HWM: „so und genauso möchte ich in der "
          "app informiert werden“), Livermore, Sharp",
          regel="Woche, Tag, 4 Stunden (wie TradingView: 9:30–13:30 und 13:30–16:00 New York, aus 30 Minuten) und Stunde "
@@ -471,8 +466,8 @@ BEREICHE = [
                "Plattform (Rollentausch: durchbrochene Pivotal Points auf der anderen Seite des Kurses, innerhalb 1 ATR "
                "eine Plattform – im Weg voraus zählt sie wie eine Stellung, nicht bei Chop und Gewicht), in der Woche der Abstand zum 52-Wochen-Hoch. "
                "Leiter: alle Stellungen aller Ebenen auf einer Achse, innerhalb ½ Tages-ATR eine Sprosse, Lücken über 3 "
-               "ATR „sauber“. Urteil = die drei Tore. Beobachten: erster Schritt auf der Stunde, Auslöser auf dem Tag "
-               "(unser Setup, sonst Front bzw. Unterkante), dahinter die nächste Stellung oder die alte Plattform; "
+               "ATR „sauber“. Urteil = Gelände, Truppe mit 🎖️ Elite und der Einstieg (02.12.2026). Beobachten: erster "
+               "Schritt auf der Stunde, auf dem Tag unser Einstieg, sonst die Kante (Front bzw. Unterkante, beschreibend), dahinter die nächste Stellung oder die alte Plattform; "
                "Gegenzeichen = Treppen gegen die Richtung, Stellungen in Richtung mit ab 2 Abprallern, alte Plattform "
                "im Weg. Story und Strömung: Kraft, Nachschub (mit CMF 20 des Titels), Fundament, Zirkel und Key Price "
                "in je einer Zeile.",
@@ -481,7 +476,7 @@ BEREICHE = [
                   "zonenseite.lagebericht", "leiter.bild"], pruefer=[], luecke="kein Prüfer – ungemessen, gesetzte Voreinstellungen"),
     dict(name="Alarm für TradingView 🔔", quelle="Micky 27.11.2026",
          regel="Unter „Long/Short beobachten“ steht je Seite der Alarm, den Micky selbst bei TradingView setzt: Kurs "
-               "kreuzt die Linie unseres Setups (sonst Front bzw. Unterkante) aufwärts bzw. abwärts – dann hinschauen. "
+               "kreuzt die Linie unseres Einstiegs (sonst Front bzw. Unterkante) aufwärts bzw. abwärts – dann hinschauen. "
                "Der Einstieg bleibt der Tagesschluss: Messung 26.11.2026 über 38.618 Ausbrüche des Reviers "
                "(12/2023–09/2026, 20 Tage oder Stopp): Kauf am Schluss +0,16 R je Ausbruch, Sharps Stopp-Kauf beim "
                "Kreuzen des Hochs der Bestätigungskerze +0,10 bis +0,11 R. Der eigene Wächter (Yahoo-Minutenkerzen) ist "
@@ -491,26 +486,38 @@ BEREICHE = [
          regel="Eine Kerze nach dem Pivotal Point, deren Hoch bis ¼ ATR an eine Decke kam und deren Schluss darunter "
                "blieb, ist ein Abpraller (am Boden gespiegelt); im Etikett neben dem Gewicht als 🛡 mit der Zahl.",
          messung=["livermore.abpraller", "livermore.gruppen"], pruefer=[], luecke="kein Prüfer"),
-    dict(name="Morgenmeldung: Setups", quelle="Micky 17.11.2026, umgestellt 22.11.2026 (Schlachtordnung, Zirkel)",
-         regel="Nach dem Nachtlauf eine Meldung aufs Handy: bis 5 Long (Aufbruch, Fortsetzung oder Rücktest an der Front, im "
-               "Ausbruch oder Rücktest, aus Klasse 1–4 – Front nicht im Rückzug; Klasse vor Rang) und bis 5 Short (gefallener "
-               "Anführer, Fortsetzung abwärts; Rückzug zuerst), je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗), je "
-               "Titel Kürzel mit Firmenname (daten.kurzname, 26.11.2026), Note, Klasse, Setup mit ✓/✗, ▲▲▲, Gegenwind, Position 1 · Position 2 bei 📒 (beim Rücktest der Einstieg), Stopp eng/weit mit Risiko-Ampel; Lage, Tore R/O, ✈️ und Halt seit 01.12.2026 raus (gemessen ohne Unterschied); ohne Setup sagt "
-               "die Meldung das.",
-         messung=["zirkel.heisse", "zirkel.trade_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
-    dict(name="Setup aus Livermore, bestätigt vom Zirkel", quelle="Micky 25.11.2026 (Livermore liefert das System, der "
-         "Zirkel bestätigt nur; vorher 22.11.2026: das Setup ergab sich aus dem Zirkel)",
-         regel="Jedes Signal aus Livermores Spanne ist ein Setup, benannt nach der Art seines Pivotal Points (Livermores "
-               "Trend der Spanne): Ausbruch im Aufwärtstrend = Fortsetzung, im Abwärtstrend = Aufbruch (Umkehr, Regel "
-               "10d); Rücktest; Bruch unten im Abwärtstrend = Fortsetzung abwärts. Der Bruch im "
-               "Aufwärtstrend (Abbruch) ist seit 30.11.2026 ersetzt durch den gefallenen Anführer (eigener Eintrag). Der Zirkel bestätigt mit ✓ (trägt) oder ✗ (steht dagegen, mit Grund): long ✓ in 1 Basis mit 🌱 "
-               "oder Wechsel zu 2 und in 2 Aufwärts ohne 🍂 (Rücktest in 2 bzw. 1→2), short ✓ in 3 Verteilung mit 🍂 oder "
-               "Wechsel zu 4 und in 4 Abwärts ohne 🌱; junge Titel ohne Zirkel long ✓. Nichts wird weggelassen; ✓ zuerst. "
-               "Geldführung (29.11.2026): Position 1 beim Schluss jenseits der Kante, Position 2 eigenständig bei 📒 (1 ATR "
-               "jenseits), nie gemischt; je Position Stopp eng 2 ATR oder weit 3 ATR vom Einstieg (Schwankungsbreite, "
-               "Stopp-Studie 29.11.: 2 ATR verliert 11–13 %, 3 ATR 4–7 % der später guten Trades), Stückzahl aus 1 % "
-               "Risiko (depot.stueck); 8 % nur noch Ampel. Die Note steht in einem eigenen Eintrag.",
-         messung=["zirkel.setup", "zirkel.bestaetigt", "zonen.trade"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Morgenmeldung: Einstiege", quelle="Micky 17.11.2026, umgestellt 22.11.2026 (Schlachtordnung), 02.12.2026 (E1–E5)",
+         regel="Nach dem Nachtlauf eine Meldung aufs Handy: zuerst das Gelände (S&P 500 steigt oder nicht), dann bis 5 "
+               "Long mit einem Einstieg E1–E5 am letzten Schluss – 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 "
+               "vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang – und bis 5 Short (gefallener Anführer, Rückzug zuerst); je Titel "
+               "Kürzel mit Firmenname (daten.kurzname), Stufe und Einstieg, Klasse, ▲▲▲, Gegenwind, Plan (Kauf am "
+               "Schluss, Stopp 3 ATR, Risiko-Ampel); ohne Einstieg sagt die Meldung das.",
+         messung=["zirkel.heisse", "zirkel.einstieg_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
+    dict(name="Einstiege E1–E5 mit Stufe", quelle="Messungen 01./02.12.2026 (werkzeuge/messung/einstieg*.py, "
+         "kreuz_*.py, ausloeser_r.py), Micky 02.12.2026 („so machen wir es“, 3 ATR); Minervini, Crabel, Kullamägi, O'Neil",
+         regel="Ebene Tag, Kauf am Schluss des Signaltags, Stopp 3 ATR (ATR 14 Tage) darunter. E1 erster Rücksetzer nach "
+               "der Kreuzung 100/350 (innerhalb 60 Tagen der erste Tag 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er) · "
+               "E2 Enge (ATR 5 Tage unter 60 % der ATR 50 Tage, über der 50er) · E3 EP-Gap (Eröffnung ≥ 10 % über dem "
+               "Vortag, Volumen ≥ 3×) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
+               "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts). Stufe "
+               "(ersetzt die Note): 🟢 voll = 🎖️ Elite (RS-Rang ≥ 90), Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
+               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen) · 🟡 schwächer = E1/E2 bei Rang 70–89 · "
+               "⚪ ohne gemessenen Vorteil, mit Grund. Gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
+               "Gewinne bei 10 R gekappt; beliebiger Tag +0,16 / +0,38): E1 +0,43 / +0,86 · E2 +0,33 / +0,83 · E3 +0,32 / "
+               "+0,71 · E4 +0,28 / +0,66 · E5 +0,25 / +0,54 (20 / 70 Tage). Ohne Edge und darum keine Einstiege: Auslöser "
+               "an der Kante, Ausbruch, Kauf am Hoch, Rücksetzer an die 20er, Wendetag, NR7, Innenstab, Pocket Pivot, "
+               "eingequetscht, Kreuzung 20/70, Ausstieg und Short an der Gegenkreuzung. Stopp-Abstand gemessen 1,5–5 ATR: "
+               "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
+         messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
+                  "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
+                  "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Vorwärts-Protokoll der Einstiege", quelle="Micky 02.12.2026 (die echte Bestätigung kommt erst mit neuen Daten)",
+         regel="Jeder Einstieg E1–E5 und jeder gefallene Anführer des Nachtlaufs wird am Signaltag mit Kurs, Stopp, "
+               "Stufe, Klasse, Rang und Gelände abgelegt (daten/einstiege, nur Mac und Server) und nach 20 und 70 "
+               "Handelstagen gerechnet wie in der Messung (Ausstieg am Stopp oder am Schluss nach N Tagen, Gewinne bei "
+               "10 R gekappt); die Seite Rückenwind zeigt je Einstieg und Stufe Ø R, Treffer und den gemessenen Wert.",
+         messung=["einstieg.protokollieren", "einstieg.protokoll_auswerten", "einstieg._r", "rueckenwind_seite.protokoll_block"],
+         pruefer=[], luecke="kein Prüfer"),
     dict(name="Short: gefallener Anführer", quelle="O'Neil/Morales (How to Make Money Selling Stocks Short; Short-Selling with "
          "the O'Neil Disciples), Weinstein (Stufe 4); Micky 30.11.2026",
          regel="Ebene Tag, Stufe 4 an der 150-Tage-Linie (30 Wochen). Anführer: an einem Tag der letzten 9 Monate stand das Hoch "
@@ -525,24 +532,12 @@ BEREICHE = [
                "20-Tage-Linie (alle schwächer als Tag 5), verworfene Zahlen (−0,05), Short nach parabolischem Anstieg im "
                "steigenden Markt (≈ 0) und nahe am Hoch.",
          messung=["zonen.anfuehrer_short", "zonen.trade", "zirkel.short_gelaende"], pruefer=[], luecke="kein Prüfer"),
-    dict(name="Note A+ bis B", quelle="E-Messung 29. und 30.11.2026 (Faith, Way of the Turtle Kap. 5), Micky 29./30.11.2026",
-         regel="Die Note sagt, wie stark die Truppe am offenen Tor ist (Woche: Zirkel; Tag: RS, RS-Rang, RS-Tempo, Momentum). Long: "
-               "A+ = Momentum 🚀 (beste 2 % des Reviers über 1, 3 oder 6 Monate) und RS-Rang ≥ 70 · A = 🦈 RS vor dem Kurs, "
-               "⚡ RS-Tempo (RS-Linie in 4 Wochen unter den besten 10 % des Reviers; robust: hebt B von 1,19 auf 1,33; "
-               "in A+ verwässernd – 1,37 statt 1,51 –, darum nur in A) oder führt aus der Korrektur (seit dem Indextief "
-               "≥ 10 Punkte vor dem Index, ≤ 15 % unter dem Hoch; nur führt 1,59, in allen vier Zeitabschnitten über B); "
-               "Rang ≥ 70 allein 1,23 = B, seit 30.11. nicht mehr in A · B = der Rest. ⚡ steht an jedem Titel, auch bei B. Short: A+ = RS-Linie am 52-Wochen-"
-               "Tief (robust E70 0,80 gegen 0,68) · B = der Rest; Zirkel ✓ allein (0,66) und Momentum unten (0,69) trennen "
-               "nicht und sind seit 30.11. gestrichen. Gemessen über 1.911 Titel und 10 Jahre (E70; "
-               "robust: Läufe bei 15 ATR gekappt, ohne Corona-Tief; Zufall long 1,31): long A+ 1,51, A 1,43, B 1,18; short "
-               "Zufall 0,76. Zukunftstest bestanden (zukunftstest.py). Gezeigt, nicht gefiltert; in der Morgenmeldung zuerst nach Note sortiert.",
-         messung=["zirkel.note", "zirkel.note_wort", "zirkel.tempo_zeichen", "rueckenwind.rechnen", "rs.hoch"], pruefer=[],
-         luecke="kein Prüfer"),
+
     dict(name="Zirkel-Lauf", quelle="Micky 22.11.2026 (löst den Kartentisch ab)",
-         regel="Jede Nacht für Revier und Watchlist aus den Tageskursen: Kreislauf (Phase, Zeichen, Keime), Setup aus Spanne der "
-               "Tagesebene im Einklang mit dem Zirkel (Setup), 52-Wochen-Hoch bzw. -Tief (Hochs gegen Tiefs) und der "
+         regel="Jede Nacht für Revier und Watchlist aus den Tageskursen: Kreislauf (Phase, Zeichen, Keime), der Einstieg E1–E5 "
+               "bzw. der gefallene Anführer (zonen.trade) mit Vorwärts-Protokoll, 52-Wochen-Hoch bzw. -Tief (Hochs gegen Tiefs) und der "
                "Zirkel der Indizes für die Markt-Ampel; dazu die Positionen des Depots. Gruppen-Listen und Spalte "
-               "„Setup“ der Liste lesen daraus.",
+               "„Einstieg“ der Liste lesen daraus.",
          messung=["zirkel.rechnen", "zirkel.liste", "zirkel.feld", "zirkel.barometer", "rueckenwind_seite.setups"],
          pruefer=[],
          luecke="kein Prüfer"),
@@ -622,7 +617,7 @@ WOERTERBUCH = (
     dict(sache="Stehender Pivotal Point", wort="Stellung (über dem Kurs Decke, darunter Boden, in Richtung des Setups Ziel)",
          quelle="livermore.offene → livermore.stellungen", nebenwoerter=(r"Festung", r"— oben")),
     dict(sache="Freie Bahn", wort="✈️ freie Bahn", quelle="livermore.frei", nebenwoerter=()),
-    dict(sache="Drei Tore", wort="🚦 Richtung · Ort · Auslöser (✓/✗/⏳)", quelle="tore.tore", nebenwoerter=()),
+    dict(sache="Einstieg", wort="E1 … E5 mit Stufe 🟢 voll · 🟡 schwächer · ⚪ ohne", quelle="einstieg.stufe_wort", nebenwoerter=()),
     dict(sache="Weg voraus", wort="sauber · unruhig · n Niveaus", quelle="livermore.ort", nebenwoerter=(r"Zwischenniveau",)),
     dict(sache="Hin und Her ohne Ränder", wort="⚪ Chop", quelle="livermore.ort", nebenwoerter=()),
     dict(sache="Spanne", wort="Spanne", quelle="livermore.spanne → zonen.lage",

@@ -63,21 +63,21 @@ def positionen(ticker):
     return [p for p in laden()["positionen"] if p["ticker"] == ticker.upper()]
 
 
-def aus_setup(ticker, teil=1, weit=False):
-    """Vorgabe für eine neue Position aus dem Setup des letzten Zirkel-Laufs ({seite, einstieg, stopp, pivot, stueck})
-    oder {}: Position 1 am Auslöser, Position 2 bei 📒; Stopp eng (2 ATR) oder weit (3 ATR), Stückzahl aus 1 % Risiko."""
+def aus_setup(ticker, teil=1):
+    """Vorgabe für eine neue Position aus dem Einstieg des letzten Zirkel-Laufs ({seite, einstieg, stopp, pivot, stueck})
+    oder {}: Kauf am Schluss, Stopp 3 ATR (E1–E5) bzw. über dem Erholungshoch (gefallener Anführer), Stückzahl aus dem
+    Risiko je Trade (02.12.2026). Position 2 ist Mickys eigenständige zweite Position mit derselben Vorgabe, wenn der
+    Titel erneut einen Einstieg zeigt – ob sie trägt, ist ungemessen."""
     import zirkel
     t = zirkel.feld(ticker.upper()).get("trade") or {}
-    q = t if teil == 1 else (t.get("pos2") or {})
-    if not t or not q:
+    if not t or not t.get("stopp"):
         return {}
-    s_ = q.get("stopp_weit") if weit and q.get("stopp_weit") else q["stopp"]
-    return {"seite": "long" if t["richtung"] > 0 else "short", "einstieg": q["einstieg"], "stopp": s_,
-            "pivot": t.get("pivot"), "stueck": stueck(ticker, q["einstieg"], s_)}
+    return {"seite": "long" if t["richtung"] > 0 else "short", "einstieg": t["einstieg"], "stopp": t["stopp"],
+            "pivot": t.get("pivot"), "stueck": stueck(ticker, t["einstieg"], t["stopp"])}
 
 
 def setzen(ticker, teil=1, **werte):
-    """Position 1 oder 2 anlegen oder ändern (nur übergebene Felder); eine neue Position merkt sich die Front ihres Setups."""
+    """Position 1 oder 2 anlegen oder ändern (nur übergebene Felder); eine neue Position merkt sich die Linie ihres Einstiegs."""
     d = laden()
     p = next((p for p in d["positionen"] if _gleich(p, ticker, teil)), None)
     if p is None:

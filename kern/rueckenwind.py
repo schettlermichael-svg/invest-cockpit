@@ -46,7 +46,7 @@ GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
 from masse import DATUM, JAHR_TAGE, MONAT_TAGE, QUARTALE_JAHR, VOL_TAGE, VORJAHR_ZURUECK, ZWEI_JAHRE_ZURUECK  # noqa: E402
 HOCH_MITTEL = 25.0                      # 🏜️ trocken zählt nur bis 25 % unter dem 52-Wochen-Hoch (Minervini: Konsolidierung)
-RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Klassen: Front; wie zirkel.NOTE_RANG)
+RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Klassen: Front; wie einstieg.RANG_KRAFT)
 
 
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────

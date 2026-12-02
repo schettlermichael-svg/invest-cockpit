@@ -7,11 +7,11 @@ denselben Regeln gelesen – Livermores Notizbuch auf den Kerzen der Ebene – u
             oder fallend), die nächste Decke und der nächste Boden mit ihren Abprallern, die alte Plattform
             (livermore.gefallene, Rollentausch; im Weg voraus zählt sie wie eine Stellung) und in der Woche der Abstand zum Jahreshoch.
   Leiter    alle Stellungen aller Ebenen auf einer Preisachse (oberflaeche/leiter.py).
-  Urteil    die drei Tore (tore.py).
+  Urteil    Gelände, Truppe mit 🎖️ Elite, der Einstieg E1–E5 (einstieg.py; die drei Tore entfallen seit 02.12.2026).
   Beobachten  long und short: der erste Schritt auf der Stunde, der Auslöser auf dem Tag (Front bzw. Unterkante oder
-            unser Setup), der Weg danach; Gegenzeichen = was auf den Ebenen gegen die Richtung spricht.
+            unser Einstieg), der Weg danach; Gegenzeichen = was auf den Ebenen gegen die Richtung spricht.
 
-Kein neuer Rechenweg: Notizbuch, Frontkarte, Stellungen, Ort, Tore – alles aus livermore.py und tore.py.
+Kein neuer Rechenweg: Notizbuch, Frontkarte, Stellungen, Ort – aus livermore.py; die Kerzenfarben aus tore.py.
 """
 import livermore
 import tore
@@ -175,8 +175,8 @@ def alle(r):
 
 
 def beobachten(be, tr=None):
-    """Was ich beobachten würde → {"long": [...], "short": [...]}: der erste Schritt auf der Stunde, der Auslöser auf
-    dem Tag (unser Setup, sonst Front bzw. Unterkante), der Alarm für TradingView an derselben Linie (Micky 27.11.2026:
+    """Was ich beobachten würde → {"long": [...], "short": [...]}: der erste Schritt auf der Stunde, auf dem Tag unser
+    Einstieg (E1–E5 bzw. Anführer), sonst die Kante (Front bzw. Unterkante – beschreibt, seit 02.12.2026 kein Auslöser mehr), der Alarm für TradingView an derselben Linie (Micky 27.11.2026:
     die Alarme setzt er selbst bei TradingView), der Weg dahinter (Weg voraus ab der Kante)."""
     t_, h_ = be.get("Tag"), be.get("Stunde")
     aus = {"long": [], "short": []}
@@ -192,10 +192,10 @@ def beobachten(be, tr=None):
         linie = tr["pivot"] if tr and (tr["richtung"] > 0) == (sg > 0) else kante
         if tr and (tr["richtung"] > 0) == (sg > 0):
             import zonen
-            z.append(f'Unser Setup {tr["zeichen"]} {tr["name"]}: {zonen.plan_kurz(tr, _zahl)}.')
+            z.append(f'Unser Einstieg {tr["name"]}: {zonen.plan_kurz(tr, _zahl)}.')
         elif kante:
             dazw = [g for g in t_["gruppen"] if sg * (g["preis"] - kurs) > 0 and sg * (kante - g["preis"]) > 0]
-            z.append(f'Auslöser: Tagesschluss {wort} {_zahl(kante)} ({_pz(kante, kurs)})'
+            z.append(f'Kante: Tagesschluss {wort} {_zahl(kante)} ({_pz(kante, kurs)}; gemessen kein Einstiegsvorteil)'
                      + (f' – bis dahin {len(dazw)} {"Stellung" if len(dazw) == 1 else "Stellungen"} im Weg.'
                         if dazw else "."))
         elif t_["decke" if sg > 0 else "boden"]:            # keine Kante, aber noch Stellungen: kein ✈️ (27.11.2026)
@@ -206,7 +206,7 @@ def beobachten(be, tr=None):
             z.append("Keine Kante mehr – ✈️ freie Bahn." if sg > 0 else "Keine Kante mehr – ✈️↓ freie Bahn.")
         if linie:
             z.append(f'🔔 Alarm in TradingView: Kurs kreuzt {_zahl(linie)} {"aufwärts" if linie > kurs else "abwärts"} – '
-                     f'dann hinschauen, Auslöser bleibt der Tagesschluss.')
+                     f'dann hinschauen.')
         if kante:
             jenseits = [g for g in t_["gruppen"] if sg * (g["preis"] - kante) > t_["atr"] * livermore.STELLUNG_ATR]
             ziel = min(jenseits, key=lambda g: abs(g["preis"] - kante), default=None)

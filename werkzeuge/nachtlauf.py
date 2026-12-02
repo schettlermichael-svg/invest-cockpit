@@ -12,8 +12,8 @@ Schritte (jeder für sich abgesichert; scheitert einer, laufen die übrigen weit
   3. 30-Minuten-Kerzen des neuen Tages über Yahoo (Wertzonen), Ausland inklusive
   4. Tageskurse aller Titel (Revier, Watchlist, Positionen, Gesamtmarkt) und Wechselkurse (Yahoo)
   5. samstags (nach dem Freitag) Revier-Pflege; TradingView-Kennzahlen (Screener-Schnittstelle, ohne Login)
-  6. Rückenwind, Zirkel (Kreislauf, Setup, Hochs/Tiefs je Titel; löst am 22.11.2026 den
-     Kartentisch ab), Lage (Seite Rückenwind), Schrank; danach die Morgenmeldung (Schlachtordnung, Setups)
+  6. Rückenwind, Zirkel (Kreislauf, Einstiege E1–E5, Hochs/Tiefs je Titel; löst am 22.11.2026 den
+     Kartentisch ab), Lage (Seite Rückenwind), Schrank; danach die Morgenmeldung (Einstiege E1–E5, gefallener Anführer)
   7. Datenstand-Wache: Kurstag jedes Teils ins Protokoll (rot, wenn sie verschiedene Tage haben)
   8. Massive-Durchgänge für Lücken der
      30-Minuten-Kerzen bis 11:30 Uhr (Erstbefüllung, neue Titel)
@@ -129,7 +129,7 @@ def main():
         sp, he = b_.get("fuehrer") or {}, b_.get("heer") or {}
         ampel = (f"Lage {zirkel.MARKT_WORT[zirkel.lage_ampel(sp, he)]}: Spitze {sp.get('auf')}↑ {sp.get('ab')}↓ · "
                  f"Heer {he.get('auf')}↑ {he.get('ab')}↓")
-        return f"{z_['titel']} Titel, {z_['trades']} mit Setup · {b_['hochs']} Hochs, {b_['tiefs']} Tiefs · {ampel}"
+        return f"{z_['titel']} Titel, {z_['trades']} mit Einstieg · {b_['hochs']} Hochs, {b_['tiefs']} Tiefs · {ampel}"
 
     def revier():
         import revier_pflege
@@ -175,7 +175,7 @@ def main():
     schritt("TradingView-Kennzahlen", tradingview)
     schritt("Zahlen nach den Terminen neu laden", zahlen_nach_terminen)
     schritt("Rückenwind (RS-Dynamik, Geldfluss, Zahlen)", rueckenwind_)   # vor dem Zirkel: die Meldung liest beide
-    schritt("Zirkel (Kreislauf, Setup, Hochs/Tiefs, Markt-Ampel)", zirkel_)
+    schritt("Zirkel (Kreislauf, Einstiege, Hochs/Tiefs, Markt-Ampel)", zirkel_)
     schritt("Lage (Markt-Ampel, Wetter, Pendel, Breite)", lage)   # nach dem Zirkel: liest Markt-Ampel, Hochs und Tiefs
     schritt("Schrank: Titelseiten der Rückenwind-Titel und der Watchlist", schrank)
     p["datenstand"] = datenstand()
@@ -185,10 +185,10 @@ def main():
     fehler = [s["name"] for s in p["schritte"] if not s["ok"]]
     if fehler:                                    # Micky 17.11.2026: kein „Lage steht“ mehr – aufs Handy nur die heißen
         _mitteilung(f"🔴 gescheitert: {', '.join(fehler)}", True)   # Titel und Fehler des Laufs
-    try:                                          # Morgenmeldung: Setups nach Schlachtordnung (22.11.2026)
+    try:                                          # Morgenmeldung: Einstiege E1–E5 nach Stufe (02.12.2026)
         import zirkel
         text_, n_ = zirkel.heisse()
-        if not _mitteilung(text_, True, titel=f"Setups: {n_}", seite="Rückenwind", warnung=False):   # hohe Priorität: kommt als Push durch (Micky 27.11.2026)
+        if not _mitteilung(text_, True, titel=f"Einstiege: {n_}", seite="Rückenwind", warnung=False):   # hohe Priorität: kommt als Push durch (Micky 27.11.2026)
             raise RuntimeError("ntfy nahm die Meldung nicht an")
     except Exception as e:  # noqa: BLE001 – ohne Liste läuft der Lauf weiter, aber nie still (Micky 27.11.2026)
         import traceback as tb_
@@ -219,11 +219,11 @@ def main():
 
 QUELLEN_DATENSTAND = {                       # Teil der App → woher sein Kurstag kommt (Datenstand-Wache, 12.11.2026)
     "Massive-Tageskurse": "Rückenwind (RS-Rang, Klassen, Momentum, ✈️), Rudel, Breite",
-    "Yahoo-Tageskurse": "Charts, Zirkel, Setups, Morgenmeldung",
+    "Yahoo-Tageskurse": "Charts, Zirkel, Einstiege, Morgenmeldung",
     "Indizes (SPY, QQQ)": "Markt-Ampel (Zirkel der Indizes)",
     "Marktdaten (Sektor-ETFs)": "Pendel, Sektor-Rotation, Wirtschaftswetter (Yahoo)",
     "Rückenwind": "Schlachtordnung, Geldfluss, dreifacher Rückenwind",
-    "Zirkel": "Kreislauf, Setups, Hochs/Tiefs der Markt-Ampel",
+    "Zirkel": "Kreislauf, Einstiege, Hochs/Tiefs der Markt-Ampel",
 }
 
 

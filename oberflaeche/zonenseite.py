@@ -1,5 +1,5 @@
 """Titelseite des schlanken Cockpits (Micky 21./22.11.2026; seit 26.11.2026 der Lagebericht über vier Ebenen): Kopfzeile,
-darunter der Bericht (Urteil mit den drei Toren, Woche · Tag · 4 Stunden · Stunde neben der Leiter, Beobachten, Story und
+darunter der Bericht (Urteil mit dem Einstieg, Woche · Tag · 4 Stunden · Stunde neben der Leiter, Beobachten, Story und
 Strömung), darunter der Zonenchart mit Reitern je Ebene."""
 import os
 import time
@@ -54,10 +54,7 @@ def rechnen(tk, laufend=False):
     rs = {"Woche": {"index": index, "sektor": sektor}, "Tag": {"index": index, "sektor": sektor},
           **{n: {"index": _stunde_bezug("SPY", n), "sektor": _stunde_bezug(etf, n) if etf else None}
              for n in tiefe.INTRADAY}}
-    f = zonen.fuehrte(ebenen)
-    import zeichen
-    import zirkel                                   # Livermore liefert das Setup, der Zirkel bestätigt (Micky 25.11.2026)
-    f["trade"] = zirkel.setup(f["trade"], zeichen.zirkel(zeichen.von(tk)))
+    f = zonen.fuehrte(ebenen)                       # Trade: E1–E5 oder der gefallene Anführer (02.12.2026)
     cmf = tiefe.cmf(df)["wert"]
     return {"tk": tk, "df": df, "ebenen": ebenen, "fuehrte": f, "cmf": cmf,
             "laufend": bool(df.attrs.get("laufend")), "rs": rs}
@@ -79,56 +76,46 @@ def _stunde_bezug(symbol, ebene="Stunde"):
 
 
 def _setup_html(r):
-    """Unser Setup in Zeilen (Note, Position 1 und 2 mit Stopp eng/weit und Stückzahl, Risiko, Zirkel, dreifacher
-    Rückenwind, Gegenwind der Gruppe) – oder "" ohne Setup."""
+    """Der Einstieg in Zeilen (02.12.2026): Stufe mit Grund, Position (Kauf am Schluss, Stopp 3 ATR, Stückzahl aus dem
+    Risiko je Trade), Abstand zum Stopp, ▲▲▲, Gegenwind der Gruppe; der gefallene Anführer mit Frist und Gelände –
+    oder "" ohne Trade."""
     tr = r["fuehrte"]["trade"]
     if not tr:
         return ""
     import depot
-    ueber_ = "über" if tr["richtung"] > 0 else "unter"
-
-    def _st(einstieg, stopp):                      # Stückzahl aus 1 % Risiko je Position (depot.stueck)
-        n = depot.stueck(r["tk"], einstieg, stopp)
-        return f" → {n} Stück" if n is not None else ""
-
-    z = []
+    import einstieg
     import zirkel
+
+    def _st(einstieg_, stopp):                     # Stückzahl aus dem Risiko je Trade (depot.stueck)
+        n = depot.stueck(r["tk"], einstieg_, stopp)
+        return f" → {n} Stück" if n is not None else ""
+    konto = "" if depot.laden().get("konto") else " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"
+    z = []
     if tr["art"] == "anfuehrer":                   # Short: gefallener Anführer, eine Position, kurz (Micky 30.11.2026)
         z.append(f'<span title="Gemessen 30.11.2026: der Ausstieg am Schluss von Tag 5 schlägt Ausverkauf, Gegenbewegung '
                  f'und 20-Tage-Linie; länger halten kostet, weil die Gegenoffensive meist früher kommt.">'
                  f'<b>Position</b> Einstieg {zahl(tr["einstieg"])} · Stopp über dem Erholungshoch {zahl(tr["stopp"])}'
                  f'{_st(tr["einstieg"], tr["stopp"])} · <b>raus am Schluss {tr["frist"]}</b> '
                  + (f'(Tag {tr["frist_tag"]} von 5)' if tr.get("frist_tag") else "(heute Einstieg)") + '</span>')
-        z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + ("" if depot.laden().get("konto") else
-                 " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"))
+        z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + konto)
         ge = zirkel.short_gelaende()
         if ge:
             z.append(f'<span style="color:{GRUEN if ge[0] == "🟢" else ROT}">{ge[0]} Gelände: {t(ge[1])} '
                      f'(S&P 500 {zahl(ge[2], 1)} % unter dem Hoch; im Plus nur in der Korrektur, 10–20 %)</span>')
-        pos = []
     else:
-        pos = [("Position 1", f'beim Schluss {ueber_} {zahl(tr["einstieg"])} mit Volumen' if tr["wartet"]
-                else f'Einstieg {zahl(tr["einstieg"])}', tr)]
-    if tr.get("pos2"):
-        pos.append(("Position 2", f'bei 📒 {zahl(tr["pos2"]["einstieg"])}' + (" – erreicht" if tr.get("aufgestockt") else ""),
-                    tr["pos2"]))
-    for name, wann, q in pos:
-        z.append(f'<span title="Zwei eigenständige Positionen, nie gemischt (Micky 29.11.2026): jede mit eigenem Stopp und '
-                 f'1 % Risiko über die Stückzahl. Stopp nach der Schwankungsbreite: eng 2 ATR, weit 3 ATR – du wählst.">'
-                 f'<b>{name}</b> {t(wann)} · Stopp eng {zahl(q["stopp"])}{_st(q["einstieg"], q["stopp"])} · weit '
-                 f'{zahl(q["stopp_weit"])}{_st(q["einstieg"], q["stopp_weit"])}</span>')
-    if pos:
-        z.append(f'Abstand zum Stopp: eng {tr["ampel"]} {zahl(tr["risiko"], 1)} % · weit {tr["ampel_weit"]} '
-                 f'{zahl(tr["risiko_weit"], 1)} %' + ("" if depot.laden().get("konto") else
-                                                      " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"))
-    n_ = zirkel.note(r["tk"], tr)
-    if n_:                                         # die Note: Stärke der Truppe (E-Messung 29.11.2026)
-        z.insert(0, f'<span style="color:{ {"A+": GRUEN, "A": GRUEN, "B": GELB}[n_[0]]}"><b>Note {n_[0]}</b> – {t(n_[1])}</span>'
-                 + (" · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen unter den besten 10 % des Reviers"
-                    if zirkel.tempo_zeichen(r["tk"]) else ""))
-    if tr.get("zirkel"):
-        z.append(f'<span style="color:{GRUEN if tr["zirkel"] == "✓" else GELB}">{tr["zirkel"]} '
-                 f'{"der Zirkel trägt" if tr["zirkel"] == "✓" else "gegen den Zirkel"}: {t(tr["zirkel_grund"])}</span>')
+        s_ = zirkel.stufe(r["tk"], tr)
+        if s_:
+            farbe = {"voll": GRUEN, "schwach": GELB, "ohne": TEXT_3}[s_[0]]
+            gem = " · ".join(f'{einstieg.EINSTIEGE[a_][0]} +{zahl(einstieg.EINSTIEGE[a_][2], 2)} R' for a_ in tr.get("arten") or [tr["art"]])
+            z.append(f'<span style="color:{farbe}" title="Gemessen (Elite, Truppe Kraft, Gelände steigt; 70 Tage, Stopp '
+                     f'3 ATR, Gewinne bei 10 R gekappt): {t(gem)} – beliebiger Tag derselben Gruppe +0,38 R">'
+                     f'<b>{einstieg.STUFE[s_[0]]} {t(tr["name"])}</b> – {t(s_[1])}</span>')
+        z.append(f'<span title="Kauf am Schluss des Signaltags, Stopp 3 ATR darunter (gemessen 2–3 ATR am besten, Micky '
+                 f'02.12.2026). Stückzahl aus dem Risiko je Trade.">'
+                 f'<b>Position</b> Kauf am Schluss {zahl(tr["einstieg"])}'
+                 + (" (vorläufig – der Tag läuft noch)" if r.get("laufend") else "")
+                 + f' · Stopp 3 ATR {zahl(tr["stopp"])}{_st(tr["einstieg"], tr["stopp"])}</span>')
+        z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + konto)
     if zirkel.dreifach(r["tk"], tr):               # Kraft, Geld und führt (gemessen 01.12.2026)
         z.append(f'<span style="color:{GRUEN}">▲▲▲ dreifacher Rückenwind – Kraft, Geld grün und führt aus der Korrektur</span>')
     gw = zirkel.gegenwind(r["tk"], tr)              # die Branche steht gegen die Richtung (Weinstein)
@@ -143,46 +130,38 @@ def _marke(text, farbe, grund=""):
 
 
 def _urteil(r, be):
-    """Urteil · drei Tore (Sharp): Richtung, Ort, Auslöser als drei Marken, darunter ein Satz zur Richtung und unser
-    Setup."""
-    import tore
+    """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Gelände, Truppe mit 🎖️ Elite und der Einstieg des Tages als
+    drei Marken, darunter die Einigkeit der Ebenen und der Plan."""
+    import einstieg
+    import rueckenwind
+    import zirkel
     tr = r["fuehrte"]["trade"]
-    df = r["df"].dropna(subset=["High", "Low", "Close"])
-    to = tore.tore(df, tr, bool(r.get("laufend")))
-    ri, ot = to["richtung"], to["ort"]
-    wert = (ri or {}).get("wert")
-    f_r = GRUEN if wert == "auf" else ROT if wert == "ab" else GELB
-    m_r = _marke(f'Richtung {to["r"] + " " if to["r"] else ""}{ {"auf": "aufwärts", "ab": "abwärts"}.get(wert, "offen")}',
-                 f_r, "Zwei-Kerzen-Regel: letzte abgeschlossene Wochen- und Tageskerze; bei gemischt entscheidet die "
-                      "Lage der Woche, ruht sie, die Tageskerze")
-    ort_ = tore.ort_text(ot, (tr or {}).get("richtung"))
-    f_o = ROT if to["o"] == "✗" else GRUEN if to["o"] == "✓" else (GELB if ot and (ot["chop"] or ot["weit"]) else TEXT_2)
-    m_o = _marke(f'Ort {to["o"] + " " if to["o"] else ""}{ort_ or "–"}', f_o,
-                 "Lage in der Spanne, Weg voraus (3 ATR: sauber oder unruhig), Chop, weit gelaufen")
-    if tr:
-        m_a = _marke(f'Auslöser {to["a"]} {tr["zeichen"]} {tr["name"]} {"long" if tr["richtung"] > 0 else "short"}',
-                     GRUEN if to["a"].startswith("✓") else BLAU, "unser Setup: Position 1 an der Kante, Position 2 eigenständig bei 📒")
+    steigt = einstieg.gelaende()
+    m_g = _marke("Gelände steigt" if steigt else "Gelände steigt nicht", GRUEN if steigt else ROT,
+                 "S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen (Tag). Nur dann tragen E1–E5.")
+    x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
+    kl = x.get("klasse")
+    kraft = kl in rueckenwind.ANGRIFF_KLASSEN
+    m_k = _marke((f"{kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
+                 + (f" · 🎖️ Elite (Rang {x['rang']})" if einstieg.elite(x) else f" · Rang {x['rang']}" if x.get("rang") is not None else ""),
+                 GRUEN if kraft and einstieg.elite(x) else GELB if kraft else TEXT_2,
+                 "Truppe Kraft = Klasse 1 Garde oder 2 Angriff; 🎖️ Elite = RS-Rang ab 90 (bei allen Einstiegen am stärksten)")
+    if tr and tr["art"] == "anfuehrer":
+        m_e = _marke(f'{tr["zeichen"]} {tr["name"]} short', ROT, "gefallener Anführer: Stufe 4, Erholung scheitert an der fallenden Linie")
+    elif tr:
+        s_ = zirkel.stufe(r["tk"], tr, steigt=steigt)
+        m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
+                     {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
-        m_a = _marke("Auslöser: keiner – kein Setup", TEXT_2, "kein Setup auf dem Tag")
-    m_n = ""
-    if tr:
-        import zirkel
-        n_ = zirkel.note(r["tk"], tr)
-        if n_:
-            m_n = _marke(f"Note {n_[0]}" + (" ⚡" if zirkel.tempo_zeichen(r["tk"]) else ""),
-                         {"A+": GRUEN, "A": GRUEN, "B": GELB}[n_[0]],
-                         f"{n_[1]} (E-Messung 29./30.11.2026; Woche: Zirkel, Tag: RS, Rang, RS-Tempo, Momentum)")
+        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E5 feuern nur an einzelnen Tagen")
     satz = []
-    if ri:
-        k_ = ri["kerzen"]
-        satz.append(f'Woche {tore.KERZE[k_["woche"]]}, Tag {tore.KERZE[k_["tag"]]}: {ri["grund"]}.')
     ei = r["fuehrte"].get("einigkeit")
     if ei and ei["alle"]:
         satz.append("⬆ Einigkeit: Vormarsch auf allen Ebenen." if ei["alle"] == "auf" else
                     "⬇ Einigkeit: Rückzug auf allen Ebenen.")
-    return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · DREI TORE</div>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_r}{m_o}{m_a}{m_n}</div>'
-            f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' + _setup_html(r))
+    return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>'
+            + (f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' if satz else "") + _setup_html(r))
 
 
 EBENE_TITEL = {"Woche": "Woche · das große Bild", "Tag": "Tag · das Schlachtfeld",
@@ -277,7 +256,7 @@ def _block(inhalt):
 
 
 def lagebericht(r):
-    """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM): Urteil mit den drei Toren, je Ebene zwei, drei
+    """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM): Urteil mit dem Einstieg, je Ebene zwei, drei
     Sätze neben der Leiter aller Stellungen, was ich beobachten würde (long, short, Gegenzeichen), Story und Strömung.
     Dieselben Regeln auf jeder Ebene (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich."""
     import bericht

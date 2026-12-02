@@ -2155,3 +2155,15 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Rang ≥ 90 · Kraft · steigt · 70 T, Ø R bei 1,5 / 2 / 3 / 4 / 5 ATR: E1 0,85 / 0,98 / 0,86 / 0,69 / 0,57 · E2 Enge
   0,65 / 0,76 / 0,83 / 0,76 / 0,66 · E3 0,65 / 0,70 / 0,66 / 0,59 / 0,51 · E5 0,47 / 0,54 / 0,54 / 0,47 / 0,41 ·
   beliebiger Tag 0,30 / 0,37 / 0,38 / 0,35 / 0,31. Bestes Feld 2–3 ATR; enger und weiter schlechter.
+
+### 02.12.2026 · Einstiege E1–E5 ersetzen die alten Setups (Micky: „Ersetzen durch E1–E5“)
+- Neu `kern/einstieg.py`: `signale` (E1 Rücksetzer nach Kreuzung 100/350 · E2 Enge · E3 EP-Gap · E4 Base-Hoch · E5 leiser
+  Rücksetzer, am letzten Schluss), `plan` (Kauf am Schluss, Stopp 3 ATR), `gelaende`, `elite` (Rang ≥ 90), `stufe`
+  (🟢 voll · 🟡 schwächer · ⚪ ohne, mit Grund), Vorwärts-Protokoll (`protokollieren`, `protokoll_auswerten`).
+- `zonen.trade`: long nur noch E1–E5, short der gefallene Anführer; Ausbruch, Rücktest, Bruch, Stopp eng/weit,
+  Position 2 bei 📒 entfernt. `zirkel`: `setup`, `bestaetigt`, `note`, `NOTE*`, `tempo_zeichen`, `HEISS` entfernt;
+  neu `stufe`, `einstieg_wort`; Morgenmeldung mit Gelände und Stufe. `tore.py` nur noch Kerzenfarben (Lagebericht).
+- Oberfläche: Spalte „Einstieg“ statt „Setup“, 🎖️ Elite in der Kraft-Spalte und Kraft-Karte; Urteil der Titelseite =
+  Gelände · Truppe · Einstieg; Chart mit „Stopp 3 ATR“; ▲▲▲-Liste: 🎯 Einstieg heute / ⏳ warten; 📓 Vorwärts-Protokoll
+  auf der Seite Rückenwind; Depot-Vorgabe aus dem Einstieg (ohne eng/weit).
+- Regelkarte (neue Einträge Einstiege, Vorwärts-Protokoll, Kerzenfarben; Note gestrichen), Systemkarte, Strategen-Text.

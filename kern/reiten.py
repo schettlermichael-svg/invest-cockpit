@@ -19,7 +19,7 @@ NACHZIEHEN_AB_TAG = 3       # die Notbremse am 20er greift ab Tag 3 nach dem Kau
 
 
 STOPP_ATR = 0.25             # nachgezogener Stopp ¼ ATR unter dem neuen Pivotal Point unten (Micky; der Stopp beim
-                             # Kauf ist eng 2 / weit 3 ATR, zonen.STOPP_ENG/STOPP_WEIT, 29.11.2026)
+                             # Kauf ist 3 ATR, einstieg.KAUF_STOPP_ATR, 02.12.2026)
 
 
 def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):

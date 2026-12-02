@@ -1,7 +1,8 @@
 """Spannen, Phasen, Strömung – das schlanke Cockpit (Micky 21./22.11.2026).
 
-Grundsatz: Eine Spanne ist das Gerüst im Chart (der Nordstern). Reagieren statt antizipieren: gehandelt wird der
-Ausbruch aus der Spanne, der Rücktest an die gebrochene Kante und der Bruch der Unterkante – sonst nichts.
+Grundsatz: Eine Spanne ist das Gerüst im Chart (der Nordstern) – sie beschreibt, sie löst seit 02.12.2026 keinen
+Trade mehr aus. Long kauft die App nur noch über die gemessenen Einstiege E1–E5 (einstieg.py); der Auslöser an der Kante
+(Ausbruch, Rücktest, Bruch der Unterkante) brachte gemessen keinen Vorteil (ausloeser_r.py).
 
 Die Spanne je Ebene (Micky 27.11.2026, Einheitlichkeit): Livermores Spanne auf allen vier Ebenen aus ihren eigenen
   Kerzen (vcp_zone.zone, livermore.spanne): Oberkante = letzter Pivotal Point oben = Front, Unterkante = letzter
@@ -12,19 +13,10 @@ Die Spanne je Ebene (Micky 27.11.2026, Einheitlichkeit): Livermores Spanne auf a
 Phase (Zeichenliste): 🟡 Spanne im Aufbau · 🦬 an der Front (in der Kipp-Zone, bis 1 ATR darunter) ·
   🦬 Ausbruch (Schluss über der Front) · 🪝 Rücktest · 🦊 Fehlausbruch · 🐻 Bruch der Unterkante · 🔴 Unterkante gefallen
   · ⚪ keine Spanne (Kurs läuft am Hoch).
-Die drei Trades (Spanne des Tages, Micky 22.11.2026):
-  Ausbruch    long: Auslöser = Front (Schluss darüber, Volumen über dem 50-Tage-Schnitt). Vor dem Ausbruch wartet er an der Front.
-  Rücktest    nach dem Ausbruch zurück an die Front (vcp_zone.ausbruch: Schluss knapp darunter, kein Fehlausbruch):
-              Einstieg an der Front.
-  Short       Bruch der Unterkante: Schluss unter der Unterkante der Spanne von gestern, mit Volumen über dem
-              50-Tage-Schnitt (ein laufender Rücksetzer bricht nichts).
-Zwei eigenständige Positionen (Micky 29.11.2026): Position 1 am Auslöser, Position 2 bei 📒 (1 ATR jenseits der Kante) –
-  nie gemischt, jede mit eigenem Stopp und 1 % Risiko über die Stückzahl (depot.stueck).
-Stopp nach der Schwankungsbreite (Micky 29.11.2026, Turtles 2 N; E-Messung: 2 ATR kostet 11–13 % später guter Trades,
-  3 ATR 4–7 %): je Position eng = ein Schwung (2 ATR) gegen den Einstieg, weit = ein ganzer Zug (3 ATR); beide gezeigt,
-  Micky wählt je Trade. Der Stopp liegt nicht mehr an der anderen Kante.
-Kein festes Ziel (Micky: Gewinne laufen lassen, Stopp nachziehen) – die Ampel zeigt das Risiko: 🟢 bis 8 %, 🔴 darüber;
-  sie verschiebt keinen Stopp mehr.
+Der eine Trade der Tagesebene (02.12.2026): long ein Einstieg E1–E5 (einstieg.plan, Stopp 3 ATR), short nur der
+  gefallene Anführer (anfuehrer_short). Position 2, Stopp eng/weit und das Aufstocken bei 📒 sind mit den alten Setups
+  entfallen.
+Kein festes Ziel (Micky: Gewinne laufen lassen, Stopp nachziehen) – die Ampel zeigt das Risiko: 🟢 bis 8 %, 🔴 darüber.
 Profil (Micky 21.11.2026: nur eines, aber aussagekräftig): Zeit und Volumen gespiegelt in einer Silhouette, verankert am
   Beginn der Spanne (bzw. am eigenen Anker), aus den feineren Kerzen der Ebene; sein POC ist der POC der Spanne.
 Stellungen (Micky 25./26.11.2026, nur Livermore, eine Rechnung: livermore.offene → front, stellungen, frei): jeder
@@ -40,10 +32,8 @@ import pandas as pd
 import tiefe
 import vcp_zone
 MAX_STOPP = 0.08           # Minervini: 8 % – nur noch die Ampel des Risikos, der Stopp geht nach der ATR (29.11.2026)
-from masse import JAHR_TAGE, NOTIZBUCH_MIN, SCHWUNG, VOL_TAGE   # Volumen über dem 50-Tage-Schnitt (Micky: reicht für den Ausbruch) – eine Quelle
+from masse import JAHR_TAGE, NOTIZBUCH_MIN   # eine Quelle
 from livermore import BESTAETIGUNG     # Kipp-Zone: 1 ATR um die Kante – eine Quelle
-STOPP_ENG = SCHWUNG                    # Stopp eng: ein Schwung (2 ATR) gegen den Einstieg (Turtles 2 N, Micky 29.11.2026)
-STOPP_WEIT = SCHWUNG + BESTAETIGUNG    # Stopp weit: ein ganzer Zug (3 ATR) – Micky wählt je Trade
 
 EBENEN = ("Woche", "Tag", "4 Stunden", "Stunde")   # wie Mickys Favoriten in TradingView (1W, 1T, 4h, 1h)
 PHASE = {"aufbau": ("🟡", "Spanne im Aufbau"), "kante": ("🦬", "an der Front"),
@@ -51,9 +41,6 @@ PHASE = {"aufbau": ("🟡", "Spanne im Aufbau"), "kante": ("🦬", "an der Front
          "bruch": ("🐻", "Bruch der Unterkante"), "gefallen": ("🔴", "Unterkante gefallen – keine Spanne"),
          "hoch": ("⚪", "keine Spanne – Kurs läuft am Hoch")}
 RICHTUNG = {"ausbruch": 1, "ruecktest": 1, "fehl": -1, "bruch": -1, "gefallen": -1}
-TRADE_NAME = {"ausbruch": "Ausbruch", "ruecktest": "Rücktest", "short": "Bruch der Unterkante",
-              "anfuehrer": "Gefallener Anführer"}
-TRADE_ZEICHEN = {"ausbruch": "🦬", "ruecktest": "🪝", "short": "🐻", "anfuehrer": "🐻"}
 
 # Short · gefallener Anführer, Rücktest von unten (O'Neil, Morales/Kacher, Weinstein; Micky 30.11.2026). Robust gemessen
 # (relativ zu Zufall short −0,038 R und Abbruch −0,066 R nach 5 Tagen): A −0,003 R über alle Tage, +0,136 R in der
@@ -128,12 +115,6 @@ def basis(df):
     return {"z": vcp_zone.datiert(df, b) if b else None, "ausbruch": a, "jetzt": jetzt, "df": df, "bruch": bruch, "nb": nb}
 
 
-def _volumen_hoch(df):
-    v = df["Volume"].astype(float)
-    schnitt = v.rolling(VOL_TAGE, min_periods=VOL_TAGE // 2).mean().shift()   # Technik: halbe Länge reicht zum Start
-    return bool(schnitt.iloc[-1] == schnitt.iloc[-1] and v.iloc[-1] > schnitt.iloc[-1])
-
-
 KERZE = {"Tag": "T.", "Woche": "Wo.", "4 Stunden": "4h", "Stunde": "Std."}   # Einheit der Kerzen je Ebene
 
 
@@ -189,17 +170,6 @@ def lage(e, ba=None, profil=True):
             "pfeil": {1: "↗", -1: "↘", 0: "→"}[r], "kurs": kurs, "spalte": ((ba or {}).get("nb") or {}).get("spalte")}
 
 
-def _stopps(t, einstieg, atr):
-    """Stopp eng und weit einer Position, mit Risiko in % und Ampel (🟢 bis 8 %)."""
-    r = t["richtung"]
-    aus = {}
-    for name, faktor in (("eng", STOPP_ENG), ("weit", STOPP_WEIT)):
-        s_ = einstieg - r * faktor * atr
-        risiko = round(faktor * atr / einstieg * 100, 1)
-        aus[name] = {"stopp": s_, "risiko": risiko, "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴"}
-    return aus
-
-
 def anfuehrer_short(df):
     """Letzter Auslöser „gefallener Anführer, Rücktest von unten“ der Tageskerzen in den letzten SHORT_FRIST Tagen →
     {einstieg, stopp, tag, tage_her} oder None. Anführer: Hoch ≥ 2× das tiefste Tief der 252 Tage davor, in den letzten
@@ -231,72 +201,38 @@ def anfuehrer_short(df):
 
 
 def trade(e, la, ba):
-    """Der eine Trade der Tagesebene → {art, richtung, einstieg, stopp (eng), stopp_weit, risiko, risiko_weit, ampel,
-    ampel_weit, pos2 {einstieg, stopp, stopp_weit} (Position 2 bei 📒), wartet, name, zeichen} oder None; pivot = die
-    Kante, die der Trade überwinden bzw. brechen muss (long die Front, short die Unterkante)."""
-    fa = anfuehrer_short(ba["df"]) if ba is not None and e else None
-    if fa:                                                   # frischer Auslöser geht vor (Stufe 4, kein Long-Setup)
-        risiko = round((fa["stopp"] - fa["einstieg"]) / fa["einstieg"] * 100, 1)
-        ende = pd.bdate_range(fa["tag"], periods=SHORT_FRIST + 1)[-1]          # Technik: Handelstage ohne Feiertage
-        return {"art": "anfuehrer", "richtung": -1, "einstieg": fa["einstieg"], "wartet": False,
-                "pivot": fa["einstieg"],                         # die Linie des Auslösers: der Schluss am Tag
-                "stopp": fa["stopp"], "risiko": risiko, "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴",
-                "name": TRADE_NAME["anfuehrer"], "zeichen": TRADE_ZEICHEN["anfuehrer"], "zone_trend": "AB",
-                "frist": f'{ende:%d.%m.}', "frist_tag": fa["tage_her"]}
-    if not e or not la or la.get("zone") is None or ba is None or ba["z"] is None:
+    """Der eine Trade der Tagesebene (02.12.2026) → dict oder None: long ein Einstieg E1–E5 am letzten Schluss
+    (einstieg.plan, Stopp 3 ATR), sonst short der gefallene Anführer (Stufe 4, frischer Auslöser der letzten 5 Tage).
+    la (Spanne der Ebene) beschreibt nur noch, sie löst keinen Trade mehr aus."""
+    import einstieg
+    if not e or ba is None:
         return None
-    a = ba["ausbruch"]
-    atr = e["atr"] or 0
-    kurs, pivot, lo = la["kurs"], la["pivot"], la["zone"][0]
-    t = None
-    if la["phase"] in ("ausbruch", "kante", "aufbau"):
-        if la["phase"] != "ausbruch" or a.get("kaufzone"):
-            t = {"art": "ausbruch", "richtung": 1, "einstieg": pivot, "wartet": la["phase"] != "ausbruch"}
-    elif la["phase"] == "ruecktest":
-        t = {"art": "ruecktest", "richtung": 1, "einstieg": pivot, "wartet": False}
-    elif la["phase"] == "bruch" and _volumen_hoch(ba["df"]) and (ba["z"].get("trend") or "AT") != "AT":
-        t = {"art": "short", "richtung": -1, "einstieg": kurs, "wartet": False}   # Fortsetzung abwärts; der Abbruch
-    if t and atr:                                            # (Bruch im Aufwärtstrend) ist ersetzt durch den Anführer
-        t["pivot"] = pivot if t["richtung"] > 0 else lo
-        st_ = _stopps(t, t["einstieg"], atr)
-        t.update(stopp=st_["eng"]["stopp"], risiko=st_["eng"]["risiko"], ampel=st_["eng"]["ampel"],
-                 stopp_weit=st_["weit"]["stopp"], risiko_weit=st_["weit"]["risiko"], ampel_weit=st_["weit"]["ampel"])
-        t["name"], t["zeichen"] = TRADE_NAME[t["art"]], TRADE_ZEICHEN[t["art"]]
-        t["zone_trend"] = ba["z"].get("trend") or "AT"     # Livermores Trend der Spanne: Fortsetzung oder Umkehr
-        if t["art"] in ("ausbruch", "short"):              # Position 2 (Micky 29.11.2026): eigenständig bei 📒, 1 ATR
-            import livermore                               # jenseits der Kante – nur im Gewinn, nie verbilligen
-            t["aufstocken"] = (pivot + livermore.BESTAETIGUNG * atr if t["richtung"] > 0
-                               else lo - livermore.BESTAETIGUNG * atr)
-            st2 = _stopps(t, t["aufstocken"], atr)
-            t["pos2"] = {"einstieg": t["aufstocken"], "stopp": st2["eng"]["stopp"], "stopp_weit": st2["weit"]["stopp"]}
-            if t["richtung"] > 0:                            # 📒 = ein Hoch 1 ATR über der Front (vcp_zone.ausbruch)
-                t["aufgestockt"] = bool(a and a.get("bestaetigt"))
-            else:                                            # short gespiegelt: ein Tief 1 ATR unter der Unterkante seit
-                td = ba["df"]                                # dem Bruch (die Kerzen seit dem letzten Schluss über ihr)
-                ueber = np.nonzero(td["Close"].to_numpy(float) >= lo)[0]
-                seit = td["Low"].iloc[(int(ueber[-1]) + 1) if len(ueber) else 0:]
-                t["aufgestockt"] = bool(len(seit) and float(seit.min()) <= t["aufstocken"])
+    t = einstieg.plan(ba["df"], einstieg.signale(ba["df"]))
+    if t:
         return t
-    return None
+    fa = anfuehrer_short(ba["df"])
+    if not fa:
+        return None
+    risiko = round((fa["stopp"] - fa["einstieg"]) / fa["einstieg"] * 100, 1)
+    ende = pd.bdate_range(fa["tag"], periods=SHORT_FRIST + 1)[-1]          # Technik: Handelstage ohne Feiertage
+    return {"art": "anfuehrer", "richtung": -1, "einstieg": fa["einstieg"], "wartet": False,
+            "pivot": fa["einstieg"],                         # die Linie des Auslösers: der Schluss am Tag
+            "stopp": fa["stopp"], "risiko": risiko, "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴",
+            "name": "Gefallener Anführer", "zeichen": "🐻", "frist": f'{ende:%d.%m.}', "frist_tag": fa["tage_her"],
+            "tag": f'{fa["tag"]:%Y-%m-%d}'}
 
 
 def plan_kurz(t, zahl=None):
-    """Der Plan in einer Zeile: „Pos. 1 über 226,05 · Pos. 2 bei 📒 234,74 · Stopp eng 208,69 / weit 200,01 · 🟢 7,7 %“;
-    beim gefallenen Anführer: „Einstieg 222,59 · Stopp 226,06 · 🟢 1,6 % · raus am Schluss 14.10. (Tag 2 von 5)“."""
+    """Der Plan in einer Zeile: „Einstieg 191,63 (Schluss) · Stopp 3 ATR 178,40 · 🟢 6,9 %“; beim gefallenen Anführer:
+    „Einstieg 222,59 · Stopp 226,06 · 🟢 1,6 % · raus am Schluss 14.10. (Tag 2 von 5)“."""
     if not t:
         return ""
     z = zahl or (lambda x: f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", "."))
+    r_ = f'{t["ampel"]} ' + f'{t["risiko"]:.1f} %'.replace(".", ",")
     if t.get("art") == "anfuehrer":
-        return (f'Einstieg {z(t["einstieg"])} · Stopp {z(t["stopp"])} · {t["ampel"]} '
-                + f'{t["risiko"]:.1f} %'.replace(".", ",") + f' · raus am Schluss {t["frist"]} '
+        return (f'Einstieg {z(t["einstieg"])} · Stopp {z(t["stopp"])} · {r_} · raus am Schluss {t["frist"]} '
                 + (f'(Tag {t["frist_tag"]} von {SHORT_FRIST})' if t.get("frist_tag") else "(heute Einstieg)"))
-    wo = "über" if t["richtung"] > 0 else "unter"
-    teile = [f'Pos. 1 {"beim Schluss " + wo + " " if t["wartet"] else "Einstieg "}{z(t["einstieg"])}']
-    if t.get("pos2"):
-        teile.append(f'Pos. 2 bei 📒 {z(t["pos2"]["einstieg"])}' + (" ✓" if t.get("aufgestockt") else ""))
-    weit = f' / weit {z(t["stopp_weit"])}' if t.get("stopp_weit") else ""      # alte Läufe ohne weit (vor 29.11.)
-    teile.append(f'Stopp eng {z(t["stopp"])}{weit} · {t["ampel"]} ' + f'{t["risiko"]:.1f} %'.replace(".", ","))
-    return " · ".join(teile)
+    return f'Einstieg {z(t["einstieg"])} (Schluss) · Stopp 3 ATR {z(t["stopp"])} · {r_}'
 
 
 KNOTEN_ANTEIL = 0.5        # Knoten (HVN): Gipfel mit mindestens ½ des POC-Volumens (Claude 21.11.2026, ungemessen)

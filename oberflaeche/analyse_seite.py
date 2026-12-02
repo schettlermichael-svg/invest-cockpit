@@ -36,7 +36,7 @@ def _p(x):
 # ── Struktur nach Livermore (26.11.2026) ─────────────────────────────────────────────────────────────────────────
 def livermore_zeilen(rz, fallen, mit_ebenen=True):
     """Struktur nach Livermore aus der Fährte der Titelseite (rz = zonenseite.rechnen): Lage, Frontkarte, Spanne und
-    Phase der Tagesebene, Kipp-Zone, Setup mit Antasten und Aufstocken, Einigkeit der Ebenen, Fallen. mit_ebenen=False:
+    Phase der Tagesebene, Einstieg (E1–E5 oder gefallener Anführer), Einigkeit der Ebenen, Fallen. mit_ebenen=False:
     auf der Seite steht die Einigkeit schon im Lagebericht (🧭) – nicht doppelt."""
     import livermore
     df = rz["df"].dropna(subset=["High", "Low", "Close"])
@@ -44,7 +44,7 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
     if not nb:
         return [("⚪", "Livermores Notizbuch: zu wenige Kerzen")]
     fu = rz["fuehrte"]
-    la, tr, e_ = fu["lage"]["Tag"], fu["trade"], rz["ebenen"]["Tag"]
+    la, tr = fu["lage"]["Tag"], fu["trade"]
     fr = livermore.front(df, nb)
     a_, w_ = livermore.lage(nb["spalte"])
     z = [(a_, f"Lage {w_} – Livermore schreibt heute in der Spalte {livermore.SPALTEN[nb['spalte']]}")]
@@ -68,19 +68,13 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
     elif la:
         z.append(("🐻" if la["richtung"] < 0 else "🦬", f"{la['zeichen']} {la['wort']}"
                   + (f" ({_k(la['kante'])})" if la.get("kante") else "")))
-    atr = e_["atr"] if e_ else None
-    if tr:
-        kante, b_ = tr["pivot"], livermore.BESTAETIGUNG * (atr or 0)
+    if tr:                                        # der Einstieg (02.12.2026): E1–E5 oder der gefallene Anführer
+        import zirkel
         z.append(("🦬" if tr["richtung"] > 0 else "🐻",
-                  f"Setup {tr['zeichen']} {tr['name']} {'long' if tr['richtung'] > 0 else 'short'} {tr.get('zirkel') or ''}: "
+                  f"Einstieg {zirkel.einstieg_wort(rz['tk'], tr) or tr['name']} {'long' if tr['richtung'] > 0 else 'short'}: "
                   + zonen.plan_kurz(tr, gestaltung.zahl)))
-        if b_ and tr["art"] != "anfuehrer":       # der Anführer hat keine Kante, sondern eine Frist (5 Tage)
-            z.append(("🪝", (f"Kipp-Zone um die Front {_k(kante)}: 📒 bestätigt mit einem Hoch über {_k(kante + b_)}, "
-                             f"Fehlausbruch bei einem Schluss unter {_k(kante - b_)}") if tr["richtung"] > 0 else
-                            (f"Kipp-Zone um die Unterkante {_k(kante)}: 📒 bestätigt mit einem Tief unter {_k(kante - b_)}, "
-                             f"Falle bei einem Schluss über {_k(kante + b_)}")))
     else:
-        z.append(("⚪", "Kein Setup heute"))
+        z.append(("⚪", "Kein Einstieg heute"))
     ei = fu.get("einigkeit")
     if ei and mit_ebenen:
         z.append(({"auf": "🦬", "ab": "🐻"}.get(ei["alle"], "🟡"),

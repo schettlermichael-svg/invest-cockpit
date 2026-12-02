@@ -51,7 +51,7 @@ def kopf(erg, titel=True):
         + '</div></div>'
         f'<p style="color:{TEXT_2};font-size:15px;margin:8px 0 14px">Kurs, Geld und Zahlen: RS-Dynamik des Titels, '
         f'Geldfluss in Sektor, Branche und Thema (zwei von drei vorne und keine schwächelnd = grün), Fundament – die Strömung, '
-        f'das Setup aus Zirkel und Spanne steht in der Spalte „Setup“. '
+        f'der gemessene Einstieg (E1–E5) steht in der Spalte „Einstieg“. '
         f'Ampeln, nichts gefiltert.</p>'
         f'<div style="display:flex;flex-wrap:wrap;gap:12px">'
         + "".join(f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;'
@@ -81,11 +81,13 @@ def _wochenfeld(punkt):
 
 
 def setups():
-    """Setup jedes Titels aus dem letzten Zirkel-Lauf als Klartext ({Ticker: „🦬 Fortsetzung · an der Front“}): Spanne der
-    Tagesebene im Einklang mit dem Zirkel, dieselbe Regel wie Titelseite und Chart (Micky 22.11.2026)."""
+    """Einstieg jedes Titels aus dem letzten Zirkel-Lauf als Klartext ({Ticker: „🟢 E2 Enge · ▲▲▲“}): Stufe und Einstieg
+    (zirkel.einstieg_wort, eine Regel für Liste, Titelseite und Morgenmeldung; 02.12.2026), ▲▲▲, Gegenwind der Branche."""
+    import einstieg
     import zirkel
     rw = (laden() or {}).get("titel") or {}
-    return {tk: " · ".join(x for x in (zirkel.note_wort(tk, f["trade"], rw), zirkel.trade_wort(f), zirkel.dreifach(tk, f["trade"], rw),
+    steigt = einstieg.gelaende()
+    return {tk: " · ".join(x for x in (zirkel.einstieg_wort(tk, f["trade"], rw, steigt), zirkel.dreifach(tk, f["trade"], rw),
                                        zirkel.gegenwind(tk, f["trade"])) if x)
             for tk, f in zirkel.feld().items() if f.get("trade")}
 
@@ -106,10 +108,10 @@ def _mitglieder(erg, art, g, setup, drei):
         zeilen.append(f'<div><b>{_marke(tk, wl, " ")}{tk}{" ▲▲▲" if tk in drei else ""}{" ⚡" if x.get("rs_tempo_spitze") else ""}</b>'
                       f'<span class="k{k or ""}">{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</span><span>{x["rang"]}</span>'
                       f'<span>{"+" if x["tempo"] >= 0 else ""}{x["tempo"]}</span>'
-                      f'<span{"" if s_ else " class=o"}>{t(s_.replace(" · ▲▲▲", "")) if s_ else "kein Setup"}</span>'
+                      f'<span{"" if s_ else " class=o"}>{t(s_.replace(" · ▲▲▲", "")) if s_ else "kein Einstieg"}</span>'
                       f'<a href="?seite=Titelseite&t={tk}" target="_blank">Titelseite →</a></div>')
     return ('<div class="mg"><div class="k"><span>Titel</span><span>Klasse</span><span>RS-Rang</span><span>Tempo</span>'
-            '<span>Setup</span><span></span></div>' + "".join(zeilen)
+            '<span>Einstieg</span><span></span></div>' + "".join(zeilen)
             + '<p>nach RS-Rang · Tempo = RS-Rang heute gegen vor 4 Wochen · ◆ Watchlist · ▲▲▲ dreifacher Rückenwind · '
               '⚡ RS-Linie in 4 Wochen unter den besten 10 %</p></div>')
 
@@ -233,60 +235,47 @@ def dreifach_liste(erg):
     return [(tk, x) for tk, x in erg["titel"].items() if rueckenwind.dreifach(x)]
 
 
-DREI_GRUPPEN = (("🎯", "Schlagbereit", "Long-Setup an der Front, im Ausbruch oder im Rücktest – der Angriffspunkt steht"),
-                ("⏳", "Auf der Lauer", "Spanne im Aufbau oder an der Front – warten, bis der Kurs über die Front schließt"),
-                ("🏃", "Enteilt oder ohne Base", "stark, aber gerade kein Angriffspunkt – nicht hinterherlaufen"))
-
-
-def _drei_gruppe(f):
-    """Gruppe eines ▲▲▲-Titels aus seinem Feld im Zirkel-Lauf: 0 schlagbereit, 1 auf der Lauer, 2 enteilt/ohne Base."""
-    import zirkel
-    t_ = (f or {}).get("trade")
-    if t_ and t_["richtung"] > 0 and f.get("phase") in zirkel.HEISS:
-        return 0
-    return 1 if (f or {}).get("phase") in ("aufbau", "kante") else 2
+DREI_GRUPPEN = (("🎯", "Einstieg heute", "E1–E5 am letzten Schluss – Stufe, Kauf am Schluss, Stopp 3 ATR"),
+                ("⏳", "Warten auf einen Einstieg", "stark, aber heute kein gemessener Einstieg – nicht hinterherlaufen"))
 
 
 def dreifach_block(erg):
-    """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026; seit 01.12.2026 Kraft, Geld grün und führt): alle in drei
-    Gruppen – 🎯 schlagbereit (mit Note, Einstieg, Stopp, Risiko; zuerst nach Note), ⏳ auf der Lauer (Front und
-    Abstand), 🏃 enteilt oder ohne Base. In der Gruppe nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
+    """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026; seit 01.12.2026 Kraft, Geld grün und führt) in zwei
+    Gruppen (02.12.2026): 🎯 Einstieg heute (E1–E5, nach Stufe, mit Plan) und ⏳ warten auf einen Einstieg. In der Gruppe
+    nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
+    import einstieg
     import watchlists
     import zirkel
     import zonen
     feld, wl = zirkel.feld(), watchlists.laden()
-    gruppen_ = [[], [], []]
+    rw, steigt = (erg or {}).get("titel") or {}, einstieg.gelaende()
+    gruppen_ = [[], []]
     for tk, x in dreifach_liste(erg):
-        gruppen_[_drei_gruppe(feld.get(tk))].append((tk, x))
+        t_ = (feld.get(tk) or {}).get("trade")
+        gruppen_[0 if t_ and t_.get("art") in einstieg.EINSTIEGE else 1].append((tk, x))
     if not any(gruppen_):
         return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind</h3><p style="color:{TEXT_3}">heute kein Titel mit '
                      f'Kraft, Geld grün und führt – ▲▲▲ gibt es nur nach einer Korrektur des Markts</p>', oben=8, unten=0)   # Layout
     teile = []
     for (sym, name, erkl), liste_ in zip(DREI_GRUPPEN, gruppen_):
         zeilen = []
-        def _folge(p, sym=sym):                    # Schlagbereit zuerst nach Note (A+ oben, 30.11.2026), dann Klasse, Rang
-            n_ = zirkel.note(p[0], (feld.get(p[0]) or {}).get("trade"), (erg or {}).get("titel")) if sym == "🎯" else None
-            ohne = len(zirkel.NOTE_FOLGE)          # ohne Note hinter allen Noten
-            return (zirkel.NOTE_FOLGE.get(n_[0], ohne) if n_ else ohne, klasse(p[1]) or len(KLASSEN) + 1, -p[1]["rang"])
+
+        def _folge(p):                             # Stufe zuerst (🟢 vor 🟡 vor ⚪), dann Klasse, Rang
+            s_ = zirkel.stufe(p[0], (feld.get(p[0]) or {}).get("trade"), rw, steigt)
+            return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), klasse(p[1]) or len(KLASSEN) + 1,
+                    -(p[1].get("rang") or 0))
         for tk, x in sorted(liste_, key=_folge):
-            f = feld.get(tk) or {}
-            t_, piv, kurs = f.get("trade"), f.get("pivot"), f.get("kurs")
+            t_ = (feld.get(tk) or {}).get("trade")
             if sym == "🎯":
-                nw = zirkel.note_wort(tk, t_, (erg or {}).get("titel"))      # die Note zuerst (30.11.2026)
-                lage_ = (f'{nw + " · " if nw else ""}{zirkel.trade_wort(f)} · '
-                         + zonen.plan_kurz(t_, zahl))
+                lage_ = f'{zirkel.einstieg_wort(tk, t_, rw, steigt)} · {zonen.plan_kurz(t_, zahl)}'
                 gw = zirkel.gegenwind(tk, t_)
                 lage_ += f" · {gw}" if gw else ""
             else:
-                lage_ = zonen.PHASE.get(f.get("phase"), ("", "ohne Zirkel-Lauf"))[1]
-                if piv and kurs:
-                    lage_ += (f" · Front {zahl(piv)} · noch {zahl((piv / kurs - 1) * 100, 1)} %" if kurs < piv else
-                              f" · {zahl((kurs / piv - 1) * 100, 1)} % über der Front {zahl(piv)}")
+                lage_ = f"🎖️ Elite · Rang {x['rang']}" if einstieg.elite(x) else f"Rang {x.get('rang', '–')}"
             k = klasse(x)
-            blitz = " ⚡" if x.get("rs_tempo_spitze") and sym != "🎯" else ""   # bei 🎯 steht ⚡ an der Note
-            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{blitz}{t(_marke(tk, wl))}</td>'
+            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
                           f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(lage_)}</td></tr>')
-        teile.append(f'<details{" open" if sym != "🏃" else ""}><summary style="cursor:pointer;font-size:16px;'
+        teile.append(f'<details open><summary style="cursor:pointer;font-size:16px;'
                      f'font-weight:600;padding:6px 0">{sym} {name} ({len(liste_)}) <span style="font-weight:400;'
                      f'font-size:13px;color:{TEXT_3}">{erkl}</span></summary>'
                      + (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
@@ -297,6 +286,33 @@ def dreifach_block(erg):
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kraft (Garde oder Angriff), Geld (Sektor und '
                  f'Branche) grün und führt aus der Korrektur – die stärkste Truppe (Setups E70 1,73 gegen 1,27). '
                  f'Gibt es nur nach einer Korrektur des Markts.</p>' + "".join(teile), oben=8, unten=0)   # Layout
+
+
+def protokoll_block():
+    """Das Vorwärts-Protokoll (02.12.2026) als Tabelle: je Einstieg und Stufe die Zahl der Signale, offene, Ø R nach 20
+    und 70 Tagen und Treffer – daneben der gemessene Wert der Spitzengruppe (einstieg.EINSTIEGE)."""
+    import einstieg
+    zeilen_ = einstieg.protokoll_auswerten()
+    if not zeilen_:
+        return seite(f'<p style="color:{TEXT_3}">Noch keine Einträge – der Nachtlauf legt ab jetzt jeden Einstieg ab; nach 20 '
+                     f'und 70 Handelstagen steht hier das Ergebnis.</p>', oben=0, unten=0)
+    def _r(x):
+        return "offen" if x is None else f"{'+' if x >= 0 else '−'}{zahl(abs(x), 2)} R"
+    lang_ = einstieg.PROTOKOLL_TAGE[-1]
+    kopf_ = (f"<tr style='text-align:left;color:{TEXT_3}'><th>Einstieg</th><th>Stufe</th><th>Signale</th>"
+             + "".join(f"<th>Ø R {n} T</th>" for n in einstieg.PROTOKOLL_TAGE)
+             + f"<th>Treffer {lang_} T</th><th>gemessen {lang_} T</th></tr>")
+    zeilen = "".join(
+        f'<tr><td>{einstieg.EINSTIEGE[z_["art"]][0] + " " + einstieg.EINSTIEGE[z_["art"]][1] if z_["art"] in einstieg.EINSTIEGE else "🐻 Gefallener Anführer"}</td>'
+        f'<td>{einstieg.STUFE.get(z_["stufe"], "–")}</td><td>{z_["n"]}</td>'
+        + "".join(f'<td>{_r(z_["r"][n])}</td>' for n in einstieg.PROTOKOLL_TAGE)
+        + f'<td>{"–" if z_["treffer"][lang_] is None else zahl(z_["treffer"][lang_], 0) + " %"}</td>'
+        f'<td>{"+" + zahl(einstieg.EINSTIEGE[z_["art"]][2], 2) + " R" if z_["art"] in einstieg.EINSTIEGE and z_["stufe"] == "voll" else "–"}</td></tr>'
+        for z_ in zeilen_)
+    return seite(f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">{kopf_}{zeilen}</table>'
+                 f'<p style="color:{TEXT_3};font-size:12px">Kauf am Schluss des Signaltags, Ausstieg am Stopp oder am Schluss '
+                 f'nach 20 bzw. 70 Handelstagen, Gewinne bei 10 R gekappt – wie in der Messung. „gemessen“ = Spitzengruppe, '
+                 f'Truppe Kraft, Gelände steigt (10 Jahre).</p>', oben=0, unten=0)
 
 
 def _termin(x, stand):
@@ -378,13 +394,15 @@ def titel_karten(tk, frei=None):
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
     z = x.get("zahlen") or {}
     termin, warn = _termin(x, erg["stand"])
+    import einstieg
     import rueckenwind
     import zirkel
     b_ = bahn(frei if frei is not None else zirkel.feld(tk).get("frei"))
     front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse") + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
              f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
              + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers" if x.get("rs_tempo_spitze") else ""),
-             f'Rang {x["rang_vor4"]} → {x["rang"]}',
+             f'Rang {x["rang_vor4"]} → {x["rang"]}' + (" · 🎖️ Elite (ab Rang 90: bei allen Einstiegen am stärksten)"
+                                                       if einstieg.elite(x) else ""),
              *(["führt aus der Korrektur: seit dem Markttief klar vor dem Index, nahe am Hoch"
                 + (" · ▲▲▲" if rueckenwind.dreifach(x) else "")] if x.get("fuehrt") else []),
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
@@ -479,19 +497,23 @@ TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
-BREITE = {"Titel": 120, "Setup": 200, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
+BREITE = {"Titel": 120, "Einstieg": 200, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
           "Volumen": 65, "📅 Zahlen": 95}   # Layout: px
-SPALTEN = ("Titel", "Setup", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
+SPALTEN = ("Titel", "Einstieg", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
 # Micky 01.12.2026: in den Spalten nur Zeichen, die gemessen tragen und einen Unterschied machen (Long-Setups, Tag, 10
 # Jahre, robust). Raus: Lage, Jahreszeit, Halt, Fundament-Ampel (je ohne Unterschied), Zufluss-Ampel (verkehrt), Hoch,
 # Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R, O und A (A: ausloeser_r.py, ✓-Tag mit Stopp +0,24 R gegen
 # beliebigen Tag +0,30 R; der Stand „läuft“ steht schon im Setup) – auf der Titelseite stehen sie weiter als Beschreibung.
 SPALTEN_HILFE = {
-    "Setup": "Setup mit Note (A+ · A · B), Zirkel ✓/✗ und Plan – long A+ 1,51 · A 1,43 · B 1,18 (E70, robust)",
+    "Einstieg": "Einstieg am letzten Schluss mit Stufe (02.12.2026): 🟢 voll = 🎖️ Elite, Truppe Kraft, Gelände steigt · "
+                "🟡 schwächer = E1/E2 bei Rang 70–89 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): E1 Rücksetzer "
+                "nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Base-Hoch +0,66 · E5 leiser Rücksetzer +0,54 · "
+                "beliebiger Tag +0,38. 🐻 gefallener Anführer: short, 5 Tage",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
-                "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15",
+                "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (bei allen "
+                "Einstiegen am stärksten)",
     "RS": "🦈 RS-Hoch vor Kurs (1,43 gegen 1,23) · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
-          "besten 10 % des Reviers (Weg zu Note A) · Pfeil = Richtung der RS-Linie (entscheidet die Klasse) · Steigung in 4 Wochen",
+          "besten 10 % des Reviers (beim Einstieg E1 und E3 hilfreich, bei der Enge nicht) · Pfeil = Richtung der RS-Linie (entscheidet die Klasse) · Steigung in 4 Wochen",
     "Momentum": "🚀 unter den besten 2 % des Reviers über 1, 3 oder 6 Monate (Kullamägi; 1,52 gegen 1,22)",
     "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (1,30 gegen 1,20)",
     "Volumen": "🏜️ trocken: kaum noch Verkäufer vor dem Ausbruch (Minervini; an Setups 1,50 gegen 1,23) · 🧲 Absorption in "
@@ -504,6 +526,7 @@ def liste(erg, nur=None):
     Entscheiden, alles als Zeichen; Sektor, Branche, Thema, Rang und die Zahlen im Einzelnen auf der Titelseite).
     Nichts gefiltert; ohne Daten grau mit Grund. nur="Watchlist" oder "Trade" zeigt nur die Titel dieser Liste.
     → {Abschnitt: DataFrame} in der Reihenfolge Garde … Rückzug, ohne Klasse, ohne Daten."""
+    import einstieg
     import watchlists
     import zeichen
     wl = watchlists.laden()
@@ -519,15 +542,15 @@ def liste(erg, nur=None):
         drei = " ▲▲▲" if tk in drei_ else ""
         abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append({
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
-            "Setup": trades.get(tk, "").replace(" · ▲▲▲", ""),
-            "⚔️ Kraft": PUNKT[kraft_ampel(x)], "RS": _rs(x), "Momentum": _momentum_zeichen(x),
+            "Einstieg": trades.get(tk, "").replace(" · ▲▲▲", ""),
+            "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),
             "📅 Zahlen": (f'{"🔴" if warn == "rot" else "🟡"} {termin.split(" (")[0]}' if warn else "")})
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
         if nur and o["tk"] not in wl[nur]:
             continue
-        abschnitte["ohne Daten"].append({"Titel": _link(o["tk"], o["tk"] + _marke(o["tk"], wl)), "Setup": o["grund"],
+        abschnitte["ohne Daten"].append({"Titel": _link(o["tk"], o["tk"] + _marke(o["tk"], wl)), "Einstieg": o["grund"],
                                          "⚔️ Kraft": PUNKT["grau"], "💰 Nachschub": PUNKT["grau"]})
     return {n: pd.DataFrame(r, columns=SPALTEN) for n, r in abschnitte.items() if r}
 

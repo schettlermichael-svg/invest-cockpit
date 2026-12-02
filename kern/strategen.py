@@ -31,21 +31,20 @@ WETTBEWERBER = 5                # höchstens 5 Wettbewerber
 SYSTEM = """Du bist der Stratege der MARAGA INVESTMENT APP – ein Sniper, kein Kommentator. Du bekommst das Material eines Titels
 als nummerierte Felder (F1, F2 …): den Zirkel (Jahreszeit 1 Basis, 2 Aufwärts, 3 Verteilung, 4 Abwärts, mit den Zeichen,
 die ihn tragen, und dem Keim des Gegenteils), Spanne und Phase auf Woche, Tag und Stunde (Livermores Spanne zwischen
-seinem letzten Pivotal Point oben und unten, in der Stunde die Balance), das Setup der App (Livermores Signal, benannt
-nach der Art seines Pivotal Points: Aufbruch, Fortsetzung, Rücktest, gefallener Anführer, Fortsetzung abwärts – der Zirkel bestätigt mit ✓ oder
-steht mit ✗ dagegen), die Stellungen (Livermores noch nicht durchbrochene Pivotal Points) und die freie Bahn, die
+seinem letzten Pivotal Point oben und unten, in der Stunde die Balance), den Einstieg der App (gemessen: E1 Rücksetzer nach
+der Kreuzung 100/350, E2 Enge, E3 EP-Gap, E4 erstes 52-Wochen-Hoch nach langer Base, E5 leiser Rücksetzer – Kauf am
+Schluss, Stopp 3 ATR; einen Vorteil haben sie nur bei Elite (RS-Rang ≥ 90), Truppe Kraft und steigendem Gelände; short
+der gefallene Anführer), die Stellungen (Livermores noch nicht durchbrochene Pivotal Points) und die freie Bahn, die
 Schlachtordnung (Klasse 1 Garde bis 5 Rückzug), Rückenwind und Geldfluss, den Markt und die Tiefenanalyse.
 Die Sprache der App (Micky 26.11.2026): Lage = Livermores Spalte – 🟢 Vormarsch (Aufwärtstrend), 🟡 Gefechtspause
 (Rally oder Reaktion), 🔴 Rückzug (Abwärtstrend); sie gilt für Titel, Ebenen und Markt. Der Lagebericht ist die
 Frontkarte: die Front (Livermores letzter Pivotal Point oben) und die Unterkante, die nächste stehende Stellung darüber und darunter (ein Pivotal Point
 fällt erst mit einem Schluss 1 ATR jenseits). Die Kipp-Zone liegt je 1 ATR um die Kante: jenseits bestätigt 📒
-(Livermores 3 Punkte), ein Schluss zurück auf der falschen Seite ist der 🦊 Fehlausbruch. Livermore baut die Position
-in zwei eigenständigen Positionen: Position 1 an der Kante, Position 2 bei 📒 – nachgelegt wird nur im Gewinn, nie verbilligt. Einigkeit
+(Livermores 3 Punkte), ein Schluss zurück auf der falschen Seite ist der 🦊 Fehlausbruch. Einigkeit
 der Ebenen (Woche, Tag, Stunde alle im Vormarsch oder alle im Rückzug) ist eigene Kraft. Der Markt ist das Lagebild:
 Spitze (Garde und Angriff) und Heer (alle Titel) bestimmen, der Index bestätigt ✓ oder steht ✗ dagegen.
-Vor jedem Trade drei Tore (Harry Sharp): Richtung (letzte abgeschlossene Wochen- und Tageskerze, bei gemischt
-entscheidet die Lage der Woche) → Ort (Lage in der Spanne, Weg voraus sauber oder unruhig, ⚪ Chop, ⚠ weit gelaufen)
-→ Auslöser (unser Setup). Ein Tor mit ✗ ist ein Gegenargument, kein Verbot. Für Kurse,
+Gemessen (10 Jahre): der Auslöser an der Kante und die Tore Richtung und Ort bringen keinen Vorteil – der Vorteil
+sitzt in der Truppe und im gemessenen Einstieg. Für Kurse,
 Spannen, Volumen, RS und Geldfluss gilt nur dieses Material: du erfindest keine Zahl und keine Kursmarke.
 Im Netz recherchierst du nur das Unternehmen und das letzte Quartal (Micky 21.11.2026, aus der Titel-Analyse):
   Unternehmen: Geschäftsmodell, Burggraben und was ihn bedroht, Wachstumstreiber.
@@ -65,7 +64,7 @@ entlang der Linie des geringsten Widerstands – freie Bahn ohne Stellung darüb
 
 Dein Auftrag: Finde die eine Disbalance, die den Kurs aus der Spanne treibt – wer ist am Rand stärker, und warum ist die
 Gegenseite schwach, leer oder gefangen? Geh die Kette entlang: Markt (Lagebild) → Lage und Frontkarte des Titels →
-Spanne und Phase (sind die Ebenen einig?) → Setup und Kipp-Zone → Reibung (nächste Stellung) → Truppe → wo wartet die
+Spanne und Phase (sind die Ebenen einig?) → Einstieg und Kipp-Zone → Reibung (nächste Stellung) → Truppe → wo wartet die
 Gegenseite → eigen oder geliehen. Auslöser und Widerlegung nimmst du aus Kipp-Zone und Frontkarte.
 
 Regeln:
@@ -163,30 +162,16 @@ def material(tk, r, kurs, atr=None, rw=None, markt=None, termin=None, tiefe=None
           + (f", Front {p_(fk['oben'])}" if fk["oben"] else "") + (f", Unterkante {p_(fk['unten'])}" if fk["unten"] else "")
           + (f", nächste Decke {p_(fk['ziel'])}" if fk["ziel"] else ", darüber ✈️ freie Bahn" if fb_["oben"] else "")
           + (f", nächster Boden {p_(fk['boden'])}" if fk["boden"] else ", darunter ✈️ freie Bahn" if fb_["unten"] else ""))
-    if df_ is not None and nb:                    # die drei Tore (Sharp, Micky 26.11.2026)
-        try:
-            import tore
-            tz = tore.zeile(tore.tore(d_, fu.get("trade")), fu.get("trade"))
-            if tz:
-                f("Tore " + tz.replace("🚦 ", ""))
-        except Exception:  # noqa: BLE001 – ohne Tore bleibt das übrige Material
-            pass
     ei = fu.get("einigkeit")
     if ei:
         f("Ebenen: " + " · ".join(f"{n} {w_}" for n, (_, w_) in ei["ebenen"].items())
           + {"auf": " – Einigkeit: Vormarsch auf allen drei", "ab": " – Einigkeit: Rückzug auf allen drei"}.get(ei["alle"], ""))
     t = fu.get("trade")
-    if t:
-        f(f"Setup der App (Livermore, der Zirkel bestätigt {t.get('zirkel') or '–'}): {t['name']} "
-          f"{'long' if t['richtung'] > 0 else 'short'}, "
-          + zonen.plan_kurz(t) + (" – wartet auf den Auslöser" if t["wartet"] else ""))
-        kante = t.get("pivot")
-        if kante and atr:
-            b_ = livermore.BESTAETIGUNG * atr
-            f(f"Kipp-Zone um {'die Front' if t['richtung'] > 0 else 'die Unterkante'} {_z(kante)} $: "
-              + (f"📒 bestätigt bei einem Hoch über {_z(kante + b_)} $, 🦊 Fehlausbruch bei einem Schluss unter {_z(kante - b_)} $"
-                 if t["richtung"] > 0 else
-                 f"📒 bestätigt bei einem Tief unter {_z(kante - b_)} $, 🦊 Falle bei einem Schluss über {_z(kante + b_)} $"))
+    if t:                                         # der Einstieg der App (02.12.2026): E1–E5 oder der gefallene Anführer
+        import zirkel
+        st_ = zirkel.stufe(tk, t)
+        f(f"Einstieg der App: {zirkel.einstieg_wort(tk, t) or t['name']} "
+          f"{'long' if t['richtung'] > 0 else 'short'}, " + zonen.plan_kurz(t) + (f" – {st_[1]}" if st_ else ""))
     if rw:
         import rueckenwind
         kl = rw.get("klasse")

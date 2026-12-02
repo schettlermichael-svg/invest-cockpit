@@ -1,0 +1,245 @@
+"""Die Einstiege E1–E5 (gemessen 01./02.12.2026, Micky: „so machen wir es“; ersetzen Aufbruch, Fortsetzung, Rücktest,
+Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
+beliebigen Tag derselben Truppe +0,30 R).
+
+Alles auf der Ebene Tag, Kauf am Schluss, Stopp 3 ATR (ATR 14 Tage) unter dem Kauf. Gemessen (werkzeuge/messung/
+einstieg*.py, 10 Jahre, Gewinne bei 10 R gekappt) in der Spitzengruppe (RS-Rang ≥ 90), Truppe Kraft (Klasse 1–2),
+steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R (70 Tage):
+
+  E1 Erster Rücksetzer nach der Kreuzung 100/350   +0,43 / +0,86   (einstieg9.py, einstieg10.py)
+     100-Tage-Linie kreuzt die 350er von unten; innerhalb von 60 Tagen der erste Tag 1,5–3 ATR unter dem
+     10-Tage-Hoch, über der 50er. Nach 92 % der Kreuzungen kommt er; die übrigen scheitern fast alle.
+  E2 Enge                                          +0,33 / +0,83   (einstieg5.py, einstieg5d.py)
+     Schwankung der letzten 5 Tage unter 60 % der 50 Tage, Kurs über der 50er (Minervini VCP, Crabel).
+  E3 EP-Gap                                        +0,32 / +0,71   (einstieg12.py; Kullamägi)
+     Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts.
+  E4 Erstes 52-Wochen-Hoch nach langer Base        +0,28 / +0,66   (einstieg12.py; O'Neil)
+     erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her.
+  E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
+     1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen der letzten 3 Tage unter 70 % des 50-Tage-Schnitts;
+     die Nähe zur 50er macht keinen Unterschied.
+
+Stufe (statt der Note; gezeigt, nicht gefiltert):
+  🟢 voll       Elite (Rang ≥ 90) · Truppe Kraft · Gelände steigt
+  🟡 schwächer  E1 oder E2 mit Rang 70–89 · Truppe Kraft · Gelände steigt (E1 +0,65, E2 +0,42 bis +0,68; einstieg13.py)
+  ⚪ ohne       sonst – mit Grund (unter Rang 70, Truppe 3–5 oder Gelände nicht steigend: gemessen ohne Edge)
+Stopp-Abstand 1,5–5 ATR gemessen (einstieg14.py): bestes Feld 2–3 ATR; 3 ATR einheitlich (Micky 02.12.2026).
+"""
+import numpy as np
+import pandas as pd
+
+import atr as atr_modul
+from masse import JAHR_TAGE, VOL_TAGE
+
+KAUF_STOPP_ATR = 3.0       # Stopp 3 ATR unter dem Kauf (gemessen 2–3 ATR am besten, Micky 02.12.2026)
+RANG_ELITE = 90            # Elite: RS-Rang ab 90 (einstieg13.py: bei allen Einstiegen am stärksten)
+RANG_KRAFT = 70            # darunter trägt kein Einstieg (einstieg13.py)
+ENGE_KURZ, ENGE_LANG, ENGE_ANTEIL = 5, 50, 0.6        # Enge: ATR 5 Tage unter 60 % der ATR 50 Tage
+RUECK_HOCH, RUECK_VON, RUECK_BIS = 10, 1.5, 3.0      # Rücksetzer: 1,5–3 ATR unter dem 10-Tage-Hoch
+LINIE = 50                                            # … über der 50-Tage-Linie
+LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage unter 70 % des 50-Tage-Schnitts
+GAP, GAP_VOLUMEN = 1.10, 3.0                          # EP-Gap: Eröffnung ≥ 10 % darüber, Volumen ≥ 3×
+BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
+KREUZ_SCHNELL, KREUZ_LANGSAM, KREUZ_FENSTER = 100, 350, 60   # E1: Kreuzung 100/350, erster Rücksetzer in 60 Tagen
+GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen
+
+EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
+             "e4": ("E4", "Base-Hoch", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54)}   # Name, gemessen Ø R 70 T
+SCHWACH_ERLAUBT = ("e1", "e2")
+STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
+STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
+
+
+def signale(df):
+    """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e5") in dieser Folge."""
+    d = df.dropna(subset=["High", "Low", "Close"])
+    if len(d) < ENGE_LANG + 2:
+        return []
+    o, h, l, c = (d[k].to_numpy(float) for k in ("Open", "High", "Low", "Close"))
+    v = d["Volume"].to_numpy(float) if "Volume" in d else np.full(len(c), np.nan)
+    n = len(c)
+    tr = atr_modul._tr(d)
+    a = pd.Series(tr).rolling(atr_modul.TAGE).mean().to_numpy()
+    a_k = pd.Series(tr).rolling(ENGE_KURZ).mean().to_numpy()
+    a_l = pd.Series(tr).rolling(ENGE_LANG).mean().to_numpy()
+    cs = pd.Series(c)
+    m50 = cs.rolling(LINIE).mean().to_numpy()
+    v50 = pd.Series(v).shift(1).rolling(VOL_TAGE).mean().to_numpy()
+    h10 = pd.Series(h).rolling(RUECK_HOCH).max().to_numpy()
+    with np.errstate(invalid="ignore"):
+        rueck = ((h10 - c) >= RUECK_VON * a) & ((h10 - c) <= RUECK_BIS * a) & (c > m50)
+    i = n - 1
+    aus = []
+    # E1: erster Rücksetzer in den 60 Tagen nach der Kreuzung 100/350
+    if n > KREUZ_LANGSAM + 1:
+        m1, m2 = cs.rolling(KREUZ_SCHNELL).mean().to_numpy(), cs.rolling(KREUZ_LANGSAM).mean().to_numpy()
+        ue = m1 > m2
+        kr = np.nonzero(ue[1:] & ~ue[:-1] & ~np.isnan(m2[:-1]))[0] + 1
+        k = int(kr[-1]) if len(kr) else None
+        if k is not None and 0 < i - k <= KREUZ_FENSTER and ue[i] and rueck[i] and not (rueck[k + 1:i] & ue[k + 1:i]).any():
+            aus.append("e1")
+    with np.errstate(invalid="ignore"):
+        if a_k[i] < ENGE_ANTEIL * a_l[i] and c[i] > m50[i]:
+            aus.append("e2")
+        if n > 1 and o[i] >= c[i - 1] * GAP and v[i] >= GAP_VOLUMEN * v50[i]:
+            aus.append("e3")
+    if n > JAHR_TAGE + 1:
+        hoch = pd.Series(c).rolling(JAHR_TAGE).max().shift(1).to_numpy()
+        neu = c > hoch
+        frueher = np.nonzero(neu[:i])[0]
+        if neu[i] and len(frueher) and i - int(frueher[-1]) >= BASE_TAGE:   # wie gemessen: ein früheres Hoch muss es geben
+            aus.append("e4")
+    with np.errstate(invalid="ignore"):
+        if rueck[i] and np.nanmean(v[i - LEISE_TAGE + 1:i + 1]) < LEISE_ANTEIL * v50[i]:
+            aus.append("e5")
+    return aus
+
+
+def plan(df, arten):
+    """Der Trade aus den Einstiegen des letzten Schlusses → {art, arten, name, zeichen, richtung, einstieg, stopp,
+    risiko, ampel, wartet, pivot} oder None. art = der stärkste (E1 vor E2 …), arten = alle, die feuern."""
+    if not arten:
+        return None
+    import zonen
+    d = df.dropna(subset=["High", "Low", "Close"])
+    kurs, a = float(d["Close"].iloc[-1]), atr_modul.wert(d)
+    if not a:
+        return None
+    stopp = kurs - KAUF_STOPP_ATR * a
+    risiko = round(KAUF_STOPP_ATR * a / kurs * 100, 1)
+    art = arten[0]
+    return {"art": art, "arten": list(arten), "name": " + ".join(f"{EINSTIEGE[x][0]} {EINSTIEGE[x][1]}" for x in arten),
+            "zeichen": EINSTIEGE[art][0], "richtung": 1, "einstieg": kurs, "stopp": stopp, "risiko": risiko,
+            "ampel": "🟢" if risiko <= zonen.MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
+            "tag": f"{d.index[-1]:%Y-%m-%d}"}
+
+
+def gelaende(idx=None):
+    """Gelände (Tag): steigt der S&P 500 (über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen)? → True/False
+    oder None ohne Kurse."""
+    if idx is None:
+        import daten
+        idx = daten.kurse_gespeichert(daten.INDEX)
+    if idx is None or len(idx) < GELAENDE_LINIE + GELAENDE_VERGLEICH:
+        return None
+    c = idx["Close"].dropna()
+    m = c.rolling(GELAENDE_LINIE).mean()
+    return bool(c.iloc[-1] > m.iloc[-1] and m.iloc[-1] > m.iloc[-1 - GELAENDE_VERGLEICH])
+
+
+def elite(x):
+    """🎖️ Elite: RS-Rang ab 90 (x = Titel des Rückenwinds)."""
+    return (x or {}).get("rang") is not None and x["rang"] >= RANG_ELITE
+
+
+def stufe(t, x, steigt):
+    """Stufe eines Long-Einstiegs → ("voll" | "schwach" | "ohne", Grund). t = Trade (plan), x = Titel des Rückenwinds,
+    steigt = gelaende(). Short (gefallener Anführer) → None."""
+    if not t or t.get("richtung", 1) <= 0 or t.get("art") not in EINSTIEGE:
+        return None
+    import rueckenwind
+    kl, rang = (x or {}).get("klasse"), (x or {}).get("rang")
+    fehlt = []
+    if steigt is not True:
+        fehlt.append("Gelände steigt nicht")
+    if kl not in rueckenwind.ANGRIFF_KLASSEN:
+        fehlt.append(f"Truppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
+    if rang is None or rang < RANG_KRAFT:
+        fehlt.append(f"Rang {rang if rang is not None else '–'}")
+    if fehlt:
+        return "ohne", "ohne gemessenen Vorteil: " + ", ".join(fehlt)
+    if rang >= RANG_ELITE:
+        return "voll", f"🎖️ Elite (Rang {rang}), Truppe Kraft, Gelände steigt"
+    if any(a_ in SCHWACH_ERLAUBT for a_ in t.get("arten") or [t["art"]]):
+        return "schwach", f"Rang {rang} (unter 90): E1/E2 tragen schwächer"
+    return "ohne", f"ohne gemessenen Vorteil: Rang {rang} – E3–E5 brauchen die Elite"
+
+
+def stufe_wort(t, x, steigt):
+    """„🟢 E2 Enge“ – Stufe und Einstieg in einer Zeile, oder ""."""
+    s_ = stufe(t, x, steigt)
+    return f'{STUFE[s_[0]]} {t["name"]}' if s_ else ""
+
+
+# ── Vorwärts-Protokoll (Micky 02.12.2026): die echte Bestätigung kommt erst mit neuen Daten. Jeder Einstieg des
+# Nachtlaufs wird am Signaltag abgelegt (daten/einstiege/protokoll.json, nur auf Mac bzw. Server) und nach 20 und 70
+# Handelstagen genauso gerechnet wie in der Messung: Kauf am Schluss, Ausstieg am Stopp (oder schlechterer Eröffnung)
+# bzw. am Schluss nach N Tagen, R = Ergebnis ÷ Stoppabstand, Gewinne bei 10 R gekappt.
+PROTOKOLL_TAGE = (20, 70)
+R_KAPPE = 10.0
+
+
+def _protokoll_pfad():
+    import os
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "daten", "einstiege", "protokoll.json")
+
+
+def protokoll_laden():
+    from dateien import json_lesen
+    return json_lesen(_protokoll_pfad(), []) or []
+
+
+def protokollieren(feld, rw, steigt):
+    """Neue Einstiege des Laufs anhängen (je Titel und Signaltag einmal) → Zahl der neuen Einträge. feld = {tk: feld},
+    rw = Titel des Rückenwinds, steigt = gelaende(). Der gefallene Anführer mit seinem Auslösetag (einmal je Auslöser)."""
+    import os
+    from dateien import json_schreiben
+    alt = protokoll_laden()
+    da = {(e["tk"], e["tag"]) for e in alt}
+    neu = []
+    for tk, f in (feld or {}).items():
+        t = (f or {}).get("trade")
+        if not t or not t.get("tag"):
+            continue
+        tag = t["tag"]
+        if (tk, tag) in da:
+            continue
+        x = (rw or {}).get(tk) or {}
+        s_ = stufe(t, x, steigt) if t["art"] in EINSTIEGE else None
+        neu.append({"tk": tk, "tag": tag, "art": t["art"], "arten": t.get("arten") or [t["art"]],
+                    "richtung": t["richtung"], "einstieg": t["einstieg"], "stopp": t["stopp"],
+                    "stufe": s_[0] if s_ else None, "klasse": x.get("klasse"), "rang": x.get("rang"), "gelaende": steigt})
+    if neu:
+        os.makedirs(os.path.dirname(_protokoll_pfad()), exist_ok=True)
+        json_schreiben(_protokoll_pfad(), alt + neu)
+    return len(neu)
+
+
+def _r(df, e, n):
+    """R eines protokollierten Einstiegs nach n Handelstagen oder None (noch offen)."""
+    idx = df.index.get_indexer([pd.Timestamp(e["tag"])])[0]
+    if idx < 0 or idx + n >= len(df):
+        return None
+    o, h, l, c = (df[k].to_numpy(float) for k in ("Open", "High", "Low", "Close"))
+    ein, st, r_ = float(e["einstieg"]), float(e["stopp"]), e["richtung"]
+    weg = abs(ein - st)
+    for k in range(idx + 1, idx + n + 1):
+        if (r_ > 0 and l[k] <= st) or (r_ < 0 and h[k] >= st):
+            aus = min(o[k], st) if r_ > 0 else max(o[k], st)
+            return (aus - ein) * r_ / weg
+    return min((c[idx + n] - ein) * r_ / weg, R_KAPPE)
+
+
+def protokoll_auswerten():
+    """Das Vorwärts-Protokoll ausgewertet → Liste je Einstieg und Stufe {art, stufe, n, offen: {N: Zahl}, r: {N: Ø R},
+    treffer: {N: %}} für N in PROTOKOLL_TAGE (Ø R None, solange keiner fertig ist)."""
+    import daten
+    gruppen = {}
+    for e in protokoll_laden():
+        try:
+            df = daten.kurse_gespeichert(e["tk"]).dropna(subset=["High", "Low", "Close"])
+        except Exception:  # noqa: BLE001 – ohne Kurse bleibt der Eintrag offen
+            df = None
+        g = gruppen.setdefault((e["art"], e.get("stufe") or "–"),
+                               {"n": 0, "r": {n: [] for n in PROTOKOLL_TAGE}, "offen": {n: 0 for n in PROTOKOLL_TAGE}})
+        g["n"] += 1
+        for n in PROTOKOLL_TAGE:
+            r = _r(df, e, n) if df is not None else None
+            if r is None:
+                g["offen"][n] += 1
+            else:
+                g["r"][n].append(r)
+    return [{"art": art, "stufe": st_, "n": g["n"], "offen": g["offen"],
+             "r": {n: float(np.mean(v)) if v else None for n, v in g["r"].items()},
+             "treffer": {n: float(np.mean([r > 0 for r in v]) * 100) if v else None for n, v in g["r"].items()}}
+            for (art, st_), g in sorted(gruppen.items())]

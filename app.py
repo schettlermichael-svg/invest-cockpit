@@ -118,15 +118,13 @@ def _fenster(titel_):
 
 def position_knopf(tk, teil=1):
     """„＋ Position 1/2“ / „● Position 1/2“: anlegen, Stopp nachziehen, schließen (bis Scalable verbunden ist, von Hand).
-    Zwei eigenständige Positionen je Titel (Micky 29.11.2026): 1 am Auslöser, 2 bei 📒; Vorgabe aus dem Setup mit Stopp
-    eng (2 ATR) oder weit (3 ATR) und der Stückzahl aus 1 % Risiko."""
+    Zwei eigenständige Positionen je Titel (Micky 29.11.2026, nie gemischt); Vorgabe aus dem Einstieg des Nachtlaufs mit
+    Stopp 3 ATR und der Stückzahl aus dem Risiko je Trade (02.12.2026)."""
     p = depot.position(tk, teil)
     with _fenster(f"● Position {teil}" if p else f"＋ Position {teil}"):
         su = {}
-        if not p:                                  # neue Position: Vorgabe aus dem Setup (Micky 23.11.2026)
-            weit = st.radio("Stopp", ["eng · 2 ATR", "weit · 3 ATR"], horizontal=True, key=f"weit_{tk}_{teil}") \
-                == "weit · 3 ATR"
-            su = depot.aus_setup(tk, teil, weit)
+        if not p:                                  # neue Position: Vorgabe aus dem Einstieg (02.12.2026)
+            su = depot.aus_setup(tk, teil)
         with st.form(f"pos_{tk}_{teil}"):
             seite_ = st.radio("Seite", ["long", "short"], horizontal=True,
                               index=0 if (p or su).get("seite", "long") == "long" else 1)
@@ -236,7 +234,7 @@ def depot_zeigen():
         st.link_button("Deep Dive →", f"?seite=Titelseite&t={tk}", use_container_width=True)
     with c_:
         position_knopf(tk, teil)
-    if teil == 1 and not depot.position(tk, 2):  # Position 2 eigenständig bei 📒 (Micky 29.11.2026)
+    if teil == 1 and not depot.position(tk, 2):  # Position 2 eigenständig, nie gemischt (Micky 29.11.2026)
         with _:
             position_knopf(tk, 2)
     try:                                          # derselbe Zonenchart wie die Titelseite, mit der Frontkarte und
@@ -385,6 +383,8 @@ def rueckenwind_zeigen():
     with st.container(key="rueckenwind"):
         st.markdown(rw.kopf(erg, titel=False), unsafe_allow_html=True)
         st.markdown(rw.dreifach_block(erg), unsafe_allow_html=True)    # eigene ▲▲▲-Liste (Micky 23.11.2026)
+        with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
+            st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
         import handbuch
         with st.expander("📖 Handbuch: Der Zirkel"):
             st.markdown(handbuch.TEXT)

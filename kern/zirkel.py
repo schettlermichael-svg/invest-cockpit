@@ -2,9 +2,8 @@
 Reviers und der Watchlist aus den gespeicherten Tageskursen
 
   · den Kreislauf (Phase 1–4, Zeichen der Stärke und Schwäche, Keime – zeichen.fuer_titel),
-  · das Setup: Livermores Trade der Tagesebene (zonen.basis, lage, trade), benannt nach der Art seines Pivotal Points, vom Zirkel
-    mit ✓/✗ bestätigt (setup) – Aufbruch, Fortsetzung, Rücktest, Fortsetzung abwärts, dazu der gefallene Anführer
-    (short, zonen.anfuehrer_short),
+  · den Trade der Tagesebene (zonen.trade, seit 02.12.2026): long die gemessenen Einstiege E1–E5 (einstieg.py, Stopp
+    3 ATR), short der gefallene Anführer (zonen.anfuehrer_short); die Spanne (zonen.lage) beschreibt nur noch,
   · ob der Titel heute am 52-Wochen-Hoch oder -Tief steht (Zeichen unter der Markt-Ampel: Hochs gegen Tiefs),
   · die Markt-Ampel: Livermores Notizbuch auf S&P 500 und Nasdaq, der Zirkel der Indizes bestätigt (Micky 25.11.2026),
     dazu die Führer (Garde und Angriff) im Aufwärts- bzw. Abwärtstrend des Notizbuchs.
@@ -23,9 +22,8 @@ import pandas as pd
 from masse import JAHR_TAGE
 
 KURSE_MIN = 60                  # Technik: darunter weder Base noch Kreislauf
-TRADE_FELDER = ("art", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet", "zirkel",
-                "zirkel_grund", "aufstocken", "aufgestockt", "stopp_weit", "risiko_weit", "ampel_weit", "pos2", "frist",
-                "frist_tag")
+TRADE_FELDER = ("art", "arten", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet",
+                "tag", "frist", "frist_tag")
 MELDUNG_JE_SEITE = 5           # Morgenmeldung: die ersten 5 Long und 5 Short
 
 
@@ -103,14 +101,11 @@ def _titel(tk, start=None):
             k = None
         e = {"name": "Tag", "df": df, "atr": atr_modul.wert(df)}
         la = zonen.lage(e, ba, profil=False)
-        t = setup(zonen.trade(e, la, ba), zeichen.zirkel(k))
+        t = zonen.trade(e, la, ba)                          # E1–E5 oder der gefallene Anführer (02.12.2026)
         h, l = df["High"].to_numpy(float), df["Low"].to_numpy(float)
         nb_ = ba.get("nb") or {}
         import livermore
-        import tore
-        to = tore.tore(df, t)                               # die drei Tore (Sharp, Micky 26.11.2026)
         feld = {"phase": la["phase"] if la else None, "lv_spalte": nb_.get("spalte"),   # Livermores Spalte = Lage
-                "tore": {k_: to[k_] for k_ in ("r", "o", "a", "kurz")},
                 "frei": livermore.frei(df, nb_ or None),        # ✈️ aus denselben Kursen wie die Titelseite (Audit 26.11.)
                 "pivot": la["pivot"] if la else None, "kurs": la["kurs"] if la else None,   # ▲▲▲-Liste (23.11.2026)
                 "trade": {x: t.get(x) for x in TRADE_FELDER} if t else None,
@@ -149,8 +144,15 @@ def rechnen(ticker_liste, prozesse=None, melden=print):
     except Exception:  # noqa: BLE001
         kurstag = None
     zeichen.ablegen(stand, {tk: k for tk, k, _ in erg if k}, feld=feld, barometer=barometer, kurstag=kurstag)
+    try:                                            # Vorwärts-Protokoll der Einstiege (02.12.2026)
+        import einstieg
+        import rueckenwind
+        neu = einstieg.protokollieren(feld, (rueckenwind.laden() or {}).get("titel") or {}, einstieg.gelaende())
+        melden(f"  Vorwärts-Protokoll: {neu} neue Einstiege abgelegt")
+    except Exception as ex:  # noqa: BLE001 – das Protokoll darf den Lauf nicht kippen
+        melden(f"  Vorwärts-Protokoll gescheitert: {type(ex).__name__}: {ex}")
     trades = sum(1 for f in feld.values() if f["trade"])
-    melden(f"  {len(feld)} Titel in {time.time() - beginn:.0f} s, {trades} mit Setup")
+    melden(f"  {len(feld)} Titel in {time.time() - beginn:.0f} s, {trades} mit Einstieg")
     return {"stand": stand, "kurstag": kurstag, "titel": len(feld), "trades": trades, "barometer": barometer}
 
 
@@ -278,69 +280,43 @@ def barometer():
     return zeichen.laden().get("barometer") or {}
 
 
-# ── Das Setup (Micky 25.11.2026: Livermore liefert das System, der Zirkel bestätigt nur): jedes Signal aus Livermores
-# Spanne ist ein Setup. Der Name kommt aus der Art seines Pivotal Points – Livermores Trend im Notizbuch, als die Spanne
-# stand (zone["trend"]):
-#   Ausbruch über den Pivotal Point oben, Trend aufwärts   → Fortsetzung (long, Fortsetzungs-Pivotal-Point)
-#   Ausbruch über den Pivotal Point oben, Trend abwärts    → Aufbruch (long, Umkehr – Regel 10d)
-#   Rücktest der Front nach dem Ausbruch                   → Rücktest (long)
-#   Bruch des Pivotal Points unten, Trend abwärts           → Fortsetzung abwärts (short)
-#   Erholung eines gefallenen Anführers scheitert an der fallenden 20-/50-Tage-Linie → Gefallener Anführer (short; ersetzt
-#   seit 30.11.2026 den Abbruch = Bruch im Aufwärtstrend: robust gemessen −0,066 R gegen −0,003 R nach 5 Tagen)
-# Der Zirkel (Woche) bestätigt mit ✓ (trägt) oder ✗ (steht dagegen, mit Grund) – nichts wird weggelassen. ✓ wie bis
-# 25.11.2026 die Bedingung des Setups: long 1 Basis mit 🌱 oder Wechsel zu 2, 2 Aufwärts ohne 🍂 (Rücktest: 2, oder 1
-# mit Wechsel zu 2); short 3 Verteilung mit 🍂 oder Wechsel zu 4, 4 Abwärts ohne 🌱; junge Titel ohne Zirkel: long ✓.
-SETUP = {"aufbruch": ("🦬", "Aufbruch"), "fortsetzung": ("🦬", "Fortsetzung"), "ruecktest": ("🪝", "Rücktest"),
-         "anfuehrer": ("🐻", "Gefallener Anführer"), "abwaerts": ("🐻", "Fortsetzung abwärts")}
-
-
-def bestaetigt(t, zk):
-    """Bestätigt der Zirkel den Spannen-Trade t? → (True|False, Grund)."""
-    p = (zk or {}).get("phase") or 0
-    keim = bool((zk or {}).get("keim"))
-    ziel = (zk or {}).get("ziel")
-    if t["art"] == "ausbruch":
-        ja = p == 0 or (p == P_BASIS and (keim or ziel == P_AUF)) or (p == P_AUF and not keim)
-    elif t["art"] == "ruecktest":
-        ja = p in (0, P_AUF) or (p == P_BASIS and ziel == P_AUF)
-    else:
-        ja = (p == P_VERTEILUNG and (keim or ziel == P_AB)) or (p == P_AB and not keim)
-    if p == 0:                                    # wie bis 25.11.: junge Titel nur long (IPO-Base)
-        return t["art"] != "short", "junger Titel ohne Zirkel"
-    grund = f'Jahreszeit {p} {zk.get("name") or ""}'.strip() + (f', Wechsel zu {ziel}' if ziel else "") \
-        + (f', Keim: {(zk.get("keim") or [""])[0].split(":")[0]}' if keim else "")
-    return ja, grund
-
-
-def setup(t, zk):
-    """Spannen-Trade t (zonen.trade, mit zone_trend = Livermores Trend der Spanne) und Zirkel zk (zeichen.zirkel) → der
-    Trade als Setup: Name nach der Art von Livermores Pivotal Point, dazu zirkel ✓/✗ und zirkel_grund; None nur ohne Trade."""
-    if not t:
-        return None
-    auf = t.get("zone_trend", "AT") == "AT"
-    art = {"ausbruch": "fortsetzung" if auf else "aufbruch", "ruecktest": "ruecktest", "short": "abwaerts",
-           "anfuehrer": "anfuehrer"}[t["art"]]
-    ja, grund = bestaetigt(t, zk)
-    return dict(t, art=art, zeichen=SETUP[art][0], name=SETUP[art][1], zirkel="✓" if ja else "✗", zirkel_grund=grund)
-
-
-HEISS = ("kante", "ausbruch", "ruecktest", "bruch")   # Morgenmeldung: an der Front, frischer Ausbruch, Rücktest, Bruch
-
-
 def trade_wort(f):
-    """Setup eines Titels aus dem Feld in Worten mit der Bestätigung des Zirkels: „🦬 Fortsetzung ✓ · an der Front“,
-    „🦬 Aufbruch ✗ · Spanne im Aufbau“, „🐻 Gefallener Anführer ✓ · Tag 2 von 5“; ohne Setup ""."""
+    """Trade eines Titels aus dem Feld in Worten ohne Stufe: „E2 Enge“ oder „🐻 Gefallener Anführer · Tag 2 von 5“;
+    ohne Trade "" (Läufe vor dem 02.12.2026 mit alten Setups ebenfalls ""). Mit Stufe: einstieg_wort."""
+    import einstieg
     import zonen
     t = (f or {}).get("trade")
     if not t:
         return ""
-    z = f' {t["zirkel"]}' if t.get("zirkel") else ""
     if t["art"] == "anfuehrer":
-        return f'{t["zeichen"]} {t["name"]}{z} · ' + (f'Tag {t["frist_tag"]} von {zonen.SHORT_FRIST}' if t.get("frist_tag")
-                                                      else "heute Einstieg")
-    if t["art"] not in ("aufbruch", "fortsetzung"):
-        return f'{t["zeichen"]} {t["name"]}{z}'
-    return f'{t["zeichen"]} {t["name"]}{z} · ' + ("läuft" if not t["wartet"] else zonen.PHASE[f["phase"]][1])
+        return f'{t["zeichen"]} {t["name"]} · ' + (f'Tag {t["frist_tag"]} von {zonen.SHORT_FRIST}' if t.get("frist_tag")
+                                                   else "heute Einstieg")
+    return t["name"] if t["art"] in einstieg.EINSTIEGE else ""
+
+
+def _rw():
+    import rueckenwind
+    return (rueckenwind.laden() or {}).get("titel") or {}
+
+
+def stufe(tk, t, rw=None, steigt=None):
+    """Stufe des Long-Einstiegs eines Titels → ("voll" | "schwach" | "ohne", Grund) oder None (einstieg.stufe)."""
+    import einstieg
+    if not t or t.get("art") not in einstieg.EINSTIEGE:
+        return None
+    rw = rw if rw is not None else _rw()
+    return einstieg.stufe(t, rw.get(tk), einstieg.gelaende() if steigt is None else steigt)
+
+
+def einstieg_wort(tk, t, rw=None, steigt=None):
+    """„🟢 E2 Enge“ für einen Titel (Stufe aus Rückenwind und Gelände) oder „🐻 Gefallener Anführer · Tag 2 von 5“."""
+    import einstieg
+    if not t:
+        return ""
+    if t.get("art") not in einstieg.EINSTIEGE:
+        return trade_wort({"trade": t})
+    s_ = stufe(tk, t, rw, steigt)
+    return f'{einstieg.STUFE[s_[0]]} {t["name"]}' if s_ else ""
 
 
 _GRUPPEN = {}
@@ -374,40 +350,6 @@ def dreifach(tk, t, rw=None):
     return "▲▲▲" if rueckenwind.dreifach(rw.get(tk)) else ""
 
 
-# ── Die Note (E-Messung 29./30.11.2026, Micky): der Vorteil kommt aus der Stärke der Truppe, nicht aus dem Tor. Robust
-# gemessen (1.911 Titel, 10 Jahre, Läufe bei 15 ATR gekappt, ohne Corona-Tief; E70, Zufall long 1,31): long A+ 1,51 ·
-# A (🦈, ⚡ oder führt aus der Korrektur) 1,43 · B 1,18; Rang ≥ 70 allein 1,23 = B. Short (robust, Zufall 0,76): RS am Tief
-# 0,80 gegen 0,68 = A+; Zirkel ✓ allein 0,66 und Momentum unten (D) 0,69 trennen nicht – gestrichen 30.11.2026.
-# Woche (Zirkel) und Tag (RS, Rang, RS-Tempo, Momentum); 4 Stunden und Stunde geben nur den Zeitpunkt.
-NOTE_RANG = 70             # RS-Rang ab 70: zusammen mit 🚀 die Garde (A+); allein kaum Vorteil (robust +0,04 bis +0,06)
-NOTE = {"A+": "🟢", "A": "🟢", "B": "🟡"}
-NOTE_WORT = {1: {"A+": "Garde im Sturmlauf: Momentum 🚀 und RS-Rang ≥ 70",
-                 "A": "Truppe sammelt Kraft oder holt auf: 🦈 RS vor dem Kurs, ⚡ RS-Tempo oder führt aus der Korrektur",
-                 "B": "die Linie: Tor offen, Truppe durchschnittlich – kein gemessener Vorteil"},
-             -1: {"A+": "RS am Tief: die Truppe ist ausgeblutet", "B": "kein gemessener Vorteil"}}
-
-
-def note(tk, t, rw=None):
-    """Note des Setups → (Stufe, Grund) oder None ohne Setup. Long: A+ = 🚀 (beste 2 % über 1/3/6 Monate) und RS-Rang ≥ 70 ·
-    A = 🦈 RS vor dem Kurs, ⚡ RS-Tempo oder „führt aus der Korrektur“ (zeichen.fuehrt) (robust 30.11.2026: A 1,43, nur führt 1,59,
-    in allen vier Zeitabschnitten über B; Rang ≥ 70 allein 1,23 = B, darum nicht in A; Tempo in A+ verwässernd) ·
-    B = Rest (1,18). Short: A+ = RS-Linie am 52-Wochen-Tief (robust E70 0,80 gegen 0,68) · B = Rest. Das Gelände steht
-    daneben (short_gelaende). Gezeigt, nicht gefiltert."""
-    if not t:
-        return None
-    import rueckenwind
-    rw = rw if rw is not None else (rueckenwind.laden() or {}).get("titel") or {}
-    x = rw.get(tk) or {}
-    if t["richtung"] > 0:
-        rakete = any(v[1] for v in (x.get("momentum") or {}).values())
-        stark = (x.get("rang") or 0) >= NOTE_RANG
-        st = ("A+" if rakete and stark else "A" if x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") or x.get("fuehrt")
-              else "B")
-    else:
-        st = "A+" if x.get("rs_tief") else "B"
-    return st, NOTE_WORT[1 if t["richtung"] > 0 else -1][st]
-
-
 GELAENDE_KORREKTUR = (10.0, 20.0)   # Short-Gelände: S&P 500 10–20 % unter dem 52-Wochen-Hoch (robust 30.11.2026)
 
 
@@ -430,24 +372,6 @@ def short_gelaende(idx=None):
     return "🔴", "tiefer Bärenmarkt – Short kommt zu spät", ab
 
 
-def tempo_zeichen(tk, rw=None):
-    """„⚡“, wenn die RS-Linie in 4 Wochen unter den besten 10 % des Reviers steigt (rueckenwind.RS_TEMPO_SPITZE) –
-    an jedem Titel gezeigt, auch bei B: so sieht man, wer interessant wird (Micky 30.11.2026); sonst ""."""
-    import rueckenwind
-    rw = rw if rw is not None else (rueckenwind.laden() or {}).get("titel") or {}
-    return "⚡" if (rw.get(tk) or {}).get("rs_tempo_spitze") else ""
-
-
-def note_wort(tk, t, rw=None):
-    """„Note A+“ mit Ampel (und ⚡ beim RS-Tempo) oder ""."""
-    n = note(tk, t, rw)
-    z = tempo_zeichen(tk, rw)
-    return f"{NOTE[n[0]]} Note {n[0]}" + (f" {z}" if z else "") if n else ""
-
-
-NOTE_FOLGE = {"A+": 0, "A": 1, "B": 2}
-
-
 GEGEN = {1: (P_VERTEILUNG, P_AB), -1: (P_BASIS, P_AUF)}   # Phasen der Branche gegen long bzw. short …
 MIT = {1: (P_AUF,), -1: (P_VERTEILUNG, P_AB)}               # … außer der Wechsel läuft schon in die Richtung
 
@@ -465,42 +389,41 @@ def gegenwind(tk, t):
 
 
 def heisse(n=MELDUNG_JE_SEITE):
-    """Die Morgenmeldung (Micky 22.11.2026: Schlachtordnung, Zirkel): Long = Titel an der Front, frisch ausgebrochen
-    (in der Kaufzone) oder im Rücktest – ▲▲▲ dreifacher Rückenwind zuerst, dann nach Klasse (1 Garde … 4 Vorhut),
-    dann nach Rang; Short = gefallener Anführer und Fortsetzung abwärts, Rückzug zuerst; je Seite die vom Zirkel bestätigten (✓) vor den übrigen (✗). Spannen im Aufbau kommen
-    nicht in die Meldung (sie stehen in der Liste).
-    Je Titel: Kürzel mit Firmenname (26.11.2026), Note, Klasse, Trade, Position 1 und 2 (bei 📒), Stopp eng/weit mit
-    Risiko (Lage, Tore R/O, ✈️ und Keim seit 01.12.2026 raus: gemessen ohne Unterschied).
-    → (Text, Anzahl)."""
+    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E5 am letzten
+    Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang; Short =
+    gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
+    Gegenwind der Branche, Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). → (Text, Anzahl)."""
     import daten
+    import einstieg
     import rueckenwind
     from gestaltung import zahl
     import zonen
-    rw = (rueckenwind.laden() or {}).get("titel") or {}
+    rw = _rw()
     f_ = feld()
+    steigt = einstieg.gelaende()
 
     def zeile(tk, sym):
         x, t = rw.get(tk) or {}, f_[tk]["trade"]
         kl = x.get("klasse")
         nm = daten.kurzname(tk)                                                     # Name hinter dem Kürzel (26.11.)
-        # nur Gemessenes (Micky 01.12.2026): Lage, Tore R/O, ✈️ und Halt sind raus – gemessen ohne Unterschied
-        teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), note_wort(tk, t, rw), f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", trade_wort(f_[tk]),
-                 dreifach(tk, t, rw), gegenwind(tk, t),
-                 zonen.plan_kurz(t, zahl)]                                               # zwei Positionen, Stopp
+        teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), einstieg_wort(tk, t, rw, steigt),
+                 f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", dreifach(tk, t, rw), gegenwind(tk, t),
+                 zonen.plan_kurz(t, zahl)]
         return " · ".join(s for s in teile if s)
 
     def klasse_nr(tk):
         return (rw.get(tk) or {}).get("klasse") or len(rueckenwind.KLASSEN) + 1   # ohne Klasse ganz hinten
 
-    mit = [tk for tk, x in f_.items() if x.get("trade") and (x.get("phase") in HEISS or x["trade"].get("art") == "anfuehrer")]
-    lang = sorted((tk for tk in mit if f_[tk]["trade"]["richtung"] > 0 and klasse_nr(tk) in rueckenwind.VORNE_KLASSEN),
-                  key=lambda tk: (NOTE_FOLGE[note(tk, f_[tk]["trade"], rw)[0]],       # Note zuerst (30.11.)
-                                  f_[tk]["trade"].get("zirkel") == "✗",                # ✓ zuerst (25.11.)
-                                  not dreifach(tk, f_[tk]["trade"], rw), klasse_nr(tk),   # ▲▲▲ zuerst (23.11.)
-                                  -((rw.get(tk) or {}).get("rang") or 0)))[:n]
-    kurz = sorted((tk for tk in mit if f_[tk]["trade"]["richtung"] < 0),
-                  key=lambda tk: (NOTE_FOLGE[note(tk, f_[tk]["trade"], rw)[0]], f_[tk]["trade"].get("zirkel") == "✗", -klasse_nr(tk),
-                                  (rw.get(tk) or {}).get("rang") or 0))[:n]
-    zeilen = ([zeile(tk, "🦬") for tk in lang] or ["⚪ Long: heute kein Setup an der Front, im Ausbruch oder Rücktest"]) + \
-             ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer und keine Fortsetzung abwärts"])
+    def folge(tk):
+        t = f_[tk]["trade"]
+        s_ = stufe(tk, t, rw, steigt)
+        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), sorted(einstieg.EINSTIEGE).index(t["art"]),
+                not dreifach(tk, t, rw), klasse_nr(tk), -((rw.get(tk) or {}).get("rang") or 0))
+    lang = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)[:n]
+    kurz = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") == "anfuehrer"),
+                  key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))[:n]
+    gel = "Gelände steigt" if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
+    zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
+             ([zeile(tk, "🦬") for tk in lang] or ["⚪ Long: heute kein Einstieg E1–E5"]) + \
+             ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])
     return "\n".join(zeilen), len(lang) + len(kurz)
