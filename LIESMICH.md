@@ -2167,3 +2167,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Gelände · Truppe · Einstieg; Chart mit „Stopp 3 ATR“; ▲▲▲-Liste: 🎯 Einstieg heute / ⏳ warten; 📓 Vorwärts-Protokoll
   auf der Seite Rückenwind; Depot-Vorgabe aus dem Einstieg (ohne eng/weit).
 - Regelkarte (neue Einträge Einstiege, Vorwärts-Protokoll, Kerzenfarben; Note gestrichen), Systemkarte, Strategen-Text.
+
+### 03.12.2026 · Chart neu: gemessene Orientierung der Einstiege (Micky: Entwurf 2 freigegeben, mit zwei Verbesserungen)
+- `einstieg`: eine Rechnung `_werte` für Signal, Verlauf, Nähe und Chart; neu `verlauf` (E1–E5 je Kerze, geprüft gegen
+  das alte `signale`: 0 Abweichungen auf 3.600 Tagen), `naehe` (Zahlen hinter jeder Regel), `gelaende_reihe`.
+- `zonenseite.einstieg_karten`: drei Karten über dem Chart (Wo stehe ich? · Wie nah ist ein Einstieg? · Plan).
+- `zonenchart` (Tag): Gelände-Streifen, E-Plaketten, 10-Tage-Hoch mit Rücksetzer-Zone, 50/100/350 fest (GD50 der
+  Auswahl entfällt auf dem Tag), E4-Linie, Hinterherlauf-Zone, Enge-Band; Stellung bis 1 ATR an einer dieser Linien
+  im selben Etikett (ZUSAMMEN_ATR). Entfernt: Kipp-Zone (KIPP_DECK), grüne Ziel-Fläche, 📒 und 🦊 in der Zeichenleiste.
+  Decke, Front, Boden, Unterkante bleiben. Systemkarte: Chart-Karte mit Skizze.

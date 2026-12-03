@@ -510,7 +510,18 @@ BEREICHE = [
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
                   "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
-                  "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html"], pruefer=[], luecke="kein Prüfer"),
+                  "einstieg.verlauf", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
+         "gemessene Orientierung … aber Decke, Front, Boden, Unterkante behalten“)",
+         regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Gelände, Truppe, Rang, Lage) · 2 Wie nah ist ein "
+               "Einstieg? (je E1–E5 die Zahl hinter der Regel) · 3 Plan (Kauf, Stopp 3 ATR oder Stopp-Abstand, "
+               "Hinterherlauf). Im Chart: Gelände-Streifen, E1–E5 als Plakette am Signaltag (dieselbe Rechnung wie das "
+               "Signal), 10-Tage-Hoch mit Rücksetzer-Zone 1,5–3 ATR, 50er · 100er · 350er, E4-Linie (52W-Schlusshoch, "
+               "Base in Tagen), Hinterherlauf-Zone (Kurs am Hoch wie rs), Enge-Band. Livermores Stellungen bleiben; liegt "
+               "eine bis 1 ATR an einer dieser Linien, steht sie in deren Etikett. Kipp-Zone, Ziel des Schlachtplans, 📒 und "
+               "🦊 in der Zeichenleiste entfallen (nicht gemessen).",
+         messung=["einstieg.naehe", "einstieg.gelaende_reihe", "zonenseite.einstieg_karten"], pruefer=[],
+         luecke="kein Prüfer"),
     dict(name="Vorwärts-Protokoll der Einstiege", quelle="Micky 02.12.2026 (die echte Bestätigung kommt erst mit neuen Daten)",
          regel="Jeder Einstieg E1–E5 und jeder gefallene Anführer des Nachtlaufs wird am Signaltag mit Kurs, Stopp, "
                "Stufe, Klasse, Rang und Gelände abgelegt (daten/einstiege, nur Mac und Server) und nach 20 und 70 "

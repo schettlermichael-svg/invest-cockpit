@@ -164,6 +164,88 @@ def _urteil(r, be):
             + (f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' if satz else "") + _setup_html(r))
 
 
+KARTE_FARBE = ("#C9B79C", "#378ADD", "#2B4A52")   # Layout: Randfarbe der drei Karten über dem Chart
+
+
+def einstieg_karten(r):
+    """Drei Karten über dem Chart (Micky 03.12.2026, Form wie der erste Entwurf, Inhalt nach E1–E5): 1 · Wo stehe ich?
+    (Gelände, Truppe, Rang, Lage) · 2 · Wie nah ist ein Einstieg? (je E1–E5 die Zahl dahinter) · 3 · Plan. Ebene Tag."""
+    import einstieg
+    import livermore
+    import rs as rs_mod
+    import rueckenwind
+    import zirkel
+    df = r["ebenen"]["Tag"]["df"] if r["ebenen"].get("Tag") else r["df"]
+    ne = einstieg.naehe(df)
+    if not ne:
+        return ""
+    steigt = einstieg.gelaende()
+    x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
+    kl = x.get("klasse")
+    la = r["fuehrte"]["lage"].get("Tag") or {}
+    ampel, wort = livermore.lage(la.get("spalte"))
+    k1 = [f'<b style="color:{GRUEN if steigt else ROT}">Gelände {"steigt ✓" if steigt else "steigt nicht ✗"}</b> '
+          f'<span style="color:{TEXT_3}">(S&amp;P 500 über steigender 200er)</span>',
+          f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
+          + (" ✓" if kl in rueckenwind.ANGRIFF_KLASSEN else f' <span style="color:{TEXT_3}">(Kraft = 1–2)</span>'),
+          (f'Rang <b>{x["rang"]}</b>' + (" · 🎖️ Elite" if einstieg.elite(x) else
+                                         f' <span style="color:{TEXT_3}">(Elite ab {einstieg.RANG_ELITE})</span>'))
+          if x.get("rang") is not None else "Rang –",
+          f'Lage {ampel} {t(wort)}']
+    z, p = (lambda v_: zahl(v_)), (lambda v_: f'{"+" if v_ >= 0 else "−"}{zahl(abs(v_), 1)} %')
+    if ne["seit_kreuz"] is not None and ne["ueber"] and ne["seit_kreuz"] <= einstieg.KREUZ_FENSTER:
+        e1 = (f'Kreuzung 100/350 vor {ne["seit_kreuz"]} T. – Fenster offen bis Tag {einstieg.KREUZ_FENSTER}, wartet auf den '
+              f'ersten Rücksetzer')
+    elif ne["ueber"]:
+        e1 = "100er schon länger über der 350er – Fenster zu" + (f' (Kreuzung {ne["kreuz_tag"]:%m.%Y})' if ne["kreuz_tag"] is not None else "")
+    elif ne["m350"] == ne["m350"]:
+        e1 = f'100er {z(ne["m100"])} unter der 350er {z(ne["m350"])} ({p((ne["m350"] / ne["m100"] - 1) * 100)}) – erst nach der Kreuzung'
+    else:
+        e1 = "zu wenige Kurse für die 350er"
+    e2 = (f'Schwankung {zahl((ne["enge"] or 0) * 100, 0)} % der 50 Tage – feuert unter {zahl(einstieg.ENGE_ANTEIL * 100, 0)} %'
+          + ("" if ne["kurs"] > ne["m50"] else " (und über der 50er)"))
+    sh = ne["seit_hoch"]
+    e4 = ((f'52W-Schlusshoch {z(ne["hoch52"])} ({p((ne["hoch52"] / ne["kurs"] - 1) * 100)}), letztes Hoch vor {sh} T. – '
+           + ("Base lang genug" if sh >= einstieg.BASE_TAGE else f'Base erst ab {einstieg.BASE_TAGE} T.'))
+          if sh is not None and ne["hoch52"] == ne["hoch52"] else "kein früheres 52W-Hoch in den Kursen")
+    e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem 10-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
+          f'Volumen 3 T. {zahl((ne["leise"] or 0) * 100, 0)} % (leise unter {zahl(einstieg.LEISE_ANTEIL * 100, 0)} %)')
+    feuert = einstieg.signale(df)
+    k2 = [f'<b>{einstieg.EINSTIEGE[k_][0]}</b> {"<b>feuert heute</b> · " if k_ in feuert else ""}{t(einstieg.EINSTIEGE[k_][1])}: {w_}'
+          for k_, w_ in (("e1", e1), ("e2", e2), ("e3", f'kommt nur mit einem Ereignis (Lücke ≥ '
+                                                       f'{zahl((einstieg.GAP - 1) * 100, 0)} %, {zahl(einstieg.GAP_VOLUMEN, 0)}× Volumen)'),
+                         ("e4", e4), ("e5", e5))]
+    tr = r["fuehrte"]["trade"]
+    from masse import JAHR_TAGE
+    hoch_s = float(df["Close"].iloc[-JAHR_TAGE:].max())                     # Kurs am Hoch: eine Rechnung mit rs
+    hinter = rs_mod.KURS_NAH * hoch_s
+    if tr and tr["art"] != "anfuehrer":
+        s_ = zirkel.stufe(r["tk"], tr, steigt=steigt)
+        k3 = [f'<b>{einstieg.STUFE[s_[0]] if s_ else ""} {t(tr["name"])}</b>' + (f' – {t(s_[1])}' if s_ else ""),
+              f'Kauf am Schluss {z(tr["einstieg"])}' + (" (vorläufig, der Tag läuft)" if r.get("laufend") else ""),
+              f'<b>Stopp 3 ATR {z(tr["stopp"])}</b> ({p(-tr["risiko"])})']
+    elif tr:
+        k3 = [f'<b style="color:{ROT}">{t(tr["zeichen"])} {t(tr["name"])} short</b>',
+              f'Einstieg {z(tr["einstieg"])} · Stopp {z(tr["stopp"])} ({p(tr["risiko"])})']
+    else:
+        a_ = ne["atr"] or 0
+        k3 = ["<b>Heute kein Einstieg.</b>",
+              f'Stopp-Abstand bei einem Kauf: 3 ATR = {z(einstieg.KAUF_STOPP_ATR * a_)} $ '
+              f'({p(-einstieg.KAUF_STOPP_ATR * a_ / ne["kurs"] * 100)})']
+    k3.append((f'<span style="color:#BA7517">Kurs in der Hinterherlauf-Zone</span> (ab {z(hinter)})' if ne["kurs"] >= hinter
+               else f'Nicht hinterherlaufen: ab {z(hinter)} (≤ 3 % unter dem Hoch)'))
+
+    def kt(n_, titel, zeilen):
+        return (f'<div style="flex:{"1.4" if n_ == 1 else "1"} 1 260px;background:{KARTE};border:1px solid {RAND};'
+                f'border-left:5px solid {KARTE_FARBE[n_]};border-radius:8px;padding:10px 14px;font-size:13.5px;'
+                f'line-height:1.55;color:{TEXT}"><div style="font-size:11px;font-weight:600;letter-spacing:.12em;'
+                f'color:{TEXT_3};margin-bottom:4px">{titel}</div>' + "<br>".join(zeilen) + '</div>')
+    return ('<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px">'
+            + kt(0, "1 · WO STEHE ICH?", k1) + kt(1, "2 · WIE NAH IST EIN EINSTIEG?", k2) + kt(2, "3 · PLAN", k3)
+            + f'</div><div style="font-size:12px;color:{TEXT_3};margin:-6px 0 8px">Ebene Tag · Kurse bis '
+              f'{df.index[-1]:%d.%m.%Y}</div>')
+
+
 EBENE_TITEL = {"Woche": "Woche · das große Bild", "Tag": "Tag · das Schlachtfeld",
                "4 Stunden": "4 Stunden · die Fronten verschieben sich", "Stunde": "Stunde · wo der nächste Schuss fällt"}
 
@@ -290,12 +372,12 @@ def kopf(r):
 
 
 def seite_zonen(tk, laufend=False, _stand=None):
-    """{"kopf": HTML, "r": Rechnung, "legende": HTML} – den Chart zeichnet app.py mit chart() (Durchschnitte und
+    """{"kopf": HTML, "r": Rechnung, "karten": die drei Karten über dem Chart, "legende": HTML} – den Chart zeichnet app.py mit chart() (Durchschnitte und
     eigener AVWAP nach Wahl, ohne neue Rechnung)."""
     r = rechnen(tk.upper().strip(), laufend)
     import zonenchart
     return {"kopf": seite(karte(kopf(r)), oben=8, unten=0), "r": r,  # Layout
-            "legende": zonenchart.legende() + gestaltung.zeichen_legende()}
+            "karten": einstieg_karten(r), "legende": zonenchart.legende() + gestaltung.zeichen_legende()}
 
 
 # ── Schrank (06.11.2026, seit 22.11.2026 für diese Titelseite): der Nachtlauf baut die Titelseiten der Rückenwind-Titel

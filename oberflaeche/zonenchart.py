@@ -3,10 +3,14 @@
 Kursfeld: Kerzen; die Spanne von heute (Livermores Spanne seit 25.11.2026, in der Stunde die Balance) als gelber Rahmen mit
 Namen, Front und POC; in der Stunde die
 Base des Tages als feiner Rahmen; Schluchten quer über das Gelände; Livermores stehende Pivotal Points als Linie bis zum Rand (Front und nächste Stellung kräftig)
-(Stellungen seit 25.11.2026 nicht mehr als Band, nur als Ziel des Schlachtplans und ✈️); der Trade (Einstieg, Stopp, Ziel); nach Wahl Durchschnitte und
+(Stellungen seit 25.11.2026 nicht mehr als Band, nur als ✈️); der Trade (Kauf, Stopp 3 ATR, Risiko; Kipp-Zone und Ziel raus
+03.12.2026); auf dem Tag die gemessene Orientierung der Einstiege (Micky 03.12.2026: Gelände-Streifen, E-Plaketten,
+10-Tage-Hoch mit Rücksetzer-Zone, 50/100/350, E4-Linie, Hinterherlauf-Zone, Enge-Band); nach Wahl Durchschnitte und
 der eigene AVWAP (zwei Anker, Zange). Rechts das eine Profil der Ebene: Zeit und Volumen gespiegelt, ab Beginn des
 Impulses. Darunter das Volumen und das Feld der
 relativen Stärke gegen den S&P 500 und gestrichelt gegen den Sektor (Punkte RS-Hoch bzw. RS-Tief vor Kurs)."""
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -14,7 +18,7 @@ from gestaltung import AMPEL, BLAU, GELB, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3
 
 B = 1200                               # Layout: Breite des Bildes
 LINKS, RECHTS, PROFIL_W = 56, 190, 110  # Layout: Preisachse, Etiketten, Profil (Zeit links, Volumen rechts)
-OBEN, KURS_H = 16, 360                 # Layout: Kursfeld
+OBEN, KURS_H = 30, 360                 # Layout: Kursfeld (oben Platz für den Gelände-Streifen)
 VOL_H, RS_H = 60, 90                   # Layout: Volumen, relative Stärke
 ZEICHEN_H = 22                         # Layout: Zeichenleiste unter dem Volumen
 LUECKE = 14                            # Layout: Abstand zwischen den Feldern
@@ -52,7 +56,14 @@ PLAN_DECK = 0.13                       # Layout: Flächen des Schlachtplans
 MARKE_RAND = 50                        # Layout: Marken so nah am rechten Rand enden an der Kerze
 PP_BLASS_DECK = 0.3                    # Layout: weiter entfernte offene Pivotal Points blass (Micky 25.11.2026)
 PP_BLASS_DICKE = 1.0                   # Layout
-KIPP_DECK = 0.10                       # Layout: Kipp-Zone um die Front (Micky 26.11.2026), je 1 ATR, quer über das Bild
+GELAENDE_H = 6                         # Layout: Gelände-Streifen über dem Kursfeld (Micky 03.12.2026)
+ENGE_H = 9                             # Layout: Enge-Band unter dem Volumen (E2)
+ENGE_HALB = 0.8                        # Anzeige: Enge-Band hellgrün ab 80 % – auf dem Weg zur Enge (feuert unter 60 %)
+RUECK_KERZEN = 40                      # Layout: 10-Tage-Hoch und Rücksetzer-Zone über die letzten 40 Kerzen
+ZUSAMMEN_ATR = 1.0                     # Layout: Stellung bis 1 ATR an einer Linie der Orientierung = ein Etikett (Micky 03.12.)
+ORIENT_FARBE = {"hoch10": "#185FA5", "zone": "#B5D4F4", "e4": "#534AB7", "hinter": "#BA7517", "hinter_f": "#FAC775",
+                50: BLAU, 100: "#1D9E75", 350: "#2C2C2A", "plakette": "#D85A30"}   # Farben der gemessenen Orientierung
+ORIENT_LINIEN = (50, 100, 350)         # auf dem Tag immer: 50er (E1/E2/E5) und die Kreuzung 100/350 (E1)
 PP_DICKE = 2.0                         # Layout: Strichstärke (Micky 25.11.2026: deutlicher, eine Linie)
 PP_HELL = "#374151"                    # Layout: Pivotal Points aus Abwärtstrend und Erholung
 
@@ -116,7 +127,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     Der Zirkel im Chart (Micky 22.11.2026): Wendepunkte (Schwunghochs und -tiefs ab 2 ATR, vcp_zone.zigzag – dieselbe
     Rechnung wie Notizbuch und Stellungen) als Punkte; die eine Front als gestrichelte dunkle Linie (blass ohne Setup) und als Raute auf seinem Wendepunkt (Micky 23.11.2026),
     Fehlausbruch, Rücktest und Decke der Gefangenen (ba = zonen.basis), ✈️ freie Bahn als Etikett, darunter die
-    Zeichenleiste (🦬 Ausbruch, 📒 Livermores Bestätigung, 🦊 Fehlausbruch, 🏜️ leisester Tag seit 50 Kerzen, 🧲 Absorption, am Ende der Halt der
+    Zeichenleiste (🦬 Ausbruch, 🏜️ leisester Tag seit 50 Kerzen, 🧲 Absorption, am Ende der Halt der
     Phase) und Momentum 🚀 am Ende der RS-Linie (tk = Ticker für Zirkel und Momentum). position = die gehaltene
     Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt, enge Linie (Depot-Seite,
     Micky 26.11.2026: derselbe Chart wie die Titelseite, mit der Frontkarte)."""
@@ -150,7 +161,25 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
                   and l.min() - spanne_bild <= p_["preis"] <= h.max() + spanne_bild]
     if woche:
         werte += list(woche[0]["zone"])
-    linien = {g: df["Close"].rolling(g).mean().reindex(d.index) for g in gd}
+    ist_tag = e["name"] == "Tag"
+    ne, vl, gel_ = None, None, None                                                 # gemessene Orientierung der Einstiege
+    if ist_tag:                                                                        # (Micky 03.12.2026): nur auf dem Tag
+        import daten
+        import einstieg
+        import rs as rs_mod
+        from masse import JAHR_TAGE
+        ne, vl = einstieg.naehe(df), einstieg.verlauf(df)
+        try:
+            gel_ = einstieg.gelaende_reihe(daten.kurse_gespeichert(daten.INDEX)).astype(float).reindex(d.index).ffill()
+        except Exception:  # noqa: BLE001 – ohne Index kein Streifen
+            gel_ = None
+        if ne:
+            hoch_s = float(df["Close"].iloc[-JAHR_TAGE:].max())
+            ne["hinter"] = (rs_mod.KURS_NAH * hoch_s, hoch_s)                       # Kurs am Hoch (rs: eine Rechnung)
+            spanne_ = float(h.max() - l.min())
+            werte += [x_ for x_ in (ne["hoch52"], ne["hinter"][0], ne["rueck_unten"])   # Layout: höchstens eine
+                      if x_ == x_ and l.min() - spanne_ <= x_ <= h.max() + spanne_]      # Bildhöhe weit
+    linien = {g: df["Close"].rolling(g).mean().reindex(d.index) for g in gd if not (ist_tag and g in ORIENT_LINIEN)}
     eigene = [avwap.reihe(df, a_).reindex(d.index) if a_ is not None else None for a_ in anker]
     for r_ in list(linien.values()) + [x for x in eigene if x is not None]:
         werte += [float(x) for x in r_.dropna() if l.min() * 0.7 <= x <= h.max() * 1.3]   # Layout: wie LINIEN_SPIEL
@@ -165,7 +194,8 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     pos = lambda t_: min(max(int(d.index.searchsorted(pd.Timestamp(t_))), 0), N - 1)   # noqa: E731
     halb = breite / NZ / 2
     y_vol = OBEN + KURS_H + LUECKE
-    y_zei = y_vol + VOL_H + 4                                                       # Layout: Zeichenleiste
+    y_enge = y_vol + VOL_H + 3                                                      # Layout: Enge-Band (nur Tag)
+    y_zei = y_vol + VOL_H + 4 + ((ENGE_H + 4) if ist_tag else 0)                       # Layout: Zeichenleiste
     y_rs = y_zei + ZEICHEN_H + LUECKE + 14                                          # Layout: Platz für die Überschrift
     H = y_rs + RS_H + 24                                                            # Layout: Zeitachse
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="100%" role="img" '
@@ -179,6 +209,16 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         A(f'<line x1="{LINKS}" x2="{ende}" y1="{Y(y_):.1f}" y2="{Y(y_):.1f}" stroke="{RAND}"/>'
           f'<text x="{LINKS - 6}" y="{Y(y_) + 4:.1f}" fill="{TEXT_3}" font-size="11" text-anchor="end">{y_:.0f}</text>')  # Layout
     etiketten = []                                                                  # (y, Text, Farbe) rechts
+    orient, st_idx = [], []                                                         # (Preis, Etikett) der Orientierung und
+                                                                                    # der Stellungen (zusammenfassen)
+
+    def stellung_etikett(preis, text, farbe):
+        st_idx.append((preis, len(etiketten)))
+        etiketten.append((Y(preis), text, farbe))
+
+    def orient_etikett(preis, text, farbe):
+        orient.append((preis, len(etiketten)))
+        etiketten.append((Y(preis), text, farbe))
     pr = profil or la["profil"]                                                     # das eine Profil (auch für das Gelände)
     det_g = zonen.profil_details(pr)
     for a_, b_ in det_g["duenn"]:                                                   # Schluchten quer über das Gelände
@@ -205,40 +245,22 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     piv = la.get("pivot") if la.get("zone") else None
     oben_ = piv is not None and abs(piv - hi) <= piv * PIVOT_GLEICH                   # Front auf der Oberkante
     am_pivot = bool(t and piv is not None and abs(t["einstieg"] - piv) <= piv * PIVOT_GLEICH)   # Auslöser = Front
-    a_kipp = float(e.get("atr") or 0)
+    a_atr = float(e.get("atr") or 0)
     import livermore                                                                # Gewicht einer Stellung (26.11.):
 
     gr_ = livermore.gruppen(df) if pp_offen else []                                 # Gewicht einer Stellung (26.11.):
 
     def gewicht(preis):                                                             # Pivotal Points innerhalb ½ ATR und
-        g_ = next((g for g in gr_ if abs(g["preis"] - preis) <= livermore.STELLUNG_ATR * a_kipp), None)   # Abpraller
+        g_ = next((g for g in gr_ if abs(g["preis"] - preis) <= livermore.STELLUNG_ATR * a_atr), None)   # Abpraller
         if not g_:                                                                  # der Dochte (Sharp)
             return ""
         teil = f' · {g_["gewicht"]} {"Decken" if preis > float(df["Close"].iloc[-1]) else "Böden"}' if g_["gewicht"] > 1 else ""
         return teil + (f' · 🛡{g_["abpraller"]}' if g_["abpraller"] else "")        # 🛡 = abgewehrte Angriffe
     if la["zone"]:                                    # Wörterbuch (Micky 26.11.2026): Front, Unterkante, Decke, Boden
-        etiketten += ([] if oben_ else [(Y(hi), f"Spanne oben {zahl(hi)}", ZONE_FARBE)]) + \
-                     [(Y(lo), f"{'alte Unterkante' if la.get('alt') else 'Unterkante'} {zahl(lo)}{gewicht(lo)}", ZONE_FARBE), (Y(la["poc"]), f"POC {zahl(la['poc'])}", POC_FARBE)]
-    short_ = bool(la.get("zone")) and ((t and t["richtung"] < 0) or la.get("phase") == "bruch"   # die Kante, an der
-                                       or float(df["Close"].iloc[-1]) < lo)       # der Kurs steht (Audit 26.11.2026)
-    kante = lo if short_ else piv                     # Kipp-Zone (Micky 26.11.2026, Frontkarte): long um die Front,
-    if kante is not None and a_kipp > 0:              # short gespiegelt um die Unterkante; je 1 ATR (Livermores
-                                                      # Bestätigung), oben grün, unten rot
-        b_ = livermore.BESTAETIGUNG * a_kipp
-        if short_:
-            baender = ((kante, kante + b_, GRUEN, "🦊 Fehlausbruch", f"ein Schluss über {zahl(kante + b_)} (1 ATR über der Unterkante)", kante + b_),
-                       (kante - b_, kante, ROT, "📒 Rückzug bestätigt", f"ein Tief unter {zahl(kante - b_)} (1 ATR unter der Unterkante)", kante - b_))
-        else:
-            baender = ((kante, kante + b_, GRUEN, "📒 Angriff bestätigt", f"ein Hoch über {zahl(kante + b_)} (1 ATR über der Front)", kante + b_),
-                       (kante - b_, kante, ROT, "🦊 Fehlausbruch", f"ein Schluss unter {zahl(kante - b_)} (1 ATR unter der Front)", kante - b_))
-        for y_a, y_b, farbe, text, wie, wert_ in baender:
-            if y_b < pmin or y_a > pmax:
-                continue
-            A(f'<rect x="{LINKS}" y="{Y(min(y_b, pmax)):.1f}" width="{ende - LINKS}" '
-              f'height="{max(1, Y(max(y_a, pmin)) - Y(min(y_b, pmax))):.1f}" fill="{farbe}" fill-opacity="{KIPP_DECK}">'
-              f'<title>Kipp-Zone: {text} – {wie}</title></rect>')
-            if pmin <= wert_ <= pmax:
-                etiketten.append((Y(wert_), f"{text[:2]} {zahl(wert_)}", farbe))
+        if not oben_:
+            stellung_etikett(hi, f"Spanne oben {zahl(hi)}", ZONE_FARBE)
+        stellung_etikett(lo, f"{'alte Unterkante' if la.get('alt') else 'Unterkante'} {zahl(lo)}{gewicht(lo)}", ZONE_FARBE)
+        etiketten.append((Y(la["poc"]), f"POC {zahl(la['poc'])}", POC_FARBE))
     if position and position.get("einstieg"):            # die gehaltene Position (Depot-Seite)
         kt = pd.Timestamp(position["tag"]) if position.get("tag") else None
         xk = X(pos(kt)) if kt is not None and kt >= d.index[0] else LINKS
@@ -260,7 +282,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         A(f'<line x1="{xz:.1f}" x2="{ende}" y1="{Y(piv):.1f}" y2="{Y(piv):.1f}" stroke="{PIVOT_FARBE}" '
           f'stroke-width="2.4" stroke-dasharray="8 4">'   # Layout
           f'<title>Front {zahl(piv)} – die Kante, an der die Waage kippt</title></line>')  # Layout
-        etiketten.append((Y(piv), f"Front {zahl(piv)}{gewicht(piv)}", PIVOT_FARBE))
+        stellung_etikett(piv, f"Front {zahl(piv)}{gewicht(piv)}", PIVOT_FARBE)
     def kurve(r_, farbe, dicke=1.6, strich=""):  # Layout
         pkt = " ".join(f"{X(i):.1f},{Y(x):.1f}" for i, x in enumerate(r_.to_numpy(float)) if not np.isnan(x) and pmin <= x <= pmax)
         if pkt:
@@ -270,6 +292,58 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         w_ = r_.dropna()
         if len(w_) and pmin <= w_.iloc[-1] <= pmax:
             etiketten.append((Y(float(w_.iloc[-1])), f"GD{g} {zahl(float(w_.iloc[-1]))}", GD_FARBE[g]))
+    if ist_tag and ne:                                                                 # gemessene Orientierung (03.12.2026)
+        W_ = ne["w"]
+        reihe_ = lambda arr: pd.Series(arr, index=W_["d"].index).reindex(d.index)   # noqa: E731
+        if gel_ is not None:                                                        # Gelände-Streifen über dem Kursfeld
+            y_g = OBEN - GELAENDE_H - 10                                            # Layout
+            for i in range(N):
+                g_ = gel_.iloc[i]
+                if g_ == g_:
+                    A(f'<rect x="{X(i) - halb:.1f}" y="{y_g}" width="{2 * halb + 0.3:.1f}" height="{GELAENDE_H}" '   # Layout
+                      f'fill="{GRUEN if g_ else ROT}" fill-opacity="0.55"/>')         # Layout
+            steigt_ = bool(gel_.iloc[-1]) if gel_.iloc[-1] == gel_.iloc[-1] else None
+            A(f'<text x="{LINKS - 6}" y="{y_g + GELAENDE_H:.1f}" fill="{GRUEN if steigt_ else ROT}" font-size="10" text-anchor="end">'   # Layout
+              f'Gelände<title>Gelände {"steigt" if steigt_ else "steigt nicht"}: S&amp;P 500 über seiner 200-Tage-Linie, die höher '
+              f'steht als vor 20 Tagen – nur dann tragen E1–E5 (grün = steigt, rot = nicht)</title></text>')
+        hu, ho = ne["hinter"]                                                       # Hinterherlauf-Zone
+        if ho >= pmin and hu <= pmax:
+            A(f'<rect x="{LINKS}" y="{Y(min(ho, pmax)):.1f}" width="{ende - LINKS}" height="{max(1, Y(max(hu, pmin)) - Y(min(ho, pmax))):.1f}" '
+              f'fill="{ORIENT_FARBE["hinter_f"]}" fill-opacity="0.30"><title>Hinterherlauf-Zone: höchstens 3 % unter dem höchsten '
+              f'Schluss der 52 Wochen – dort zu kaufen brachte gemessen keinen Vorteil (+0,15 R gegen +0,16 R am beliebigen Tag)'
+              f'</title></rect>')
+            if pmin <= hu <= pmax:
+                orient_etikett(hu, f"Hinterherlauf ab {zahl(hu)}", ORIENT_FARBE["hinter"])
+        e4_ = ne["hoch52"]                                                          # E4-Linie: 52W-Schlusshoch davor
+        if e4_ == e4_ and pmin <= e4_ <= pmax:
+            sh = ne["seit_hoch"]
+            A(f'<line x1="{LINKS}" x2="{ende}" y1="{Y(e4_):.1f}" y2="{Y(e4_):.1f}" stroke="{ORIENT_FARBE["e4"]}" '
+              f'stroke-width="1.5" stroke-dasharray="6 4"><title>E4-Linie: höchster Schluss der 52 Wochen – ein Schluss '
+              f'darüber nach mindestens {einstieg.BASE_TAGE} Tagen Base ist E4</title></line>')   # Layout
+            orient_etikett(e4_, f"E4-Linie {zahl(e4_)}" + (f" · Base {sh} T." + (" ✓" if sh >= einstieg.BASE_TAGE else "")
+                                                         if sh is not None else ""), ORIENT_FARBE["e4"])
+        for g_ in ORIENT_LINIEN:                                                    # 50er, 100er, 350er
+            r_ = reihe_(W_["m50"] if g_ == einstieg.LINIE else W_["m1"] if g_ == einstieg.KREUZ_SCHNELL else W_["m2"])
+            kurve(r_, ORIENT_FARBE[g_], 1.4)                                        # Layout
+            w_ = r_.dropna()
+            if len(w_) and pmin <= w_.iloc[-1] <= pmax:
+                orient_etikett(float(w_.iloc[-1]), f"{g_}er {zahl(float(w_.iloc[-1]))}", ORIENT_FARBE[g_])
+        h10_, a14 = reihe_(W_["h10"]).to_numpy(float), reihe_(W_["a"]).to_numpy(float)   # 10-Tage-Hoch, Rücksetzer-
+        k0_ = max(0, N - RUECK_KERZEN)                                              # Zone 1,5–3 ATR (E1, E5)
+        oben_z = [(X(i), Y(min(max(h10_[i] - einstieg.RUECK_VON * a14[i], pmin), pmax))) for i in range(k0_, N) if h10_[i] == h10_[i] and a14[i] == a14[i]]
+        unten_z = [(X(i), Y(min(max(h10_[i] - einstieg.RUECK_BIS * a14[i], pmin), pmax))) for i in range(k0_, N) if h10_[i] == h10_[i] and a14[i] == a14[i]]
+        if len(oben_z) >= 2:
+            A('<polygon points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in oben_z) + " "
+              + " ".join(f"{x:.1f},{y:.1f}" for x, y in reversed(unten_z)) + f'" fill="{ORIENT_FARBE["zone"]}" '
+              f'fill-opacity="0.55"><title>Rücksetzer-Zone: 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er – dort feuern E1 '
+              f'(nach der Kreuzung 100/350) und E5 (mit leisem Volumen)</title></polygon>')
+            A('<polyline points="' + " ".join(f"{X(i):.1f},{Y(min(max(h10_[i], pmin), pmax)):.1f}" for i in range(k0_, N) if h10_[i] == h10_[i])
+              + f'" fill="none" stroke="{ORIENT_FARBE["hoch10"]}" stroke-width="1.6"/>')   # Layout
+            if pmin <= ne["h10"] <= pmax:
+                orient_etikett(ne["h10"], f"10-Tage-Hoch {zahl(ne['h10'])}", ORIENT_FARBE["hoch10"])
+            mitte_ = (ne["rueck_unten"] + ne["rueck_oben"]) / 2
+            if pmin <= mitte_ <= pmax:
+                orient_etikett(mitte_, f"Rücksetzer-Zone {zahl(ne['rueck_unten'])}–{zahl(ne['rueck_oben'])}", ORIENT_FARBE["hoch10"])
     if len(eigene) == 2 and all(x is not None for x in eigene):                     # Zange schattiert
         a_, b_ = eigene[0].to_numpy(float), eigene[1].to_numpy(float)
         pkt = [(X(i), Y(p), Y(q)) for i, (p, q) in enumerate(zip(a_, b_)) if not (np.isnan(p) or np.isnan(q))]
@@ -296,6 +370,23 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         hohl = laufend and i == N - 1
         A(f'<rect x="{X(i) - bw / 2:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{max(1, y2 - y1):.1f}" '
           + (f'fill="none" stroke="{f}"/></g>' if hohl else f'fill="{f}"/></g>'))
+    if vl is not None and ne:                                                       # E-Plaketten: dort hat ein Einstieg
+        g_e = pd.Index(ne["w"]["d"].index).get_indexer(d.index)                    # gefeuert (Micky 03.12.2026)
+        for i in range(N):
+            g = g_e[i]
+            if g < 0:
+                continue
+            arten_ = [k_ for k_ in einstieg.EINSTIEGE if vl[k_][g]]
+            if not arten_:
+                continue
+            text = "·".join(einstieg.EINSTIEGE[k_][0] for k_ in arten_)
+            b_p = 7 * len(text) + 6                                                 # Layout: Breite der Plakette
+            y_p = min(Y(max(l[i], pmin)) + 5, OBEN + KURS_H - 14)                   # Layout: unter der Kerze
+            A(f'<g><title>{d.index[i]:%d.%m.%Y}: ' + " + ".join(f"{einstieg.EINSTIEGE[k_][0]} {einstieg.EINSTIEGE[k_][1]}"
+                                                                  for k_ in arten_)
+              + f'</title><rect x="{X(i) - b_p / 2:.1f}" y="{y_p:.1f}" width="{b_p}" height="13" rx="3" '
+              f'fill="{ORIENT_FARBE["plakette"]}"/><text x="{X(i):.1f}" y="{y_p + 10:.1f}" fill="#FFFFFF" font-size="10" '   # Layout
+              f'font-weight="700" text-anchor="middle" style="stroke:none">{text}</text></g>')   # Layout
     import vcp_zone
     zz = vcp_zone.zigzag(df, vcp_zone.GROB) if len(df) > vcp_zone.ATR_TAGE + 1 else []
     sek = vcp_zone.secondary(zz)                                                    # Livermores Secondary: ohne neues Extrem
@@ -310,11 +401,11 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
           f'stroke-width="{PP_DICKE if stark else PP_BLASS_DICKE}" stroke-opacity="{1 if stark else PP_BLASS_DECK}">'
           f'<title>Livermores Pivotal Point {zahl(p_["preis"])} ({p_["tag"]:%d.%m.%y}) – {p_["farbe"]} unterstrichen, '
           f'aus {livermore.SPALTEN[p_["aus"]]} · steht noch{"" if stark else " (weiter entfernt)"}</title></line>')
-        if stark and not any(abs(x_ - p_["preis"]) <= livermore.STELLUNG_ATR * a_kipp for x_ in beschriftet):
+        if stark and not any(abs(x_ - p_["preis"]) <= livermore.STELLUNG_ATR * a_atr for x_ in beschriftet):
             beschriftet.append(p_["preis"])                                         # eine Stellung, ein Etikett
             wort_ = ("Front" if (p_["i"], p_["art"]) in front_k and p_["art"] == "hoch" else "Unterkante"
                      if (p_["i"], p_["art"]) in front_k else "Decke" if p_["preis"] > kurs_ else "Boden")
-            etiketten.append((Y(p_["preis"]), f'{wort_} {zahl(p_["preis"])}{gewicht(p_["preis"])}', f_p))
+            stellung_etikett(p_["preis"], f'{wort_} {zahl(p_["preis"])}{gewicht(p_["preis"])}', f_p)
     for k_, (i_, p_, art) in enumerate(zz):                                         # Wendepunkte (Schwunghochs und -tiefs)
         j = i_ - n0
         if 0 <= j < N:
@@ -362,23 +453,10 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
             etiketten.append((OBEN + 4, "✈️ freie Bahn", GRUEN))   # Layout: ganz oben
         if not fest.get("unten"):
             etiketten.append((OBEN + KURS_H - 4, "✈️↓ freie Bahn", ROT))   # Layout: ganz unten
-    if t:                                                                           # Schlachtplan (Micky 24.11.2026):
-        x_t = X(max(0, N - 12))                                                     # Layout: die letzten 12 Kerzen
-        ein_, stopp_ = t["einstieg"], t["stopp"]                                     # zu jedem Setup
-        lang_ = t["richtung"] > 0                                                   # Ziel = die nächste Stellung in
-        if lang_:                                                                   # Richtung des Setups (Wörterbuch)
-            ziele = [f_["preis"] for f_ in ((fest or {}).get("oben") or []) if f_["preis"] > ein_]
-            ziele += [h_ for _, h_ in ((ba or {}).get("ausbruch") or {}).get("gescheitert") or [] if h_ > ein_]   # + Gefangene
-            ziel_ = min(ziele) if ziele else None
-        else:
-            ziele = [f_["preis"] for f_ in ((fest or {}).get("unten") or []) if f_["preis"] < ein_]
-            ziel_ = max(ziele) if ziele else None
-        rand_ = pmax if lang_ else pmin
-        y_e, y_z, y_s = Y(min(max(ein_, pmin), pmax)), Y(min(max(ziel_, pmin), pmax) if ziel_ else rand_), Y(min(max(stopp_, pmin), pmax))
-        chance = (f"bis zum Ziel {zahl(ziel_)} ({'+' if lang_ else '−'}{zahl(abs(ziel_ / ein_ - 1) * 100, 1)} %)" if ziel_
-                  else "keine Stellung in Richtung des Setups – freie Bahn")
-        A(f'<rect x="{x_t:.1f}" y="{min(y_z, y_e):.1f}" width="{ende - x_t:.1f}" height="{abs(y_e - y_z):.1f}" fill="{GRUEN}" '
-          f'fill-opacity="{PLAN_DECK}"><title>Chance: vom Einstieg {zahl(ein_)} {chance}</title></rect>')
+    if t:                                                                           # Risiko vom Einstieg bis zum Stopp
+        x_t = X(max(0, N - 12))                                                     # Layout: 12 Kerzen (Ziel raus 03.12.:
+        ein_, stopp_ = t["einstieg"], t["stopp"]                                     # die nächste Stellung ist kein gemessenes Ziel)
+        y_e, y_s = Y(min(max(ein_, pmin), pmax)), Y(min(max(stopp_, pmin), pmax))
         A(f'<rect x="{x_t:.1f}" y="{min(y_e, y_s):.1f}" width="{ende - x_t:.1f}" height="{abs(y_s - y_e):.1f}" fill="{ROT}" '
           f'fill-opacity="{PLAN_DECK}"><title>Risiko: vom Einstieg {zahl(ein_)} bis zum Stopp {zahl(stopp_)} '
           f'(−{zahl(t["risiko"], 1)} %)</title></rect>')
@@ -445,6 +523,15 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
           f'stroke-width="1" stroke-dasharray="1 4" stroke-opacity="0.8"/>')        # Layout
     if mp_an and abs(pr["tpoc"] - pr["poc"]) > tiefe.stufe(la["kurs"]) * 1.5:                # Layout: mehr als eine Stufe auseinander
         etiketten.append((Y(pr["tpoc"]), f"Zeit-POC {zahl(pr['tpoc'])}", ZEIT_FARBE))
+    weg = set()                                                                     # Stellung bis 1 ATR an einer Linie der
+    for p_s, k_s in st_idx:                                                         # Orientierung: ein Etikett (Micky 03.12.)
+        nah = min(orient, key=lambda o_: abs(o_[0] - p_s), default=None)
+        if nah and a_atr > 0 and abs(nah[0] - p_s) <= ZUSAMMEN_ATR * a_atr:
+            y0, tx, f0 = etiketten[nah[1]]
+            wort_s = re.split(r" \d", etiketten[k_s][1], maxsplit=1)[0]             # nur das Wort: der Preis liegt
+            etiketten[nah[1]] = (y0, f"{tx} · {wort_s}", f0)                         # bis 1 ATR daneben
+            weg.add(k_s)
+    etiketten = [x for k_, x in enumerate(etiketten) if k_ not in weg]
     reihe = sorted(etiketten, key=lambda x: x[0])                                   # rechts, ohne Überlappung und in
     platz = []                                                                      # der Reihenfolge der Preise (Micky
     for y0, _, _ in reihe:                                                          # 25.11.2026: ein Etikett springt
@@ -472,6 +559,19 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
           f'<title>Volumen-Schnitt {VOL_SCHNITT[e["name"]]} Kerzen</title></polyline>')
     A(f'<text x="{ende + 2}" y="{y_vol + 12}" fill="{TEXT_3}" font-size="10">Volumen · Ø {VOL_SCHNITT[e["name"]]}'   # Layout
       f'<title>dunkle Linie = Schnitt der letzten {VOL_SCHNITT[e["name"]]} Kerzen</title></text>')   # Layout
+    if ist_tag and ne:                                                                 # Enge-Band (E2): Schwankung 5 Tage
+        W_ = ne["w"]                                                                # gegen 50 Tage
+        enge_ = pd.Series(W_["a_k"] / W_["a_l"], index=W_["d"].index).reindex(d.index).to_numpy(float)
+        for i in range(N):
+            if enge_[i] == enge_[i]:
+                f_e, d_e = ((GRUEN, 0.9) if enge_[i] < einstieg.ENGE_ANTEIL else (GRUEN, 0.3) if enge_[i] < ENGE_HALB   # Layout
+                            else (RAND, 1))
+                A(f'<rect x="{X(i) - halb:.1f}" y="{y_enge}" width="{2 * halb + 0.3:.1f}" height="{ENGE_H}" fill="{f_e}" '   # Layout
+                  f'fill-opacity="{d_e}"><title>{d.index[i]:%d.%m.%Y}: Schwankung 5 Tage {enge_[i] * 100:.0f} % der 50 Tage'
+                  f'</title></rect>')
+        A(f'<text x="{ende + 2}" y="{y_enge + ENGE_H:.1f}" fill="{GRUEN if (ne["enge"] or 9) < einstieg.ENGE_ANTEIL else TEXT_3}" '   # Layout
+          f'font-size="10">Enge (E2) · {zahl((ne["enge"] or 0) * 100, 0)} %<title>dunkelgrün = Schwankung der letzten 5 Tage '
+          f'unter 60 % der 50 Tage (E2 feuert über der 50er), hellgrün unter 80 %</title></text>')   # Layout
     leiste = {}                                                                     # Zeichenleiste: Kerze → [(Zeichen, Text)]
     vv = df["Volume"].astype(float).to_numpy()
     for i in range(N):                                                              # 🏜️ leisester Tag seit 50 Kerzen
@@ -484,13 +584,11 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
                 ("🧲", f'Absorption an {x["marke"]}: {zahl(x["volumen"], 1)}-faches Volumen, enge Spanne – die Käufer '
                        f'schlucken das Angebot (Wyckoff; gemessen: Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88))'))
     a_b = (ba or {}).get("ausbruch") if e["name"] not in tiefe.INTRADAY else None
-    if a_b:                                                                         # 🦬 Ausbruch, 🦊 Fehlausbruch
-        for tag_, z_, text in ((a_b["tag"], "🦬", "Ausbruch über die Front"
-                                + (" mit Volumen" if a_b["mit_volumen"] else " ohne Volumen")),
-                               (a_b.get("fehl_tag"), "🦊", "Fehlausbruch: Schluss zurück unter der Front"),
-                               (a_b.get("bestaetigt_tag"), "📒", "Livermore: Ausbruch bestätigt – Hoch 1 ATR über der Front")):
-            if tag_ is not None and (z_ != "🦊" or a_b["fehl"]) and pd.Timestamp(tag_) >= d.index[0]:
-                leiste.setdefault(pos(tag_), []).append((z_, text))
+    if a_b:                                                                         # 🦬 Ausbruch
+        tag_ = a_b["tag"]                                                           # (📒 und 🦊 raus 03.12.2026)
+        if tag_ is not None and pd.Timestamp(tag_) >= d.index[0]:
+            leiste.setdefault(pos(tag_), []).append(("🦬", "Ausbruch über die Front"
+                                                     + (" mit Volumen" if a_b["mit_volumen"] else " ohne Volumen")))
     if tk and e["name"] not in tiefe.INTRADAY:                                                # Halt der Jahreszeit: jetzt
         zk = zeichen.zirkel((zeichen.laden().get("titel") or {}).get(tk))
         sym, wort, grund = zeichen.halt(zk)                                         # Halt der Phase (24.11.2026)
@@ -591,17 +689,28 @@ def legende():
               "Aufwärtstrend und Reaktion, grau (im Buch schwarz) aus Abwärtstrend und Erholung; jeder, der noch steht, "
               "als Linie ab seinem Tag bis zum rechten Rand – kräftig mit Preis Front und Unterkante und je die nächste "
               "Stellung über dem Kurs (Decke) und darunter (Boden), die übrigen blass; gefallen (Schluss 1 ATR jenseits) = weg"),
-             (GRUEN, "Kipp-Zone (Frontkarte): long 1 ATR über der Front grün – ein Hoch darüber bestätigt den Angriff (📒, "
-              "Livermores 3 Punkte); 1 ATR darunter rot – ein Schluss darunter ist der Fehlausbruch (🦊). Short "
-              "gespiegelt an der Unterkante: ein Tief 1 ATR darunter bestätigt den Rückzug (📒), ein Schluss 1 ATR "
-              "darüber ist die Falle (🦊)"),
              (TEXT_2, "Gewicht einer Stellung: „· 4 Böden“ am Etikett = so viele stehende Pivotal Points liegen "
               "innerhalb ½ ATR zusammen; „· 🛡3“ = 3 Abpraller: so oft kam ein Docht bis ¼ ATR heran und der Schluss blieb "
               "auf seiner Seite (Sharp: Dochte machen ein Niveau stärker)"),
-             (EINSTIEG_FARBE, "Schlachtplan: grüne Fläche vom Einstieg bis zum Ziel (nächste Stellung in Richtung des Setups; "
-              "freie Bahn bis zum Rand), rote Fläche bis zum Stopp (das Risiko)"),
+             (EINSTIEG_FARBE, "Tag: Kauf am Schluss und Stopp 3 ATR, dazwischen rot das Risiko (kein Ziel – die nächste "
+              "Stellung ist kein gemessenes Ziel)"),
+             (ORIENT_FARBE["plakette"], "Tag · E1–E5 als Plakette unter der Kerze: dort hat ein Einstieg gefeuert (Maus darauf: welcher)"),
+             (GRUEN, "Tag · Streifen ganz oben = Gelände: grün, wenn der S&P 500 über seiner steigenden 200-Tage-Linie steht – "
+              "nur dann tragen E1–E5"),
+             (ORIENT_FARBE["hoch10"], "Tag · 10-Tage-Hoch (Linie) mit der Rücksetzer-Zone 1,5–3 ATR darunter (hellblau, letzte 40 "
+              "Tage): dort feuern E1 und E5"),
+             (ORIENT_FARBE[50], "Tag · 50er (E1, E2 und E5 nur darüber) · grün 100er · schwarz 350er – die Kreuzung 100 über 350 "
+              "öffnet 60 Tage lang E1"),
+             (ORIENT_FARBE["e4"], "Tag · E4-Linie gestrichelt: höchster Schluss der 52 Wochen – ein Schluss darüber nach "
+              "mindestens 120 Tagen Base ist E4"),
+             (ORIENT_FARBE["hinter_f"], "Tag · Hinterherlauf-Zone: höchstens 3 % unter dem höchsten Schluss – dort zu kaufen "
+              "brachte gemessen keinen Vorteil"),
+             (GRUEN, "Tag · Enge-Band unter dem Volumen: dunkelgrün = Schwankung 5 Tage unter 60 % der 50 Tage (E2), hellgrün "
+              "unter 80 %"),
+             (TEXT_2, "Tag · liegt eine Stellung (Front, Unterkante, Decke, Boden) bis 1 ATR an einer dieser Linien, steht sie "
+              "im selben Etikett"),
              (GRUEN, "✈️ freie Bahn: keine Stellung über dem Kurs (✈️↓ darunter) – Livermores Linie des geringsten Widerstands"),
-             (TEXT_2, "Zeichenleiste: 🦬 Ausbruch · 📒 Livermores Bestätigung (1 ATR über der Front) · 🦊 Fehlausbruch · 🏜️ leisestes Volumen seit 50 Kerzen · 🧲 Absorption · "
+             (TEXT_2, "Zeichenleiste: 🦬 Ausbruch · 🏜️ leisestes Volumen seit 50 Kerzen · 🧲 Absorption · "
               "Halt der Jahreszeit (Zirkel) rechts, jetzt (🏰 hält · 🌊 Welle · ⛈️ Sturm · 🌱 Aufbruch naht) · E Zahlentag (Maus darauf: Reaktion des Kurses), rechts 📅 der "
               "nächste Termin · Momentum 🚀 am Ende der RS-Linie"),
              (SCHNITT_FARBE, "Weiße Linie im Volumen: Schnitt der letzten 50 Tage (Woche: 10 Wochen) – Balken darüber "

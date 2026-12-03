@@ -50,49 +50,85 @@ STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
 STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
 
 
-def signale(df):
-    """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e5") in dieser Folge."""
+def _werte(df):
+    """Die Rechnung hinter E1–E5 auf allen Tageskerzen (eine Rechnung für Signal, Nähe und Chart) → dict der Reihen."""
     d = df.dropna(subset=["High", "Low", "Close"])
-    if len(d) < ENGE_LANG + 2:
-        return []
     o, h, l, c = (d[k].to_numpy(float) for k in ("Open", "High", "Low", "Close"))
     v = d["Volume"].to_numpy(float) if "Volume" in d else np.full(len(c), np.nan)
-    n = len(c)
     tr = atr_modul._tr(d)
-    a = pd.Series(tr).rolling(atr_modul.TAGE).mean().to_numpy()
-    a_k = pd.Series(tr).rolling(ENGE_KURZ).mean().to_numpy()
-    a_l = pd.Series(tr).rolling(ENGE_LANG).mean().to_numpy()
     cs = pd.Series(c)
-    m50 = cs.rolling(LINIE).mean().to_numpy()
-    v50 = pd.Series(v).shift(1).rolling(VOL_TAGE).mean().to_numpy()
-    h10 = pd.Series(h).rolling(RUECK_HOCH).max().to_numpy()
+    w = {"d": d, "o": o, "h": h, "l": l, "c": c, "v": v, "n": len(c),
+         "a": pd.Series(tr).rolling(atr_modul.TAGE).mean().to_numpy(),
+         "a_k": pd.Series(tr).rolling(ENGE_KURZ).mean().to_numpy(),
+         "a_l": pd.Series(tr).rolling(ENGE_LANG).mean().to_numpy(),
+         "m50": cs.rolling(LINIE).mean().to_numpy(),
+         "m1": cs.rolling(KREUZ_SCHNELL).mean().to_numpy(), "m2": cs.rolling(KREUZ_LANGSAM).mean().to_numpy(),
+         "v50": pd.Series(v).shift(1).rolling(VOL_TAGE).mean().to_numpy(),
+         "v_leise": pd.Series(v).rolling(LEISE_TAGE, min_periods=1).mean().to_numpy(),
+         "h10": pd.Series(h).rolling(RUECK_HOCH).max().to_numpy(),
+         "hoch": cs.rolling(JAHR_TAGE).max().shift(1).to_numpy()}
     with np.errstate(invalid="ignore"):
-        rueck = ((h10 - c) >= RUECK_VON * a) & ((h10 - c) <= RUECK_BIS * a) & (c > m50)
+        w["rueck"] = (((w["h10"] - c) >= RUECK_VON * w["a"]) & ((w["h10"] - c) <= RUECK_BIS * w["a"]) & (c > w["m50"]))
+        w["ue"] = w["m1"] > w["m2"]
+        w["neu"] = (c > w["hoch"]) & (np.arange(len(c)) > JAHR_TAGE)
+    ue, m2 = w["ue"], w["m2"]
+    w["kreuz"] = np.nonzero(ue[1:] & ~ue[:-1] & ~np.isnan(m2[:-1]))[0] + 1 if len(c) > 1 else np.array([], int)
+    return w
+
+
+def verlauf(df):
+    """Wo hat welcher Einstieg gefeuert? → {"e1": bool-Array, …} je Tageskerze (dieselben Regeln wie am letzten Schluss)."""
+    w = _werte(df)
+    n, c, o, v = w["n"], w["c"], w["o"], w["v"]
+    aus = {k: np.zeros(n, bool) for k in EINSTIEGE}
+    if n < ENGE_LANG + 2:
+        return aus
+    gueltig = np.arange(n) >= ENGE_LANG + 1                       # wie signale: erst ab 52 Kerzen
+    kr = list(w["kreuz"])
+    for j, k in enumerate(kr):                                    # E1: erster Rücksetzer in 60 Tagen nach der Kreuzung
+        bis = min(k + KREUZ_FENSTER, (kr[j + 1] - 1) if j + 1 < len(kr) else n - 1, n - 1)
+        for i in range(k + 1, bis + 1):
+            if w["ue"][i] and w["rueck"][i]:
+                aus["e1"][i] = True
+                break
+    with np.errstate(invalid="ignore"):
+        aus["e2"] = (w["a_k"] < ENGE_ANTEIL * w["a_l"]) & (c > w["m50"])
+        aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:])
+        aus["e5"] = w["rueck"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
+    hochs = np.nonzero(w["neu"])[0]                               # E4: erstes 52-Wochen-Hoch nach ≥ 120 Tagen Base
+    for p_, q_ in zip(hochs[:-1], hochs[1:]):
+        if q_ - p_ >= BASE_TAGE:
+            aus["e4"][q_] = True
+    return {k: x & gueltig for k, x in aus.items()}
+
+
+def signale(df):
+    """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e5") in dieser Folge."""
+    vl = verlauf(df)
+    return [k for k in EINSTIEGE if len(vl[k]) and vl[k][-1]]
+
+
+def naehe(df):
+    """Wie nah ist jeder Einstieg am letzten Schluss? (Karte „Wie nah ist ein Einstieg?“, Micky 03.12.2026) → dict mit
+    den Zahlen hinter E1–E5 und den Reihen für den Chart."""
+    w = _werte(df)
+    n = w["n"]
+    if n < ENGE_LANG + 2:
+        return None
     i = n - 1
-    aus = []
-    # E1: erster Rücksetzer in den 60 Tagen nach der Kreuzung 100/350
-    if n > KREUZ_LANGSAM + 1:
-        m1, m2 = cs.rolling(KREUZ_SCHNELL).mean().to_numpy(), cs.rolling(KREUZ_LANGSAM).mean().to_numpy()
-        ue = m1 > m2
-        kr = np.nonzero(ue[1:] & ~ue[:-1] & ~np.isnan(m2[:-1]))[0] + 1
-        k = int(kr[-1]) if len(kr) else None
-        if k is not None and 0 < i - k <= KREUZ_FENSTER and ue[i] and rueck[i] and not (rueck[k + 1:i] & ue[k + 1:i]).any():
-            aus.append("e1")
-    with np.errstate(invalid="ignore"):
-        if a_k[i] < ENGE_ANTEIL * a_l[i] and c[i] > m50[i]:
-            aus.append("e2")
-        if n > 1 and o[i] >= c[i - 1] * GAP and v[i] >= GAP_VOLUMEN * v50[i]:
-            aus.append("e3")
-    if n > JAHR_TAGE + 1:
-        hoch = pd.Series(c).rolling(JAHR_TAGE).max().shift(1).to_numpy()
-        neu = c > hoch
-        frueher = np.nonzero(neu[:i])[0]
-        if neu[i] and len(frueher) and i - int(frueher[-1]) >= BASE_TAGE:   # wie gemessen: ein früheres Hoch muss es geben
-            aus.append("e4")
-    with np.errstate(invalid="ignore"):
-        if rueck[i] and np.nanmean(v[i - LEISE_TAGE + 1:i + 1]) < LEISE_ANTEIL * v50[i]:
-            aus.append("e5")
-    return aus
+    kr = w["kreuz"]
+    k = int(kr[-1]) if len(kr) else None
+    hochs = np.nonzero(w["neu"][:i])[0]
+    hoch_tag = int(hochs[-1]) if len(hochs) else None
+    a = w["a"][i]
+    return {"w": w, "kurs": w["c"][i], "atr": a,
+            "ueber": bool(w["ue"][i]), "kreuz_tag": w["d"].index[k] if k is not None else None,
+            "seit_kreuz": i - k if k is not None else None, "m100": w["m1"][i], "m350": w["m2"][i], "m50": w["m50"][i],
+            "enge": w["a_k"][i] / w["a_l"][i] if w["a_l"][i] else None,
+            "h10": w["h10"][i], "rueck_unten": w["h10"][i] - RUECK_BIS * a, "rueck_oben": w["h10"][i] - RUECK_VON * a,
+            "unter_h10": (w["h10"][i] - w["c"][i]) / a if a else None,
+            "leise": w["v_leise"][i] / w["v50"][i] if w["v50"][i] else None,
+            "hoch52": w["hoch"][i], "seit_hoch": i - hoch_tag if hoch_tag is not None else None}
 
 
 def plan(df, arten):
@@ -122,9 +158,14 @@ def gelaende(idx=None):
         idx = daten.kurse_gespeichert(daten.INDEX)
     if idx is None or len(idx) < GELAENDE_LINIE + GELAENDE_VERGLEICH:
         return None
+    return bool(gelaende_reihe(idx).iloc[-1])
+
+
+def gelaende_reihe(idx):
+    """Gelände je Tag (Streifen über dem Chart): S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen."""
     c = idx["Close"].dropna()
     m = c.rolling(GELAENDE_LINIE).mean()
-    return bool(c.iloc[-1] > m.iloc[-1] and m.iloc[-1] > m.iloc[-1 - GELAENDE_VERGLEICH])
+    return (c > m) & (m > m.shift(GELAENDE_VERGLEICH))
 
 
 def elite(x):
