@@ -1,13 +1,13 @@
-"""Risikomanagement (Schritt 9, 04.11.2026): Konto, Risiko je Trade, Positionen, Stückzahl, Depot-Hitze, Nach dem Kauf.
+"""Risikomanagement (Schritt 9, 04.11.2026): Konto, Risiko je Trade, Positionen, Stückzahl, Nach dem Kauf.
 
 Speicher: einstellungen/depot.json
-  {"konto": Euro oder null, "risiko_pct": 1.0, "hitze_max_pct": 6.0, "quelle": "Hand" | "Scalable", "stand": "…",
+  {"konto": Euro oder null, "risiko_pct": 1.0, "quelle": "Hand" | "Scalable", "stand": "…",
    "positionen": [{"ticker", "seite": "long"|"short", "stueck", "einstieg", "stopp", "datum",
                    "ko": {"schwelle", "bezug"} oder null, "notiz"}]}
 Preise in der Währung des Titels (US-Titel in $), Konto und Risiko in Euro; umgerechnet mit dem Tageskurs von Yahoo
 (EURUSD=X usw.). Bei Knock-outs bewegt sich das Zertifikat um Basiswert × Bezugsverhältnis.
-Kriegskasse: Risiko je Trade = Konto × risiko_pct (Voreinstellung 1 %); Depot-Hitze = Summe des offenen Risikos
-(Einstieg bis Stopp, solange der Stopp unter dem Einstieg liegt) höchstens 6 % des Kontos; Verlustbremse.
+Kriegskasse: Risiko je Trade = Konto × risiko_pct (Voreinstellung 1 %); Verlustbremse. Die Depot-Hitze (6 % nach Elder)
+ist seit 03.12.2026 entfernt (Micky: „erst einmal raus – um das Depot kümmern wir uns noch einmal gesondert“).
 Führung nach dem Kauf (Micky 03.12.2026): der Kronleuchter führt (8 ATR unter dem höchsten Schluss); Livermore, 20er,
 Zirkel und Reibung sind Zeichen (nach_dem_kauf).
 Scalable („Agentic Investing“, MCP): sobald verbunden, schreibt Claude die Positionen über uebernehmen() hierher; Stopps
@@ -20,7 +20,7 @@ from dateien import json_schreiben  # noqa: E402
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 DATEI = os.path.join(HIER, "..", "einstellungen", "depot.json")
-LEER = {"konto": None, "risiko_pct": 1.0, "hitze_max_pct": 6.0, "quelle": "Hand", "stand": None, "positionen": []}
+LEER = {"konto": None, "risiko_pct": 1.0, "quelle": "Hand", "stand": None, "positionen": []}
 WAEHRUNG = {".DE": "EUR", ".F": "EUR", ".MI": "EUR", ".PA": "EUR", ".AS": "EUR", ".BR": "EUR", ".MC": "EUR",
             ".HE": "EUR", ".L": "GBp", ".SW": "CHF", ".ST": "SEK", ".CO": "DKK", ".OL": "NOK"}
 
@@ -201,16 +201,6 @@ def verlustbremse(d=None):
         return None
     return ("rot", _deutsch(f"Verlustbremse: Konto {ab:.1f} % unter seinem Höchststand – Minervini: Risiko je Trade "
                             f"halbieren, bis die Hälfte des Rückgangs aufgeholt ist (Einstellung oben, nicht automatisch)"))
-
-
-def hitze(d=None):
-    d = d or laden()
-    summe = sum(offenes_risiko(p) or 0 for p in d["positionen"])
-    pct = summe / d["konto"] * 100 if d.get("konto") else None
-    ampel = ("grau" if pct is None else "grün" if pct <= d["hitze_max_pct"] * 2 / 3
-             else "gelb" if pct <= d["hitze_max_pct"] else "rot")
-    return {"euro": summe, "pct": pct, "ampel": ampel, "max": d["hitze_max_pct"],
-            "ohne_stopp": [p["ticker"] for p in d["positionen"] if not p.get("stopp")]}
 
 
 def _deutsch(text):

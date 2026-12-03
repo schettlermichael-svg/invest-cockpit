@@ -2237,3 +2237,6 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   `analyse_seite.material`, Knopf auf Analyse, API-Schlüssel und Kostenbuch auf System. Die App ruft kein Modell mehr auf.
 - `marktdaten.yahoo`: liefert Yahoo nichts (Fehlerkarte HG=F), gilt der letzte gespeicherte Stand.
 - Systemkarte: neuer Abschnitt 3a mit Skizzen E1–E5, neue Skizze gefallener Anführer.
+- Depot-Hitze entfernt (Micky: „erst einmal raus – um das Depot kümmern wir uns noch einmal gesondert“): `depot.hitze`,
+  `hitze_max_pct`, Anzeige in der Depotleiste; „Ohne Stopp“ bleibt. Risiko je Trade bleibt 1 % bis zur Depot-Runde.
+- Pendeln weggelassen (Micky). Kalender-Anker: Jahresbeginn kommt dazu – erst die Ereignisse festlegen.

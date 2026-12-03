@@ -303,7 +303,7 @@ BEREICHE = [
                "nie gemischt; die Vorgabe je Position kommt aus dem Einstieg (Stopp 3 ATR, Stückzahl aus dem Risiko je "
                "Trade). Position 2 gemessen (einstieg22, 03.12.2026, Truppe, Kronleuchter): zweite im Gewinn +0,72 R, erste +0,75 – sie trägt wie eine erste; zweite bei Verlust der ersten +0,80. "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
-               "Zeichen, das Risiko je Trade zu halbieren; Depot-Hitze höchstens 6 % des Kontos.",
+               "Zeichen, das Risiko je Trade zu halbieren. Die Depot-Hitze (6 % nach Elder) ist seit 03.12.2026 entfernt (Micky: erst einmal raus).",
          messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.zeichen_nach_dem_kauf", "reiten.ende_zeichen",
                   "depot.verlustbremse", "depotleiste.titelkarte", "depotleiste.positionsmarken"], pruefer=[],
          luecke="kein Prüfer – die Regeln sind fest, gemessen wird am eigenen Depot"),

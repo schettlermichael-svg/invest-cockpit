@@ -212,7 +212,7 @@ def konto_knopf():
 
 
 def depot_zeigen():
-    """Seite Depot: Konto und Risiko, Depot-Hitze und Positionen; für die gewählte Position der Chart der Position
+    """Seite Depot: Konto und Risiko und Positionen; für die gewählte Position der Chart der Position
     (Einstieg, Anfangsstopp, Stopp jetzt nach Livermore, Gefahrensignal), „Nach dem Kauf“, TradingView und Deep Dive."""
     import depotleiste
     _, k_ = st.columns([10, 2])
@@ -528,7 +528,7 @@ elif ansicht in ("Einstiege", "Truppen", "Strömung"):
         _, w_ = st.columns([10, 2])
         with w_:
             watchlists_verwalten()
-elif ansicht == "Depot":                       # Depot (16.11.2026): Konto, Hitze, Positionen, Chart der Position
+elif ansicht == "Depot":                       # Depot (16.11.2026): Konto, Positionen, Chart der Position
     try:
         depot_zeigen()
     except Exception as e:  # noqa: BLE001

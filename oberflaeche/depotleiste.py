@@ -1,4 +1,4 @@
-"""Depotleiste und Depot-Hitze (Übersicht) und Karte „Position und Risiko“ (Titelseite) – Schritt 9, 04.11.2026."""
+"""Depotleiste (Übersicht) und Karte „Position und Risiko“ (Titelseite) – Schritt 9, 04.11.2026."""
 import os
 import sys
 
@@ -28,26 +28,21 @@ def _kurs(tk):
 
 
 def leiste():
-    """Übersicht: Depot-Hitze und je Position eine Zeile mit Abstand zum Stopp und dem wichtigsten Zeichen."""
+    """Übersicht: Konto und je Position eine Zeile mit Abstand zum Stopp und dem wichtigsten Zeichen."""
     d = depot.laden()
     if not d.get("konto"):
         return karte(f'<div style="font-size:15px;color:{TEXT_2}">Noch kein Konto eingetragen – Seite Depot oben, „⚙ Konto und Risiko“. '
-                     f'Danach rechnet die App Stückzahl und Risiko auf jeder Karte und die Depot-Hitze.</div>', "Depot")
-    h = depot.hitze(d)
+                     f'Danach rechnet die App Stückzahl und Risiko auf jeder Karte.</div>', "Depot")
     kopf = (f'<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:baseline">'
-            f'<div title="Summe des offenen Risikos (Einstieg bis Stopp) aller Positionen gegen das Konto; Grenze '
-            f'{zahl(h["max"], 0)} %" style="display:flex;gap:10px;align-items:center">{punkt(h["ampel"], 16)}'  # Layout
-            f'<span style="font-size:26px;font-weight:600">{zahl(h["pct"] or 0, 1)} %</span>'
-            f'<span style="color:{TEXT_2}">Depot-Hitze · {zahl(h["euro"], 0)} € offenes Risiko von höchstens '
-            f'{zahl(h["max"], 0)} %</span></div>'
             f'<span style="color:{TEXT_3};font-size:14px">Konto {zahl(d["konto"], 0)} € · Risiko je Trade '
             f'{zahl(d["risiko_pct"], 2)} % = {zahl(depot.risiko_euro(d), 0)} € · Quelle {t(d["quelle"])}'
             + (f' · Stand {t(d["stand"])}' if d.get("stand") else "") + '</span></div>')
     vb = depot.verlustbremse(d)
     if vb:
         kopf += ampelzeile(vb[1], vb[0])
-    if h["ohne_stopp"]:
-        kopf += ampelzeile("Ohne Stopp: " + ", ".join(h["ohne_stopp"]), "rot", "jede Position braucht einen Stopp")
+    ohne = [p["ticker"] for p in d["positionen"] if not p.get("stopp")]
+    if ohne:
+        kopf += ampelzeile("Ohne Stopp: " + ", ".join(ohne), "rot", "jede Position braucht einen Stopp")
     zeilen = []
     for p in d["positionen"]:
         k, df = _kurs(p["ticker"])
@@ -71,7 +66,7 @@ def leiste():
         f'padding:8px 4px 8px 10px;border-top:1px solid {RAND};border-left:3px solid {GRUEN if lang else ROT}">'
         f'{punkt(a, 12)}<b>{t(tk)}</b><span>{t(text)}<br><span style="color:{TEXT_2};font-size:14px">{t(zz)}</span>'  # Layout
         f'</span>{_deepdive(tk, lang)}</div>' for tk, lang, a, text, zz in zeilen) or f'<div style="color:{TEXT_2}">keine offenen Positionen</div>'
-    return karte(kopf + liste, "Depot · Positionen und Hitze")
+    return karte(kopf + liste, "Depot · Positionen")
 
 
 def positionsmarken(p, df):
