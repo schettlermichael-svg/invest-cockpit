@@ -42,6 +42,11 @@ GAP, GAP_VOLUMEN = 1.10, 3.0                          # EP-Gap: Eröffnung ≥ 1
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
 KREUZ_SCHNELL, KREUZ_LANGSAM, KREUZ_FENSTER = 100, 350, 60   # E1: Kreuzung 100/350, erster Rücksetzer in 60 Tagen
 GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen
+UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
+UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R) · nähert sich ab 7 ATR
+NORMAL_TAGE = 20                                      # „normalisiert“ steht 20 Tage nach der Berührung der 50er
+UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
+               "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
 EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
              "e4": ("E4", "Base-Hoch", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54)}   # Name, gemessen Ø R 70 T
@@ -66,11 +71,15 @@ def _werte(df):
          "v50": pd.Series(v).shift(1).rolling(VOL_TAGE).mean().to_numpy(),
          "v_leise": pd.Series(v).rolling(LEISE_TAGE, min_periods=1).mean().to_numpy(),
          "h10": pd.Series(h).rolling(RUECK_HOCH).max().to_numpy(),
-         "hoch": cs.rolling(JAHR_TAGE).max().shift(1).to_numpy()}
+         "hoch": cs.rolling(JAHR_TAGE).max().shift(1).to_numpy(),
+         "a20": pd.Series(tr).ewm(alpha=1 / UEBER_ATR_TAGE, adjust=False, min_periods=UEBER_ATR_TAGE).mean().to_numpy()}
     with np.errstate(invalid="ignore"):
         w["rueck"] = (((w["h10"] - c) >= RUECK_VON * w["a"]) & ((w["h10"] - c) <= RUECK_BIS * w["a"]) & (c > w["m50"]))
         w["ue"] = w["m1"] > w["m2"]
         w["neu"] = (c > w["hoch"]) & (np.arange(len(c)) > JAHR_TAGE)
+        w["ueber_linie"] = w["m2"] + UEBER_ATR * w["a20"]                  # Überdehnung: Abstand zur 350er in ATR 20
+        w["ueber_abst"] = (c - w["m2"]) / w["a20"]
+        w["an50"] = l <= w["m50"]                                           # berührt die 50er: dort normalisiert
     ue, m2 = w["ue"], w["m2"]
     w["kreuz"] = np.nonzero(ue[1:] & ~ue[:-1] & ~np.isnan(m2[:-1]))[0] + 1 if len(c) > 1 else np.array([], int)
     return w
@@ -106,6 +115,63 @@ def signale(df):
     """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e5") in dieser Folge."""
     vl = verlauf(df)
     return [k for k in EINSTIEGE if len(vl[k]) and vl[k][-1]]
+
+
+def ueberdehnung(df, w=None):
+    """Überdehnung am letzten Schluss (Micky 03.12.2026: „ständig den Überblick … wer sich auf eine Überdehnung zubewegt,
+    wie weit entfernt, ob schon überdehnt, ob durch einen Rücksetzer wieder normalisiert“). Gemessen (einstieg15–19):
+    ab 350er + 10 ATR ist der Kauf der schlechteste (+0,23 statt +0,41 R nach 70 T), ein Short verliert; erst an der
+    50er ist der Kauf wieder normal (+0,45). Stand: über (≥ 10 ATR) · wirkt (war seit der letzten Berührung der 50er
+    überdehnt) · normalisiert (50er berührt, bis 20 Tage) · nah (7–10 ATR, nur Hinweis: gemessen +0,52, keine Warnung)
+    · normal. → dict abstand (ATR), linie, m50, stand, seit (erster überdehnter Tag), normal_tag, oder None."""
+    w = w or _werte(df)
+    n, ab_, an = w["n"], w["ueber_abst"], w["an50"]
+    if n < KREUZ_LANGSAM + 1 or ab_[-1] != ab_[-1]:
+        return None
+    with np.errstate(invalid="ignore"):
+        ue_t = np.nonzero(ab_ >= UEBER_ATR)[0]
+    lu = int(ue_t[-1]) if len(ue_t) else None
+    tage = w["d"].index
+
+    def letzte_beruehrung(bis):
+        k = np.nonzero(an[:bis] & ~np.isnan(w["m50"][:bis]))[0]
+        return int(k[-1]) if len(k) else None
+    seit = normal = None
+    if lu is not None:
+        vor = letzte_beruehrung(lu)                          # Beginn der Welle: erster überdehnter Tag nach der Berührung
+        seit = int(ue_t[ue_t > (vor if vor is not None else -1)][0])
+        nach = np.nonzero(an[lu + 1:])[0]
+        normal = lu + 1 + int(nach[0]) if len(nach) else None
+    a_ = float(ab_[-1])
+    if a_ >= UEBER_ATR:
+        stand = "über"
+    elif lu is not None and normal is None:
+        stand = "wirkt"
+    elif normal is not None and n - 1 - normal <= NORMAL_TAGE:
+        stand = "normalisiert"
+    elif a_ >= UEBER_NAH:
+        stand = "nah"
+    else:
+        stand = "normal"
+    return {"abstand": a_, "linie": float(w["ueber_linie"][-1]), "m50": float(w["m50"][-1]), "stand": stand,
+            "seit": tage[seit] if seit is not None and stand in ("über", "wirkt", "normalisiert") else None,
+            "normal_tag": tage[normal] if normal is not None and stand == "normalisiert" else None}
+
+
+def abstand_text(a):
+    """Abstand zur 350er in ATR, abgeschnitten statt gerundet (9,96 bleibt 9,9 – sonst stünde „10,0“ unter der Grenze)."""
+    return f'{int(a * 10) / 10:.1f}'.replace(".", ",").replace("-", "−") + " ATR"
+
+
+def ueberdehnung_wort(u, kurz=False):
+    """„⚠️ überdehnt · 11,2 ATR“ – eine Regel für Liste, Karten und Chart (zahl wie überall: Komma)."""
+    if not u:
+        return ""
+    z, w_ = UEBER_STAND[u["stand"]]
+    a_ = abstand_text(u["abstand"])
+    if u["stand"] in ("normal", "nah") or kurz:
+        return f"{z} {a_}".strip()
+    return f"{z} {w_} · {a_}"
 
 
 def naehe(df):

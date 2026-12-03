@@ -383,6 +383,7 @@ def rueckenwind_zeigen():
     with st.container(key="rueckenwind"):
         st.markdown(rw.kopf(erg, titel=False), unsafe_allow_html=True)
         st.markdown(rw.dreifach_block(erg), unsafe_allow_html=True)    # eigene ▲▲▲-Liste (Micky 23.11.2026)
+        st.markdown(rw.ueberdehnung_block(erg), unsafe_allow_html=True)   # Überblick Überdehnung (03.12.2026)
         with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
             st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
         import handbuch

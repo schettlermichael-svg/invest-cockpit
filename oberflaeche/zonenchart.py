@@ -62,7 +62,8 @@ ENGE_HALB = 0.8                        # Anzeige: Enge-Band hellgrün ab 80 % �
 RUECK_KERZEN = 40                      # Layout: 10-Tage-Hoch und Rücksetzer-Zone über die letzten 40 Kerzen
 ZUSAMMEN_ATR = 1.0                     # Layout: Stellung bis 1 ATR an einer Linie der Orientierung = ein Etikett (Micky 03.12.)
 ORIENT_FARBE = {"hoch10": "#185FA5", "zone": "#B5D4F4", "e4": "#534AB7", "hinter": "#BA7517", "hinter_f": "#FAC775",
-                50: BLAU, 100: "#1D9E75", 350: "#2C2C2A", "plakette": "#D85A30"}   # Farben der gemessenen Orientierung
+                50: BLAU, 100: "#1D9E75", 350: "#2C2C2A", "plakette": "#D85A30",
+                "ueber": "#A32D2D"}   # Farben der gemessenen Orientierung
 ORIENT_LINIEN = (50, 100, 350)         # auf dem Tag immer: 50er (E1/E2/E5) und die Kreuzung 100/350 (E1)
 PP_DICKE = 2.0                         # Layout: Strichstärke (Micky 25.11.2026: deutlicher, eine Linie)
 PP_HELL = "#374151"                    # Layout: Pivotal Points aus Abwärtstrend und Erholung
@@ -328,6 +329,17 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
             w_ = r_.dropna()
             if len(w_) and pmin <= w_.iloc[-1] <= pmax:
                 orient_etikett(float(w_.iloc[-1]), f"{g_}er {zahl(float(w_.iloc[-1]))}", ORIENT_FARBE[g_])
+        u_ = einstieg.ueberdehnung(df, W_)                                          # Überdehnung: 350er + 10 ATR 20
+        if u_:
+            kurve(reihe_(W_["ueber_linie"]), ORIENT_FARBE["ueber"], 1.4, ' stroke-dasharray="7 4"')   # Layout
+            text_u = ("⚠️ " if u_["stand"] in ("über", "wirkt") else "") + f"überdehnt ab {zahl(u_['linie'])}"
+            if pmin <= u_["linie"] <= pmax:
+                orient_etikett(u_["linie"], text_u, ORIENT_FARBE["ueber"])
+            else:                                                                   # weit weg: Hinweis oben im Bild
+                A(f'<text x="{LINKS + 6}" y="{OBEN + 13}" fill="{ORIENT_FARBE["ueber"]}" font-size="11">↑ {text_u} '   # Layout
+                  f'({"+" if u_["linie"] >= ne["kurs"] else "−"}{zahl(abs(u_["linie"] / ne["kurs"] - 1) * 100, 0)} %) · '
+                  f'Abstand zur 350er {einstieg.abstand_text(u_["abstand"])}<title>Überdehnt ab 350er + 10 × ATR 20: dort zu kaufen '
+                  f'ist gemessen der schlechteste Einstieg; erst an der 50er wieder normal</title></text>')   # Layout
         h10_, a14 = reihe_(W_["h10"]).to_numpy(float), reihe_(W_["a"]).to_numpy(float)   # 10-Tage-Hoch, Rücksetzer-
         k0_ = max(0, N - RUECK_KERZEN)                                              # Zone 1,5–3 ATR (E1, E5)
         oben_z = [(X(i), Y(min(max(h10_[i] - einstieg.RUECK_VON * a14[i], pmin), pmax))) for i in range(k0_, N) if h10_[i] == h10_[i] and a14[i] == a14[i]]
@@ -703,6 +715,8 @@ def legende():
               "öffnet 60 Tage lang E1"),
              (ORIENT_FARBE["e4"], "Tag · E4-Linie gestrichelt: höchster Schluss der 52 Wochen – ein Schluss darüber nach "
               "mindestens 120 Tagen Base ist E4"),
+             (ORIENT_FARBE["ueber"], "Tag · rot gestrichelt: überdehnt ab 350er + 10 ATR – dort zu kaufen ist gemessen der "
+              "schlechteste Einstieg (kein Short); erst an der 50er wieder normal"),
              (ORIENT_FARBE["hinter_f"], "Tag · Hinterherlauf-Zone: höchstens 3 % unter dem höchsten Schluss – dort zu kaufen "
               "brachte gemessen keinen Vorteil"),
              (GRUEN, "Tag · Enge-Band unter dem Volumen: dunkelgrün = Schwankung 5 Tage unter 60 % der 50 Tage (E2), hellgrün "

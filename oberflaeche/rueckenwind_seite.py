@@ -288,6 +288,49 @@ def dreifach_block(erg):
                  f'Gibt es nur nach einer Korrektur des Markts.</p>' + "".join(teile), oben=8, unten=0)   # Layout
 
 
+UEBER_GRUPPEN = (("über", "⚠️", "Überdehnt", "Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
+                 ("wirkt", "⚠️", "Überdehnt, wirkt nach", "unter 10 ATR, aber die 50er noch nicht berührt – auch der "
+                                                           "erste Rücksetzer ist noch zu früh"),
+                 ("nah", "↗", "Nähert sich", "7–10 ATR über der 350er – noch keine Warnung (gemessen +0,52 R)"),
+                 ("normalisiert", "✓", "Normalisiert", "nach der Überdehnung an der 50er – Kauf wieder normal (+0,45 R)"))
+
+
+def ueberdehnung_block(erg):
+    """Überblick Überdehnung (Micky 03.12.2026: „ständig den Überblick haben, welche Titel sich auf eine Überdehnung
+    zubewegen, wie weit sie davon entfernt sind oder ob diese bereits überdehnt sind … ebenso sehen, dass sich der Titel
+    durch einen Rücksetzer wieder normalisiert hat“). Vier Gruppen (einstieg.ueberdehnung), je nach Klasse und Abstand;
+    nichts gefiltert – jeder Titel außerhalb von „normal“ steht in genau einer Gruppe. Ebene Tag."""
+    import einstieg
+    import watchlists
+    wl, titel_ = watchlists.laden(), (erg or {}).get("titel") or {}
+    teile, gesamt = [], 0
+    for stand, sym, name, erkl in UEBER_GRUPPEN:
+        liste_ = sorted(((tk, x) for tk, x in titel_.items() if (x.get("ueberdehnung") or {}).get("stand") == stand),
+                        key=lambda p: (klasse(p[1]) or len(KLASSEN) + 1, -p[1]["ueberdehnung"]["abstand"]))
+        gesamt += len(liste_)
+        zeilen = []
+        for tk, x in liste_:
+            u, k = x["ueberdehnung"], klasse(x)
+            datum = (f'seit {pd.Timestamp(u["seit"]):%d.%m.}' if stand in ("über", "wirkt") and u.get("seit") else
+                     f'50er berührt {pd.Timestamp(u["normal_tag"]):%d.%m.}' if stand == "normalisiert" and u.get("normal_tag")
+                     else "")
+            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
+                          f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{einstieg.abstand_text(u["abstand"])}</td>'
+                          f'<td>{datum}</td><td>überdehnt ab {zahl(u["linie"])} · 50er {zahl(u["m50"])}</td></tr>')
+        teile.append(f'<details{" open" if stand != "nah" else ""}><summary style="cursor:pointer;font-size:16px;'
+                     f'font-weight:600;padding:6px 0">{sym} {name} ({len(liste_)}) <span style="font-weight:400;'
+                     f'font-size:13px;color:{TEXT_3}">{erkl}</span></summary>'
+                     + (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
+                        f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Abstand zur 350er</th>'
+                        f'<th></th><th>Linien</th></tr>{"".join(zeilen)}</table>' if zeilen else
+                        f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
+    return seite(f'<h3 style="margin:0">🌡️ Überdehnung · {gesamt} Titel</h3>'
+                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Abstand des Tagesschlusses zur 350-Tage-Linie, '
+                 f'gemessen in der eigenen Schwankung des Titels (ATR 20). Ab 10 ATR hat sich der ganze Lauf zu weit von '
+                 f'seinem Fundament entfernt – gemessen der schlechteste Kauf, aber kein Short. Die klassischen Zeichen '
+                 f'(Climax-Tag, RSI, +25 % in 15 Tagen) tragen als Warnung nicht.</p>' + "".join(teile), oben=8, unten=0)   # Layout
+
+
 def protokoll_block():
     """Das Vorwärts-Protokoll (02.12.2026) als Tabelle: je Einstieg und Stufe die Zahl der Signale, offene, Ø R nach 20
     und 70 Tagen und Treffer – daneben der gemessene Wert der Spitzengruppe (einstieg.EINSTIEGE)."""
@@ -497,9 +540,9 @@ TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
-BREITE = {"Titel": 120, "Einstieg": 200, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
+BREITE = {"Titel": 120, "Einstieg": 200, "🌡️ Überdehnung": 165, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
           "Volumen": 65, "📅 Zahlen": 95}   # Layout: px
-SPALTEN = ("Titel", "Einstieg", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
+SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
 # Micky 01.12.2026: in den Spalten nur Zeichen, die gemessen tragen und einen Unterschied machen (Long-Setups, Tag, 10
 # Jahre, robust). Raus: Lage, Jahreszeit, Halt, Fundament-Ampel (je ohne Unterschied), Zufluss-Ampel (verkehrt), Hoch,
 # Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R, O und A (A: ausloeser_r.py, ✓-Tag mit Stopp +0,24 R gegen
@@ -509,6 +552,11 @@ SPALTEN_HILFE = {
                 "🟡 schwächer = E1/E2 bei Rang 70–89 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): E1 Rücksetzer "
                 "nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Base-Hoch +0,66 · E5 leiser Rücksetzer +0,54 · "
                 "beliebiger Tag +0,38. 🐻 gefallener Anführer: short, 5 Tage",
+    "🌡️ Überdehnung": "Abstand des Schlusses zur 350-Tage-Linie in ATR 20 (Faith; 03.12.2026). ⚠️ überdehnt ab 10 ATR: "
+                      "dort zu kaufen ist gemessen der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T), ein Short "
+                      "verliert trotzdem · ⚠️ wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste "
+                      "Rücksetzer ist zu früh · ✓ normalisiert: 50er berührt (bis 20 Tage), Kauf wieder normal (+0,45 R) · "
+                      "↗ nähert sich: 7–10 ATR, nur Hinweis (gemessen noch +0,52 R)",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
                 "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (bei allen "
                 "Einstiegen am stärksten)",
@@ -543,6 +591,7 @@ def liste(erg, nur=None):
         abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append({
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
             "Einstieg": trades.get(tk, "").replace(" · ▲▲▲", ""),
+            "🌡️ Überdehnung": einstieg.ueberdehnung_wort(x.get("ueberdehnung")),
             "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),

@@ -2179,3 +2179,10 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - „Urteil · Einstieg“ verschlankt (Micky 03.12.2026): nur noch die drei Marken und die Einigkeit; der Plan
   (`_setup_html`: Stufe, Position mit Stückzahl, Abstand, ▲▲▲, Gegenwind, beim Anführer die Frist) steht nur noch in
   Karte 3 · Plan am Chart.
+
+### 03.12.2026 · Überdehnung (Messung einstieg15–19, Micky: „ständig den Überblick“)
+- `einstieg.ueberdehnung` (Stand über / wirkt / nah / normalisiert / normal) und `ueberdehnung_wort`; Reihe
+  `ueber_linie` (350er + 10 ATR 20) in `_werte`.
+- `rueckenwind._ueberdehnung` legt den Stand je Titel im Nachtlauf ab (aus den 2 Jahren Tageskerzen B).
+- Rückenwind: Block „🌡️ Überdehnung“ (vier Gruppen) unter ▲▲▲ und Spalte „🌡️ Überdehnung“ in der Liste.
+- Titelseite: Zeile in Karte 1, Hinweis in Karte 2, im Chart rot gestrichelt die Linie (oder oben der Abstand).

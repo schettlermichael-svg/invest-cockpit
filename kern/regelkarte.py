@@ -511,6 +511,17 @@ BEREICHE = [
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
                   "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
                   "einstieg.verlauf", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Überdehnung (350er + 10 ATR)", quelle="Curtis Faith, Way of the Turtle (2007): ATR Channel Breakout "
+         "350er + 7 ATR 20; gemessen einstieg15–19 (Micky 03.12.2026: „ständig den Überblick … wer sich auf eine "
+         "Überdehnung zubewegt … ob normalisiert“)",
+         regel="Abstand des Tagesschlusses zur 350-Tage-Linie in ATR 20 (Wilder). ⚠️ überdehnt ab 10 ATR: dort zu kaufen "
+               "ist der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T, 3 von 4 Abschnitten), ein Short verliert "
+               "trotzdem (−0,24 R). ⚠️ wirkt nach, bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
+               "normalisiert 20 Tage ab der Berührung (Kauf dort +0,45 R); ↗ nähert sich bei 7–10 ATR (nur Hinweis, "
+               "+0,52 R). Die klassischen Zeichen (Climax-Tag, RSI 80, +25 % in 15 Tagen, 25 % über der 50er, "
+               "Bollinger) tragen als Warnung nicht.",
+         messung=["einstieg.ueberdehnung", "einstieg.ueberdehnung_wort", "rueckenwind._ueberdehnung",
+                  "rueckenwind_seite.ueberdehnung_block"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Front, Boden, Unterkante behalten“)",
          regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Gelände, Truppe, Rang, Lage) · 2 Wie nah ist ein "

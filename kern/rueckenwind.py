@@ -420,6 +420,23 @@ def _themenname(g, rang):
     return ", ".join(top) + " · " + ", ".join(b for b, _ in g.get("branchen", [])[:3])
 
 
+def _ueberdehnung(tk, B):
+    """Überdehnung des Titels (einstieg.ueberdehnung, Micky 03.12.2026) aus den Tageskerzen der 2 Jahre – JSON-fest."""
+    import einstieg
+    if tk not in B["Close"].columns:
+        return None
+    df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+    try:
+        u = einstieg.ueberdehnung(df)
+    except Exception:  # noqa: BLE001 – ohne Kurse keine Überdehnung
+        return None
+    if not u:
+        return None
+    return {"abstand": round(u["abstand"], 1), "linie": round(u["linie"], 2), "m50": round(u["m50"], 2), "stand": u["stand"],
+            "seit": f'{u["seit"]:%Y-%m-%d}' if u["seit"] is not None else None,
+            "normal_tag": f'{u["normal_tag"]:%Y-%m-%d}' if u["normal_tag"] is not None else None}
+
+
 def rechnen(netz=False):
     """Alles rechnen und speichern; Ergebnis als dict. netz=True (Nachtlauf): Fundamentdaten der Titel in einer Stufe
     holen, wenn älter als 12 Stunden (quellen.laden)."""
@@ -514,6 +531,7 @@ def rechnen(netz=False):
              "geld_ampel": _geld_ampel(sek, bra, th), "kurs": round(float(c.iloc[-1]), 2),
              "fuehrt": bool(zeichen.fuehrt(c, spy.reindex(c.index).ffill(), fenster, float(c.iloc[-JAHR_TAGE:].max())))}
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
+        x["ueberdehnung"] = _ueberdehnung(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
     grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None
