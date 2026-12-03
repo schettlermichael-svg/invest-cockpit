@@ -184,7 +184,7 @@ def ueberdehnung_wort(u, kurz=False):
     a_ = abstand_text(u["abstand"])
     if u["stand"] in ("normal", "nah") or kurz:
         return f"{z} {a_}".strip()
-    return f"{z} {w_} · {a_}"
+    return f"{z} {w_.replace('überdehnt, ', '')} · {a_}"          # Spalte: „⚠️ wirkt nach · 9,4 ATR“
 
 
 def naehe(df):

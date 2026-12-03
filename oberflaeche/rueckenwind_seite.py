@@ -540,7 +540,7 @@ TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
-BREITE = {"Titel": 120, "Einstieg": 200, "🌡️ Überdehnung": 165, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
+BREITE = {"Titel": 120, "Einstieg": 200, "🌡️ Überdehnung": 180, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
           "Volumen": 65, "📅 Zahlen": 95}   # Layout: px
 SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
 # Micky 01.12.2026: in den Spalten nur Zeichen, die gemessen tragen und einen Unterschied machen (Long-Setups, Tag, 10
