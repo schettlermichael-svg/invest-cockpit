@@ -160,7 +160,7 @@ def ueberdehnung(df, w=None):
 
 def abstand_text(a):
     """Abstand zur 350er in ATR, abgeschnitten statt gerundet (9,96 bleibt 9,9 – sonst stünde „10,0“ unter der Grenze)."""
-    return f'{int(a * 10) / 10:.1f}'.replace(".", ",").replace("-", "−") + " ATR"
+    return f'{int(a * 10) / 10:.1f}'.replace(".", ",").replace("-", "−") + " ATR"   # Technik: eine Nachkommastelle
 
 
 def ueberdehnung_wort(u, kurz=False):
