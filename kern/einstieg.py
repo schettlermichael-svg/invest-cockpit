@@ -218,6 +218,11 @@ def naehe(df):
             "hoch52": w["hoch"][i], "seit_hoch": i - hoch_tag if hoch_tag is not None else None}
 
 
+def trade_name(arten):
+    """„E2 Enge + E5 leiser Rücksetzer“ – der Name kommt immer aus EINSTIEGE (auch für abgelegte Läufe: zirkel.feld)."""
+    return " + ".join(f"{EINSTIEGE[x][0]} {EINSTIEGE[x][1]}" for x in arten if x in EINSTIEGE)
+
+
 def plan(df, arten):
     """Der Trade aus den Einstiegen des letzten Schlusses → {art, arten, name, zeichen, richtung, einstieg, stopp,
     risiko, ampel, wartet, pivot} oder None. art = der stärkste (E1 vor E2 …), arten = alle, die feuern."""
@@ -231,7 +236,7 @@ def plan(df, arten):
     stopp = kurs - KAUF_STOPP_ATR * a
     risiko = round(KAUF_STOPP_ATR * a / kurs * 100, 1)
     art = arten[0]
-    return {"art": art, "arten": list(arten), "name": " + ".join(f"{EINSTIEGE[x][0]} {EINSTIEGE[x][1]}" for x in arten),
+    return {"art": art, "arten": list(arten), "name": trade_name(arten),
             "zeichen": EINSTIEGE[art][0], "richtung": 1, "einstieg": kurs, "stopp": stopp, "risiko": risiko,
             "ampel": "🟢" if risiko <= zonen.MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
             "tag": f"{d.index[-1]:%Y-%m-%d}"}

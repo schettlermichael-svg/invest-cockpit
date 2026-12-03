@@ -271,7 +271,12 @@ def markt_text(m):
 def feld(tk=None):
     """Phase und Trade aus dem letzten Lauf: alle {tk: feld} oder der eine Titel (dict oder {})."""
     import zeichen
+    import einstieg
     f = zeichen.laden().get("feld") or {}
+    for x in f.values():                          # Namen aus EINSTIEGE, nicht aus dem Lauf (E4 umbenannt 03.12.2026)
+        t_ = x.get("trade") or {}
+        if t_.get("art") in einstieg.EINSTIEGE:
+            t_["name"] = einstieg.trade_name(t_.get("arten") or [t_["art"]])
     return f if tk is None else (f.get(tk) or {})
 
 
