@@ -13,7 +13,7 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
      Schwankung der letzten 5 Tage unter 60 % der 50 Tage, Kurs über der 50er (Minervini VCP, Crabel).
   E3 EP-Gap                                        +0,32 / +0,71   (einstieg12.py; Kullamägi)
      Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts.
-  E4 Erstes 52-Wochen-Hoch nach langer Base        +0,28 / +0,66   (einstieg12.py; O'Neil)
+  E4 Neues Hoch nach langer Pause (52W-Schlusshoch nach ≥ 120 Tagen ohne)  +0,28 / +0,66   (einstieg12.py; O'Neil)
      erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her.
   E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
      1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen der letzten 3 Tage unter 70 % des 50-Tage-Schnitts;
@@ -50,7 +50,7 @@ UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehn
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
 EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
-             "e4": ("E4", "Base-Hoch", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54)}   # Name, gemessen Ø R 70 T
+             "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54)}   # Name, gemessen Ø R 70 T
 SCHWACH_ERLAUBT = ("e1", "e2")
 STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
 STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
@@ -246,6 +246,25 @@ def gelaende(idx=None):
     if idx is None or len(idx) < GELAENDE_LINIE + GELAENDE_VERGLEICH:
         return None
     return bool(gelaende_reihe(idx).iloc[-1])
+
+
+def gelaende_werte():
+    """Das Gelände mit seinen Zahlen für die Seite Lage (03.12.2026): steigt, S&P-Schluss, 200er heute und vor 20 Tagen,
+    seit wann der Zustand gilt. → dict oder None."""
+    import daten
+    try:
+        idx = daten.kurse_gespeichert(daten.INDEX)
+    except Exception:  # noqa: BLE001
+        return None
+    if idx is None or idx.empty:
+        return None
+    c = idx["Close"].dropna()
+    m = c.rolling(GELAENDE_LINIE).mean()
+    r = gelaende_reihe(idx)
+    wechsel = r.ne(r.shift()).cumsum()
+    seit = r[wechsel == wechsel.iloc[-1]].index[0]
+    return {"steigt": bool(r.iloc[-1]), "kurs": float(c.iloc[-1]), "linie": float(m.iloc[-1]),
+            "linie_vor": float(m.iloc[-1 - GELAENDE_VERGLEICH]), "seit": seit, "tag": c.index[-1]}
 
 
 def gelaende_reihe(idx):

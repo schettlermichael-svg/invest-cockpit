@@ -1,10 +1,7 @@
-"""Teile der Seite Rückenwind, die früher die Übersicht „Lageeinschätzung“ waren (zusammengelegt am 10.11.2026):
-  ① Lage           Markt (Indizes und Hochs/Tiefs), Moral der Truppe, Wirtschaftswetter; aufklappbar das
-                   Wirtschaftswetter im Einzelnen (Dalio-Quad mit Spur, Instrumente, Abgleich mit den Sektoren)
-  ② Rückenwind     rueckenwind_seite.py (Wetterkarte, Gruppen nach Geldfluss, Titel in der Schlachtordnung; die
-                   Lagekarte nach Sektoren aus dem Kartentisch stand dort bis 22.11.2026)
-Die Vier-Felder-Tafel der Sektoren und die Themen-Gruppen der früheren Frontkarte zeigt die Wetterkarte (Ebene Sektor,
-Thema); app.py setzt ② unter „lage“."""
+"""Seite Lage · Darf ich angreifen? (eigene Seite seit 03.12.2026, Micky: „extrem unübersichtlich“ – je Frage eine Seite;
+früher Teil von Rückenwind, davor die Übersicht „Lageeinschätzung“): oben das Gelände als die eine gemessene Ampel,
+darunter als Beschreibung (grau, nicht gemessen) Markt (Indizes, Hochs/Tiefs), Moral der Truppe, Wirtschaftswetter;
+aufklappbar das Wirtschaftswetter im Einzelnen (Dalio-Quad mit Spur, Instrumente, Abgleich mit den Sektoren)."""
 import os
 import sys
 import time
@@ -20,10 +17,8 @@ LEVY_HEISS = 1.10                    # Pendel: S&P 500 ab 10 % über dem 26-Woch
 import marktdaten                                            # noqa: E402
 from frontkarte import quad_abgleich  # noqa: E402
 import quadbild                                              # noqa: E402
-from gestaltung import (KARTE, RAND, TEXT, GRUEN, GELB, TEXT_2, TEXT_3, AMPEL, PUNKT_KLEIN, ampelzeile, punkt, seite, sprungleiste,
-                        station, t, zahl)  # noqa: E402
-
-QUAD_AMPEL = {1: "grün", 2: "grün", 3: "gelb", 4: "rot"}
+from gestaltung import (KARTE, RAND, TEXT, GRUEN, GELB, ROT, TEXT_2, TEXT_3, AMPEL, PUNKT_KLEIN, ampelzeile, punkt, seite,
+                        t, zahl)  # noqa: E402
 
 
 def _kachel(label, ampel, wert, pfeil, zeile, mehr="", zeile_html=""):
@@ -168,7 +163,6 @@ def seite_uebersicht():
     q, p = lage.quadrant(), lage.pendel()
     br = marktdaten.breite()
     breite_zeichen = marktdaten.breite_pruefung()       # Plausibilitätswächter (Abdeckung, Sprünge, Quelle)
-    schlimmste = "rot" if any(a == "rot" for a, _ in breite_zeichen) else "gelb" if breite_zeichen else None
     m = p["messwerte"]
     stand = br.index[-1]
 
@@ -184,11 +178,9 @@ def seite_uebersicht():
 
     instr = _pendel_instrumente(m)
     gegen = [n for n, (a, _) in instr.items() if a != "grün"]
-    pendel_ampel = "gelb" if p["ampel"] == "grün" and len(gegen) >= 2 else p["ampel"]
     pendel_zeile = _bewegung(p["vor_4_wochen"], p["zone"])
     if breite_zeichen:
         pendel_zeile += " 🟡 Marktbreite unsicher – Zone nur unter Vorbehalt."
-        pendel_ampel = schlimmste if pendel_ampel == "grün" or schlimmste == "rot" else pendel_ampel
     if p["ampel"] == "grün" and gegen:
         pendel_zeile += " Gegenstimmen: " + ", ".join(gegen) + "."
     import zirkel
@@ -202,13 +194,31 @@ def seite_uebersicht():
                                                + [f"Keim – {y}" for y in x.get("keim") or []]) or "keine Zeichen gemessen")
                          for n, x in ((mm or {}).get("indizes") or {}).items())
     pendel = "".join(ampelzeile(n, a, x) for n, (a, x) in instr.items())
-    kacheln = [
-        _kachel("Markt", mm["ampel"], mm["wort"], "", "", markt_mehr,
+    import einstieg                              # die eine gemessene Ampel (Micky 03.12.2026): das Gelände
+    gw = einstieg.gelaende_werte()
+    gelaende = ""
+    if gw:
+        farbe_g = GRUEN if gw["steigt"] else ROT
+        gelaende = (f'<div style="background:{KARTE};border:2px solid {farbe_g};border-radius:12px;padding:20px 24px;'
+                    f'margin-bottom:16px">'
+                    f'<div style="font-size:13px;color:{TEXT_3};letter-spacing:0.06em;text-transform:uppercase">Gelände · die '
+                    f'eine Ampel · gemessen</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px">'
+                    f'<span style="width:28px;height:28px;border-radius:50%;background:{farbe_g};flex-shrink:0"></span>'
+                    f'<span style="font-size:28px;font-weight:600">{"Gelände steigt – Einstiege tragen" if gw["steigt"] else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"}</span></div>'
+                    f'<div style="font-size:15px;color:{TEXT_2};margin-top:8px;line-height:1.5">S&amp;P 500 {zahl(gw["kurs"])} '
+                    f'{"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200-Tage-Linie {zahl(gw["linie"])}, die '
+                    f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen ({zahl(gw["linie_vor"])}) · '
+                    f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>'
+                    f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
+                    f'tragen E1–E5 (Ø R nach 70 Tagen bis +0,86 gegen +0,38 am beliebigen Tag). Alles darunter ist '
+                    f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
+    kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)
+        _kachel("Markt · Beschreibung", "grau", mm["wort"], "", "", markt_mehr,
                 (f'<div style="font-size:14px;color:{TEXT};line-height:1.5">{t(blut(m))}</div>' if blut(m) else "")
                 + _markt_spalten(mm))
         if mm else "",   # eine Ampel (Micky 12.11.2026), seit 26.11.2026 Spitze und Heer
-        _kachel("Moral der Truppe", pendel_ampel, p["zone"], "", pendel_zeile, pendel),
-        _kachel("Wirtschaftswetter", "gelb" if q["wechsel_moeglich"] else QUAD_AMPEL[q["quad"]],
+        _kachel("Moral der Truppe · Beschreibung", "grau", p["zone"], "", pendel_zeile, pendel),
+        _kachel("Wirtschaftswetter · Beschreibung", "grau",
                 f'Quad {q["quad"]} · {q["name"]}', "", quad_zeile),
     ]
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "werkzeuge"))
@@ -218,7 +228,7 @@ def seite_uebersicht():
             f'gap:16px;border-bottom:1px solid {RAND};padding-bottom:16px">'
             f'<div style="display:flex;flex-direction:column;gap:4px">'
             f'<div style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:{TEXT_3}">MARAGA INVESTMENT APP</div>'
-            f'<h1 style="margin:0;font-size:32px;font-weight:600">Rückenwind</h1></div>'
+            f'<h1 style="margin:0;font-size:32px;font-weight:600">Lage · Darf ich angreifen?</h1></div>'
             f'<div style="display:flex;gap:16px;font-size:14px;color:{TEXT_2}">'
             f'<span>Stand {stand:%d.%m.%Y}</span>'
             f'<span title="Datenampel aus dem Protokoll des Nachtlaufs (daten/nachtlauf/protokoll.json)" '
@@ -239,6 +249,5 @@ def seite_uebersicht():
     from gestaltung import klapp
     einzeln = klapp("Wirtschaftswetter im Einzelnen", f"Dalio-Quad mit Spur, Instrumenten und Abgleich mit den Sektoren · "
                     f"heute Quad {q['quad']} · {q['name']}", quad_bild + abgleich)
-    # Seite Rückenwind (22.11.2026): ① Lage hier, ② Rückenwind (Strömung und Titel) aus rueckenwind_seite über app.py.
-    return {"lage": seite(kopf + sprungleiste() + station("lage") + leiste + '<div style="height:12px"></div>' + einzeln,
-                          unten=12)}  # Layout
+    return {"lage": seite(kopf + '<div style="height:16px"></div>' + gelaende + leiste + '<div style="height:12px"></div>'
+                          + einzeln, unten=12)}  # Layout (Seite Lage seit 03.12.2026)

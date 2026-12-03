@@ -377,27 +377,11 @@ def short_gelaende(idx=None):
     return "🔴", "tiefer Bärenmarkt – Short kommt zu spät", ab
 
 
-GEGEN = {1: (P_VERTEILUNG, P_AB), -1: (P_BASIS, P_AUF)}   # Phasen der Branche gegen long bzw. short …
-MIT = {1: (P_AUF,), -1: (P_VERTEILUNG, P_AB)}               # … außer der Wechsel läuft schon in die Richtung
-
-
-def gegenwind(tk, t):
-    """Zeichen am Setup, wenn die Branche gegen seine Richtung steht (Micky 23.11.2026, Weinstein: keine Aktie in
-    einer schwachen Gruppe kaufen – gezeigt, nicht gefiltert): long in Phase 3/4, short in Phase 1/2, außer der
-    Wechsel der Branche läuft schon in die Richtung des Setups (3 → 2 für long; 1 → 4, 2 → 3 für short) → „🟡 Branche
-    4 (Abwärts)“, sonst ""."""
-    z = branche(tk) if t else None
-    r = 1 if t and t["richtung"] > 0 else -1
-    if not z or z.get("phase") not in GEGEN[r] or z.get("ziel") in MIT[r]:
-        return ""
-    return f'🟡 Branche {z["wort"]} ({z["name"]})'
-
-
 def heisse(n=MELDUNG_JE_SEITE):
     """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E5 am letzten
     Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang; Short =
     gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
-    Gegenwind der Branche, Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). → (Text, Anzahl)."""
+    Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). → (Text, Anzahl)."""
     import daten
     import einstieg
     import rueckenwind
@@ -412,7 +396,7 @@ def heisse(n=MELDUNG_JE_SEITE):
         kl = x.get("klasse")
         nm = daten.kurzname(tk)                                                     # Name hinter dem Kürzel (26.11.)
         teile = [f"{sym} {tk}" + (f" ({nm})" if nm else ""), einstieg_wort(tk, t, rw, steigt),
-                 f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", dreifach(tk, t, rw), gegenwind(tk, t),
+                 f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "", dreifach(tk, t, rw),
                  zonen.plan_kurz(t, zahl)]
         return " · ".join(s for s in teile if s)
 
@@ -461,5 +445,5 @@ def ueberdehnung_meldung(rw=None):
                       + (" · ◆/🎯" if tk in eigen else ""))
     rest = len(treffer) - len(einzeln)
     if rest:
-        zeilen.append(f"+ {rest} weitere – Seite Rückenwind, Block Überdehnung")
+        zeilen.append(f"+ {rest} weitere – Seite Einstiege und Truppen (Block Überdehnung)")
     return zeilen

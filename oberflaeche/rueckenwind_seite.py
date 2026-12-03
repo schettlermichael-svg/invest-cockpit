@@ -1,4 +1,4 @@
-"""Seite „Rückenwind“ (Modul rueckenwind_seite, Rechnung in kern/rueckenwind.py) (Konzept: KONZEPT_RUECKENWIND.md, 09.11.2026) – nur dieses Setup, getrennt von den Systemen.
+"""Bausteine der Seiten Einstiege, Truppen und Strömung (bis 03.12.2026 eine Seite „Rückenwind“; Modul rueckenwind_seite, Rechnung in kern/rueckenwind.py) (Konzept: KONZEPT_RUECKENWIND.md, 09.11.2026) – nur dieses Setup, getrennt von den Systemen.
 
 Bausteine für app.py: kopf (Lage in Zahlen), wetterkarte (Feld je Gruppe in den letzten 5 Wochen, seit 10.11.2026),
 gruppen (Tabelle nach Geldfluss), liste (alle Titel in der Rangfolge des Rückenwinds, 21.11.2026).
@@ -36,8 +36,8 @@ PUNKT = {"grün": "🟢", "gelb": "🟡", "rot": "🔴", "grau": "⚪"}
 
 
 def kopf(erg, titel=True):
-    """Kopf des Rückenwinds: Stand, Zähler je Klasse der Schlachtordnung, dreifacher Rückenwind. titel=False: ohne eigene Überschrift
-    (Seite Rückenwind mit Übersicht seit 10.11.2026 – die Überschrift steht dort ganz oben)."""
+    """Kopf der Seite Truppen: Stand, Zähler je Klasse der Schlachtordnung, dreifacher Rückenwind, Überdehnung.
+    titel=False: ohne eigene Überschrift (die Seite setzt sie selbst)."""
     from collections import Counter
     n = Counter(klasse(x) for x in erg["titel"].values())
     drei = len(dreifach_liste(erg))
@@ -52,10 +52,8 @@ def kopf(erg, titel=True):
         f'{len(erg["titel"])} Titel gerechnet'
         + (f' · {len(erg.get("ohne_daten") or [])} ohne Daten' if erg.get("ohne_daten") else "")
         + '</div></div>'
-        f'<p style="color:{TEXT_2};font-size:15px;margin:8px 0 14px">Kurs, Geld und Zahlen: RS-Dynamik des Titels, '
-        f'Geldfluss in Sektor, Branche und Thema (zwei von drei vorne und keine schwächelnd = grün), Fundament – die Strömung, '
-        f'der gemessene Einstieg (E1–E5) steht in der Spalte „Einstieg“. '
-        f'Ampeln, nichts gefiltert.</p>'
+        f'<p style="color:{TEXT_2};font-size:15px;margin:8px 0 14px">Wer hat Kraft und Nachschub? Schlachtordnung aus '
+        f'Front (RS) und Nachschub (Geld der Branche), dazu ▲▲▲ und die Überdehnung. Alle Titel, nichts gefiltert.</p>'
         f'<div style="display:flex;flex-wrap:wrap;gap:12px">'
         + "".join(f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;'
                   f'min-width:150px"><div style="color:{TEXT_2};font-size:13px">{k}</div>'
@@ -86,13 +84,14 @@ def _wochenfeld(punkt):
 
 def setups():
     """Einstieg jedes Titels aus dem letzten Zirkel-Lauf als Klartext ({Ticker: „🟢 E2 Enge · ▲▲▲“}): Stufe und Einstieg
-    (zirkel.einstieg_wort, eine Regel für Liste, Titelseite und Morgenmeldung; 02.12.2026), ▲▲▲, Gegenwind der Branche."""
+    (zirkel.einstieg_wort, eine Regel für Liste, Titelseite und Morgenmeldung; 02.12.2026), ▲▲▲. Der Gegenwind der
+    Branche (Zirkel, ungemessen) steht seit 03.12.2026 nicht mehr am Einstieg."""
     import einstieg
     import zirkel
     rw = (laden() or {}).get("titel") or {}
     steigt = einstieg.gelaende()
-    return {tk: " · ".join(x for x in (zirkel.einstieg_wort(tk, f["trade"], rw, steigt), zirkel.dreifach(tk, f["trade"], rw),
-                                       zirkel.gegenwind(tk, f["trade"])) if x)
+    return {tk: " · ".join(x for x in (zirkel.einstieg_wort(tk, f["trade"], rw, steigt), zirkel.dreifach(tk, f["trade"], rw))
+                           if x)
             for tk, f in zirkel.feld().items() if f.get("trade")}
 
 
@@ -239,57 +238,100 @@ def dreifach_liste(erg):
     return [(tk, x) for tk, x in erg["titel"].items() if rueckenwind.dreifach(x)]
 
 
-DREI_GRUPPEN = (("🎯", "Einstieg heute", "E1–E5 am letzten Schluss – Stufe, Kauf am Schluss, Stopp 3 ATR"),
-                ("⏳", "Warten auf einen Einstieg", "stark, aber heute kein gemessener Einstieg – nicht hinterherlaufen"))
-
-
 def dreifach_block(erg):
-    """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026; seit 01.12.2026 Kraft, Geld grün und führt) in zwei
-    Gruppen (02.12.2026): 🎯 Einstieg heute (E1–E5, nach Stufe, mit Plan) und ⏳ warten auf einen Einstieg. In der Gruppe
-    nach Klasse und Rang. Nichts gefiltert: jeder ▲▲▲-Titel steht in genau einer Gruppe."""
+    """Eigene Liste „▲▲▲ Dreifacher Rückenwind“ (Micky 23.11.2026; seit 01.12.2026 Kraft, Geld grün und führt). Seit
+    03.12.2026 eine Tabelle ohne eigenen Einstiegsblock – die Einstiege aller Titel stehen auf der Seite Einstiege; hier
+    je Titel Klasse, Einstieg (falls heute einer) und Überdehnung. Nach Klasse und Rang, nichts gefiltert."""
+    import einstieg
+    import watchlists
+    import zirkel
+    feld, wl = zirkel.feld(), watchlists.laden()
+    rw, steigt = (erg or {}).get("titel") or {}, einstieg.gelaende()
+    liste_ = sorted(dreifach_liste(erg), key=lambda p: (klasse(p[1]) or len(KLASSEN) + 1, -(p[1].get("rang") or 0)))
+    if not liste_:
+        return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind</h3><p style="color:{TEXT_3}">heute kein Titel mit '
+                     f'Kraft, Geld grün und führt – ▲▲▲ gibt es nur nach einer Korrektur des Markts</p>', oben=8, unten=0)   # Layout
+    zeilen = []
+    for tk, x in liste_:
+        t_ = (feld.get(tk) or {}).get("trade")
+        k = klasse(x)
+        ein = zirkel.einstieg_wort(tk, t_, rw, steigt) if t_ else ""
+        rang = f"🎖️ Elite · Rang {x['rang']}" if einstieg.elite(x) else f"Rang {x.get('rang', '–')}"
+        zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
+                      f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(rang)}</td><td>{t(ein)}</td>'
+                      f'<td>{t(einstieg.ueberdehnung_wort(x.get("ueberdehnung")))}</td></tr>')
+    return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind · {len(liste_)} Titel</h3>'
+                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kraft (Garde oder Angriff), Geld (Sektor und '
+                 f'Branche) grün und führt aus der Korrektur – die stärkste Truppe (Setups E70 1,73 gegen 1,27). '
+                 f'Gibt es nur nach einer Korrektur des Markts. Einstieg nur, wenn heute einer feuert.</p>'
+                 f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
+                 f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Rang</th><th>Einstieg heute</th>'
+                 f'<th>🌡️ Überdehnung</th></tr>{"".join(zeilen)}</table>', oben=8, unten=0)   # Layout
+
+
+STUFE_NAME = {"voll": "Volle Stufe", "schwach": "Schwächer", "ohne": "Ohne gemessenen Vorteil"}
+STOPP_ERKLAERUNG = ("Abstand zum Stopp (3 ATR unter dem Kauf): 🟢 bis 8 % · 🔴 darüber (Minervini) – kein Urteil über den "
+                    "Einstieg, sondern über die Positionsgröße: je weiter der Stopp, desto weniger Stück bei gleichem Risiko")
+
+
+def einstiege_block(erg):
+    """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E5 am letzten Schluss über alle
+    Titel, nach Stufe 🟢 🟡 ⚪, darin E1 vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang (dieselbe Folge wie die
+    Morgenmeldung); je Titel Klasse, Einstieg mit Überdehnung, Plan mit erklärter Stopp-Ampel. Dann Short: gefallene
+    Anführer. Nichts gefiltert. Ebene Tag."""
     import einstieg
     import watchlists
     import zirkel
     import zonen
     feld, wl = zirkel.feld(), watchlists.laden()
     rw, steigt = (erg or {}).get("titel") or {}, einstieg.gelaende()
-    gruppen_ = [[], []]
-    for tk, x in dreifach_liste(erg):
-        t_ = (feld.get(tk) or {}).get("trade")
-        gruppen_[0 if t_ and t_.get("art") in einstieg.EINSTIEGE else 1].append((tk, x))
-    if not any(gruppen_):
-        return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind</h3><p style="color:{TEXT_3}">heute kein Titel mit '
-                     f'Kraft, Geld grün und führt – ▲▲▲ gibt es nur nach einer Korrektur des Markts</p>', oben=8, unten=0)   # Layout
-    teile = []
-    for (sym, name, erkl), liste_ in zip(DREI_GRUPPEN, gruppen_):
-        zeilen = []
 
-        def _folge(p):                             # Stufe zuerst (🟢 vor 🟡 vor ⚪), dann Klasse, Rang
-            s_ = zirkel.stufe(p[0], (feld.get(p[0]) or {}).get("trade"), rw, steigt)
-            return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), klasse(p[1]) or len(KLASSEN) + 1,
-                    -(p[1].get("rang") or 0))
-        for tk, x in sorted(liste_, key=_folge):
-            t_ = (feld.get(tk) or {}).get("trade")
-            if sym == "🎯":
-                lage_ = f'{zirkel.einstieg_wort(tk, t_, rw, steigt)} · {zonen.plan_kurz(t_, zahl)}'
-                gw = zirkel.gegenwind(tk, t_)
-                lage_ += f" · {gw}" if gw else ""
-            else:
-                lage_ = f"🎖️ Elite · Rang {x['rang']}" if einstieg.elite(x) else f"Rang {x.get('rang', '–')}"
+    def folge(tk):
+        t_ = feld[tk]["trade"]
+        s_ = zirkel.stufe(tk, t_, rw, steigt)
+        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), sorted(einstieg.EINSTIEGE).index(t_["art"]),
+                not zirkel.dreifach(tk, t_, rw), klasse(rw.get(tk) or {}) or len(KLASSEN) + 1, -((rw.get(tk) or {}).get("rang") or 0))
+    lang = sorted((tk for tk, f in feld.items() if (f.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
+    kurz = sorted((tk for tk, f in feld.items() if (f.get("trade") or {}).get("art") == "anfuehrer"),
+                  key=lambda tk: (-(klasse(rw.get(tk) or {}) or 0), (rw.get(tk) or {}).get("rang") or 0))
+    gruppen_ = {k_: [] for k_ in einstieg.STUFE}
+    for tk in lang:
+        s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
+        gruppen_[s_[0] if s_ else "ohne"].append(tk)
+    wort = {"voll": "volle Stufe – Elite (Rang ≥ 90), Truppe Kraft, Gelände steigt",
+            "schwach": "schwächer – E1 oder E2 bei Rang 70–89", "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
+
+    def tabelle(tks, short=False):
+        z_ = []
+        for tk in tks:
+            t_, x = feld[tk]["trade"], rw.get(tk) or {}
             k = klasse(x)
-            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
-                          f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(lage_)}</td></tr>')
-        teile.append(f'<details open><summary style="cursor:pointer;font-size:16px;'
-                     f'font-weight:600;padding:6px 0">{sym} {name} ({len(liste_)}) <span style="font-weight:400;'
-                     f'font-size:13px;color:{TEXT_3}">{erkl}</span></summary>'
-                     + (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
-                        f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Stand</th></tr>'
-                        f'{"".join(zeilen)}</table>' if zeilen else
-                        f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
-    return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind · {sum(map(len, gruppen_))} Titel</h3>'
-                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kraft (Garde oder Angriff), Geld (Sektor und '
-                 f'Branche) grün und führt aus der Korrektur – die stärkste Truppe (Setups E70 1,73 gegen 1,27). '
-                 f'Gibt es nur nach einer Korrektur des Markts.</p>' + "".join(teile), oben=8, unten=0)   # Layout
+            ein = zirkel.einstieg_wort(tk, t_, rw, steigt) + (" · ▲▲▲" if zirkel.dreifach(tk, t_, rw) else "")
+            z_.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
+                      f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(ein)}</td>'
+                      f'<td>{t(zonen.plan_kurz(t_, zahl))}</td></tr>')
+        return (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
+                f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Einstieg</th>'
+                f'<th>Plan · {"Einstieg, Stopp, Frist" if short else "Kauf am Schluss, Stopp 3 ATR, Abstand"}</th></tr>'
+                f'{"".join(z_)}</table>')
+    teile = []
+    for k_, tks in gruppen_.items():
+        teile.append(f'<details{" open" if k_ != "ohne" else ""}><summary style="cursor:pointer;font-size:16px;'
+                     f'font-weight:600;padding:6px 0">{einstieg.STUFE[k_]} {STUFE_NAME[k_]} '
+                     f'({len(tks)}) <span style="font-weight:400;font-size:13px;color:{TEXT_3}">{t(wort[k_])}</span></summary>'
+                     + (tabelle(tks) if tks else f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
+    teile.append(f'<details open><summary style="cursor:pointer;font-size:16px;font-weight:600;padding:6px 0">🐻 Short · '
+                 f'gefallener Anführer ({len(kurz)}) <span style="font-weight:400;font-size:13px;color:{TEXT_3}">kurz und '
+                 f'gezielt: höchstens {zonen.SHORT_FRIST} Tage</span></summary>'
+                 + (tabelle(kurz, True) if kurz else f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
+    gel = (f'<b style="color:{GRUEN}">🟢 Gelände steigt – Einstiege tragen</b>' if steigt else
+           f'<b style="color:{ROT}">🔴 Gelände steigt nicht – Einstiege ohne gemessenen Vorteil</b>')
+    return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
+                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
+                 f'Schluss. Gemessen Ø R nach 70 Tagen (volle Stufe, Stopp 3 ATR): E1 +0,86 · E2 +0,83 · E3 +0,71 · E4 '
+                 f'+0,66 · E5 +0,54 · beliebiger Tag +0,38. Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: '
+                 f'Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
+                 + "".join(teile), oben=8, unten=0)   # Layout
 
 
 UEBER_GRUPPEN = (("an50", "↘", "An der 50er – heute", "überdehnt gewesen, heute höchstens 1 ATR über der 50er oder sie "
@@ -301,7 +343,7 @@ UEBER_GRUPPEN = (("an50", "↘", "An der 50er – heute", "überdehnt gewesen, h
                  ("normalisiert", "✓", "Normalisiert", "nach der Überdehnung an der 50er – Kauf wieder normal (+0,45 R)"))
 
 
-def ueberdehnung_block(erg):
+def ueberdehnung_block(erg, nur=None):
     """Überblick Überdehnung (Micky 03.12.2026: „ständig den Überblick haben, welche Titel sich auf eine Überdehnung
     zubewegen, wie weit sie davon entfernt sind oder ob diese bereits überdehnt sind … ebenso sehen, dass sich der Titel
     durch einen Rücksetzer wieder normalisiert hat“). Vier Gruppen (einstieg.ueberdehnung), je nach Klasse und Abstand;
@@ -311,6 +353,8 @@ def ueberdehnung_block(erg):
     wl, titel_ = watchlists.laden(), (erg or {}).get("titel") or {}
     teile, gesamt = [], 0
     for stand, sym, name, erkl in UEBER_GRUPPEN:
+        if nur and stand not in nur:
+            continue
         def _in(u):
             return bool(u.get("an50")) if stand == "an50" else (u.get("stand") == stand and not u.get("an50"))
         liste_ = sorted(((tk, x) for tk, x in titel_.items() if _in(x.get("ueberdehnung") or {})),
@@ -334,6 +378,8 @@ def ueberdehnung_block(erg):
                         f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Abstand zur 350er</th>'
                         f'<th></th><th>Linien</th></tr>{"".join(zeilen)}</table>' if zeilen else
                         f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
+    if nur:                                       # Seite Einstiege: nur „an der 50er“ (Kauf dort wieder normal)
+        return seite("".join(teile), oben=8, unten=0)   # Layout
     return seite(f'<h3 style="margin:0">🌡️ Überdehnung · {gesamt} Titel</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Abstand des Tagesschlusses zur 350-Tage-Linie, '
                  f'gemessen in der eigenen Schwankung des Titels (ATR 20). Ab 10 ATR hat sich der ganze Lauf zu weit von '
@@ -560,7 +606,7 @@ SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "M
 SPALTEN_HILFE = {
     "Einstieg": "Einstieg am letzten Schluss mit Stufe (02.12.2026): 🟢 voll = 🎖️ Elite, Truppe Kraft, Gelände steigt · "
                 "🟡 schwächer = E1/E2 bei Rang 70–89 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): E1 Rücksetzer "
-                "nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Base-Hoch +0,66 · E5 leiser Rücksetzer +0,54 · "
+                "nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Neues Hoch nach langer Pause +0,66 · E5 leiser Rücksetzer +0,54 · "
                 "beliebiger Tag +0,38. 🐻 gefallener Anführer: short, 5 Tage",
     "🌡️ Überdehnung": "Abstand des Schlusses zur 350-Tage-Linie in ATR 20 (Faith; 03.12.2026). ⚠️ überdehnt ab 10 ATR: "
                       "dort zu kaufen ist gemessen der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T), ein Short "

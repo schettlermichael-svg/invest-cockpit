@@ -13,7 +13,7 @@ Schritte (jeder für sich abgesichert; scheitert einer, laufen die übrigen weit
   4. Tageskurse aller Titel (Revier, Watchlist, Positionen, Gesamtmarkt) und Wechselkurse (Yahoo)
   5. samstags (nach dem Freitag) Revier-Pflege; TradingView-Kennzahlen (Screener-Schnittstelle, ohne Login)
   6. Rückenwind, Zirkel (Kreislauf, Einstiege E1–E5, Hochs/Tiefs je Titel; löst am 22.11.2026 den
-     Kartentisch ab), Lage (Seite Rückenwind), Schrank; danach die Morgenmeldung (Einstiege E1–E5, gefallener Anführer)
+     Kartentisch ab), Lage (Seite Lage), Schrank; danach die Morgenmeldung (Einstiege E1–E5, gefallener Anführer)
   7. Datenstand-Wache: Kurstag jedes Teils ins Protokoll (rot, wenn sie verschiedene Tage haben)
   8. Massive-Durchgänge für Lücken der
      30-Minuten-Kerzen bis 11:30 Uhr (Erstbefüllung, neue Titel)
@@ -188,7 +188,7 @@ def main():
     try:                                          # Morgenmeldung: Einstiege E1–E5 nach Stufe (02.12.2026)
         import zirkel
         text_, n_ = zirkel.heisse()
-        if not _mitteilung(text_, True, titel=f"Einstiege: {n_}", seite="Rückenwind", warnung=False):   # hohe Priorität: kommt als Push durch (Micky 27.11.2026)
+        if not _mitteilung(text_, True, titel=f"Einstiege: {n_}", seite="Einstiege", warnung=False):   # hohe Priorität: kommt als Push durch (Micky 27.11.2026)
             raise RuntimeError("ntfy nahm die Meldung nicht an")
     except Exception as e:  # noqa: BLE001 – ohne Liste läuft der Lauf weiter, aber nie still (Micky 27.11.2026)
         import traceback as tb_
@@ -306,14 +306,14 @@ def datenstand_zeile(ds=None):
 
 
 def _kopf_neu():
-    """Die abgelegte Seite Rückenwind noch einmal bauen, wenn das Protokoll fertig ist (12.11.2026): Sie wird im Schritt
+    """Die abgelegte Seite Lage noch einmal bauen, wenn das Protokoll fertig ist (12.11.2026): Sie wird im Schritt
     „Lage“ mitten im Lauf gebaut und zeigte deshalb bis zur nächsten Programmänderung „Nachtlauf läuft noch oder brach
     ab“."""
     try:
         import uebersicht
         uebersicht.ablegen(uebersicht.seite_uebersicht())
     except Exception as e:  # noqa: BLE001 – die alte Ablage bleibt, die App baut sonst selbst
-        print(f"Seite Rückenwind nach Laufende nicht neu abgelegt: {e}", flush=True)
+        print(f"Seite Lage nach Laufende nicht neu abgelegt: {e}", flush=True)
 
 
 def stand():

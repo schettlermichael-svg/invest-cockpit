@@ -2191,3 +2191,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   „↘ An der 50er heute“ im Kopf von Rückenwind, eigene erste Gruppe im Block, Zusatz im Einstieg
   (`zirkel.einstieg_wort`: „· ⚠️ überdehnt“ bzw. „· ↘ an der 50er“ – damit in Liste, ▲▲▲, Morgenmeldung, Analyse,
   Strategen), Abschnitt in der Morgenmeldung (`zirkel.ueberdehnung_meldung`).
+
+### 03.12.2026 · Rückenwind in vier Seiten (Micky: „extrem unübersichtlich … ordnung in unsere app“)
+- Seiten: **Lage** (uebersicht.seite_uebersicht: Gelände als die eine gemessene Ampel – einstieg.gelaende_werte –, Markt,
+  Moral, Wetter grau als Beschreibung) · **Einstiege** (Startseite; rueckenwind_seite.einstiege_block: alle E1–E5 nach
+  Stufe, Short, Stopp-Ampel erklärt; „↘ an der 50er“; Vorwärts-Protokoll) · **Truppen** (Kacheln, ▲▲▲ als eine Tabelle,
+  Überdehnung, alle Tabellen mit allen Spalten, Watchlists) · **Strömung** (Wetterkarte, Gruppen, Zirkel als
+  Beschreibung). API-Schlüssel und Handy jetzt auf System. Alte Lesezeichen: Rückenwind → Einstiege.
+- E4 heißt „Neues Hoch nach langer Pause“ (Regel unverändert). zirkel.gegenwind entfernt (ungemessen), ebenso
+  gestaltung.station/sprungleiste/STATIONEN.

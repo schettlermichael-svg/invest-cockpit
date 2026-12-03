@@ -321,7 +321,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
             A(f'<line x1="{LINKS}" x2="{ende}" y1="{Y(e4_):.1f}" y2="{Y(e4_):.1f}" stroke="{ORIENT_FARBE["e4"]}" '
               f'stroke-width="1.5" stroke-dasharray="6 4"><title>E4-Linie: höchster Schluss der 52 Wochen – ein Schluss '
               f'darüber nach mindestens {einstieg.BASE_TAGE} Tagen Base ist E4</title></line>')   # Layout
-            orient_etikett(e4_, f"E4-Linie {zahl(e4_)}" + (f" · Base {sh} T." + (" ✓" if sh >= einstieg.BASE_TAGE else "")
+            orient_etikett(e4_, f"E4-Linie {zahl(e4_)}" + (f" · Pause {sh} T." + (" ✓" if sh >= einstieg.BASE_TAGE else "")
                                                          if sh is not None else ""), ORIENT_FARBE["e4"])
         for g_ in ORIENT_LINIEN:                                                    # 50er, 100er, 350er
             r_ = reihe_(W_["m50"] if g_ == einstieg.LINIE else W_["m1"] if g_ == einstieg.KREUZ_SCHNELL else W_["m2"])
@@ -714,7 +714,7 @@ def legende():
              (ORIENT_FARBE[50], "Tag · 50er (E1, E2 und E5 nur darüber) · grün 100er · schwarz 350er – die Kreuzung 100 über 350 "
               "öffnet 60 Tage lang E1"),
              (ORIENT_FARBE["e4"], "Tag · E4-Linie gestrichelt: höchster Schluss der 52 Wochen – ein Schluss darüber nach "
-              "mindestens 120 Tagen Base ist E4"),
+              "mindestens 120 Tagen Pause (ohne neues Hoch) ist E4"),
              (ORIENT_FARBE["ueber"], "Tag · rot gestrichelt: überdehnt ab 350er + 10 ATR – dort zu kaufen ist gemessen der "
               "schlechteste Einstieg (kein Short); erst an der 50er wieder normal"),
              (ORIENT_FARBE["hinter_f"], "Tag · Hinterherlauf-Zone: höchstens 3 % unter dem höchsten Schluss – dort zu kaufen "

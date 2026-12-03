@@ -41,12 +41,6 @@ KAESTEN = {
              fuehrt="Weinstein (erst Markt, dann Gruppe, dann Titel)", zeichen="🌱/🍂",
              messung=["rueckenwind._gruppen_zirkel", "rueckenwind._gruppen_index"], stand="gemessen",
              pruefer=["Zustand der Gruppe"]),
-        dict(name="Gegenwind der Gruppe", zustand=None,
-             regel="Steht die Branche gegen die Richtung eines Setups (long in Jahreszeit 3/4, short in Jahreszeit 1/2), trägt "
-                   "das Setup das Zeichen „🟡 Branche …“ – auf der Titelseite, in der Liste und in der Morgenmeldung; "
-                   "gezeigt, nicht gefiltert (Micky 23.11.2026).",
-             fuehrt="Weinstein (keine Aktie in einer schwachen Gruppe kaufen)", zeichen="🟡",
-             messung=["zirkel.gegenwind", "zirkel.branche"], stand="gemessen", pruefer=["Zustand der Gruppe"]),
         dict(name="Rotation und Breite", zustand=None,
              regel="Feld aus RS-Stärke und Schwung gegen den S&P 500 (fünf Wochen als Kästchen), Breite = Anteil der "
                    "Mitglieder über dem GD50 heute und vor 4 Wochen – als Zeichen neben dem Zirkel.",
@@ -490,7 +484,7 @@ BEREICHE = [
          regel="Nach dem Nachtlauf eine Meldung aufs Handy: zuerst das Gelände (S&P 500 steigt oder nicht), dann bis 5 "
                "Long mit einem Einstieg E1–E5 am letzten Schluss – 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 "
                "vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang – und bis 5 Short (gefallener Anführer, Rückzug zuerst); je Titel "
-               "Kürzel mit Firmenname (daten.kurzname), Stufe und Einstieg, Klasse, ▲▲▲, Gegenwind, Plan (Kauf am "
+               "Kürzel mit Firmenname (daten.kurzname), Stufe und Einstieg, Klasse, ▲▲▲, Plan (Kauf am "
                "Schluss, Stopp 3 ATR, Risiko-Ampel); ohne Einstieg sagt die Meldung das.",
          messung=["zirkel.heisse", "zirkel.einstieg_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
     dict(name="Einstiege E1–E5 mit Stufe", quelle="Messungen 01./02.12.2026 (werkzeuge/messung/einstieg*.py, "
@@ -539,7 +533,7 @@ BEREICHE = [
          regel="Jeder Einstieg E1–E5 und jeder gefallene Anführer des Nachtlaufs wird am Signaltag mit Kurs, Stopp, "
                "Stufe, Klasse, Rang und Gelände abgelegt (daten/einstiege, nur Mac und Server) und nach 20 und 70 "
                "Handelstagen gerechnet wie in der Messung (Ausstieg am Stopp oder am Schluss nach N Tagen, Gewinne bei "
-               "10 R gekappt); die Seite Rückenwind zeigt je Einstieg und Stufe Ø R, Treffer und den gemessenen Wert.",
+               "10 R gekappt); die Seite Einstiege zeigt je Einstieg und Stufe Ø R, Treffer und den gemessenen Wert.",
          messung=["einstieg.protokollieren", "einstieg.protokoll_auswerten", "einstieg._r", "rueckenwind_seite.protokoll_block"],
          pruefer=[], luecke="kein Prüfer"),
     dict(name="Short: gefallener Anführer", quelle="O'Neil/Morales (How to Make Money Selling Stocks Short; Short-Selling with "

@@ -32,7 +32,7 @@ SYSTEM = """Du bist der Stratege der MARAGA INVESTMENT APP – ein Sniper, kein 
 als nummerierte Felder (F1, F2 …): den Zirkel (Jahreszeit 1 Basis, 2 Aufwärts, 3 Verteilung, 4 Abwärts, mit den Zeichen,
 die ihn tragen, und dem Keim des Gegenteils), Spanne und Phase auf Woche, Tag und Stunde (Livermores Spanne zwischen
 seinem letzten Pivotal Point oben und unten, in der Stunde die Balance), den Einstieg der App (gemessen: E1 Rücksetzer nach
-der Kreuzung 100/350, E2 Enge, E3 EP-Gap, E4 erstes 52-Wochen-Hoch nach langer Base, E5 leiser Rücksetzer – Kauf am
+der Kreuzung 100/350, E2 Enge, E3 EP-Gap, E4 neues Hoch nach langer Pause (erstes 52-Wochen-Schlusshoch nach mindestens 120 Tagen ohne), E5 leiser Rücksetzer – Kauf am
 Schluss, Stopp 3 ATR; einen Vorteil haben sie nur bei Elite (RS-Rang ≥ 90), Truppe Kraft und steigendem Gelände; short
 der gefallene Anführer), die Stellungen (Livermores noch nicht durchbrochene Pivotal Points) und die freie Bahn, die
 Schlachtordnung (Klasse 1 Garde bis 5 Rückzug), Rückenwind und Geldfluss, den Markt und die Tiefenanalyse.

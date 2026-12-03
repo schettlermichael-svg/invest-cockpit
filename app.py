@@ -59,17 +59,20 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Rückenwind", "Titelseite", "Analyse", "Depot", "Performance", "System"]   # Rückenwind = Lagezentrum; Depot und
+ansicht_liste = ["Lage", "Einstiege", "Truppen", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
+# Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
+# jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
 # abgebaut, die Seite Setups am 21.11.2026 (Micky: Auswahl und Chart statt Setup-Listen)
 # System (Micky 27.11.2026): die ganze Karte unseres Systems (oberflaeche/systemkarte.html)
-ALTE_SEITEN = {"Übersicht": "Rückenwind", "Konferenzraum": "Rückenwind", "Setups": "Rückenwind"}   # alte Lesezeichen
+ALTE_SEITEN = {"Übersicht": "Lage", "Konferenzraum": "Lage", "Setups": "Einstiege", "Rückenwind": "Einstiege"}   # alte Lesezeichen
+START = "Einstiege"                              # die Hauptseite jeden Morgen
 # Startwerte einmal aus der Adresszeile übernehmen; danach führt Streamlit den Zustand selbst.
 # (Ein index= aus der Adresszeile bei jedem Lauf legte das Bedienelement neu an – dann brauchte
 # ein Wechsel zwei Klicks.)
 if "ansicht" not in st.session_state:
-    seite = ALTE_SEITEN.get(st.query_params.get("seite", "Rückenwind"), st.query_params.get("seite", "Rückenwind"))
-    st.session_state.ansicht = seite if seite in ansicht_liste else "Rückenwind"
+    seite = ALTE_SEITEN.get(st.query_params.get("seite", START), st.query_params.get("seite", START))
+    st.session_state.ansicht = seite if seite in ansicht_liste else START
     st.session_state.titel_tk = st.query_params.get("t", "HWM")
 if "titel_tk" not in st.session_state:          # offene Sitzungen von vor dem 16.11.2026
     st.session_state.titel_tk = (st.session_state.get("ticker") or st.query_params.get("t", "HWM")).strip().upper()
@@ -348,7 +351,7 @@ def zeigen(name, *args):
     eingebetteter SVG-Grafiken (den Chart)."""
     try:
         ab = uebersicht.abgelegt() if name == "uebersicht" else None   # vom Abendlauf gebaut: sofort da
-        if ab is not None and "lage" not in ab[0]:   # abgelegt vor dem Zusammenlegen (10.11.2026): neu bauen
+        if ab is not None and ("lage" not in ab[0] or "Gelände · die" not in ab[0]["lage"]):   # vor dem 03.12.2026: neu
             ab = None
         if ab is not None:
             html, alt = ab
@@ -358,45 +361,59 @@ def zeigen(name, *args):
             with st.spinner("Lade und rechne …"):
                 html = _gebaut(name, _codestand(), *args)
             _QUELLE["text"] = "frisch gerechnet" if time.time() - t0 > 0.5 else "aus dem Zwischenspeicher"
-        if isinstance(html, dict):                   # Seite Rückenwind: ① Lage, ② Rückenwind
+        if isinstance(html, dict):                   # Seite Lage
             st.markdown(html["lage"], unsafe_allow_html=True)
-            st.markdown(gestaltung.seite(gestaltung.station("wind"), oben=16, unten=0), unsafe_allow_html=True)
-            try:                                     # ein Fehler im Rückenwind lässt Lagekarte und Truppe stehen
-                rueckenwind_zeigen()
-            except Exception as e:  # noqa: BLE001
-                _fehler(e)
         else:
             st.markdown(html, unsafe_allow_html=True)
     except Exception as e:  # noqa: BLE001
         _fehler(e)
 
 
-def rueckenwind_zeigen():
-    """Seite „Rückenwind“, ② (KONZEPT_RUECKENWIND.md): Strömungskarte, Gruppen nach Geldfluss und die Titel in der
-    Rangfolge des Rückenwinds (21.11.2026). Rechnet nicht – liest den Stand des Frühlaufs."""
+def _rueckenwind_stand():
+    """Der Stand des Rückenwinds (Nachtlauf) oder None mit Hinweis."""
     import rueckenwind as rw_kern
-    import rueckenwind_seite as rw
     erg = rw_kern.laden()
     if not erg:
         st.markdown(gestaltung.seite("<p>Noch kein Stand – der Rückenwind wird im Nachtlauf gerechnet.</p>"), unsafe_allow_html=True)
+    return erg
+
+
+def _seitenkopf(titel, frage, erg):
+    st.markdown(gestaltung.seite(
+        f'<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;'
+        f'border-bottom:1px solid {gestaltung.RAND};padding-bottom:12px">'
+        f'<h1 style="margin:0;font-size:32px;font-weight:600">{titel} · {frage}</h1>'
+        f'<span style="color:{gestaltung.TEXT_2};font-size:14px">Stand {erg["stand"][8:10]}.{erg["stand"][5:7]}.{erg["stand"][:4]} · Ebene Tag</span>'
+        f'</div>', oben=8, unten=0), unsafe_allow_html=True)   # Layout
+
+
+def einstiege_zeigen():
+    """Seite „Einstiege“ (Micky 03.12.2026): wo greife ich heute an? Alle E1–E5 nach Stufe, Short, an der 50er, Protokoll."""
+    import rueckenwind_seite as rw
+    erg = _rueckenwind_stand()
+    if not erg:
         return
+    _seitenkopf("Einstiege", "Wo greife ich heute an?", erg)
+    st.markdown(rw.einstiege_block(erg), unsafe_allow_html=True)
+    st.markdown(rw.ueberdehnung_block(erg, nur=("an50",)), unsafe_allow_html=True)
+    with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
+        st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
+
+
+def truppen_zeigen():
+    """Seite „Truppen“ (Micky 03.12.2026): wer hat Kraft und Nachschub? Kacheln, ▲▲▲, Überdehnung, Tabellen Garde bis
+    Rückzug mit allen Spalten (RS, Momentum, Nachschub, Volumen, Zahlen …)."""
+    import rueckenwind as rw_kern
+    import rueckenwind_seite as rw
+    erg = _rueckenwind_stand()
+    if not erg:
+        return
+    _seitenkopf("Truppen", "Wer hat Kraft und Nachschub?", erg)
     with st.container(key="rueckenwind"):
         st.markdown(rw.kopf(erg, titel=False), unsafe_allow_html=True)
         st.markdown(rw.dreifach_block(erg), unsafe_allow_html=True)    # eigene ▲▲▲-Liste (Micky 23.11.2026)
         st.markdown(rw.ueberdehnung_block(erg), unsafe_allow_html=True)   # Überblick Überdehnung (03.12.2026)
-        with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
-            st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
-        import handbuch
-        with st.expander("📖 Handbuch: Der Zirkel"):
-            st.markdown(handbuch.TEXT)
-        st.markdown(gestaltung.seite("<h3 style='margin:0'>Wetterkarte der Strömung · wohin das Geld fließt</h3>", oben=8,
-                                     unten=0), unsafe_allow_html=True)
-        art = st.radio("Ebene", ["Sektor", "Branche", "Thema"], horizontal=True, key="rw_ebene", index=1)
-        st.markdown(rw.wetterkarte(erg, art), unsafe_allow_html=True)
-        with st.expander(f"Alle {'Sektoren' if art == 'Sektor' else 'Branchen' if art == 'Branche' else 'Themen'} "
-                         f"nach Geldfluss"):
-            st.dataframe(rw.gruppen(erg, art), hide_index=True, use_container_width=True)
-        st.markdown(gestaltung.seite("<h3 style='margin:0'>Titel mit Rückenwind</h3>"
+        st.markdown(gestaltung.seite("<h3 style='margin:0'>Alle Titel in der Schlachtordnung</h3>"
                                      f"<p style='color:{gestaltung.TEXT_2};font-size:14px;margin:6px 0 0'>Schlachtordnung aus "
                                      "Front (Truppe vorne: 🦈, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ 70) und Nachschub (💰 Geld der Branche), "
                                      "gemessen 30.11.2026: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS-Linie "
@@ -427,6 +444,22 @@ def rueckenwind_zeigen():
                              column_config=spalten)
 
 
+def stroemung_zeigen():
+    """Seite „Strömung“ (Micky 03.12.2026): wohin fließt das Geld? Wetterkarte, Gruppen nach Geldfluss; der Zirkel
+    (Jahreszeit) nur als Beschreibung."""
+    import rueckenwind_seite as rw
+    erg = _rueckenwind_stand()
+    if not erg:
+        return
+    _seitenkopf("Strömung", "Wohin fließt das Geld?", erg)
+    art = st.radio("Ebene", ["Sektor", "Branche", "Thema"], horizontal=True, key="rw_ebene", index=1)
+    st.markdown(rw.wetterkarte(erg, art), unsafe_allow_html=True)
+    with st.expander(f"Alle {'Sektoren' if art == 'Sektor' else 'Branchen' if art == 'Branche' else 'Themen'} "
+                     f"nach Geldfluss"):
+        st.dataframe(rw.gruppen(erg, art), hide_index=True, use_container_width=True)
+    import handbuch
+    with st.expander("📖 Der Zirkel (Jahreszeit) – Beschreibung, nicht gemessen"):
+        st.markdown(handbuch.TEXT)
 
 
 ANLEITUNG_SCHLUESSEL = """**So legst du den API-Schlüssel an (einmalig, etwa 5 Minuten):**
@@ -550,12 +583,17 @@ def datenstand_zeigen():
                 unsafe_allow_html=True)
 
 
-if ansicht == "Rückenwind":                  # Lage, Strömung, Titel mit Rückenwind (22.11.2026)
+if ansicht == "Lage":                          # vier Seiten statt Rückenwind (Micky 03.12.2026)
     zeigen("uebersicht")
-    _, w_ = st.columns([10, 2])                # Werkzeuge unten (22.11.2026): Watchlists, Verbindungen · Layout
-    with w_:
-        watchlists_verwalten()
-    verbindungen_zeigen()
+elif ansicht in ("Einstiege", "Truppen", "Strömung"):
+    try:
+        {"Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Strömung": stroemung_zeigen}[ansicht]()
+    except Exception as e:  # noqa: BLE001
+        _fehler(e)
+    if ansicht == "Truppen":                   # Werkzeug unten: Watchlists verwalten · Layout
+        _, w_ = st.columns([10, 2])
+        with w_:
+            watchlists_verwalten()
 elif ansicht == "Depot":                       # Depot (16.11.2026): Konto, Hitze, Positionen, Chart der Position
     try:
         depot_zeigen()
@@ -570,6 +608,7 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oberflaeche", "systemkarte.html"),
               encoding="utf-8") as f_:
         st.markdown(f_.read().split("\n", 1)[1], unsafe_allow_html=True)   # erste Zeile = Hinweis für die Pflege
+    verbindungen_zeigen()                      # API-Schlüssel und Handy (vorher unten auf Rückenwind)
 elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026, aus der App Titel-Analyse)
     datenstand_zeigen()
     try:

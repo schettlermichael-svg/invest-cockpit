@@ -77,7 +77,7 @@ def _stunde_bezug(symbol, ebene="Stunde"):
 
 def _setup_html(r):
     """Der Einstieg in Zeilen (02.12.2026): Stufe mit Grund, Position (Kauf am Schluss, Stopp 3 ATR, Stückzahl aus dem
-    Risiko je Trade), Abstand zum Stopp, ▲▲▲, Gegenwind der Gruppe; der gefallene Anführer mit Frist und Gelände –
+    Risiko je Trade), Abstand zum Stopp, ▲▲▲; der gefallene Anführer mit Frist und Gelände –
     oder "" ohne Trade."""
     tr = r["fuehrte"]["trade"]
     if not tr:
@@ -118,9 +118,6 @@ def _setup_html(r):
         z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + konto)
     if zirkel.dreifach(r["tk"], tr):               # Kraft, Geld und führt (gemessen 01.12.2026)
         z.append(f'<span style="color:{GRUEN}">▲▲▲ dreifacher Rückenwind – Kraft, Geld grün und führt aus der Korrektur</span>')
-    gw = zirkel.gegenwind(r["tk"], tr)              # die Branche steht gegen die Richtung (Weinstein)
-    if gw:
-        z.append(f'<span style="color:{GELB}">{t(gw)} – Gegenwind der Gruppe</span>')
     return "".join(f'<div style="font-size:14px;color:{TEXT_2};margin-top:2px">{x}</div>' for x in z)
 
 
@@ -223,7 +220,7 @@ def einstieg_karten(r):
           + ("" if ne["kurs"] > ne["m50"] else " (und über der 50er)"))
     sh = ne["seit_hoch"]
     e4 = ((f'52W-Schlusshoch {z(ne["hoch52"])} ({p((ne["hoch52"] / ne["kurs"] - 1) * 100)}), letztes Hoch vor {sh} T. – '
-           + ("Base lang genug" if sh >= einstieg.BASE_TAGE else f'Base erst ab {einstieg.BASE_TAGE} T.'))
+           + ("Pause lang genug" if sh >= einstieg.BASE_TAGE else f'Pause erst ab {einstieg.BASE_TAGE} T.'))
           if sh is not None and ne["hoch52"] == ne["hoch52"] else "kein früheres 52W-Hoch in den Kursen")
     e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem 10-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
           f'Volumen 3 T. {zahl((ne["leise"] or 0) * 100, 0)} % (leise unter {zahl(einstieg.LEISE_ANTEIL * 100, 0)} %)')
@@ -240,7 +237,7 @@ def einstieg_karten(r):
     hoch_s = float(df["Close"].iloc[-JAHR_TAGE:].max())                     # Kurs am Hoch: eine Rechnung mit rs
     hinter = rs_mod.KURS_NAH * hoch_s
     if tr:                                                   # der Plan aus einer Quelle (_setup_html): Stufe,
-        k3 = [_setup_html(r)]                                # Position mit Stückzahl, Abstand, ▲▲▲, Gegenwind
+        k3 = [_setup_html(r)]                                # Position mit Stückzahl, Abstand, ▲▲▲
     else:
         a_ = ne["atr"] or 0
         k3 = ["<b>Heute kein Einstieg.</b>",
