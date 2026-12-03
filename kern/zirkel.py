@@ -323,8 +323,10 @@ def einstieg_wort(tk, t, rw=None, steigt=None):
     s_ = stufe(tk, t, rw, steigt)
     if not s_:
         return ""
-    u = ((rw if rw is not None else _rw()).get(tk) or {}).get("ueberdehnung") or {}   # Überdehnung (03.12.2026)
-    zusatz = (" · ↘ an der 50er" if u.get("an50") and not u.get("heute") else
+    x_ = (rw if rw is not None else _rw()).get(tk) or {}
+    u = x_.get("ueberdehnung") or {}                                              # Überdehnung (03.12.2026)
+    zusatz = (" · 🤝 Übernahme? – Kurs festgenagelt" if x_.get("uebernahme") else
+              " · ↘ an der 50er" if u.get("an50") and not u.get("heute") else
               " · ⚠️ überdehnt" if u.get("stand") in ("über", "wirkt") else "")
     return f'{einstieg.STUFE[s_[0]]} {t["name"]}{zusatz}'
 

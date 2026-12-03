@@ -420,6 +420,18 @@ def _themenname(g, rang):
     return ", ".join(top) + " · " + ", ".join(b for b, _ in g.get("branchen", [])[:3])
 
 
+def _uebernahme(tk, B):
+    """🤝 Übernahme? – Kurs festgenagelt (einstieg.uebernahme, Micky 03.12.2026)."""
+    import einstieg
+    if tk not in B["Close"].columns:
+        return False
+    df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+    try:
+        return einstieg.uebernahme(df)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _ueberdehnung(tk, B):
     """Überdehnung des Titels (einstieg.ueberdehnung, Micky 03.12.2026) aus den Tageskerzen der 2 Jahre – JSON-fest."""
     import einstieg
@@ -533,6 +545,7 @@ def rechnen(netz=False):
              "fuehrt": bool(zeichen.fuehrt(c, spy.reindex(c.index).ffill(), fenster, float(c.iloc[-JAHR_TAGE:].max())))}
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
         x["ueberdehnung"] = _ueberdehnung(tk, B)
+        x["uebernahme"] = _uebernahme(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
     grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None

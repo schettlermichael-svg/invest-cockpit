@@ -368,7 +368,8 @@ def ueberdehnung_block(erg, nur=None):
                      f'seit {pd.Timestamp(u["seit"]):%d.%m.}' if stand in ("über", "wirkt") and u.get("seit") else
                      f'50er berührt {pd.Timestamp(u["normal_tag"]):%d.%m.}' if stand == "normalisiert" and u.get("normal_tag")
                      else "")
-            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
+            zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}'
+                          f'{" 🤝" if x.get("uebernahme") else ""}</td>'
                           f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{einstieg.abstand_text(u["abstand"])}</td>'
                           f'<td>{datum}</td><td>überdehnt ab {zahl(u["linie"])} · 50er {zahl(u["m50"])}</td></tr>')
         teile.append(f'<details{" open" if stand != "nah" else ""}><summary style="cursor:pointer;font-size:16px;'
@@ -381,7 +382,9 @@ def ueberdehnung_block(erg, nur=None):
     if nur:                                       # Seite Einstiege: nur „an der 50er“ (Kauf dort wieder normal)
         return seite("".join(teile), oben=8, unten=0)   # Layout
     return seite(f'<h3 style="margin:0">🌡️ Überdehnung · {gesamt} Titel</h3>'
-                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Abstand des Tagesschlusses zur 350-Tage-Linie, '
+                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">🤝 = Kurs festgenagelt, vermutlich eine Übernahme '
+                 f'– die winzige Schwankung bläht den Abstand auf, die Überdehnung sagt dort nichts. Abstand des '
+                 f'Tagesschlusses zur 350-Tage-Linie, '
                  f'gemessen in der eigenen Schwankung des Titels (ATR 20). Ab 10 ATR hat sich der ganze Lauf zu weit von '
                  f'seinem Fundament entfernt – gemessen der schlechteste Kauf, aber kein Short. Die klassischen Zeichen '
                  f'(Climax-Tag, RSI, +25 % in 15 Tagen) tragen als Warnung nicht.</p>' + "".join(teile), oben=8, unten=0)   # Layout
@@ -613,7 +616,9 @@ SPALTEN_HILFE = {
                       "verliert trotzdem · ⚠️ wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste "
                       "Rücksetzer ist zu früh · ✓ normalisiert: 50er berührt (bis 20 Tage), Kauf wieder normal (+0,45 R) · "
                       "↗ nähert sich: 7–10 ATR, nur Hinweis (gemessen noch +0,52 R) · ↘ an der 50er: überdehnt gewesen, heute "
-                      "höchstens 1 ATR über der 50er – Kauf wieder normal (+0,46 R) · ✓ heute normalisiert: 50er heute berührt",
+                      "höchstens 1 ATR über der 50er – Kauf wieder normal (+0,46 R) · ✓ heute normalisiert: 50er heute berührt · "
+                      "🤝 Übernahme?: Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und ≤ ⅓ der üblichen) – Überdehnung und "
+                      "Enge sagen dann nichts",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
                 "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (bei allen "
                 "Einstiegen am stärksten)",
@@ -648,7 +653,7 @@ def liste(erg, nur=None):
         abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append({
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
             "Einstieg": trades.get(tk, "").replace(" · ▲▲▲", ""),
-            "🌡️ Überdehnung": einstieg.ueberdehnung_wort(x.get("ueberdehnung")),
+            "🌡️ Überdehnung": ("🤝 Übernahme? · " if x.get("uebernahme") else "") + einstieg.ueberdehnung_wort(x.get("ueberdehnung")),
             "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),

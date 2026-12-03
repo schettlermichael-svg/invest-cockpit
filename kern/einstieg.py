@@ -45,6 +45,8 @@ GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P üb
 UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
 UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R) · nähert sich ab 7 ATR
 NORMAL_TAGE = 20                                      # „normalisiert“ steht 20 Tage nach der Berührung der 50er
+UEBERNAHME_ATR, UEBERNAHME_FAKTOR, UEBERNAHME_SPANNE = 0.01, 3.0, 0.03   # 🤝 festgenagelt: Schwankung 5 Tage ≤ 1 % des
+UEBERNAHME_TAGE, UEBERNAHME_VOR = 5, 20               # Kurses, ≤ ⅓ der üblichen (Median des Jahres davor), Spanne 5 Tage ≤ 3 %
 AN50_ATR = 1.0                                        # „an der 50er“: Schluss höchstens 1 ATR darüber (einstieg18: +0,46 R)
 UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
@@ -175,6 +177,22 @@ def ueberdehnung(df, w=None):
             "an50": an50, "heute": heute,
             "seit": tage[seit] if seit is not None and stand in ("über", "wirkt", "normalisiert") else None,
             "normal_tag": tage[normal] if normal is not None and stand == "normalisiert" else None}
+
+
+def uebernahme(df):
+    """🤝 Übernahme? (Micky 03.12.2026): Kurs am Angebotspreis festgenagelt – die Schwankung der letzten 5 Tage ist höchstens
+    1 % des Kurses und höchstens ein Drittel der üblichen (Median des Jahres davor, ohne die letzten 20 Tage), die Spanne
+    der Schlusskurse der 5 Tage höchstens 3 %. Dann erzeugen E2 (Enge) und die Überdehnung (winzige ATR) Fehlsignale.
+    Geprüft an SLN (Merck KGaA, 19.10.2026) und den Übernahmetiteln ITGR, TECH, UTZ, HZO; gezeigt, nicht gefiltert."""
+    d = df.dropna(subset=["High", "Low", "Close"])
+    if len(d) < JAHR_TAGE // 2:
+        return False
+    tr = pd.Series(atr_modul._tr(d), index=d.index)
+    c = d["Close"]
+    jetzt = tr.iloc[-UEBERNAHME_TAGE:].mean() / c.iloc[-1]
+    ueblich = (tr / c).iloc[-JAHR_TAGE - UEBERNAHME_VOR:-UEBERNAHME_VOR].median()
+    spanne = (c.iloc[-UEBERNAHME_TAGE:].max() - c.iloc[-UEBERNAHME_TAGE:].min()) / c.iloc[-1]
+    return bool(jetzt <= UEBERNAHME_ATR and ueblich >= UEBERNAHME_FAKTOR * jetzt and spanne <= UEBERNAHME_SPANNE)
 
 
 def abstand_text(a):

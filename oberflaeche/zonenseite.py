@@ -188,6 +188,9 @@ def einstieg_karten(r):
                                          f' <span style="color:{TEXT_3}">(Elite ab {einstieg.RANG_ELITE})</span>'))
           if x.get("rang") is not None else "Rang –",
           f'Lage {ampel} {t(wort)}']
+    if einstieg.uebernahme(df):                                        # 🤝 festgenagelt (03.12.2026)
+        k1.append(f'<b style="color:{GELB}">🤝 Übernahme?</b> – Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und höchstens '
+                  f'ein Drittel der üblichen): E2 Enge und die Überdehnung sagen hier nichts')
     u = einstieg.ueberdehnung(df, ne["w"])                              # Überdehnung (03.12.2026)
     if u:
         a_u = f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])}'

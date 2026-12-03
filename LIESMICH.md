@@ -2200,3 +2200,5 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Beschreibung). API-Schlüssel und Handy jetzt auf System. Alte Lesezeichen: Rückenwind → Einstiege.
 - E4 heißt „Neues Hoch nach langer Pause“ (Regel unverändert). zirkel.gegenwind entfernt (ungemessen), ebenso
   gestaltung.station/sprungleiste/STATIONEN.
+- 🤝 Übernahme? (03.12.2026): `einstieg.uebernahme` (Schwankung 5 Tage ≤ 1 % und ≤ ⅓ der üblichen, Spanne 5 Tage
+  ≤ 3 %), im Nachtlauf je Titel `x["uebernahme"]`; Zusatz am Einstieg, Spalte Überdehnung, Block, Karte 1.
