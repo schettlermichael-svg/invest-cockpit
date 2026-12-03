@@ -131,7 +131,7 @@ def _marke(text, farbe, grund=""):
 
 def _urteil(r, be):
     """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Gelände, Truppe mit 🎖️ Elite und der Einstieg des Tages als
-    drei Marken, darunter die Einigkeit der Ebenen und der Plan."""
+    drei Marken, darunter die Einigkeit der Ebenen; der Plan steht seit 03.12.2026 nur noch in Karte 3 am Chart."""
     import einstieg
     import rueckenwind
     import zirkel
@@ -161,7 +161,7 @@ def _urteil(r, be):
                     "⬇ Einigkeit: Rückzug auf allen Ebenen.")
     return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>'
-            + (f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' if satz else "") + _setup_html(r))
+            + (f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' if satz else ""))
 
 
 KARTE_FARBE = ("#C9B79C", "#378ADD", "#2B4A52")   # Layout: Randfarbe der drei Karten über dem Chart
@@ -174,7 +174,6 @@ def einstieg_karten(r):
     import livermore
     import rs as rs_mod
     import rueckenwind
-    import zirkel
     df = r["ebenen"]["Tag"]["df"] if r["ebenen"].get("Tag") else r["df"]
     ne = einstieg.naehe(df)
     if not ne:
@@ -219,14 +218,8 @@ def einstieg_karten(r):
     from masse import JAHR_TAGE
     hoch_s = float(df["Close"].iloc[-JAHR_TAGE:].max())                     # Kurs am Hoch: eine Rechnung mit rs
     hinter = rs_mod.KURS_NAH * hoch_s
-    if tr and tr["art"] != "anfuehrer":
-        s_ = zirkel.stufe(r["tk"], tr, steigt=steigt)
-        k3 = [f'<b>{einstieg.STUFE[s_[0]] if s_ else ""} {t(tr["name"])}</b>' + (f' – {t(s_[1])}' if s_ else ""),
-              f'Kauf am Schluss {z(tr["einstieg"])}' + (" (vorläufig, der Tag läuft)" if r.get("laufend") else ""),
-              f'<b>Stopp 3 ATR {z(tr["stopp"])}</b> ({p(-tr["risiko"])})']
-    elif tr:
-        k3 = [f'<b style="color:{ROT}">{t(tr["zeichen"])} {t(tr["name"])} short</b>',
-              f'Einstieg {z(tr["einstieg"])} · Stopp {z(tr["stopp"])} ({p(tr["risiko"])})']
+    if tr:                                                   # der Plan aus einer Quelle (_setup_html): Stufe,
+        k3 = [_setup_html(r)]                                # Position mit Stückzahl, Abstand, ▲▲▲, Gegenwind
     else:
         a_ = ne["atr"] or 0
         k3 = ["<b>Heute kein Einstieg.</b>",
@@ -239,7 +232,7 @@ def einstieg_karten(r):
         return (f'<div style="flex:{"1.4" if n_ == 1 else "1"} 1 260px;background:{KARTE};border:1px solid {RAND};'
                 f'border-left:5px solid {KARTE_FARBE[n_]};border-radius:8px;padding:10px 14px;font-size:13.5px;'
                 f'line-height:1.55;color:{TEXT}"><div style="font-size:11px;font-weight:600;letter-spacing:.12em;'
-                f'color:{TEXT_3};margin-bottom:4px">{titel}</div>' + "<br>".join(zeilen) + '</div>')
+                f'color:{TEXT_3};margin-bottom:4px">{titel}</div>' + "".join(f"<div>{z_}</div>" for z_ in zeilen) + '</div>')
     return ('<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px">'
             + kt(0, "1 · WO STEHE ICH?", k1) + kt(1, "2 · WIE NAH IST EIN EINSTIEG?", k2) + kt(2, "3 · PLAN", k3)
             + f'</div><div style="font-size:12px;color:{TEXT_3};margin:-6px 0 8px">Ebene Tag · Kurse bis '

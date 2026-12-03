@@ -510,7 +510,7 @@ BEREICHE = [
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
                   "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
-                  "einstieg.verlauf", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html"], pruefer=[], luecke="kein Prüfer"),
+                  "einstieg.verlauf", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Front, Boden, Unterkante behalten“)",
          regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Gelände, Truppe, Rang, Lage) · 2 Wie nah ist ein "

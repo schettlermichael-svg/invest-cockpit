@@ -2176,3 +2176,6 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Auswahl entfällt auf dem Tag), E4-Linie, Hinterherlauf-Zone, Enge-Band; Stellung bis 1 ATR an einer dieser Linien
   im selben Etikett (ZUSAMMEN_ATR). Entfernt: Kipp-Zone (KIPP_DECK), grüne Ziel-Fläche, 📒 und 🦊 in der Zeichenleiste.
   Decke, Front, Boden, Unterkante bleiben. Systemkarte: Chart-Karte mit Skizze.
+- „Urteil · Einstieg“ verschlankt (Micky 03.12.2026): nur noch die drei Marken und die Einigkeit; der Plan
+  (`_setup_html`: Stufe, Position mit Stückzahl, Abstand, ▲▲▲, Gegenwind, beim Anführer die Frist) steht nur noch in
+  Karte 3 · Plan am Chart.
