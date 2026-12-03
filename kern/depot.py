@@ -8,7 +8,7 @@ Preise in der Währung des Titels (US-Titel in $), Konto und Risiko in Euro; umg
 (EURUSD=X usw.). Bei Knock-outs bewegt sich das Zertifikat um Basiswert × Bezugsverhältnis.
 Kriegskasse: Risiko je Trade = Konto × risiko_pct (Voreinstellung 1 %); Depot-Hitze = Summe des offenen Risikos
 (Einstieg bis Stopp, solange der Stopp unter dem Einstieg liegt) höchstens 6 % des Kontos; Verlustbremse.
-Führung nach dem Kauf (Micky 25.11.2026): Livermore führt (nachgezogener Stopp, Regel 10b/10e, 20er als Notbremse),
+Führung nach dem Kauf (Micky 03.12.2026): der Kronleuchter führt (8 ATR unter dem höchsten Schluss); Livermore, 20er,
 Zirkel und Reibung sind Zeichen (nach_dem_kauf).
 Scalable („Agentic Investing“, MCP): sobald verbunden, schreibt Claude die Positionen über uebernehmen() hierher; Stopps
 und Knock-out-Daten bleiben erhalten, wenn der Titel schon geführt wird.
@@ -224,16 +224,15 @@ def nach_dem_kauf(p, df):
 
 
 def _nach_dem_kauf(p, df):
-    """Führung nach dem Kauf als Liste (Ampel, Text) – Livermore führt, der Rest sind Zeichen (Micky 25.11.2026; vorher
-    23.11.2026: Zirkel und 10er/20er). Long beschrieben, short spiegelbildlich:
-      Stopp     reiten.nachgezogen: Anfangsstopp, dann ¼ ATR unter Livermores Pivotal Point unten jeder Reaktion nach
-                dem Kauf; raus bei Schluss darunter, bei Regel 10b (Aufwärtstrend vorbei) und als Notbremse bei Schluss
-                unter dem 20er (ab Tag 3); Gefahrensignal 10e = Stopp eng unter das Tief jenes Tages.
-      Front     🔴 Schluss zurück unter der Front des Setups: der Widerstand ist nicht überwunden – raus (Livermore: die
-                Aktie verhält sich nach dem Pivotal Point nicht richtig).
-      Aufstocken ½ beim Kauf, ½ bei 📒 (1 ATR jenseits der Front, ATR am Kauftag) – nur im Gewinn (26.11.2026).
-      Zeichen   der Zirkel (Phase, Keim, Wechsel) und die Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax) – sie bestätigen
-                (✓) oder warnen (⚠), entscheiden aber nicht."""
+    """Führung nach dem Kauf als Liste (Ampel, Text) – der Kronleuchter führt, der Rest sind Zeichen (Micky 03.12.2026,
+    einstieg21.py; vorher 25.11.2026 Livermore + 20er, 23.11.2026 Zirkel und 10er/20er). Long beschrieben, short gespiegelt:
+      Stopp      reiten.nachgezogen: Anfangsstopp 3 ATR, dann 8 ATR unter dem höchsten Schluss seit dem Kauf, steigt nur,
+                 im Markt (Tief berührt = raus).
+      Aufstocken Position 2 bei 📒 (1 ATR jenseits des Einstiegs, ATR am Kauftag) – nur im Gewinn (26./29.11.2026).
+      Zeichen    Livermores Regel 10b / 10e und Schluss unter dem 20er (bis 03.12.2026 führten sie den Stopp), die Reibung
+                 (Mauer, 🧲 Absorption bei Shorts, Klimax) und der Zirkel (Phase, Keim, Wechsel) – sie bestätigen (✓) oder
+                 warnen (⚠), entscheiden aber nicht. Die Regel „Schluss zurück unter der Front = raus“ ist entfallen: die
+                 Front war der Kaufkurs, jeder Schluss darunter hätte die Position geschlossen."""
     import pandas as pd
     import reiten
     import zeichen
@@ -242,7 +241,6 @@ def _nach_dem_kauf(p, df):
     if df is None or not p.get("einstieg"):
         return aus
     lang = p.get("seite", "long") == "long"
-    wo = "unter" if lang else "über"
     e, s = float(p["einstieg"]), p.get("stopp")
     k = float(df["Close"].iloc[-1])
     if not s:
@@ -254,17 +252,8 @@ def _nach_dem_kauf(p, df):
                 aus.append(("rot", f"{nz['raus_grund']} – raus"))
             else:
                 aus.append(("grün" if nz["linie"] else "grau",
-                            f"Stopp jetzt {nz['stopp']:.2f}: {nz['regel']}, Tag {nz['tag_nr']} nach dem Kauf"))
-            if nz["enger"]:
-                en = nz["enger"]
-                getroffen = (k < en["stopp"]) if lang else (k > en["stopp"])
-                aus.append(("rot" if getroffen else "gelb",
-                            f"{en['art']} am {en['tag']:%d.%m.}: Stopp eng {wo} das {'Tief' if lang else 'Hoch'} "
-                            f"jenes Tages {en['stopp']:.2f} (Stopp im Markt)" + (" – erreicht" if getroffen else "")))
+                            f"Stopp jetzt {nz['stopp']:.2f} (im Markt): {nz['regel']}, Tag {nz['tag_nr']} nach dem Kauf"))
     piv = p.get("pivot")
-    if piv and ((k < piv) if lang else (k > piv)):
-        aus.append(("rot", f"Schluss {'zurück unter der Front' if lang else 'zurück über der Unterkante'} {piv:.2f}: "
-                           f"der {'Widerstand' if lang else 'Boden'} ist nicht {'überwunden' if lang else 'gebrochen'} – raus"))
     if piv and s and p.get("datum") and (p.get("teil") or 1) == 1:   # Position 2 bei 📒 (Micky 29.11.2026, eigenständig) – nur im
         import atr as atr_mod                            # Gewinn, nie verbilligen (Livermore); ATR am Kauftag
         import livermore
@@ -279,7 +268,9 @@ def _nach_dem_kauf(p, df):
                 aus.append(("grün", f"📒 am {treffer.index[0]:%d.%m.} ({marke:.2f}): Position 2 eigenständig eröffnen – "
                                     f"nur im Gewinn, nie verbilligen (Livermore)"))
             elif not len(treffer):
-                aus.append(("grau", f"Position 2 bei 📒 {marke:.2f} (1 ATR {'über' if lang else 'unter'} der Front)"))
+                aus.append(("grau", f"Position 2 bei 📒 {marke:.2f} (1 ATR {'über' if lang else 'unter'} dem Einstieg)"))
+    for art, tag in reiten.zeichen_nach_dem_kauf(df, p.get("datum"), p.get("seite", "long")):   # bis 03.12. Ausstieg
+        aus.append(("gelb", f"⚠ Zeichen: {art} am {pd.Timestamp(tag):%d.%m.} – der Stopp führt"))
     for art, tag in reiten.ende_zeichen(df, p.get("seite", "long")):   # Reibung: nur noch Zeichen (25.11.2026)
         if p.get("datum") and pd.Timestamp(tag) < pd.Timestamp(p["datum"]):
             continue

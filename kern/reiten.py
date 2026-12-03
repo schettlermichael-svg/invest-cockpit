@@ -1,80 +1,79 @@
-"""Der nachgezogene Stopp und die Reibung nach dem Kauf (Gefechtsordnung Schritt 5, Micky 14./16.11.2026; Kullamägi
-führt beim 10er und 20er; seit 23.11.2026 auch die Klimax, vorher in der Zustandsmaschine).
+"""Der nachgezogene Stopp und die Reibung nach dem Kauf (Gefechtsordnung Schritt 5).
 
-  nachgezogen(...)     Der Stopp nach dem Kauf nach Livermore (Micky 25.11.2026, vorher 10er/20er nach Kullamägi): er
-                       folgt Livermores Pivotal Points unten (¼ ATR darunter), raus bei Regel 10b, Gefahrensignal 10e
-                       zieht ihn eng; der 20er bleibt als Notbremse ab Tag 3. Short gespiegelt.
-  ende_zeichen(...)    Mauer, 🧲 Absorption (short) und Klimax – seit 25.11.2026 nur noch Zeichen (sie ziehen den Stopp nicht).
+  nachgezogen(...)     Der Kronleuchter (Micky 03.12.2026, einstieg21.py): der Stopp liegt 8 ATR unter dem höchsten Schluss
+                       seit dem Kauf und steigt nur, nie unter den Anfangsstopp (3 ATR); er steht im Markt (Tief berührt =
+                       raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage gehalten),
+                       in 4 von 4 Abschnitten vorn. Short gespiegelt (für Short ungemessen).
+                       Vorher (25.11.–03.12.2026) Livermore: ¼ ATR unter jedem Pivotal Point, Regel 10b, 20er ab Tag 3 –
+                       10b, 10e und der 20er stehen seitdem nur noch als Zeichen (zeichen_nach_dem_kauf).
+  zeichen_nach_dem_kauf(...)  Livermores Regel 10b / 10e und Schluss jenseits des 20er seit dem Kauf – Zeichen, der Stopp führt.
+  ende_zeichen(...)    Mauer, 🧲 Absorption (short) und Klimax – nur Zeichen; Klimax als Ausstieg kostet gemessen in allen
+                       Paarungen Ertrag (einstieg21.py).
 """
-import numpy as np
 import pandas as pd
 
 from masse import ATR_N, LAGE_MITTE, VOL_MIN_TAGE  # noqa: E402
 
-GD20 = 20                   # Notbremse nach dem Kauf: Schluss jenseits des 20er (Micky 25.11.2026)
+GD20 = 20                   # Zeichen nach dem Kauf: Schluss jenseits des 20er (bis 03.12.2026 Notbremse)
 KLIMAX_VOL, KLIMAX_SPANNE, KLIMAX_TAGE = 2.0, 1.5, 15   # Klimax: Volumen 2-fach, Spanne 1,5 ATR, letzte 15 Tage
 KLIMAX_EXTREM_TAGE = 59     # Klimax: Tief bzw. Hoch der letzten 60 Tage (Tag selbst + 59)
 MAUER_NAH = 3.0             # Mauer: Kurs höchstens 3 % vor dem Knoten (short: Stütze)
-NACHZIEHEN_AB_TAG = 3       # die Notbremse am 20er greift ab Tag 3 nach dem Kauf
-
-
-STOPP_ATR = 0.25             # nachgezogener Stopp ¼ ATR unter dem neuen Pivotal Point unten (Micky; der Stopp beim
-                             # Kauf ist 3 ATR, einstieg.KAUF_STOPP_ATR, 02.12.2026)
+KRONLEUCHTER_ATR = 8.0      # Stopp 8 ATR unter dem höchsten Schluss seit dem Kauf (einstieg21.py: 3 ATR +0,30 · 5 +0,61 ·
+                            # 6 +0,68 · 8 +0,81 · 10 +0,92, aber 2017–19 nur +0,05; Micky 03.12.2026: 8 ATR)
 
 
 def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
-    """Nachgezogener Stopp einer Position nach Livermore (Micky 25.11.2026) → {stopp, linie, regel, raus, raus_grund,
-    tag_nr, enger: {art, tag, stopp} oder None}.
-      Stopp      der Anfangsstopp (Stopp des Setups); jede Reaktion nach dem Kauf, die Livermore als Pivotal Point unten
-                 einträgt, hebt ihn auf ¼ ATR darunter (short: Pivotal Point oben, ¼ ATR darüber) – er steigt nur.
-      raus       Schluss jenseits des Stopps · Regel 10b nach dem Kauf: die Reaktion fällt 1 ATR unter das letzte
-                 Reaktionstief, der Aufwärtstrend ist vorbei (short: 10d) · Notbremse ab Tag 3: Schluss unter dem 20er
-                 (short: darüber) – falls der Lauf steil ist und der nächste Pivotal Point weit weg liegt.
-      enger      Gefahrensignal nach dem Kauf (Regel 10e, short 10f): die Erholung stockte knapp unter dem Pivotal Point
-                 – Stopp eng unter das Tief jenes Tages (short: über das Hoch); überholt, sobald der Kurs danach ein neues
-                 Hoch macht (short: Tief)."""
-    import livermore
-    import vcp_zone
+    """Kronleuchter einer Position → {stopp, linie, regel, raus, raus_grund, tag_nr, hoechst}.
+      stopp    höchster Schluss seit dem Kauf (Kauftag eingeschlossen) − 8 ATR (14 Tage, am Tag dieses Schlusses), steigt
+               nur und liegt nie unter dem Anfangsstopp; gilt ab dem Tag danach (short: tiefster Schluss + 8 ATR).
+      raus     ein Tief nach dem Kauf hat den Stopp berührt, der an jenem Tag galt (Stopp im Markt)."""
+    import atr as atr_mod
     if df is None or not len(df):
         return None
     df = df.dropna(subset=["High", "Low", "Close"])
     lang = seite != "short"
     kauf_i = int(df.index.searchsorted(pd.Timestamp(kauf_tag))) if kauf_tag is not None else len(df) - 1
+    kauf_i = min(kauf_i, len(df) - 1)
     tag_nr = len(df) - 1 - kauf_i
-    c = df["Close"].astype(float).to_numpy()
-    a = vcp_zone.atr(df).to_numpy(float)
-    nb = livermore.notizbuch(df) or {"pivotal": [], "ereignisse": []}
-    aus = {"stopp": anfang, "linie": None, "regel": "Anfangsstopp (Stopp des Setups)", "raus": False, "raus_grund": "",
-           "tag_nr": tag_nr, "enger": None}
+    aus = {"stopp": anfang, "linie": None, "regel": "Anfangsstopp (3 ATR unter dem Kauf)" if lang else
+           "Anfangsstopp (über dem Erholungshoch)", "raus": False, "raus_grund": "", "tag_nr": tag_nr, "hoechst": None}
     if anfang is None:
         return aus
-    for p_ in nb["pivotal"]:                   # Livermores Pivotal Points nach dem Kauf heben den Stopp
-        if p_["art"] != ("tief" if lang else "hoch") or p_["i"] < kauf_i or not a[p_["i"]] == a[p_["i"]]:
-            continue
-        kand = p_["preis"] - STOPP_ATR * a[p_["i"]] if lang else p_["preis"] + STOPP_ATR * a[p_["i"]]
-        if (kand > aus["stopp"]) if lang else (kand < aus["stopp"]):
-            aus.update(stopp=float(kand), linie="Livermore",
-                       regel=f"¼ ATR {'unter' if lang else 'über'} Livermores Pivotal Point {'unten' if lang else 'oben'} "
-                             f"{p_['preis']:.2f} ({p_['tag']:%d.%m.})")
-    seit_kauf = [(t_, k_, w_) for t_, k_, w_ in nb["ereignisse"] if df.index.searchsorted(t_) > kauf_i]
-    vorbei = next((x for x in seit_kauf if x[1] == ("auf_vorbei" if lang else "ab_vorbei")), None)
-    gefahr = [x for x in seit_kauf if x[1] == ("gefahr_auf" if lang else "gefahr_ab")]
-    g20 = df["Close"].astype(float).rolling(GD20).mean().to_numpy()
-    if (c[-1] < aus["stopp"]) if lang else (c[-1] > aus["stopp"]):
-        aus.update(raus=True, raus_grund=f"Schluss {'unter' if lang else 'über'} dem Stopp {aus['stopp']:.2f} ({aus['regel']})")
-    elif vorbei:
-        aus.update(raus=True, raus_grund=f"{livermore.EREIGNIS[vorbei[1]]} am {vorbei[0]:%d.%m.} bei {vorbei[2]:.2f}")
-    elif tag_nr >= NACHZIEHEN_AB_TAG and g20[-1] == g20[-1] and ((c[-1] < g20[-1]) if lang else (c[-1] > g20[-1])):
-        aus.update(raus=True, raus_grund=f"Notbremse: Schluss {'unter' if lang else 'über'} dem 20er {g20[-1]:.2f}")
-    h_, l_ = df["High"].to_numpy(float), df["Low"].to_numpy(float)
-    for t_, k_, _ in gefahr:                   # Gefahrensignal: Stopp im Markt eng an das Extrem jenes Tages – bis der
-        j = int(df.index.searchsorted(t_))     # Kurs danach ein neues Hoch (short: Tief) macht, dann ist es überholt
-        if (h_[j + 1:].max(initial=-np.inf) > h_[:j + 1].max()) if lang else (l_[j + 1:].min(initial=np.inf) < l_[:j + 1].min()):
-            continue
-        eng = float(df.loc[t_, "Low"] if lang else df.loc[t_, "High"])
-        if (eng > aus["stopp"]) if lang else (eng < aus["stopp"]):
-            if not aus["enger"] or ((eng > aus["enger"]["stopp"]) if lang else (eng < aus["enger"]["stopp"])):
-                aus["enger"] = {"art": "Gefahrensignal (Regel " + ("10e" if lang else "10f") + ")", "tag": t_, "stopp": eng}
+    c = df["Close"].to_numpy(float)
+    h, l = df["High"].to_numpy(float), df["Low"].to_numpy(float)
+    a = atr_mod.reihe(df, ATR_N).to_numpy(float)
+    stopp, bester = float(anfang), None
+    for i in range(kauf_i, len(df)):
+        if i > kauf_i and ((l[i] <= stopp) if lang else (h[i] >= stopp)):     # der Stopp, der an diesem Tag galt
+            aus.update(raus=True, raus_grund=f"Stopp {stopp:.2f} am {df.index[i]:%d.%m.} berührt ({aus['regel']})")
+            break
+        if a[i] == a[i] and (bester is None or ((c[i] > bester) if lang else (c[i] < bester))):
+            bester = c[i]
+            kand = bester - KRONLEUCHTER_ATR * a[i] if lang else bester + KRONLEUCHTER_ATR * a[i]
+            if (kand > stopp) if lang else (kand < stopp):
+                stopp = float(kand)
+                aus.update(linie="Kronleuchter",
+                           regel=f"8 ATR {'unter dem höchsten' if lang else 'über dem tiefsten'} Schluss seit dem Kauf "
+                                 f"{bester:.2f} ({df.index[i]:%d.%m.})")
+    aus.update(stopp=stopp, hoechst=bester)
+    return aus
+
+
+def zeichen_nach_dem_kauf(df, kauf_tag, seite="long"):
+    """Livermores Regel 10b / 10e (short 10d / 10f) seit dem Kauf und der letzte Schluss jenseits des 20er → [(text, tag)].
+    Bis 03.12.2026 führten sie den Stopp; gemessen schnitten sie die Läufe ab (einstieg21.py) – jetzt nur Zeichen."""
+    import livermore
+    if df is None or len(df) < GD20 or kauf_tag is None:
+        return []
+    lang = seite != "short"
+    kauf_i = int(df.index.searchsorted(pd.Timestamp(kauf_tag)))
+    nb = livermore.notizbuch(df) or {"ereignisse": []}
+    arten = ("auf_vorbei", "gefahr_auf") if lang else ("ab_vorbei", "gefahr_ab")
+    aus = [(livermore.EREIGNIS[k_], t_) for t_, k_, _ in nb["ereignisse"] if k_ in arten and df.index.searchsorted(t_) > kauf_i]
+    c = df["Close"].astype(float)
+    g20 = c.rolling(GD20).mean()
+    if len(df) - 1 > kauf_i and g20.iloc[-1] == g20.iloc[-1] and ((c.iloc[-1] < g20.iloc[-1]) if lang else (c.iloc[-1] > g20.iloc[-1])):
+        aus.append((f"Schluss {'unter' if lang else 'über'} dem 20er {g20.iloc[-1]:.2f}", df.index[-1]))
     return aus
 
 

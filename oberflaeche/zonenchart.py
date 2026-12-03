@@ -14,7 +14,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from gestaltung import AMPEL, BLAU, GELB, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc, zahl
+from gestaltung import AMPEL, BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc, zahl
 
 B = 1200                               # Layout: Breite des Bildes
 LINKS, RECHTS, PROFIL_W = 56, 190, 110  # Layout: Preisachse, Etiketten, Profil (Zeit links, Volumen rechts)
@@ -130,7 +130,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     Fehlausbruch, Rücktest und Decke der Gefangenen (ba = zonen.basis), ✈️ freie Bahn als Etikett, darunter die
     Zeichenleiste (🦬 Ausbruch, 🏜️ leisester Tag seit 50 Kerzen, 🧲 Absorption, am Ende der Halt der
     Phase) und Momentum 🚀 am Ende der RS-Linie (tk = Ticker für Zirkel und Momentum). position = die gehaltene
-    Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt, enge Linie (Depot-Seite,
+    Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt (Kronleuchter; Depot-Seite,
     Micky 26.11.2026: derselbe Chart wie die Titelseite, mit der Frontkarte)."""
     import avwap
     import rueckenwind
@@ -148,7 +148,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     o, h, l, c, v = (d[k].to_numpy(float) for k in ("Open", "High", "Low", "Close", "Volume"))
     lo, hi = la["zone"] or (None, None)
     werte = [h.max(), l.min()] + ([lo, hi] if la["zone"] else []) + ([t["einstieg"], t["stopp"]] if t else []) \
-        + [x for x in ((position or {}).get(k_) for k_ in ("einstieg", "anfang", "stopp", "enger")) if x]
+        + [x for x in ((position or {}).get(k_) for k_ in ("einstieg", "anfang", "stopp")) if x]
     pp_offen, pp_stark, front_k = [], set(), set()                                  # Livermores Pivotal Points, die noch
     if "livermore" in linien_:                                                      # stehen (Micky 25.11.2026): kräftig
         import livermore                                                            # die Front (Spanne oben und unten)
@@ -267,8 +267,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
         xk = X(pos(kt)) if kt is not None and kt >= d.index[0] else LINKS
         for wert, farbe, strich, dicke, vor in ((position["einstieg"], BLAU, "6 4", 1.6, "Einstieg"),   # Layout
                                                 (position.get("anfang"), TEXT_3, "4 4", 1.2, "Anfangsstopp"),   # Layout
-                                                (position.get("stopp"), ROT, "", 2.2, "Stopp jetzt"),   # Layout
-                                                (position.get("enger"), GELB, "", 2.0, f'enger: {position.get("enger_art", "")}')):
+                                                (position.get("stopp"), ROT, "", 2.2, "Stopp jetzt")):   # Layout
             if not wert or (vor == "Anfangsstopp" and wert == position.get("stopp")) or not pmin <= wert <= pmax:
                 continue
             text = f'{vor} {zahl(wert)}'                                            # Etikett kurz, die Linie im Titel

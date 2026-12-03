@@ -292,19 +292,19 @@ BEREICHE = [
     dict(name="Rotation der Sektoren", quelle="Rotation der Sektoren (RS-Stärke und Schwung gegen den S&P 500)",
          regel="Elf Sektor-ETFs als Rotationsbild über 26 Wochen; Feld aus RS-Stärke und Schwung.",
          messung=["sektoren.rotation"], pruefer=["Feld (Rotation)"]),
-    dict(name="Nach dem Kauf und Depot", quelle="Micky 25.11.2026 (Livermore führt, Zirkel und Reibung sind Zeichen; "
-                                                "20er als Notbremse nach Kullamägi), Minervini (Klumpen, Verlustbremse)",
-         regel="Stopp beim Kauf = 3 ATR unter dem Kauf (Einstieg E1–E5; beim gefallenen Anführer über dem Erholungshoch; Vorgabe im Formular mit Stückzahl). Jede Reaktion nach dem "
-               "Kauf, die Livermore als Pivotal Point unten einträgt, hebt den Stopp auf ¼ ATR darunter; er steigt nur, "
-               "Schluss darunter heißt raus. Raus auch bei Regel 10b (Aufwärtstrend vorbei) und als Notbremse ab Tag 3 bei "
-               "Schluss unter dem 20er; Gefahrensignal 10e zieht den Stopp eng unter das Tief jenes Tages; Schluss zurück "
-               "unter der Front – raus. Zeichen ohne Befehl: Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
-               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short gespiegelt. Zwei eigenständige Positionen (Micky 29.11.2026), "
+    dict(name="Nach dem Kauf und Depot", quelle="Micky 03.12.2026 (Kronleuchter 8 ATR führt, gemessen einstieg21.py; "
+                                                "Livermore, 20er, Zirkel und Reibung sind Zeichen), Minervini (Klumpen, Verlustbremse)",
+         regel="Stopp beim Kauf = 3 ATR unter dem Kauf (Einstieg E1–E5; beim gefallenen Anführer über dem Erholungshoch; Vorgabe im Formular mit Stückzahl). Danach "
+               "der Kronleuchter: Stopp 8 ATR unter dem höchsten Schluss seit dem Kauf, er steigt nur und steht im Markt "
+               "(Tief berührt = raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage), in 4 "
+               "von 4 Abschnitten vorn; Klimax als Ausstieg kostet in allen Paarungen Ertrag. Zeichen ohne Befehl: "
+               "Livermores Regel 10b / 10e, Schluss unter dem 20er, Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
+               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short gespiegelt (für Short ungemessen). Zwei eigenständige Positionen (Micky 29.11.2026), "
                "nie gemischt; die Vorgabe je Position kommt aus dem Einstieg (Stopp 3 ATR, Stückzahl aus dem Risiko je "
                "Trade) – ob eine zweite Position trägt, ist ungemessen (seit 02.12.2026 kein Aufstocken bei 📒 mehr). "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
                "Zeichen, das Risiko je Trade zu halbieren; Depot-Hitze höchstens 6 % des Kontos.",
-         messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.ende_zeichen",
+         messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.zeichen_nach_dem_kauf", "reiten.ende_zeichen",
                   "depot.verlustbremse", "depotleiste.titelkarte", "depotleiste.positionsmarken"], pruefer=[],
          luecke="kein Prüfer – die Regeln sind fest, gemessen wird am eigenen Depot"),
     dict(name="Performance", quelle="Micky 16.11.2026 (Excel-Liste „Trading Performance Tracker“), Minervini (Verlustbremse)",
@@ -361,10 +361,10 @@ BEREICHE = [
                "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
-    dict(name="Pendel der Übersicht", quelle="Marks (Pendel), Levy (Überdehnung)",
+    dict(name="Pendel der Übersicht", quelle="Marks (Pendel)",
          regel="Kreditrisiko: Rang ab 60 von 100 grün, ab 30 gelb (der Angstindex steht seit 01.12.2026 als 🩸 da). Marktbreite: ab 60 % über "
-               "GD200 grün, ab 40 % gelb. Überdehnung (Levy): S&P 500 ab 10 % über dem 26-Wochen-Schnitt gelb, darunter "
-               "bis zum Schnitt grün, unter dem Schnitt rot.",
+               "GD200 grün, ab 40 % gelb. Die Levy-Zeile (S&P 500 zum 26-Wochen-Schnitt) ist seit 03.12.2026 entfernt: "
+               "gemessen ohne Wirkung (einstieg21.py: gelb ab 1,10 nicht schlechter als grün).",
          messung=["uebersicht._pendel_instrumente"], pruefer=[], luecke="kein Prüfer – die Seite Übersicht"),
     dict(name="Tiefenanalyse: Struktur nach Livermore, Gelände nach Dalton",
          quelle="Livermore (Market Key), Dalton (Mind Over Markets), Titel-Analyse; auf Livermore umgestellt Micky 26.11.2026",

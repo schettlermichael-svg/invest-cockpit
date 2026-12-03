@@ -2202,3 +2202,17 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   gestaltung.station/sprungleiste/STATIONEN.
 - 🤝 Übernahme? (03.12.2026): `einstieg.uebernahme` (Schwankung 5 Tage ≤ 1 % und ≤ ⅓ der üblichen, Spanne 5 Tage
   ≤ 3 %), im Nachtlauf je Titel `x["uebernahme"]`; Zusatz am Einstieg, Spalte Überdehnung, Block, Karte 1.
+
+### 03.12.2026 · Führung nach dem Kauf: Kronleuchter 8 ATR (Messung einstieg21, Micky: „Kronleuchter 8 ATR“)
+- Gemessen (Kraft · Gelände steigt · Rang ≥ 90, E1–E5, 8 819 Käufe, Anfangsstopp 3 ATR, höchstens 250 Tage, Ø R gekappt
+  bei 20 R): Livermore + 20er-Notbremse +0,11 R, Median 4 Tage gehalten (der 20er allein +0,12) · Livermore ohne
+  Notbremse +0,39 · unter der 50er +0,37 · fest 70 Tage +0,66 · Kronleuchter 3 / 4 / 5 / 6 / 8 / 10 ATR +0,30 / +0,48 /
+  +0,61 / +0,68 / **+0,81** / +0,92 (10 ATR 2017–19 nur +0,05) · fest 150 / 250 Tage +0,94 / +1,18 (nur 3 von 4).
+  Klimax als Ausstieg kostet in allen Paarungen Ertrag.
+- `reiten.nachgezogen`: Stopp = höchster Schluss seit dem Kauf − 8 ATR (14 Tage), steigt nur, nie unter dem
+  Anfangsstopp, im Markt (Tief berührt = raus); short gespiegelt (ungemessen). `reiten.zeichen_nach_dem_kauf`: Regel
+  10b / 10e und Schluss unter dem 20er nur noch Zeichen. Entfallen: ¼ ATR unter dem Pivotal Point, 20er-Notbremse,
+  enge Linie nach 10e (auch im Chart der Position), STOPP_ATR, NACHZIEHEN_AB_TAG und in `depot._nach_dem_kauf` die
+  Regel „Schluss zurück unter der Front = raus“ (die Front war der Kaufkurs).
+- Levy-Zeile (S&P 500 zum 26-Wochen-Schnitt) aus dem Pendel und aus der Zone „Überhitzung“ entfernt: gemessen ohne
+  Wirkung (E1–E5 in der Truppe: 1,00–1,05 +0,74 · 1,05–1,10 +0,50 · gelb 1,10–1,15 +0,49 · ab 1,15 +0,76).

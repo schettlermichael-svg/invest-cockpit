@@ -27,7 +27,6 @@ RANG_MITTE = 50.0           # ohne Geschichte: Rang in der Mitte
 DREI_MONATE = 60            # 60 Handelstage (Mindestdaten Kredit; Hoch der Breite)
 VIER_WOCHEN = 21            # 4 Wochen in Handelstagen
 SECHS_MONATE = 120          # Tief der Breite in 120 Handelstagen
-LEVY_TAGE = 130             # Levy-Stärke: Kurs zum Schnitt von 130 Tagen (26 Wochen)
 NAH_HOCH = 0.97             # S&P 500 nah am Hoch: höchstens 3 % darunter
 PENDEL_WOCHEN = 4           # Pendel: Zone heute gegen vor 4 Wochen
 PENDEL_SCHRITT = 3          # bis 3 Zonen weiter im Kreis = vorwärts (↗)
@@ -45,8 +44,7 @@ ERHOLUNG_VIX = 60           # … bei VIX-Rang ab 60 …
 ERHOLUNG_KREDIT = 40        # … oder Kredit-Rang höchstens 40
 BODEN_BREITE = 40           # Bodenbildung: unter dem GD200 und Breite höchstens 40 %
 HITZE_VIX = 15              # Überhitzung: VIX-Rang höchstens 15 …
-HITZE_KREDIT = 85           # … Kredit-Rang ab 85 …
-HITZE_LEVY = 1.10           # … und Levy-Stärke ab 1,10
+HITZE_KREDIT = 85           # … und Kredit-Rang ab 85 (die Levy-Stärke ist seit 03.12.2026 entfernt: gemessen ohne Wirkung, einstieg21.py)
 TOP_BREITE_RUECK = 10       # Topbildung: nah am Hoch, Breite mindestens 10 Punkte unter ihrem Hoch, Kredit weitet sich
 GESUND_BREITE = 50          # Gesunder Aufwärtstrend: über dem GD200 und Breite ab 50 %
 BESCHLEUNIGUNG_KREDIT = 2  # … oder Kreditabstand in 4 Wochen mindestens 2 Punkte weiter
@@ -161,7 +159,6 @@ def _messwerte(bis):
         "breite": float(br.iloc[-1]), "breite_4w": float(br.iloc[-1] - br.iloc[-VIER_WOCHEN]),
         "breite_max60": float(br.iloc[-DREI_MONATE:].max()),
         "breite_min120": float(br.iloc[-SECHS_MONATE:].min()),
-        "levy": float(spx.iloc[-1] / spx.iloc[-LEVY_TAGE:].mean()),
         "nah_hoch": bool(spx.iloc[-1] >= spx.iloc[-JAHR_TAGE:].max() * NAH_HOCH),
         "ueber_gd200": bool(spx.iloc[-1] > spx.iloc[-GD200_TAGE:].mean()),
     }
@@ -179,7 +176,7 @@ def _zone(m):
         return "Frühe Erholung"
     if not m["ueber_gd200"] and m["breite"] <= BODEN_BREITE:
         return "Bodenbildung"
-    if m["vix_rang"] <= HITZE_VIX and m["kredit_rang"] >= HITZE_KREDIT and m["levy"] >= HITZE_LEVY:
+    if m["vix_rang"] <= HITZE_VIX and m["kredit_rang"] >= HITZE_KREDIT:
         return "Überhitzung"
     if m["nah_hoch"] and m["breite"] <= m["breite_max60"] - TOP_BREITE_RUECK and m["kredit_4w"] < 0:
         return "Topbildung"

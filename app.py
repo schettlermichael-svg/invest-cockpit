@@ -250,7 +250,7 @@ def depot_zeigen():
         svg, kopf_ = f'<p style="color:{TEXT_2}">Chart nicht gerechnet: {e}</p>', ""
     st.markdown(gestaltung.seite(gestaltung.karte(
         f'<div style="color:{TEXT_2};font-size:14px;margin-bottom:6px">Chart der Position · Livermores Frontkarte · '
-        f'GD10 orange, GD20 rosa · Einstieg blau, Anfangsstopp grau, Stopp jetzt rot, enge Linie gelb</div>' + kopf_ + svg,
+        f'GD10 orange, GD20 rosa · Einstieg blau, Anfangsstopp grau, Stopp jetzt rot (Kronleuchter 8 ATR)</div>' + kopf_ + svg,
         f"{tk} · Chart der Position") + depotleiste.titelkarte(tk, df), oben=0, unten=12), unsafe_allow_html=True)
 
 

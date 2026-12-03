@@ -75,17 +75,15 @@ def leiste():
 
 
 def positionsmarken(p, df):
-    """Marken für den Chart der Position (Depot-Seite): Einstieg, Anfangsstopp, Stopp jetzt (reiten.nachgezogen,
-    Livermore) und die enge Linie nach einem Gefahrensignal – dieselbe Rechnung wie „Nach dem Kauf“."""
+    """Marken für den Chart der Position (Depot-Seite): Einstieg, Anfangsstopp und Stopp jetzt (reiten.nachgezogen,
+    Kronleuchter 8 ATR) – dieselbe Rechnung wie „Nach dem Kauf“."""
     import reiten
     if df is None or not p.get("einstieg"):
         return {}
     nz = reiten.nachgezogen(df, p.get("datum"), float(p["einstieg"]), float(p["stopp"]) if p.get("stopp") else None,
                             p.get("seite", "long")) if p.get("stopp") else None
     return {"position": {"einstieg": float(p["einstieg"]), "anfang": p.get("stopp"), "seite": p.get("seite", "long"),
-                         "tag": p.get("datum"), "stopp": (nz or {}).get("stopp"), "linie": (nz or {}).get("linie"),
-                         "enger": ((nz or {}).get("enger") or {}).get("stopp"),
-                         "enger_art": ((nz or {}).get("enger") or {}).get("art", "")}}
+                         "tag": p.get("datum"), "stopp": (nz or {}).get("stopp"), "linie": (nz or {}).get("linie")}}
 
 
 def _deepdive(tk, lang):

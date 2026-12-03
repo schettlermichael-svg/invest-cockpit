@@ -13,7 +13,6 @@ sys.path.insert(0, HIER)
 import lage                                                  # noqa: E402
 STRESS_GRUEN, STRESS_GELB = 60, 30   # Pendel: Rang ab 60 von 100 grün, ab 30 gelb (Kredit, VIX gespiegelt)
 BREITE_GRUEN, BREITE_GELB = 60, 40   # Pendel: Marktbreite ab 60 % über GD200 grün, ab 40 % gelb
-LEVY_HEISS = 1.10                    # Pendel: S&P 500 ab 10 % über dem 26-Wochen-Schnitt überdehnt (gelb)
 import marktdaten                                            # noqa: E402
 from frontkarte import quad_abgleich  # noqa: E402
 import quadbild                                              # noqa: E402
@@ -90,7 +89,8 @@ def blut(m):
 
 def _pendel_instrumente(m):
     """Die Instrumente des Pendels als Ampeln: Name → (Ampel, Text). Der Angstindex steht seit 01.12.2026 nicht mehr
-    als Ampel hier (gemessen ist hohe Angst eher Chance als Gefahr), sondern als Zeichen 🩸 (blut)."""
+    als Ampel hier (gemessen ist hohe Angst eher Chance als Gefahr), sondern als Zeichen 🩸 (blut). Die Levy-Zeile
+    (S&P 500 zum 26-Wochen-Schnitt) ist seit 03.12.2026 entfernt: gemessen ohne Wirkung (einstieg21.py)."""
     stress = lambda rang: "grün" if rang >= STRESS_GRUEN else "gelb" if rang >= STRESS_GELB else "rot"   # noqa: E731
     return {
         "Kreditrisiko": (stress(m["kredit_rang"]),
@@ -98,8 +98,6 @@ def _pendel_instrumente(m):
                          f'(100 = ruhig), {"+" if m["kredit_4w"] >= 0 else "−"}{zahl(abs(m["kredit_4w"]), 1)} Punkte in 4 Wochen'),
         "Marktbreite": ("grün" if m["breite"] >= BREITE_GRUEN else "gelb" if m["breite"] >= BREITE_GELB else "rot",
                         f'{zahl(m["breite"], 0)} % über GD200, vor 4 Wochen {zahl(m["breite"] - m["breite_4w"], 0)} %'),
-        "Überdehnung (Levy)": ("gelb" if m["levy"] >= LEVY_HEISS else "grün" if m["levy"] >= 1.0 else "rot",
-                               f'S&P 500 zum 26-Wochen-Schnitt: {zahl(m["levy"], 2)}'),
     }
 
 
