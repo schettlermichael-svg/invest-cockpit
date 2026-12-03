@@ -8,8 +8,6 @@ MONAT_TAGE = 21            # Handelstage je Monat (4 Wochen)
 JAHR_TAGE = 252            # Handelstage je Jahr (52 Wochen)
 JAHR_WOCHEN = 52           # Wochen je Jahr
 QUARTALE_JAHR = 4          # Quartale je Jahr (Vorjahresquartal, Summe der letzten 4 Quartale)
-VORJAHR_ZURUECK = 5        # Quartalsreihe: der 5. Wert zurück = Vorjahresquartal
-ZWEI_JAHRE_ZURUECK = 9     # Quartalsreihe: der 9. Wert zurück = vor zwei Jahren
 GD200_TAGE = 200           # GD200
 ATR_N = 14                 # ATR über 14 Tage (die eine ATR: atr.reihe)
 SCHWUNG = 2.0              # ein Schwung = 2 × ATR (Livermores ~6 Punkte): Wendepunkte und Notizbuch
@@ -21,3 +19,4 @@ P_ABWAERTS = 4             # Phase 4 (Weinstein: Abwärts)
 DATUM = 10                 # Länge eines Datums JJJJ-MM-TT
 JAHR_ZIFFERN = 4           # Dateiname beginnt mit dem Jahr (JJJJ)
 ZEILENUMBRUCH = 10         # Zeichen 10 = Zeilenumbruch
+MIO = 1e6                  # eine Million (Anzeige; bis 03.12.2026 in fundament)

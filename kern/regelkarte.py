@@ -282,7 +282,7 @@ ZEICHEN = [
 # Für alle Setups (Gefechtsordnung, Micky 14.11.2026)
 
 # ── Weitere Bereiche der App (Generalinventur 15.11.2026) ────────────────────────────────────────────────────────
-# Regeln außerhalb der drei Bilder und der Setups: Rückenwind, Depot und Risiko, Fundament, Stopps, Kartentisch,
+# Regeln außerhalb der drei Bilder und der Setups: Rückenwind, Depot und Risiko, Termine, Stopps, Kartentisch,
 # Erkennung, Rudel. pruefer leer = noch kein Prüfer sieht den Bereich (gelb, Micky entscheidet).
 BEREICHE = [
     dict(name="Wirtschaftswetter (Quad)", quelle="Dalio (Quad aus Wachstum und Inflation)",
@@ -299,9 +299,9 @@ BEREICHE = [
                "(Tief berührt = raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage), in 4 "
                "von 4 Abschnitten vorn; Klimax als Ausstieg kostet in allen Paarungen Ertrag. Zeichen ohne Befehl: "
                "Livermores Regel 10b / 10e, Schluss unter dem 20er, Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
-               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short gespiegelt (für Short ungemessen). Zwei eigenständige Positionen (Micky 29.11.2026), "
+               "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short (gefallener Anführer): Stopp über dem Erholungshoch, raus am Schluss von Tag 5 (gemessen). Zwei eigenständige Positionen (Micky 29.11.2026), "
                "nie gemischt; die Vorgabe je Position kommt aus dem Einstieg (Stopp 3 ATR, Stückzahl aus dem Risiko je "
-               "Trade) – ob eine zweite Position trägt, ist ungemessen (seit 02.12.2026 kein Aufstocken bei 📒 mehr). "
+               "Trade). Position 2 gemessen (einstieg22, 03.12.2026, Truppe, Kronleuchter): zweite im Gewinn +0,72 R, erste +0,75 – sie trägt wie eine erste; zweite bei Verlust der ersten +0,80. "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
                "Zeichen, das Risiko je Trade zu halbieren; Depot-Hitze höchstens 6 % des Kontos.",
          messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.zeichen_nach_dem_kauf", "reiten.ende_zeichen",
@@ -319,8 +319,7 @@ BEREICHE = [
                "positive Beschleunigung; Ermüdet: Rang ab 80 und Tempo −10 oder schlechter – oder Beschleunigung −15 "
                "und Tempo höchstens +5; Abfluss: vor 4 Wochen ab 70, seitdem 20 Punkte verloren. Zufluss ab 1,1, "
                "Abfluss unter 0,9 (Volumen steigender ÷ fallender Tage, 50 Tage); Gruppe stabil: führt seit 8 Wochen, "
-               "Rückschlag höchstens 8 %; Kurs am Hoch: höchstens 3 % darunter. Qualität: Eigenkapitalrendite ab 17 %, "
-               "Jahresgewinn ab 25 %; Reaktion auf Zahlen: Lücke mit 1,5-fachem Volumen, Abverkauf ab −3 %. Klassen (30.11.2026, "
+               "Rückschlag höchstens 8 %; Kurs am Hoch: höchstens 3 % darunter. Klassen (30.11.2026, "
                "gemessen, Front × Nachschub): 1 Garde = vorne (🦈, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70) mit 💰 grün · 2 Angriff = "
                "vorne mit 💰 gelb oder RS-Linie steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne mit 💰 rot · 4 Vorhut = "
                "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 robust 1,39 · 1,24 · 1,22 · 1,19 · 1,15. Das Volumen "
@@ -329,11 +328,6 @@ BEREICHE = [
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten",
                   "rueckenwind_seite.dreifach_block"], pruefer=[],
          luecke="kein Prüfer sieht die Rückenwind-Seite (der Gruppen-Prüfer sieht nur Geldfluss und Feld der Gruppen)"),
-    dict(name="Fundament (Zahlen)", quelle="Minervini (Regelkatalog Kap. 7–8), O'Neil",
-         regel="Gewinn je Quartal und Beschleunigung, Umsatz kräftig ab 15 % (Rate muss um mindestens 1 Punkt steigen), "
-               "Überraschung deutlich ab 3 %, Marge, Gewinnqualität – als Ampeln.",
-         messung=["fundament.umsatz", "fundament.ueberraschung", "fundament.beschleunigung", "fundament.quartalsgewinn", "fundament.ampeln", "fundament.institutionen"],
-         pruefer=[], luecke="kein Prüfer – die Zahlen kommen aus den Quellen, gerechnet wird nur"),
     dict(name="Termine der Zahlen", quelle="Micky (Zahlen nicht im Trade überraschen lassen)",
          regel="Nächste Zahlen in höchstens 7 Tagen rot, 8–14 Tage gelb, später grün.",
          messung=["gestaltung.termin_ampel"], pruefer=[],
@@ -343,7 +337,8 @@ BEREICHE = [
                "klar vor dem Index, nahe am Hoch). Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen 1,19; "
                "darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn (🚀 1,61, ⚡ 1,50, Rang ≥ 90 1,48, 🦈 1,39, "
                "Zahlen grün 1,35, 🏜️ 1,27 – jeweils gegen die übrigen). Zahlen grün ist darum raus. ▲▲▲ gibt es nur, "
-               "solange nach einer Korrektur des Markts das Fenster offen ist.",
+               "solange nach einer Korrektur des Markts das Fenster offen ist. Mit E1–E5 (einstieg22, 03.12.2026, Kronleuchter): "
+               "in der Truppe ▲▲▲ +1,04 R gegen +0,67 ohne, in 4 von 4 Abschnitten vorn; alle Titel +1,05 gegen +0,53, 4 von 4.",
          messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_block",
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
@@ -353,12 +348,13 @@ BEREICHE = [
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
                "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt, beim Titel und bei der Gruppe (Branche/Sektor: Zufluss 1,21/1,19, Abfluss 1,32/1,42 – darum auch aus Branchen-Tabelle und Zirkel-Übersicht raus, 01.12.2026) · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
-               "O ohne Vorteil · Tor A (Auslöser) mit Stopp gemessen ohne Vorteil: ✓-Tag +0,24 R gegen beliebigen Tag derselben Klasse +0,30 R, in 4 von 4 Abschnitten dahinter (ausloeser_r.py, 01.12.2026); der Stand steht im Setup · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter.",
+               "O ohne Vorteil · Tor A (Auslöser) mit Stopp gemessen ohne Vorteil: ✓-Tag +0,24 R gegen beliebigen Tag derselben Klasse +0,30 R, in 4 von 4 Abschnitten dahinter (ausloeser_r.py, 01.12.2026); der Stand steht im Setup · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter – außer der Fundament-Karte, seit 03.12.2026 entfernt (Micky).",
          messung=["rueckenwind_seite.liste", "rueckenwind_seite.dreifach_block"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",
          regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
                "nichts. Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70): VIX-Rang ab 80 1,62 · 50–80 1,25 · unter 50 1,10; "
-               "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). Wirkt auf den ganzen Markt "
+               "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). E1–E5 mit Kronleuchter (einstieg22, "
+               "03.12.2026): alle Titel +1,12 R gegen +0,36, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Pendel der Übersicht", quelle="Marks (Pendel)",
@@ -393,14 +389,6 @@ BEREICHE = [
                   "analyse_seite.avwap_zeilen", "analyse_seite.rs_zeilen", "analyse_seite.geld_zeilen",
                   "analyse_seite.seite_analyse", "analyse_seite.material"], pruefer=[],
          luecke="kein Prüfer – neu aus der Titel-Analyse"),
-    dict(name="Einschätzung: Stratege mit Recherche", quelle="Titel-Analyse (Punkte 1, 2, 9, 11), Micky 21.11.2026",
-         regel="Long, short, abwarten (mit Auslöser und Tendenz) oder kein Schuss; höchstens 3 Belege mit Feldnummer, "
-               "Auslöser, Widerlegung, Gegenzeuge; im Netz nur Unternehmen, letztes Quartal und 3–5 Wettbewerber, höchstens "
-               "8 Suchen. Der Code prüft: Felder und Zahlen im Material, Kursmarken (bis 40 % um den Kurs) auf 0,5 % genau "
-               "im Material, Zeichen am Zeilenanfang, Long-Auslöser über der Widerlegung (Short umgekehrt), Quellen nur "
-               "aus der Websuche.",
-         messung=["strategen.pruefen", "strategen.rufen", "strategen.material"], pruefer=[],
-         luecke="kein Prüfer – der Code prüft jede Antwort"),
     dict(name="Spannen, Phasen und das eine Profil (schlankes Cockpit)", quelle="Livermore, Minervini, O'Neil, Kullamägi, Dalton, Micky 22./25.11.2026",
          regel="Woche und Tag: Livermores Spanne (vcp_zone.zone, livermore.spanne – Oberkante = letzter Pivotal Point "
                "oben = Front, Unterkante = letzter Pivotal Point unten; Name „Spanne“), während eines "
@@ -463,7 +451,7 @@ BEREICHE = [
                "ATR „sauber“. Urteil = Gelände, Truppe mit 🎖️ Elite und der Einstieg (02.12.2026). Beobachten: erster "
                "Schritt auf der Stunde, auf dem Tag unser Einstieg, sonst die Kante (Front bzw. Unterkante, beschreibend), dahinter die nächste Stellung oder die alte Plattform; "
                "Gegenzeichen = Treppen gegen die Richtung, Stellungen in Richtung mit ab 2 Abprallern, alte Plattform "
-               "im Weg. Story und Strömung: Kraft, Nachschub (mit CMF 20 des Titels), Fundament, Zirkel und Key Price "
+               "im Weg. Story und Strömung: Kraft, Nachschub (mit CMF 20 des Titels), Zirkel und Key Price "
                "in je einer Zeile.",
          messung=["bericht.alle", "bericht.ebene", "bericht.treppe", "bericht.saetze", "bericht.beobachten",
                   "bericht.gegenzeichen", "bericht.leiter", "livermore.gefallene", "tiefe.vier_stunden",
@@ -597,8 +585,7 @@ TECHNIK = {
     **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")}, "zonenchart.GD_WAHL": "Anzeige (Auswahl der Durchschnitte)",
     "zonenseite.ANKER_PLAETZE": "Speicher der eigenen Anker", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
     **{f"leiter.{n_}": "Layout" for n_ in ("B", "H", "X0", "X1", "OBEN", "UNTEN", "ETIKETT_ABSTAND", "LEITER_ATR")}, "zonenseite.PROFIL_PLATZ": "Speicher der eigenen Anker", 
-    "modell.DECKEL_USD": "Monatsdeckel der Prüfer", "modell.CACHE_SCHREIBEN": "Preis Prompt-Caching",
-    "modell.CACHE_LESEN": "Preis Prompt-Caching", "quellen.GUELTIG_STUNDEN": "Datenpflege",
+    "quellen.GUELTIG_STUNDEN": "Datenpflege",
     "revier_pflege.HOECHSTENS": "Datenpflege", "revier_pflege.REVIER_WERT": "Datenpflege (Grenze des Reviers)",
     "revier_pflege.SMALL_WERT": "Datenpflege (Grenze des Reviers, Small Caps)",
     "revier_pflege.SMALL_UMSATZ": "Datenpflege (Grenze des Reviers, Small Caps)",
@@ -607,7 +594,7 @@ TECHNIK = {
     "revier_pflege.REVIER_UMSATZ": "Datenpflege (Grenze des Reviers)", "tpo_daten.JAHRE": "Datenpflege", "tv_kennzahlen.MINDEST": "Datenpflege",
     "datenpruefung.TAGE": "Datenprüfung", "datenpruefung.FAKTOREN": "Datenprüfung (Split-Faktoren)",
     "datenpruefung.GENAU": "Datenprüfung",
-    "zeichen.ABLAGE_BEHALTEN": "Datenpflege", "fundament.MIO": "Anzeige (Millionen)",
+    "zeichen.ABLAGE_BEHALTEN": "Datenpflege", "masse.MIO": "Anzeige (Millionen)",
     **{f"performance_seite.{n_}": "Layout" for n_ in ("B", "H", "UW", "KURVE_LINKS", "KURVE_RECHTS", "TSD_AB", "TAUSEND")},
 }
 VERSCHIEDEN = {"FENSTER", "JAHR", "MITTEL", "STICHPROBE", "STUFE", "TAGE",
@@ -784,8 +771,8 @@ RECHENZAHLEN = {0, 1, 2, -1, 100}
 GD_LAENGEN = {10, 20, 30, 40, 50, 150, 200}
 PHASE_NAMEN = {"p", "ph", "phase", "ziel", "p_", "pa", "pn", "phl", "phasen", "alt", "neu"}
 TECHNIK_MODULE = {"massive": "Datenquelle", "quellen": "Datenquelle", "daten": "Datenquelle", "marktdaten": "Datenquelle",
-                  "tpo_daten": "Datenquelle", "tv_kennzahlen": "Datenquelle", "modell": "Schnittstelle (Anthropic)",
-                  "strategen": "Schnittstelle (Anthropic)", "meldung": "Versand (ntfy)",
+                  "tpo_daten": "Datenquelle", "tv_kennzahlen": "Datenquelle",
+                  "meldung": "Versand (ntfy)",
                   "regelkarte": "Prüfwerkzeug"}      # Abrufe, Wartezeiten, Börsenzeiten, Schnittstellen – keine Regel
 MARKE_FREI = ("Layout", "Technik")   # Zeile mit „# Layout“ bzw. „# Technik“: Pixel, Schrift, Fenster der Anzeige, Abruf
 

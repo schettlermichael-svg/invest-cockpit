@@ -320,7 +320,7 @@ def _key_price(r):
 
 
 def _story_html(r):
-    """Story und Strömung: die drei Fragen des Rückenwinds (Kraft, Nachschub, Fundament) mit allen ihren Zeilen, das
+    """Story und Strömung: die Fragen des Rückenwinds (Kraft, Nachschub; Fundament seit 03.12.2026 entfernt) mit allen ihren Zeilen, das
     Geld des Titels (CMF 20), der Zirkel und der Key Price in je einer Zeile."""
     import rueckenwind_seite
     import tiefe

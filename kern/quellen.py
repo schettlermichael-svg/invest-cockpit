@@ -1,4 +1,4 @@
-"""Datenquellen für die Fundament-Ampeln, mit Zwischenspeicher in daten/fundament/.
+"""Datenquellen für Gewinne und Zahlentermine (Zahltag-Anker, Termin), mit Zwischenspeicher in daten/fundament/.
 
 Yahoo (yfinance): bereinigter Gewinn je Aktie mit Schätzung und Überraschung (20+ Quartale),
                   GAAP-Gewinn je Aktie der letzten 4–5 Quartale, Schätzungstrend.

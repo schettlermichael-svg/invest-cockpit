@@ -2216,3 +2216,24 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Regel „Schluss zurück unter der Front = raus“ (die Front war der Kaufkurs).
 - Levy-Zeile (S&P 500 zum 26-Wochen-Schnitt) aus dem Pendel und aus der Zone „Überhitzung“ entfernt: gemessen ohne
   Wirkung (E1–E5 in der Truppe: 1,00–1,05 +0,74 · 1,05–1,10 +0,50 · gelb 1,10–1,15 +0,49 · ab 1,15 +0,76).
+
+### 03.12.2026 · Punkte 3, 4, 5 (Micky: „dann machen wir jetzt 3,4,5“)
+- Messung `werkzeuge/messung/einstieg22.py` (E1–E5, Kauf am Schluss, Stopp 3 ATR; fest 70 T und Kronleuchter 8 ATR):
+  Kauf am nächsten Schluss ohne Vorteil (Truppe +0,71 gegen +0,74 R) · 🩸 VIX-Rang ≥ 80: alle Titel +1,12 gegen +0,36
+  (3 von 4), Truppe +1,48 gegen +0,62 nur 1 von 4 – bleibt Zeichen, Text angepasst · ▲▲▲ in der Truppe +1,04 gegen
+  +0,67 (4 von 4) · Position 2 im Gewinn +0,72, erste +0,75, zweite bei Verlust der ersten +0,80 · Zahlen binnen 1–5
+  Tagen nach dem Kauf: Truppe +0,75 gegen +0,81 (2 von 4), alle Titel +0,84 gegen +0,63 – keine Warnung nötig · Kauf
+  nach positiver Zahlen-Reaktion (≥ +10 %, Schluss obere Hälfte) Truppe +0,62 gegen +0,57 (3 von 4, n 401) – kein
+  eigener Einstieg (E3 deckt die Lücke).
+- `hitze_sim.py`: Depot-Hitze und Risiko je Trade im Zeitverlauf 2018–2026 (Ergebnis in hitze_sim_ergebnis.txt).
+- Position 2 in `depot._nach_dem_kauf`: statt 📒 (1 ATR über dem Einstieg, ungemessen, seit 02.12. im Setup schon
+  entfernt) beim nächsten Einstieg E1–E5 des Titels, solange Position 1 im Gewinn ist. Feld `pivot` der Position entfällt.
+- Short (gefallener Anführer) in `reiten.nachgezogen`: kein Kronleuchter, Stopp über dem Erholungshoch, raus am Schluss
+  von Tag 5 (zonen.SHORT_FRIST, gemessen 30.11.) – berichtigt den Eintrag oben („short gespiegelt“).
+- Fundament-Karte der Titelseite entfernt (Micky: „Karte ganz entfernen“): `kern/fundament.py` gelöscht,
+  `rueckenwind._zahlen` liefert nur noch den Termin (Liste 📅 Zahlen, Chart), `_reaktion`, `_jahre`, `_roe` und ihre
+  Konstanten entfernt; `MIO` jetzt in masse.
+- Strategen-Call entfernt (Micky): `kern/strategen.py`, `kern/modell.py`, `oberflaeche/zustandsbild.py`,
+  `analyse_seite.material`, Knopf auf Analyse, API-Schlüssel und Kostenbuch auf System. Die App ruft kein Modell mehr auf.
+- `marktdaten.yahoo`: liefert Yahoo nichts (Fehlerkarte HG=F), gilt der letzte gespeicherte Stand.
+- Systemkarte: neuer Abschnitt 3a mit Skizzen E1–E5, neue Skizze gefallener Anführer.

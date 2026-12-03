@@ -380,30 +380,3 @@ def seite_analyse(tk):
     teile.append(karte(rang_tabelle(r["rang"], r["sek"]) + zeilen(geld_zeilen(r["rang"], r["sek"], titel._rueckenwind(r["tk"]),
                                                                               cmf_l)), "Geldfluss"))
     return seite("".join(teile), oben=8, unten=8)  # Layout
-
-
-
-def material(tk):
-    """Die Aussagezeilen der Seite als Text (für den Strategen, Micky 21.11.2026: die Einschätzung aus dem Material
-    der Tiefenanalyse) – dieselben Zeilen wie auf der Seite."""
-    import tiefe
-    import titel
-    import zeichen
-    r = rechnen(tk.upper().strip())
-    df, idx = r["df"], r["idx"]
-    kurs = float(df["Close"].iloc[-1])
-    et = r["ebenen"]["Tag"]
-    z = livermore_zeilen(r["rz"], r["fallen"])
-    pr, quelle = _profil_tag(r)
-    if et:
-        z += gelaende_zeilen(pr, et["alt"], kurs, quelle)
-        z += wander_zeilen(et["wander"], kurs, "Tag", "30-Minuten-Kerzen")
-        z += avwap_zeilen(r["avwap"], r["zange"], _wert(pr))
-    try:
-        rel = zeichen.relativ(df, idx)
-    except Exception:  # noqa: BLE001
-        rel = None
-    z += rs_zeilen(df, idx, rel)
-    cmf_l = [("Titel", r["tk"], tiefe.cmf(df))]
-    z += geld_zeilen(r["rang"], r["sek"], titel._rueckenwind(r["tk"]), cmf_l)
-    return [f"{a} {b}" for a, b in z]

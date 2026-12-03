@@ -2,7 +2,7 @@
 
 Speicher: einstellungen/depot.json
   {"konto": Euro oder null, "risiko_pct": 1.0, "hitze_max_pct": 6.0, "quelle": "Hand" | "Scalable", "stand": "…",
-   "positionen": [{"ticker", "seite": "long"|"short", "stueck", "einstieg", "stopp", "datum", "pivot",
+   "positionen": [{"ticker", "seite": "long"|"short", "stueck", "einstieg", "stopp", "datum",
                    "ko": {"schwelle", "bezug"} oder null, "notiz"}]}
 Preise in der Währung des Titels (US-Titel in $), Konto und Risiko in Euro; umgerechnet mit dem Tageskurs von Yahoo
 (EURUSD=X usw.). Bei Knock-outs bewegt sich das Zertifikat um Basiswert × Bezugsverhältnis.
@@ -64,27 +64,26 @@ def positionen(ticker):
 
 
 def aus_setup(ticker, teil=1):
-    """Vorgabe für eine neue Position aus dem Einstieg des letzten Zirkel-Laufs ({seite, einstieg, stopp, pivot, stueck})
+    """Vorgabe für eine neue Position aus dem Einstieg des letzten Zirkel-Laufs ({seite, einstieg, stopp, stueck})
     oder {}: Kauf am Schluss, Stopp 3 ATR (E1–E5) bzw. über dem Erholungshoch (gefallener Anführer), Stückzahl aus dem
     Risiko je Trade (02.12.2026). Position 2 ist Mickys eigenständige zweite Position mit derselben Vorgabe, wenn der
-    Titel erneut einen Einstieg zeigt – ob sie trägt, ist ungemessen."""
+    Titel erneut einen Einstieg zeigt – gemessen (einstieg22.py, 03.12.2026, Truppe, Kronleuchter): zweite im Gewinn +0,72 R,
+    erste +0,75 R – sie trägt wie eine erste."""
     import zirkel
     t = zirkel.feld(ticker.upper()).get("trade") or {}
     if not t or not t.get("stopp"):
         return {}
     return {"seite": "long" if t["richtung"] > 0 else "short", "einstieg": t["einstieg"], "stopp": t["stopp"],
-            "pivot": t.get("pivot"), "stueck": stueck(ticker, t["einstieg"], t["stopp"])}
+            "stueck": stueck(ticker, t["einstieg"], t["stopp"])}
 
 
 def setzen(ticker, teil=1, **werte):
-    """Position 1 oder 2 anlegen oder ändern (nur übergebene Felder); eine neue Position merkt sich die Linie ihres Einstiegs."""
+    """Position 1 oder 2 anlegen oder ändern (nur übergebene Felder)."""
     d = laden()
     p = next((p for p in d["positionen"] if _gleich(p, ticker, teil)), None)
     if p is None:
-        su = aus_setup(ticker, teil)
         p = {"ticker": ticker.upper(), "teil": teil, "seite": "long", "stueck": 0, "einstieg": None, "stopp": None,
-             "datum": time.strftime("%Y-%m-%d"), "ko": None, "notiz": "",
-             "pivot": su.get("pivot") if su.get("seite") == werte.get("seite", "long") else None}
+             "datum": time.strftime("%Y-%m-%d"), "ko": None, "notiz": ""}
         d["positionen"].append(p)
     p.update({k: v for k, v in werte.items() if v is not None})
     speichern(d)
@@ -126,11 +125,11 @@ def uebernehmen(liste, quelle="Scalable"):
         tk, teil = x["ticker"].upper(), x.get("teil") or 1
         if (tk, teil) in alt:
             p = dict(alt[(tk, teil)])
-        else:                                      # neu: Stopp und Front aus dem Setup, wenn die Seite passt
+        else:                                      # neu: Stopp aus dem Einstieg, wenn die Seite passt
             su = aus_setup(tk)
             passt = su.get("seite") == (x.get("seite") or "long")
             p = {"ticker": tk, "teil": teil, "seite": "long", "stopp": su.get("stopp") if passt else None,
-                 "pivot": su.get("pivot") if passt else None, "datum": time.strftime("%Y-%m-%d"), "ko": None, "notiz": ""}
+                 "datum": time.strftime("%Y-%m-%d"), "ko": None, "notiz": ""}
         p.update({k: x[k] for k in ("stueck", "einstieg", "seite", "ko") if x.get(k) is not None})
         neu.append(p)
     d["positionen"], d["quelle"] = neu, quelle
@@ -225,10 +224,11 @@ def nach_dem_kauf(p, df):
 
 def _nach_dem_kauf(p, df):
     """Führung nach dem Kauf als Liste (Ampel, Text) – der Kronleuchter führt, der Rest sind Zeichen (Micky 03.12.2026,
-    einstieg21.py; vorher 25.11.2026 Livermore + 20er, 23.11.2026 Zirkel und 10er/20er). Long beschrieben, short gespiegelt:
+    einstieg21.py; vorher 25.11.2026 Livermore + 20er, 23.11.2026 Zirkel und 10er/20er). Long beschrieben; short (gefallener Anführer) ohne Kronleuchter, raus am Schluss von Tag 5:
       Stopp      reiten.nachgezogen: Anfangsstopp 3 ATR, dann 8 ATR unter dem höchsten Schluss seit dem Kauf, steigt nur,
                  im Markt (Tief berührt = raus).
-      Aufstocken Position 2 bei 📒 (1 ATR jenseits des Einstiegs, ATR am Kauftag) – nur im Gewinn (26./29.11.2026).
+      Position 2 eigenständig, wenn der Titel erneut einen Einstieg zeigt und Position 1 im Gewinn ist (einstieg22.py:
+                 +0,72 R gegen +0,75 R der ersten; vorher bis 03.12.2026 bei 📒 = 1 ATR über dem Einstieg, ungemessen).
       Zeichen    Livermores Regel 10b / 10e und Schluss unter dem 20er (bis 03.12.2026 führten sie den Stopp), die Reibung
                  (Mauer, 🧲 Absorption bei Shorts, Klimax) und der Zirkel (Phase, Keim, Wechsel) – sie bestätigen (✓) oder
                  warnen (⚠), entscheiden aber nicht. Die Regel „Schluss zurück unter der Front = raus“ ist entfallen: die
@@ -253,22 +253,14 @@ def _nach_dem_kauf(p, df):
             else:
                 aus.append(("grün" if nz["linie"] else "grau",
                             f"Stopp jetzt {nz['stopp']:.2f} (im Markt): {nz['regel']}, Tag {nz['tag_nr']} nach dem Kauf"))
-    piv = p.get("pivot")
-    if piv and s and p.get("datum") and (p.get("teil") or 1) == 1:   # Position 2 bei 📒 (Micky 29.11.2026, eigenständig) – nur im
-        import atr as atr_mod                            # Gewinn, nie verbilligen (Livermore); ATR am Kauftag
-        import livermore
-        seit = df[df.index >= pd.Timestamp(p["datum"])]
-        vor_ = df[df.index <= pd.Timestamp(p["datum"])]
-        a_k = float(atr_mod.wert(vor_)) if len(vor_) > 15 else 0.0
-        if a_k > 0 and len(seit):
-            marke = piv + livermore.BESTAETIGUNG * a_k if lang else piv - livermore.BESTAETIGUNG * a_k
-            treffer = seit[seit["High"] >= marke] if lang else seit[seit["Low"] <= marke]
-            im_gewinn = (k > e) if lang else (k < e)
-            if len(treffer) and im_gewinn:
-                aus.append(("grün", f"📒 am {treffer.index[0]:%d.%m.} ({marke:.2f}): Position 2 eigenständig eröffnen – "
-                                    f"nur im Gewinn, nie verbilligen (Livermore)"))
-            elif not len(treffer):
-                aus.append(("grau", f"Position 2 bei 📒 {marke:.2f} (1 ATR {'über' if lang else 'unter'} dem Einstieg)"))
+    if s and (p.get("teil") or 1) == 1 and not position(p.get("ticker", ""), 2):   # Position 2 (Micky 29.11.2026,
+        t2 = zirkel.feld(p.get("ticker", "")).get("trade") or {}                      # eigenständig, nie gemischt)
+        im_gewinn = (k > e) if lang else (k < e)
+        if t2 and (t2.get("richtung", 1) > 0) == lang and im_gewinn:
+            aus.append(("grün", f"Position 2 eigenständig eröffnen: heute {t2.get('name', 'ein Einstieg')} – Position 1 "
+                                f"im Gewinn (gemessen: zweite im Gewinn +0,72 R, erste +0,75 R)"))
+        else:
+            aus.append(("grau", "Position 2 beim nächsten Einstieg E1–E5 des Titels, solange Position 1 im Gewinn ist"))
     for art, tag in reiten.zeichen_nach_dem_kauf(df, p.get("datum"), p.get("seite", "long")):   # bis 03.12. Ausstieg
         aus.append(("gelb", f"⚠ Zeichen: {art} am {pd.Timestamp(tag):%d.%m.} – der Stopp führt"))
     for art, tag in reiten.ende_zeichen(df, p.get("seite", "long")):   # Reibung: nur noch Zeichen (25.11.2026)

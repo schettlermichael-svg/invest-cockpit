@@ -10,8 +10,7 @@ Je Titel des Reviers drei Rückenwinde als Ampeln, dazu Earnings:
          seit mindestens 8 Wochen und größter Rückschlag des Gruppenindex in 8 Wochen höchstens 8 %: Feld (Stärke × Tempo gegen den S&P 500 wie sektoren.reihen, gleich-
          gewichtete Indizes der Revier-Titel), Weg der letzten 4 Wochen, Volumen-Zufluss (Volumen an steigenden gegen
          fallende Tage, 50 Tage).
-  Zahlen Fundament-Ampeln (fundament.ampeln, Minervini/O'Neil) aus dem Zwischenspeicher; Termin der nächsten Zahlen,
-         Reaktion auf die letzten.
+  Zahlen nur der Termin der nächsten Zahlen (Fundament-Ampeln und Reaktion seit 03.12.2026 entfernt: ohne Wirkung).
 Schlachtordnung (Micky 21.11., gemessen und neu 30.11.2026): Klasse 1–5 aus Front (Truppe vorne: 🦈, ⚡ RS-Tempo,
 🚀 oder RS-Rang ≥ 70; sonst RS-Linie steigt oder fällt) und Nachschub (💰 Geld der Branche); in der Klasse die Stärke
 der Truppe, dann der Rang; dazu Abstand zum 52-Wochen-Hoch (nah · mittel · fern).
@@ -44,7 +43,7 @@ Q3, Q4 = 3, 4          # das dritte und vierte Quartal zurück,
 GEWICHT_LETZTES = 0.4  # das letzte Quartal zählt 40 % …
 GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
-from masse import DATUM, JAHR_TAGE, MONAT_TAGE, QUARTALE_JAHR, VOL_TAGE, VORJAHR_ZURUECK, ZWEI_JAHRE_ZURUECK  # noqa: E402
+from masse import JAHR_TAGE, MONAT_TAGE, VOL_TAGE  # noqa: E402
 HOCH_MITTEL = 25.0                      # 🏜️ trocken zählt nur bis 25 % unter dem 52-Wochen-Hoch (Minervini: Konsolidierung)
 RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Klassen: Front; wie einstieg.RANG_KRAFT)
 
@@ -55,14 +54,9 @@ GRUPPE_MIN = 5           # eine Gruppe ab 5 Titeln (wie das Rudel)
 VOR_4_WOCHEN_W = 5       # Wochenreihe: der 5. Wert zurück = vor 4 Wochen
 BREITE_MIN_TITEL = 5     # Breite der Gruppe ab 5 Mitgliedern mit Daten
 SCHWEIF_WOCHEN = 5       # Weg im Rotationsbild: die letzten 5 Wochen
-DREI_JAHRE_ZURUECK = 13  # vor drei Jahren: der 13. Quartalswert zurück
-EPS_MIN_BASIS = 0.05     # Jahresrate erst ab 5 Cent Gewinn je Aktie im Basisjahr (sonst keine Rate)
-ROT_PUNKTE = 4           # Fundament rot ab 4 roten Prüfpunkten
 THEMA_TITEL = 4          # Themenname: die 4 stärksten Titel
 ANFUEHRER_ZAHL = 3       # Anführer einer Gruppe: die 3 stärksten
 VORNE_GRUEN = 2  # Geldfluss grün: mindestens 2 Gruppen vorne und kein Abfluss
-ROT_ERLAUBT = 1  # Fundament grün: höchstens 1 roter Prüfpunkt
-LUECKE_PCT = 2   # Lücke nach oben ab 2 % mit Volumen
 
 
 def _pfad(name):
@@ -141,7 +135,8 @@ def dreifach(x):
     """Dreifacher Rückenwind ▲▲▲ (neu 01.12.2026, gemessen): Kraft (Garde oder Angriff), Geld (Geld-Ampel grün) und
     „führt“ aus der Korrektur (zeichen.fuehrt) zugleich. Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen
     1,19; darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn. Zahlen grün trug nicht (1,35 gegen 1,32) und ist raus.
-    ▲▲▲ gibt es darum nur nach einer Korrektur des Markts, solange das Fenster offen ist."""
+    ▲▲▲ gibt es darum nur nach einer Korrektur des Markts, solange das Fenster offen ist. Mit E1–E5 (einstieg22.py,
+    03.12.2026, Kronleuchter 8 ATR): in der Truppe +1,04 R gegen +0,67 ohne ▲▲▲, in 4 von 4 Abschnitten vorn."""
     return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" and bool(x.get("fuehrt"))
 
 
@@ -285,47 +280,8 @@ def _geld_ampel(sek, bra, th=None):
     return "grün" if vorne >= VORNE_GRUEN and not abfluss else "gelb" if vorne else "rot"
 
 
-ROE_MIN = 17.0                 # Eigenkapitalrendite ab 17 % (O'Neil)
-JAHR_MIN = 25.0                # Jahresgewinne: drei Jahre je ab +25 %
-EP_SPRUNG = 10.0           # Episodic Pivot (Kullamägi): Kurssprung ab 10 % …
-EP_VOLUMEN = 3.0           # … mit mindestens 3-fachem Volumen (Micky 05.11.2026: grün ab 3-fach)
-LUECKE_VOLUMEN = 1.5           # Lücke nach oben mit Volumen
-ABVERKAUF = -3.0               # Abverkauf nach den Zahlen ab −3 %
-
-
-def _jahre(gewinne):
-    """Jahresgewinne der letzten drei Jahre (je vier Quartale bereinigter Gewinn) – grün: jedes Jahr ab +25 %;
-    rot: ein Jahr fällt; sonst gelb."""
-    from fundament import _p
-    eps = gewinne["eps"].dropna()
-    if len(eps) < 16:
-        return ["grau", "zu wenige Quartale für drei Jahre"]
-    summe = eps.rolling(QUARTALE_JAHR).sum().dropna()
-    j = [summe.iloc[-DREI_JAHRE_ZURUECK], summe.iloc[-ZWEI_JAHRE_ZURUECK], summe.iloc[-VORJAHR_ZURUECK], summe.iloc[-1]]
-    # Basis unter 5 Cent je Aktie (CRDO 13.11.2026: Rundungsrest 1e-17 → +4,6 Trillionen %) ergibt keine Rate
-    w = [((b / a - 1) * 100) if a >= EPS_MIN_BASIS else None for a, b in zip(j, j[1:])]
-    text = " / ".join("–" if x is None else f"{_p(x)} %" for x in w) + " (drei Jahre, je vier Quartale)"
-    if any(b < a for a, b in zip(j, j[1:])):
-        return ["rot", text]
-    if all(x is not None and x >= JAHR_MIN for x in w):
-        return ["grün", text]
-    return ["gelb", text]
-
-
-def _roe(tv):
-    """Eigenkapitalrendite des letzten Geschäftsjahres (TradingView, return_on_equity_fy)."""
-    try:
-        x = float(tv.get("return_on_equity_fy"))
-    except (TypeError, ValueError, AttributeError):
-        return ["grau", "keine Daten"]
-    if x != x:
-        return ["grau", "keine Daten"]
-    t_ = f"{x:.0f} %".replace(".", ",")
-    return ["grün", t_] if x >= ROE_MIN else ["rot", t_] if x < 0 else ["gelb", t_ + " (unter 17 %)"]
-
-
 def _tv():
-    """TradingView-Kennzahlen des Nachtlaufs je Ticker (für ROE)."""
+    """TradingView-Kennzahlen des Nachtlaufs je Ticker (für den Zahlentermin)."""
     import tv_kennzahlen
     if not os.path.exists(tv_kennzahlen.DATEI):
         return {}
@@ -333,86 +289,24 @@ def _tv():
 
 
 def _zahlen(tk, tv):
-    """Fundament-Punkte (Minervini/O'Neil), Termin und letzte Zahlen aus dem Zwischenspeicher (ohne Abruf).
-    Punkte: Quartalsgewinn, Beschleunigung, Umsatz (ab 15 %, beschleunigend), Marge, Überraschung, Schätzungen,
-    Jahresgewinne (drei Jahre je ab 25 %), Eigenkapitalrendite (ab 17 %), Institutionen."""
-    import fundament
+    """Termin der nächsten Zahlen aus dem Zwischenspeicher (Yahoo), sonst laut TradingView → {"termin"}. Die
+    Fundament-Ampeln, ihre Punkte und die Reaktion auf die letzten Zahlen sind seit 03.12.2026 entfernt (gemessen ohne
+    Wirkung: 🟢 1,27 gegen 🔴 1,29; Micky: „Karte ganz entfernen“)."""
     import quellen
-    pfad = os.path.join(quellen.SPEICHER, f"{tk.upper()}.json")
-    try:
-        fd = quellen._aus_json(json.load(open(pfad, encoding="utf-8")))
-        f = fundament.ampeln(fd)
-    except Exception:  # noqa: BLE001 – ohne Yahoo/SEC: ROE und Termin von TradingView, Ampel grau
-        d = pd.to_datetime((tv.get(tk) or {}).get("earnings_release_next_date"), errors="coerce")
-        return {"ampel": "grau", "punkte": {"Eigenkapitalrendite": _roe(tv.get(tk))}, "zeichen": [],
-                "termin": f"{d:%Y-%m-%d}" if pd.notna(d) else None, "letzte": None}
-    pk = {k: list(v) for k, v in f["punkte"].items() if k != "Jahresgewinn"}
-    pk["Jahresgewinne 3 Jahre"] = _jahre(fd["gewinne"])
-    pk["Eigenkapitalrendite"] = _roe(tv.get(tk))
-    pk["Institutionen"] = list(fundament.institutionen(fd.get("institutionen")))
-    rot = sum(1 for a, _ in pk.values() if a == "rot")
-    q, bes, ums = (pk.get(k, ("grau", ""))[0] for k in ("Quartalsgewinn zum Vorjahr", "Beschleunigung Gewinn", "Umsatz"))
-    if q == "grau" and ums == "grau":
-        ampel = "grau"
-    elif q == "grün" and "grün" in (bes, ums) and rot <= ROT_ERLAUBT:
-        ampel = "grün"
-    elif q == "rot" and ums == "rot" or rot >= ROT_PUNKTE:
-        ampel = "rot"
-    else:
-        ampel = "gelb"
     termin = None
-    t = fd.get("termin")
-    if t is not None and len(t):
-        d = pd.to_datetime(t["datum"].iloc[0], errors="coerce")
-        heute = pd.Timestamp.today().normalize()
-        termin = f"{d:%Y-%m-%d}" if pd.notna(d) and d >= heute - pd.Timedelta(days=1) else None   # alte Termine verwerfen
-    if termin is None:                           # sonst der nächste Termin laut TradingView
+    try:
+        fd = quellen._aus_json(json.load(open(os.path.join(quellen.SPEICHER, f"{tk.upper()}.json"), encoding="utf-8")))
+        t = fd.get("termin")
+        if t is not None and len(t):
+            d = pd.to_datetime(t["datum"].iloc[0], errors="coerce")
+            heute = pd.Timestamp.today().normalize()
+            termin = f"{d:%Y-%m-%d}" if pd.notna(d) and d >= heute - pd.Timedelta(days=1) else None   # alte verwerfen
+    except Exception:  # noqa: BLE001 – ohne Zwischenspeicher: TradingView
+        pass
+    if termin is None:
         d = pd.to_datetime((tv.get(tk) or {}).get("earnings_release_next_date"), errors="coerce")
         termin = f"{d:%Y-%m-%d}" if pd.notna(d) else None
-    gew = fd.get("gewinne")
-    letzte = None
-    if gew is not None and len(gew):
-        u = gew["ueberraschung_pct"].iloc[-1]
-        letzte = {"tag": str(gew.index[-1])[:DATUM], "nach_schluss": int(gew["nach_schluss"].iloc[-1]),
-                  "ueberraschung": float(u) if u == u else None}
-    return {"ampel": ampel, "punkte": pk, "zeichen": f["zeichen"], "termin": termin, "letzte": letzte}
-
-
-def _reaktion(tk, letzte, M):
-    """Reaktion auf die letzten Zahlen (Tag danach bzw. Meldetag vor Börsenbeginn), gedeutet:
-    🟢 Episodic Pivot (≥ +10 %, Lücke über das Vortageshoch, Volumen ≥ 3-fach) · 🟢 Lücke nach oben mit Volumen
-    (Eröffnung ≥ 2 % über dem Vortagesschluss, Schluss im Plus, Volumen ≥ 1,5-fach) · 🔴 Abverkauf trotz Überraschung
-    (Überraschung positiv, Kurs ≤ −3 %) · 🔴 Abverkauf (≤ −3 %) · sonst 🟡 kaum Reaktion."""
-    C, O, H, V = M
-    if not letzte or tk not in C.columns:
-        return None
-    c = C[tk].dropna()
-    tag = pd.Timestamp(letzte["tag"])
-    nach = c.index[c.index > tag] if letzte["nach_schluss"] else c.index[c.index >= tag]
-    if not len(nach) or c.index.get_loc(nach[0]) == 0:
-        return None
-    i = c.index.get_loc(nach[0])
-    d, d0 = c.index[i], c.index[i - 1]
-    v = V[tk].reindex(c.index)
-    s50 = v.iloc[max(0, i - VOL_TAGE):i].mean()
-    vol = float(v.iloc[i] / s50) if s50 == s50 and s50 else None
-    kurs = float((c.iloc[i] / c.iloc[i - 1] - 1) * 100)
-    eroeff = O[tk].get(d)
-    luecke = (float(eroeff / c.iloc[i - 1] - 1) * 100) if eroeff == eroeff and eroeff else None
-    ueber = letzte.get("ueberraschung")
-    if kurs >= EP_SPRUNG and (vol or 0) >= EP_VOLUMEN and eroeff and eroeff > H[tk].get(d0, np.inf):
-        art = ("grün", "Episodic Pivot")
-    elif luecke is not None and luecke >= LUECKE_PCT and kurs > 0 and (vol or 0) >= LUECKE_VOLUMEN:
-        art = ("grün", "Lücke nach oben mit Volumen")
-    elif kurs <= ABVERKAUF and ueber is not None and ueber > 0:
-        art = ("rot", "Abverkauf trotz Überraschung")
-    elif kurs <= ABVERKAUF:
-        art = ("rot", "Abverkauf nach den Zahlen")
-    else:
-        art = ("gelb", "kaum Reaktion")
-    return {"tag": f"{d:%Y-%m-%d}", "kurs": round(kurs, 1), "volumen": round(vol, 2) if vol else None,
-            "luecke": round(luecke, 1) if luecke is not None else None, "ueberraschung": ueber,
-            "ampel": art[0], "deutung": art[1]}
+    return {"termin": termin}
 
 
 def _themenname(g, rang):
@@ -459,8 +353,6 @@ def rechnen(netz=False):
     alle = list(rv.index) + list(zusatz)
     C = massive.kursmatrix(alle + [MARKT], TAGE)
     V = massive.kursmatrix(alle + [MARKT], TAGE, "Volume")
-    O = massive.kursmatrix(alle, 100, "Open")     # letzte Zahlen höchstens ein Quartal her
-    H = massive.kursmatrix(alle, 100, "High")
     B = massive.kursmatrix(alle, livermore.STELLUNG_JAHRE * JAHR_TAGE, ["Open", "High", "Low", "Close", "Volume"])   # Zirkel der Gruppen
     tv = _tv()
     titel_, ohne_daten = [], []
@@ -559,10 +451,7 @@ def rechnen(netz=False):
                 quellen.laden(tk)
             except Exception:  # noqa: BLE001 – dann ohne Zahlen
                 pass
-        z = _zahlen(tk, tv)                      # … gelesen für alle (Prüf-Agent 13.11.2026: Short-Titel standen
-        if z:                                    # sonst ohne Zahlen da)
-            z["reaktion"] = _reaktion(tk, z.pop("letzte"), (C, O, H, V))
-        x["zahlen"] = z
+        x["zahlen"] = _zahlen(tk, tv)            # … gelesen für alle: der Termin (Prüf-Agent 13.11.2026)
     for g in gruppen:                            # Anführer und Verfolger je Gruppe: folgen die Schwestern?
         anfuehrer_verfolger(g, titel)
     import tpo_daten                             # das Lagebild von heute (Spitze aus den Klassen dieses Laufs) zuerst,

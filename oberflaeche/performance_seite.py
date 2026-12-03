@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kern"))
 import depot  # noqa: E402
 import performance  # noqa: E402
-from fundament import MIO  # noqa: E402  eine Million – eine Quelle (fundament)
+from masse import MIO  # noqa: E402  eine Million – eine Quelle (masse)
 from gestaltung import BLAU, GELB, GRUEN, RAND, ROT, TEXT, TEXT_2, TEXT_3, ampelzeile, karte, seite, t, zahl  # noqa: E402
 
 B = 1100                    # Breite der Kurve (Pixel)

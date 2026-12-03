@@ -1,0 +1,40 @@
+Depot-Hitze und Risiko je Trade (03.12.2026, Micky: „warum eigentlich depot hitze bei 6 Prozent?“). Grundlage:
+einstieg22.py (E1–E5, Truppe Kraft · Gelände steigt · Rang ≥ 90, Kauf am Schluss, Stopp 3 ATR, Kronleuchter 8 ATR, R
+gekappt bei 20, tiefster Verlust −3 R bei Lücken). Chronologisch über 2018–2026: ein Titel höchstens einmal zugleich;
+ein Signal wird genommen, wenn die Hitze Platz hat – Hitze = Summe der Risiken offener Positionen, eine Position zählt,
+bis ihr Kronleuchter den Kauf sichert (wie depot.offenes_risiko); am selben Tag in fester Reihenfolge (Ticker). Konto
+nur zu Ausstiegen bewertet (geschlossene Trades) – der Rückgang zwischendurch ist größer als hier ausgewiesen.
+Aufruf (nach einstieg22.py): python3 hitze_sim.py
+Zeitraum 2018-05 bis 2026-08, Signale 9736
+
+ Risiko je Trade % Hitze max %  Trades  Positionen zugleich (max)  Rendite p. a. %  größter Rückgang % (geschlossen)
+               0.5           4     300                         20              8.5                              17.6
+               0.5           6     449                         28             13.5                              21.5
+               0.5           8     593                         36             15.9                              27.9
+               0.5          10     716                         44             19.3                              30.8
+               0.5          15    1086                         63             21.4                              41.1
+               0.5        ohne    2442                        189             49.4                              71.3
+               1.0           4     137                         10              8.7                              17.3
+               1.0           6     221                         14             10.8                              29.7
+               1.0           8     307                         18             15.6                              35.0
+               1.0          10     391                         24             20.5                              35.9
+               1.0          15     568                         34             22.8                              49.0
+               1.0        ohne    2323                        166             59.6                              88.9
+               1.5           4      79                          6              7.0                              26.1
+               1.5           6     138                         10             11.9                              24.8
+               1.5           8     208                         14             16.8                              38.6
+               1.5          10     257                         15             14.8                              47.6
+               1.5          15     392                         26             30.2                              50.4
+               1.5        ohne    1964                        138             55.4                              92.7
+               2.0           4      68                          6             17.3                              15.3
+               2.0           6      94                          8             13.9                              17.7
+               2.0           8     141                         10             15.3                              31.7
+               2.0          10     188                         11             16.0                              38.8
+               2.0          15     284                         18             25.2                              51.6
+               2.0        ohne    1641                        121             48.2                              96.1
+               3.0           4      40                          3             11.1                              28.4
+               3.0           6      68                          6             23.8                              22.7
+               3.0           8      81                          6             11.1                              43.2
+               3.0          10     126                          8             14.8                              37.3
+               3.0          15     190                         13             29.1                              50.9
+               3.0        ohne    1159                         83             54.1                              96.5

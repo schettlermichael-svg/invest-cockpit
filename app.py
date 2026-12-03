@@ -462,43 +462,11 @@ def stroemung_zeigen():
         st.markdown(handbuch.TEXT)
 
 
-ANLEITUNG_SCHLUESSEL = """**So legst du den API-Schlüssel an (einmalig, etwa 5 Minuten):**
-
-1. Öffne **console.anthropic.com** und melde dich an (oder lege dort ein Konto an).
-2. Unter **Billing** Guthaben aufladen.
-3. Unter **Limits** ein Monatslimit setzen, z. B. 50 $ (zweite Sicherung neben dem Deckel der App).
-4. Unter **API Keys** → **Create Key**, Name z. B. „MARAGA INVESTMENT APP“. Den Schlüssel (beginnt mit `sk-ant-`) kopieren –
-   er wird nur einmal angezeigt.
-5. Hier einfügen und speichern. Er liegt dann nur auf dem Server (nicht in GitHub)."""
-
-
 def verbindungen_zeigen():
-    """⚙ Verbindungen (13.11.2026, aus dem abgebauten Konferenzraum): API-Schlüssel für den künftigen Strategen-Call,
-    Verbindungstest und Kostenbuch, Kanal fürs Handy (ntfy)."""
+    """⚙ Verbindungen: Kanal fürs Handy (ntfy). Der API-Schlüssel und der Strategen-Call sind seit 03.12.2026 entfernt
+    (Micky: „Strategen-Call entfernen“) – die App ruft kein Modell mehr auf."""
     import meldung
-    import modell
-    with st.expander("⚙ Verbindungen · API-Schlüssel und Handy"):
-        probe_ = st.session_state.pop("modell_probe", None)
-        if probe_:
-            (st.success if probe_[0] else st.error)(("🟢 " if probe_[0] else "🔴 Der Schlüssel geht nicht: ") + probe_[1])
-        if not modell.schluessel():
-            st.markdown(ANLEITUNG_SCHLUESSEL)
-            wert = st.text_input("API-Schlüssel", type="password", placeholder="sk-ant-…", key="modell_schluessel")
-            if st.button("Schlüssel speichern", key="modell_speichern"):
-                if wert.strip().startswith("sk-ant-"):
-                    modell.schluessel_speichern(wert)
-                    st.session_state["modell_probe"] = modell.probe()
-                    st.rerun()
-                else:
-                    st.error("Das sieht nicht wie ein Anthropic-Schlüssel aus (er beginnt mit sk-ant-).")
-        else:
-            ko = modell.kosten()
-            st.caption(f"API-Schlüssel liegt auf dem Server · Kosten in diesem Monat {modell._zahl_de(ko['usd'])} $ "
-                       f"von {modell._zahl_de(modell.DECKEL_USD, 0)} $ · {ko['aufrufe']} Aufrufe")
-            if st.button("Verbindung prüfen", key="modell_pruefen", help="Kurzer Test, ob Schlüssel und Guthaben gehen "
-                                                                        "(kostet unter 1 Cent)."):
-                st.session_state["modell_probe"] = modell.probe()
-                st.rerun()
+    with st.expander("⚙ Verbindungen · Handy"):
         st.markdown("**Handy:** Jeden Morgen kommen über die kostenlose App **ntfy** die heißen Titel (5 Long, 5 Short), "
                     "dazu Warnungen, wenn der Nachtlauf scheitert. "
                     "In ntfy auf **+** tippen und diesen Kanal eintragen (Server bleibt ntfy.sh):")
@@ -532,40 +500,6 @@ def verbindungen_zeigen():
 
 
 
-
-
-def strategen_call(tk, teile):
-    """Knopf „Strategen-Call“ auf der Seite Analyse (Micky 13.11.2026): auf Wunsch die Deutung eines Strategen aus
-    dem Material der App – seit 22.11.2026 dieselbe Fährte wie Titelseite und Chart (teile = zonenseite.seite_zonen);
-    einmal je Titel und Kurstag, danach aus dem Speicher."""
-    import strategen
-    import zustandsbild
-    r = teile.get("r") or {}
-    tag = (r.get("ebenen") or {}).get("Tag")
-    if not tag:
-        return
-    df = tag["df"]
-    stand = f"{df.index[-1]:%Y-%m-%d}"
-    erg = strategen.gespeichert(tk, stand)
-    if erg is None:
-        if not st.button("🎯 Einschätzung mit Recherche (Websuche, kostet API-Guthaben)", key=f"strategen_{tk}",
-                         help="Der Stratege deutet Zustand und Tiefenanalyse aus dem Material der App: long, short, "
-                              "abwarten (mit Auslöser und Tendenz) oder kein Schuss, höchstens drei Belege, Auslöser, "
-                              "Widerlegung, Gegenzeuge. Dazu recherchiert er im Netz Unternehmen, letztes Quartal und "
-                              "Wettbewerber (höchstens 8 Suchen) und schreibt das Fazit. Einmal je Titel und Kurstag."):
-            return
-        try:
-            rw = titel._rueckenwind(tk) or {}
-            mm = titel.maerkte() or {}
-            import analyse_seite
-            with st.spinner("Recherche im Netz und Einschätzung (1–3 Minuten) …"):
-                erg = strategen.rufen(tk, stand, r, float(df["Close"].iloc[-1]), atr=tag["atr"], rw=rw,
-                                      markt=mm or None,
-                                      termin=((rw.get("zahlen") or {}).get("termin")), tiefe=analyse_seite.material(tk))
-        except Exception as x:  # noqa: BLE001
-            st.error(f"Strategen-Call ging nicht: {x}")
-            return
-    st.markdown(zustandsbild.strategen_karte(erg), unsafe_allow_html=True)
 
 
 def datenstand_zeigen():
@@ -608,7 +542,7 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oberflaeche", "systemkarte.html"),
               encoding="utf-8") as f_:
         st.markdown(f_.read().split("\n", 1)[1], unsafe_allow_html=True)   # erste Zeile = Hinweis für die Pflege
-    verbindungen_zeigen()                      # API-Schlüssel und Handy (vorher unten auf Rückenwind)
+    verbindungen_zeigen()                      # Handy (vorher unten auf Rückenwind)
 elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026, aus der App Titel-Analyse)
     datenstand_zeigen()
     try:
@@ -616,10 +550,6 @@ elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026,
         with st.spinner("Lade und rechne …"):
             st.markdown(_gebaut("analyse", _codestand(), ticker), unsafe_allow_html=True)
         _QUELLE["text"] = "frisch gerechnet" if time.time() - t0 > 0.5 else "aus dem Zwischenspeicher"
-        teile = _gebaut("zonen", _codestand(), ticker)   # der Stratege liest dieselbe Fährte wie die Titelseite
-        st.markdown(gestaltung.seite("<h2 style='margin:0;font-size:20px;font-weight:600'>Einschätzung</h2>", oben=8,
-                                     unten=0), unsafe_allow_html=True)
-        strategen_call(ticker, teile)
     except Exception as e:  # noqa: BLE001
         _fehler(e)
 elif ticker:                                  # Titelseite des schlanken Cockpits (Micky 21.11.2026): Zonen, Phasen

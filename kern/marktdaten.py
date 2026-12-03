@@ -106,13 +106,20 @@ def fred(reihe):
 
 
 def yahoo(ticker):
+    """Schlusskurse von Yahoo mit Zwischenspeicher. Liefert Yahoo nichts (z. B. HG=F, Kupfer, 03.12.2026: „Fehlerkarte
+    HG=F“), gilt der letzte gespeicherte Stand – erst ohne ihn ein Fehler."""
     pfad = _pfad(ticker)
     if not _kurs_frisch(pfad):
         import yfinance as yf
-        df = yf.download(ticker, start=START, auto_adjust=True, progress=False, threads=False)
-        if isinstance(df.columns, pd.MultiIndex):
+        try:
+            df = yf.download(ticker, start=START, auto_adjust=True, progress=False, threads=False)
+        except Exception:  # noqa: BLE001 – Yahoo nicht erreichbar
+            df = None
+        if df is not None and isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
         if df is None or df.empty:
+            if os.path.exists(pfad):
+                return pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")["Close"]
             raise OSError(f"Yahoo: keine Kurse für {ticker}")
         df = df[["Close"]].dropna()
         df.index = pd.to_datetime(df.index).tz_localize(None)

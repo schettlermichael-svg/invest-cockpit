@@ -262,7 +262,7 @@ def dreifach_block(erg):
                       f'<td>{t(einstieg.ueberdehnung_wort(x.get("ueberdehnung")))}</td></tr>')
     return seite(f'<h3 style="margin:0">▲▲▲ Dreifacher Rückenwind · {len(liste_)} Titel</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 8px">Kraft (Garde oder Angriff), Geld (Sektor und '
-                 f'Branche) grün und führt aus der Korrektur – die stärkste Truppe (Setups E70 1,73 gegen 1,27). '
+                 f'Branche) grün und führt aus der Korrektur – die stärkste Truppe (mit E1–E5 in der Truppe +1,04 R gegen +0,67, 4 von 4 Abschnitten). '
                  f'Gibt es nur nach einer Korrektur des Markts. Einstieg nur, wenn heute einer feuert.</p>'
                  f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
                  f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Rang</th><th>Einstieg heute</th>'
@@ -430,29 +430,6 @@ def _termin(x, stand):
     return f'{d:%d.%m.}' + (f" (in {tage} T.)" if 0 <= tage <= TERMIN_TAGE_ZEIGEN else ""), (amp if amp in ("rot", "gelb") else False)
 
 
-def _reaktion(x):
-    """Reaktion auf die letzten Zahlen mit Deutung (Episodic Pivot, Lücke mit Volumen, Abverkauf trotz Überraschung)."""
-    r = (x.get("zahlen") or {}).get("reaktion")
-    if not r:
-        return ""
-    teile = [f'{"+" if r["kurs"] >= 0 else "−"}{zahl(abs(r["kurs"]), 1)} %']
-    if r.get("volumen"):
-        teile.append(f'Volumen {zahl(r["volumen"], 1)}-fach')
-    if r.get("ueberraschung") is not None:
-        teile.append(f'Überraschung {"+" if r["ueberraschung"] >= 0 else "−"}{zahl(abs(r["ueberraschung"]), 1)} %')
-    return f'{PUNKT[r.get("ampel", "grau")]} {r.get("deutung", "")} {pd.Timestamp(r["tag"]):%d.%m.}: ' + ", ".join(teile)
-
-
-KURZ = {"Quartalsgewinn zum Vorjahr": "Gewinn", "Beschleunigung Gewinn": "Beschl.", "Umsatz": "Umsatz",
-        "Marge": "Marge", "Überraschung": "Überr.", "Schätzungen (30 Tage)": "Schätz.",
-        "Jahresgewinne 3 Jahre": "3 Jahre", "Eigenkapitalrendite": "ROE", "Institutionen": "Inst."}
-
-
-def _punkte_text(x):
-    pk = (x.get("zahlen") or {}).get("punkte") or {}
-    return " ".join(f'{PUNKT.get(a, "⚪")}{KURZ.get(n, n)}' for n, (a, _) in pk.items())
-
-
 PFEIL = {"steigt schneller": "⏫", "dreht nach oben": "↗️", "steigt": "⬆️", "dreht nach unten": "↘️", "fällt": "⬇️"}
 
 
@@ -485,17 +462,16 @@ def kraft_ampel(x):
 
 
 def titel_karten(tk, frei=None):
-    """Rückenwind eines Titels für den Kopf der Titelseite (Micky 23.11.2026: statt einer langen Zeile drei Karten, je
-    eine Frage mit eigener Ampel und einer Angabe pro Zeile; nichts weggelassen. ▲▲▲ seit 01.12.2026: Kraft und Nachschub
-    grün und „führt“ – das steht in der Kraft-Karte):
-    ⚔️ Kraft (Kurs), 💰 Nachschub (Geld), 📊 Fundament (Zahlen). → [(Titel, Ampel, [Zeilen])]; leer ohne Stand."""
+    """Rückenwind eines Titels für den Kopf der Titelseite (Micky 23.11.2026: Karten, je eine Frage mit eigener Ampel
+    und einer Angabe pro Zeile. ▲▲▲ seit 01.12.2026: Kraft und Nachschub grün und „führt“ – das steht in der
+    Kraft-Karte): ⚔️ Kraft (Kurs), 💰 Nachschub (Geld). Die Karte 📊 Fundament ist seit 03.12.2026 entfernt (Ampel
+    gemessen ohne Wirkung, Micky: „Karte ganz entfernen“); der Zahlentermin steht in der Liste (📅 Zahlen) und im Chart.
+    → [(Titel, Ampel, [Zeilen])]; leer ohne Stand."""
     erg = laden() or {}
     x = (erg.get("titel") or {}).get(tk)
     if not x:
         return []
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
-    z = x.get("zahlen") or {}
-    termin, warn = _termin(x, erg["stand"])
     import einstieg
     import rueckenwind
     import zirkel
@@ -516,12 +492,8 @@ def titel_karten(tk, frei=None):
                  + (f" · Zirkel {zirkel_wort(zb)}" if zb else ""),
                  *([f'Thema {(x["thema"] or "").split(" · ")[0][:THEMA_ZEICHEN]}'] if x.get("thema") else []),
                  *(["🐺 Einzelkämpfer – stark, aber die Branche liegt hinten"] if x.get("einzelkaempfer") else [])]
-    fundament = [*([f'📅 nächste Zahlen {("🔴 " if warn == "rot" else "🟡 " if warn else "")}{termin}'] if termin else []),
-                 *([f"letzte Zahlen {r_}"] if (r_ := _reaktion(x)) else []),
-                 *([f"im Einzelnen: {p_}"] if (p_ := _punkte_text(x)) else [])] or ["keine Zahlen gemessen"]
     return [("⚔️ Kraft · Wie stark ist der Kurs?", kraft_ampel(x), front),
-            ("💰 Nachschub · Fließt Geld hinein?", x["geld_ampel"], nachschub),
-            ("📊 Fundament · Tragen die Zahlen?", z.get("ampel") or "grau", fundament)]
+            ("💰 Nachschub · Fließt Geld hinein?", x["geld_ampel"], nachschub)]
 
 
 def _branche_zirkel(tk):

@@ -3,7 +3,8 @@
   nachgezogen(...)     Der Kronleuchter (Micky 03.12.2026, einstieg21.py): der Stopp liegt 8 ATR unter dem höchsten Schluss
                        seit dem Kauf und steigt nur, nie unter den Anfangsstopp (3 ATR); er steht im Markt (Tief berührt =
                        raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage gehalten),
-                       in 4 von 4 Abschnitten vorn. Short gespiegelt (für Short ungemessen).
+                       in 4 von 4 Abschnitten vorn. Short (gefallener Anführer): kein Kronleuchter – Stopp über dem
+                       Erholungshoch, raus am Schluss von Tag 5 (zonen.SHORT_FRIST, gemessen 30.11.2026).
                        Vorher (25.11.–03.12.2026) Livermore: ¼ ATR unter jedem Pivotal Point, Regel 10b, 20er ab Tag 3 –
                        10b, 10e und der 20er stehen seitdem nur noch als Zeichen (zeichen_nach_dem_kauf).
   zeichen_nach_dem_kauf(...)  Livermores Regel 10b / 10e und Schluss jenseits des 20er seit dem Kauf – Zeichen, der Stopp führt.
@@ -25,8 +26,10 @@ KRONLEUCHTER_ATR = 8.0      # Stopp 8 ATR unter dem höchsten Schluss seit dem K
 def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
     """Kronleuchter einer Position → {stopp, linie, regel, raus, raus_grund, tag_nr, hoechst}.
       stopp    höchster Schluss seit dem Kauf (Kauftag eingeschlossen) − 8 ATR (14 Tage, am Tag dieses Schlusses), steigt
-               nur und liegt nie unter dem Anfangsstopp; gilt ab dem Tag danach (short: tiefster Schluss + 8 ATR).
-      raus     ein Tief nach dem Kauf hat den Stopp berührt, der an jenem Tag galt (Stopp im Markt)."""
+               nur und liegt nie unter dem Anfangsstopp; gilt ab dem Tag danach.
+      raus     ein Tief nach dem Kauf hat den Stopp berührt, der an jenem Tag galt (Stopp im Markt).
+      short    der gefallene Anführer: Stopp bleibt über dem Erholungshoch, raus am Schluss von Tag 5 (gemessen)."""
+    import zonen
     import atr as atr_mod
     if df is None or not len(df):
         return None
@@ -47,14 +50,19 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
         if i > kauf_i and ((l[i] <= stopp) if lang else (h[i] >= stopp)):     # der Stopp, der an diesem Tag galt
             aus.update(raus=True, raus_grund=f"Stopp {stopp:.2f} am {df.index[i]:%d.%m.} berührt ({aus['regel']})")
             break
-        if a[i] == a[i] and (bester is None or ((c[i] > bester) if lang else (c[i] < bester))):
+        if not lang:                                   # gefallener Anführer: kein Nachziehen, raus am Schluss von Tag 5
+            if i - kauf_i >= zonen.SHORT_FRIST:
+                aus.update(raus=True, raus_grund=f"Tag {zonen.SHORT_FRIST} nach dem Kauf: raus am Schluss "
+                                                 f"({df.index[i]:%d.%m.}, gemessen bester Ausstieg)")
+                break
+            continue
+        if a[i] == a[i] and (bester is None or c[i] > bester):
             bester = c[i]
-            kand = bester - KRONLEUCHTER_ATR * a[i] if lang else bester + KRONLEUCHTER_ATR * a[i]
-            if (kand > stopp) if lang else (kand < stopp):
+            kand = bester - KRONLEUCHTER_ATR * a[i]
+            if kand > stopp:
                 stopp = float(kand)
                 aus.update(linie="Kronleuchter",
-                           regel=f"8 ATR {'unter dem höchsten' if lang else 'über dem tiefsten'} Schluss seit dem Kauf "
-                                 f"{bester:.2f} ({df.index[i]:%d.%m.})")
+                           regel=f"8 ATR unter dem höchsten Schluss seit dem Kauf {bester:.2f} ({df.index[i]:%d.%m.})")
     aus.update(stopp=stopp, hoechst=bester)
     return aus
 
