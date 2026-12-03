@@ -45,6 +45,7 @@ GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P üb
 UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
 UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R) · nähert sich ab 7 ATR
 NORMAL_TAGE = 20                                      # „normalisiert“ steht 20 Tage nach der Berührung der 50er
+AN50_ATR = 1.0                                        # „an der 50er“: Schluss höchstens 1 ATR darüber (einstieg18: +0,46 R)
 UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
@@ -126,8 +127,8 @@ def _ueber_werte(df):
     m50, m2 = cs.rolling(LINIE).mean().to_numpy(), cs.rolling(KREUZ_LANGSAM).mean().to_numpy()
     a20 = pd.Series(tr).ewm(alpha=1 / UEBER_ATR_TAGE, adjust=False, min_periods=UEBER_ATR_TAGE).mean().to_numpy()
     with np.errstate(invalid="ignore"):
-        return {"d": d, "n": len(c), "m50": m50, "ueber_linie": m2 + UEBER_ATR * a20, "ueber_abst": (c - m2) / a20,
-                "an50": l <= m50}
+        return {"d": d, "n": len(c), "c": c, "a": pd.Series(tr).rolling(atr_modul.TAGE).mean().to_numpy(), "m50": m50,
+                "ueber_linie": m2 + UEBER_ATR * a20, "ueber_abst": (c - m2) / a20, "an50": l <= m50}
 
 
 def ueberdehnung(df, w=None):
@@ -166,7 +167,12 @@ def ueberdehnung(df, w=None):
         stand = "nah"
     else:
         stand = "normal"
+    a14 = w["a"][-1]                                         # an der 50er (Micky 03.12.2026: „wenn sich überdehnte titel dem
+    nah50 = bool(a14 == a14 and a14 > 0 and (w["c"][-1] - w["m50"][-1]) <= AN50_ATR * a14)   # 50er nähern oder ihn berühren“)
+    heute = normal is not None and normal == n - 1
+    an50 = (stand == "wirkt" and nah50) or (stand == "normalisiert" and heute)
     return {"abstand": a_, "linie": float(w["ueber_linie"][-1]), "m50": float(w["m50"][-1]), "stand": stand,
+            "an50": an50, "heute": heute,
             "seit": tage[seit] if seit is not None and stand in ("über", "wirkt", "normalisiert") else None,
             "normal_tag": tage[normal] if normal is not None and stand == "normalisiert" else None}
 
@@ -182,6 +188,8 @@ def ueberdehnung_wort(u, kurz=False):
         return ""
     z, w_ = UEBER_STAND[u["stand"]]
     a_ = abstand_text(u["abstand"])
+    if u.get("an50"):
+        return ("✓ heute normalisiert · 50er berührt" if u.get("heute") else "↘ an der 50er") + f" · {a_}"
     if u["stand"] in ("normal", "nah") or kurz:
         return f"{z} {a_}".strip()
     return f"{z} {w_.replace('überdehnt, ', '')} · {a_}"          # Spalte: „⚠️ wirkt nach · 9,4 ATR“

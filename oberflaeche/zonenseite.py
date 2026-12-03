@@ -194,7 +194,11 @@ def einstieg_karten(r):
     u = einstieg.ueberdehnung(df, ne["w"])                              # Überdehnung (03.12.2026)
     if u:
         a_u = f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])}'
-        if u["stand"] in ("über", "wirkt"):
+        if u["an50"]:
+            k1.append(f'<b style="color:{GRUEN}">' + ("✓ heute normalisiert</b> – 50er berührt" if u["heute"] else
+                                                       "↘ an der 50er</b> – nach der Überdehnung")
+                      + f' ({zahl(u["m50"])}) · Kauf hier wieder normal · {a_u}')
+        elif u["stand"] in ("über", "wirkt"):
             k1.append(f'<b style="color:{ROT}">⚠️ {einstieg.UEBER_STAND[u["stand"]][1]}</b> · {a_u}'
                       + (f' (seit {u["seit"]:%d.%m.})' if u["seit"] is not None else "")
                       + f' – Kauf erst wieder an der 50er ({zahl(u["m50"])})')
@@ -228,7 +232,7 @@ def einstieg_karten(r):
           for k_, w_ in (("e1", e1), ("e2", e2), ("e3", f'kommt nur mit einem Ereignis (Lücke ≥ '
                                                        f'{zahl((einstieg.GAP - 1) * 100, 0)} %, {zahl(einstieg.GAP_VOLUMEN, 0)}× Volumen)'),
                          ("e4", e4), ("e5", e5))]
-    if u and u["stand"] in ("über", "wirkt"):
+    if u and u["stand"] in ("über", "wirkt") and not u["an50"]:
         k2.insert(0, f'<b style="color:{ROT}">⚠️ Überdehnt: Einstiege tragen erst wieder an der 50er</b> '
                      f'<span style="color:{TEXT_3}">(E5 danach gemessen schwächer)</span>')
     tr = r["fuehrte"]["trade"]

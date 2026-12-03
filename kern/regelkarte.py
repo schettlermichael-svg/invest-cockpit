@@ -518,10 +518,12 @@ BEREICHE = [
                "ist der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T, 3 von 4 Abschnitten), ein Short verliert "
                "trotzdem (−0,24 R). ⚠️ wirkt nach, bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
                "normalisiert 20 Tage ab der Berührung (Kauf dort +0,45 R); ↗ nähert sich bei 7–10 ATR (nur Hinweis, "
-               "+0,52 R). Die klassischen Zeichen (Climax-Tag, RSI 80, +25 % in 15 Tagen, 25 % über der 50er, "
+               "+0,52 R). ↘ an der 50er: wirkt nach und heute höchstens 1 ATR über der 50er, oder heute normalisiert "
+               "(+0,46 R) – Kachel, eigene Gruppe, im Einstieg „· ↘ an der 50er“ und in der Morgenmeldung (Garde, Angriff, "
+               "Watchlist, Trade einzeln, die übrigen als Zahl); im Einstieg sonst „· ⚠️ überdehnt“. Die klassischen Zeichen (Climax-Tag, RSI 80, +25 % in 15 Tagen, 25 % über der 50er, "
                "Bollinger) tragen als Warnung nicht.",
          messung=["einstieg.ueberdehnung", "einstieg.ueberdehnung_wort", "rueckenwind._ueberdehnung",
-                  "rueckenwind_seite.ueberdehnung_block"], pruefer=[], luecke="kein Prüfer"),
+                  "rueckenwind_seite.ueberdehnung_block", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Front, Boden, Unterkante behalten“)",
          regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Gelände, Truppe, Rang, Lage) · 2 Wie nah ist ein "

@@ -2186,3 +2186,8 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - `rueckenwind._ueberdehnung` legt den Stand je Titel im Nachtlauf ab (aus den 2 Jahren Tageskerzen B).
 - Rückenwind: Block „🌡️ Überdehnung“ (vier Gruppen) unter ▲▲▲ und Spalte „🌡️ Überdehnung“ in der Liste.
 - Titelseite: Zeile in Karte 1, Hinweis in Karte 2, im Chart rot gestrichelt die Linie (oder oben der Abstand).
+- Nachtrag 03.12.2026 (Micky: „in erster linie … die darstellung in der app … sofort ersichtlich“): Stand „↘ an der
+  50er“ (`an50`: wirkt nach und Schluss ≤ 1 ATR über der 50er, oder heute normalisiert), Kacheln „⚠️ Überdehnt“ und
+  „↘ An der 50er heute“ im Kopf von Rückenwind, eigene erste Gruppe im Block, Zusatz im Einstieg
+  (`zirkel.einstieg_wort`: „· ⚠️ überdehnt“ bzw. „· ↘ an der 50er“ – damit in Liste, ▲▲▲, Morgenmeldung, Analyse,
+  Strategen), Abschnitt in der Morgenmeldung (`zirkel.ueberdehnung_meldung`).

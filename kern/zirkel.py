@@ -316,7 +316,12 @@ def einstieg_wort(tk, t, rw=None, steigt=None):
     if t.get("art") not in einstieg.EINSTIEGE:
         return trade_wort({"trade": t})
     s_ = stufe(tk, t, rw, steigt)
-    return f'{einstieg.STUFE[s_[0]]} {t["name"]}' if s_ else ""
+    if not s_:
+        return ""
+    u = ((rw if rw is not None else _rw()).get(tk) or {}).get("ueberdehnung") or {}   # Überdehnung (03.12.2026)
+    zusatz = (" · ↘ an der 50er" if u.get("an50") and not u.get("heute") else
+              " · ⚠️ überdehnt" if u.get("stand") in ("über", "wirkt") else "")
+    return f'{einstieg.STUFE[s_[0]]} {t["name"]}{zusatz}'
 
 
 _GRUPPEN = {}
@@ -426,4 +431,35 @@ def heisse(n=MELDUNG_JE_SEITE):
     zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
              ([zeile(tk, "🦬") for tk in lang] or ["⚪ Long: heute kein Einstieg E1–E5"]) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])
+    zeilen += ueberdehnung_meldung(rw)
     return "\n".join(zeilen), len(lang) + len(kurz)
+
+
+def ueberdehnung_meldung(rw=None):
+    """Morgenmeldung „🌡️ Überdehnung“ (Micky 03.12.2026): überdehnte Titel, die heute an der 50er schließen (höchstens
+    1 ATR darüber) oder sie zum ersten Mal berühren (normalisiert). Einzeln: Garde, Angriff, Watchlist und Trade – nur dort
+    ist der Kauf an der 50er gemessen besser als ein beliebiger Tag (einstieg18); die übrigen als Zahl. → Zeilen."""
+    import daten
+    import rueckenwind
+    import watchlists
+    from gestaltung import zahl
+    rw = rw if rw is not None else _rw()
+    wl = watchlists.laden()
+    eigen = set(wl.get("Watchlist") or []) | set(wl.get("Trade") or [])
+    treffer = [(tk, x) for tk, x in rw.items() if (x.get("ueberdehnung") or {}).get("an50")]
+    if not treffer:
+        return []
+    kl_ = {tk: rueckenwind.klasse(x) for tk, x in treffer}                # dieselbe Klasse wie auf der Seite
+    einzeln = sorted(((tk, x) for tk, x in treffer if kl_[tk] in rueckenwind.ANGRIFF_KLASSEN or tk in eigen),
+                     key=lambda p: (kl_[p[0]] or len(rueckenwind.KLASSEN) + 1, -(p[1].get("rang") or 0)))
+    zeilen = ["🌡️ Überdehnung · an der 50er (Kauf dort wieder normal)"]
+    for tk, x in einzeln:
+        u, kl, nm = x["ueberdehnung"], kl_[tk], daten.kurzname(tk)
+        was = f'50er berührt ({zahl(u["m50"])}), normalisiert' if u.get("heute") else f'an der 50er ({zahl(u["m50"])})'
+        zeilen.append(f"{'✓' if u.get('heute') else '↘'} {tk}" + (f" ({nm})" if nm else "")
+                      + (f" · {kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "") + f" · {was}"
+                      + (" · ◆/🎯" if tk in eigen else ""))
+    rest = len(treffer) - len(einzeln)
+    if rest:
+        zeilen.append(f"+ {rest} weitere – Seite Rückenwind, Block Überdehnung")
+    return zeilen

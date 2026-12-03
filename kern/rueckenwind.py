@@ -433,6 +433,7 @@ def _ueberdehnung(tk, B):
     if not u:
         return None
     return {"abstand": round(u["abstand"], 1), "linie": round(u["linie"], 2), "m50": round(u["m50"], 2), "stand": u["stand"],
+            "an50": u["an50"], "heute": u["heute"],
             "seit": f'{u["seit"]:%Y-%m-%d}' if u["seit"] is not None else None,
             "normal_tag": f'{u["normal_tag"]:%Y-%m-%d}' if u["normal_tag"] is not None else None}
 

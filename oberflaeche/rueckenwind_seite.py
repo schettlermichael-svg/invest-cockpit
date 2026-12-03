@@ -41,6 +41,9 @@ def kopf(erg, titel=True):
     from collections import Counter
     n = Counter(klasse(x) for x in erg["titel"].values())
     drei = len(dreifach_liste(erg))
+    ue_ = [x.get("ueberdehnung") or {} for x in erg["titel"].values()]            # Überdehnung auf einen Blick (03.12.2026)
+    n_ue = sum(1 for u in ue_ if u.get("stand") in ("über", "wirkt") and not u.get("an50"))
+    n_50 = sum(1 for u in ue_ if u.get("an50"))
     felder = Counter(g["feld"] for g in erg["gruppen"] if g["art"] == "Branche")
     return seite(
         '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">'
@@ -59,7 +62,8 @@ def kopf(erg, titel=True):
                   f'<div style="color:{f};font-size:26px;font-weight:600">{v}</div></div>'
                   for k, v, f in (("Dreifacher Rückenwind", drei, GRUEN),
                                   *((f"{i} · {name}", n.get(i, 0), KLASSEN_FARBE[i - 1])
-                                    for i, name in enumerate(KLASSEN, 1))))
+                                    for i, name in enumerate(KLASSEN, 1)),
+                                  ("⚠️ Überdehnt", n_ue, ROT), ("↘ An der 50er heute", n_50, GRUEN)))
         + f'</div><p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">Branchen: '
         + " · ".join(f"{FELD_TEXT[k].split(' · ')[0]} {felder.get(k, 0)}" for k in FELD_TEXT) + '</p>', oben=KOPF_SCHRIFT, unten=KOPF_ABSTAND)
 
@@ -288,7 +292,9 @@ def dreifach_block(erg):
                  f'Gibt es nur nach einer Korrektur des Markts.</p>' + "".join(teile), oben=8, unten=0)   # Layout
 
 
-UEBER_GRUPPEN = (("über", "⚠️", "Überdehnt", "Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
+UEBER_GRUPPEN = (("an50", "↘", "An der 50er – heute", "überdehnt gewesen, heute höchstens 1 ATR über der 50er oder sie "
+                                                       "berührt – Kauf dort wieder normal (+0,46 R statt +0,23)"),
+                 ("über", "⚠️", "Überdehnt", "Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
                  ("wirkt", "⚠️", "Überdehnt, wirkt nach", "unter 10 ATR, aber die 50er noch nicht berührt – auch der "
                                                            "erste Rücksetzer ist noch zu früh"),
                  ("nah", "↗", "Nähert sich", "7–10 ATR über der 350er – noch keine Warnung (gemessen +0,52 R)"),
@@ -305,13 +311,17 @@ def ueberdehnung_block(erg):
     wl, titel_ = watchlists.laden(), (erg or {}).get("titel") or {}
     teile, gesamt = [], 0
     for stand, sym, name, erkl in UEBER_GRUPPEN:
-        liste_ = sorted(((tk, x) for tk, x in titel_.items() if (x.get("ueberdehnung") or {}).get("stand") == stand),
+        def _in(u):
+            return bool(u.get("an50")) if stand == "an50" else (u.get("stand") == stand and not u.get("an50"))
+        liste_ = sorted(((tk, x) for tk, x in titel_.items() if _in(x.get("ueberdehnung") or {})),
                         key=lambda p: (klasse(p[1]) or len(KLASSEN) + 1, -p[1]["ueberdehnung"]["abstand"]))
         gesamt += len(liste_)
         zeilen = []
         for tk, x in liste_:
             u, k = x["ueberdehnung"], klasse(x)
-            datum = (f'seit {pd.Timestamp(u["seit"]):%d.%m.}' if stand in ("über", "wirkt") and u.get("seit") else
+            datum = (("50er heute berührt" if u.get("heute") else f'überdehnt seit {pd.Timestamp(u["seit"]):%d.%m.}')
+                     if stand == "an50" else
+                     f'seit {pd.Timestamp(u["seit"]):%d.%m.}' if stand in ("über", "wirkt") and u.get("seit") else
                      f'50er berührt {pd.Timestamp(u["normal_tag"]):%d.%m.}' if stand == "normalisiert" and u.get("normal_tag")
                      else "")
             zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
@@ -556,7 +566,8 @@ SPALTEN_HILFE = {
                       "dort zu kaufen ist gemessen der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T), ein Short "
                       "verliert trotzdem · ⚠️ wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste "
                       "Rücksetzer ist zu früh · ✓ normalisiert: 50er berührt (bis 20 Tage), Kauf wieder normal (+0,45 R) · "
-                      "↗ nähert sich: 7–10 ATR, nur Hinweis (gemessen noch +0,52 R)",
+                      "↗ nähert sich: 7–10 ATR, nur Hinweis (gemessen noch +0,52 R) · ↘ an der 50er: überdehnt gewesen, heute "
+                      "höchstens 1 ATR über der 50er – Kauf wieder normal (+0,46 R) · ✓ heute normalisiert: 50er heute berührt",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
                 "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (bei allen "
                 "Einstiegen am stärksten)",
