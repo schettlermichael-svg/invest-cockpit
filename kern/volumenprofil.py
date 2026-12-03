@@ -89,7 +89,7 @@ def knoten(p):
 
 
 def verankert(df, zahltag=None, zone_start=None, stunden=None):
-    """Volumenprofil nach den Ankern aus avwap.profil_anker (Micky 13.11.2026: nie aus dem Kalender) →
+    """Volumenprofil nach den Ankern aus avwap.profil_anker (Micky 13.11.2026) →
     {grau: {profil, ab, art, tage}, mauer: (unten, oben, ab) oder None, stuetze: (unten, oben, ab) oder None,
     knoten: [(unten, oben)] – alle Knoten von grau, Hoch und Tief für die Hürde der Lagekarte} oder None.
     Mauer: der nächste Knoten über dem Kurs im Profil seit dem Hoch des Rückgangs bzw. dem letzten Hoch (das Angebot
@@ -100,7 +100,7 @@ def verankert(df, zahltag=None, zone_start=None, stunden=None):
     Speicher (tpo_daten, Ticker in df.attrs)."""
     import avwap
     import tiefe
-    a = avwap.profil_anker(df, zahltag, zone_start)
+    a = avwap.profil_anker(df, zone_start)
     if not a:
         return None
     kurs = float(df["Close"].iloc[-1])

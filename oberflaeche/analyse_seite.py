@@ -4,7 +4,7 @@ Aussagezeilen mit genau einem Zeichen der Zeichenliste (gestaltung.ZEICHEN_LISTE
 Seit 26.11.2026 auf unserem System (Micky: „Analyse auch auf Livermore“): oben der Lagebericht, dann Struktur nach
 Livermore (Notizbuch, Frontkarte, Spanne und Phase, Kipp-Zone, Setup, Einigkeit der Ebenen, Fallen) aus derselben Fährte
 wie Titelseite und Chart (zonenseite.rechnen) · Gelände nach Dalton (Profil der Spanne als Zeichen) · Wertwanderung (Tag,
-Woche) · AVWAP nach Shannon mit Zange · Relative Stärke · Geldfluss. Die Einschätzung (Stratege) setzt app.py darunter.
+Woche) · Relative Stärke · Geldfluss. AVWAP und Zange seit 03.12.2026 entfernt (gemessen ohne Edge, einstieg23.py).
 """
 import pandas as pd
 
@@ -170,33 +170,6 @@ def wander_zeilen(w, kurs, kerze, quelle):
     return z
 
 
-# ── AVWAP nach Shannon ───────────────────────────────────────────────────────────────────────────────────────────
-def avwap_zeilen(av, zange, pr):
-    import avwap
-    import tiefe
-    z = []
-    for e in av:
-        ueber = e["abstand"] >= 0
-        haken = (not ueber) and e["abstand"] >= -tiefe.DECKEL_PCT
-        z.append(("🪝" if haken else "🟢" if ueber else "🔴",
-                  f"AVWAP {avwap.ANKER_NAME.get(e['anker'], e['anker'])} ({_d(e['tag'])}): {_k(e['wert'])} – Kurs "
-                  f"{_p(e['abstand'])}" + (" (nächster Deckel)" if haken else "")))
-    if zange:
-        schliesst = zange["heute"] < zange["vorher"]
-        seite_ = ("über beiden Linien – die Käufer gewinnen" if zange["ueber"] else
-                  "unter beiden Linien – die Verkäufer gewinnen" if zange["unter"] else "zwischen den Linien – offen")
-        z.append(("🦈" if schliesst else "🟡",
-                  f"Zange (letztes Hoch ↔ Tief der Bewegung): Abstand vor {zange['tage']} Tagen {_k(zange['vorher'])} → "
-                  f"heute {_k(zange['heute'])} $ – {'schließt sich' if schliesst else 'öffnet sich'}; Kurs {seite_}"))
-    else:
-        z.append(("⚪", "Zange: ungemessen (kein letztes Hoch oder kein Tief der Bewegung)"))
-    for e in av:
-        if pr and e["anker"] == "zahlen" and (abs(e["wert"] / pr["poc"] - 1) <= tiefe.DOPPEL_PCT
-                                       or pr["val"] <= e["wert"] <= pr["val"] * (1 + tiefe.DOPPEL_PCT)):
-            z.append(("🪝", f"AVWAP vom Zahlentag ({_k(e['wert'])}) liegt an POC bzw. Unterkante der Wertzone – doppelte Marke"))
-    return z
-
-
 # ── Relative Stärke und Geldfluss ────────────────────────────────────────────────────────────────────────────────
 def rs_zeilen(df, idx, rel):
     import tiefe
@@ -287,10 +260,8 @@ def rang_tabelle(rang, sek):
 # ── Daten und Seite ──────────────────────────────────────────────────────────────────────────────────────────────
 def rechnen(tk):
     """Alles, was die Seite braucht: die Fährte der Titelseite (zonenseite.rechnen, aus dem Schrank, wenn vorgebaut –
-    dieselben Ebenen, dasselbe Notizbuch, dasselbe Profil), dazu AVWAP, RS und Geld."""
-    import avwap
+    dieselben Ebenen, dasselbe Notizbuch, dasselbe Profil), dazu RS und Geld."""
     import daten
-    import quellen
     import sektoren
     import tiefe
     import zonenseite
@@ -299,10 +270,6 @@ def rechnen(tk):
     df = rz["df"]
     idx = daten.kurse(daten.INDEX)
     sb = daten.steckbrief(tk) or {}
-    try:
-        zt = avwap.zahlentag(df, quellen.laden(tk)["gewinne"])
-    except Exception:  # noqa: BLE001 – ohne Zahlen kein Zahlentag
-        zt = None
     sek = sektoren.sektor_von(sb.get("sektor", ""))
     bra = sektoren.BRANCHEN_ETF.get(sb.get("branche"))
     alle = {}
@@ -311,19 +278,9 @@ def rechnen(tk):
             alle[s] = daten.kurse(s)
         except Exception:  # noqa: BLE001 – ein fehlender ETF bleibt ungemessen
             alle[s] = None
-    av, zange = tiefe.avwap_liste(df, zt)
-    return {"tk": tk, "df": df, "idx": idx, "sb": sb, "rz": rz, "ebenen": rz["ebenen"], "avwap": av,
-            "zange": zange, "sek": sek, "bra": bra, "alle": alle,
+    return {"tk": tk, "df": df, "idx": idx, "sb": sb, "rz": rz, "ebenen": rz["ebenen"], "sek": sek, "bra": bra, "alle": alle,
             "fallen": fallen_texte(df),
             "rang": tiefe.sektor_rang({s: alle[s] for s in sektoren.SEKTOREN if alle.get(s) is not None})}
-
-
-def _wert(pr):
-    """POC und Unterkante der Wertzone des Profils für die doppelte Marke mit dem AVWAP vom Zahlentag (oder None)."""
-    if not pr:
-        return None
-    import zonen
-    return {"poc": float(pr["poc"]), "val": zonen.profil_details(pr)["val"]}
 
 
 def _profil_tag(r):
@@ -363,7 +320,6 @@ def seite_analyse(tk):
                            + '<div style="font-weight:600;margin-top:10px">je Woche</div>'
                            + zeilen(wander_zeilen(ew["wander"] if ew else None, kurs, "Woche", "Stundenkerzen")),
                            "Wertwanderung · POC je Kerze"))
-        teile.append(karte(zeilen(avwap_zeilen(r["avwap"], r["zange"], _wert(pr))), "AVWAP nach Shannon · Zange"))
     tab = [(f"Titel {r['tk']}", tiefe.leistung(df["Close"])), ("S&P 500", tiefe.leistung(idx["Close"]))]
     for name, sym in ((f"Sektor {sektoren.SEKTOREN.get(r['sek'], '')}", r["sek"]), ("Branche", r["bra"])):
         if sym and r["alle"].get(sym) is not None:

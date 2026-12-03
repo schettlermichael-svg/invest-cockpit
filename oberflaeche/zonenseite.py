@@ -387,7 +387,7 @@ def kopf(r):
 
 def seite_zonen(tk, laufend=False, _stand=None):
     """{"kopf": HTML, "r": Rechnung, "karten": die drei Karten über dem Chart, "legende": HTML} – den Chart zeichnet app.py mit chart() (Durchschnitte und
-    eigener AVWAP nach Wahl, ohne neue Rechnung)."""
+    eigener Anker des Profils nach Wahl, ohne neue Rechnung)."""
     r = rechnen(tk.upper().strip(), laufend)
     import zonenchart
     return {"kopf": seite(karte(kopf(r)), oben=8, unten=0), "r": r,  # Layout
@@ -455,7 +455,7 @@ def abgelegt(tk):
         return None
 
 
-def chart(r, ebene, gd=(), anker=(), linien_=(), profil_ab=None, position=None):
+def chart(r, ebene, gd=(), linien_=(), profil_ab=None, position=None):
     """Zonenchart einer Ebene aus der Rechnung von seite_zonen; position = die gehaltene Position (Depot-Seite) – dann
     zeichnet der Chart ihre Linien statt des Schlachtplans eines neuen Setups."""
     import zonen
@@ -467,14 +467,15 @@ def chart(r, ebene, gd=(), anker=(), linien_=(), profil_ab=None, position=None):
     if ebene in tiefe.INTRADAY and la_tag and la_tag["zone"]:
         rahmen = (la_tag, pd.Timestamp(la_tag["beginn"]), "Tag")
     return zonenchart.bild(r["ebenen"][ebene], f["lage"][ebene], f["trade"] if ebene == "Tag" and not position else None,
-                           r["laufend"] and ebene != "Woche", rahmen, r["rs"][ebene], gd, anker, linien_,
+                           r["laufend"] and ebene != "Woche", rahmen, r["rs"][ebene], gd, linien_,
                            zonen.profil_seit(r["ebenen"][ebene], profil_ab) if profil_ab is not None else None,
                            f["stellungen"][ebene], f["basis"], r["tk"], position if ebene == "Tag" else None)
 
 
-# ── Eigene Anker (Micky 21.11.2026): AVWAP 1 und 2, dazu das Profil – je Titel und Ebene, als Zeitpunkt gespeichert ──
+# ── Eigener Anker des Profils (Micky 21.11.2026) – je Titel und Ebene, als Zeitpunkt gespeichert. Die eigenen AVWAP 1
+# und 2 sind seit 03.12.2026 entfernt (gemessen ohne Edge); Datei und Platz bleiben, damit gesetzte Anker gelten ──
 ANKER_DATEI = "avwap_anker.json"
-ANKER_PLAETZE = 3          # AVWAP 1, AVWAP 2, Profil
+ANKER_PLAETZE = 3          # gespeichert als Liste: Platz 1 und 2 waren AVWAP, Platz 3 ist das Profil
 PROFIL_PLATZ = 2
 
 
@@ -483,19 +484,20 @@ def _anker_pfad():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "daten", ANKER_DATEI)
 
 
-def anker_laden(tk, ebene):
-    """[AVWAP 1, AVWAP 2, Profil] – je Zeitpunkt oder None."""
+def profil_anker_laden(tk, ebene):
+    """Eigener Anker des Profils als Zeitpunkt oder None."""
     from dateien import json_lesen
     w = ((json_lesen(_anker_pfad(), {}) or {}).get(tk.upper()) or {}).get(ebene) or []
-    return [pd.Timestamp(x) if x else None for x in (list(w) + [None] * ANKER_PLAETZE)[:ANKER_PLAETZE]]
+    x = (list(w) + [None] * ANKER_PLAETZE)[PROFIL_PLATZ]
+    return pd.Timestamp(x) if x else None
 
 
-def anker_setzen(tk, ebene, k, tag):
-    """Anker k (0, 1 = AVWAP, 2 = Profil) auf den Zeitpunkt tag setzen (None löscht ihn)."""
+def profil_anker_setzen(tk, ebene, tag):
+    """Eigenen Anker des Profils auf den Zeitpunkt tag setzen (None löscht ihn)."""
     from dateien import json_lesen, json_schreiben
     alle = json_lesen(_anker_pfad(), {}) or {}
     w = (list(alle.setdefault(tk.upper(), {}).get(ebene) or []) + [None] * ANKER_PLAETZE)[:ANKER_PLAETZE]
-    w[k] = f"{pd.Timestamp(tag):%Y-%m-%d %H:%M}" if tag is not None else None
+    w[PROFIL_PLATZ] = f"{pd.Timestamp(tag):%Y-%m-%d %H:%M}" if tag is not None else None
     alle[tk.upper()][ebene] = w
     json_schreiben(_anker_pfad(), alle)
 

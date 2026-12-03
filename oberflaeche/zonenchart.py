@@ -6,7 +6,7 @@ Base des Tages als feiner Rahmen; Schluchten quer über das Gelände; Livermores
 (Stellungen seit 25.11.2026 nicht mehr als Band, nur als ✈️); der Trade (Kauf, Stopp 3 ATR, Risiko; Kipp-Zone und Ziel raus
 03.12.2026); auf dem Tag die gemessene Orientierung der Einstiege (Micky 03.12.2026: Gelände-Streifen, E-Plaketten,
 10-Tage-Hoch mit Rücksetzer-Zone, 50/100/350, E4-Linie, Hinterherlauf-Zone, Enge-Band); nach Wahl Durchschnitte und
-der eigene AVWAP (zwei Anker, Zange). Rechts das eine Profil der Ebene: Zeit und Volumen gespiegelt, ab Beginn des
+auf Wunsch ein eigener Anker des Profils (AVWAP seit 03.12.2026 entfernt: gemessen ohne Edge). Rechts das eine Profil der Ebene: Zeit und Volumen gespiegelt, ab Beginn des
 Impulses. Darunter das Volumen und das Feld der
 relativen Stärke gegen den S&P 500 und gestrichelt gegen den Sektor (Punkte RS-Hoch bzw. RS-Tief vor Kurs)."""
 import re
@@ -33,13 +33,10 @@ EINSTIEG_FARBE = "#1A1F29"
 RS_HOCH_FARBE, RS_TIEF_FARBE = "#D97706", "#DC2626"
 GD_FARBE = {10: "#F0883E", 20: "#DB2777", 50: BLAU, 150: LILA, 200: "#A16207"}   # wie bisher im Cockpit
 GD_WAHL = (10, 20, 50, 150, 200)
-ANKER_FARBE = ("#0891B2", "#EA580C")   # eigener AVWAP: Anker 1 türkis, Anker 2 orange
+PROFIL_ANKER_FARBE = "#0891B2"         # Etikett des Profils am eigenen Anker (türkis)
 ZEIT_FARBE = LILA                      # Zeitprofil (Market Profile)
-LINIEN_WAHL = {"details": "Profil-Details", "marketprofile": "Market Profile", "livermore": "Livermore",   # Schalter (Micky
-               "ereignisse": "AVWAP Jahr · Zahlen · Ereignis"}                # 24./25.11.2026); Livermore an
-LINIEN_START = ["livermore", "ereignisse"]                                    # Ereignis-AVWAP an (Micky 03.12.2026)
-EREIGNIS_ANKER = {"jahr": ("Jahresbeginn", "#7C3AED"), "zahlen": ("Zahlentag", "#B45309"),   # Tag: AVWAP ab Jahres-
-                  "ereignis": ("Lücke/Volumen", "#0F766E")}                   # beginn, Zahlentag und Ereignis (Micky 03.12.)
+LINIEN_WAHL = {"details": "Profil-Details", "marketprofile": "Market Profile", "livermore": "Livermore"}   # Schalter (Micky
+LINIEN_START = ["livermore"]                                                  # 24./25.11.2026); Livermore an
 SCHLUCHT_ETIKETTEN = 2                 # Layout: höchstens 2 Schluchten beschriftet (die breitesten)
 WERT_FARBE = "#1A1F29"                 # VAH, VAL
 DUENN_FARBE = "#2563EB"                # dünne Stellen (LVN)
@@ -119,12 +116,11 @@ def _zahlentage(tk):
     return tage, naechster
 
 
-def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), linien_=(), profil=None, fest=None,
+def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), profil=None, fest=None,
          ba=None, tk=None, position=None):
     """SVG einer Ebene. e = tiefe.ebene, la = zonen.lage, t = zonen.trade (nur Tag),
     woche = (Lage der Spanne der Woche, Beginn) für den Tageschart, rs = {"index": Kurse, "sektor": Kurse oder None},
-    gd = gewählte Durchschnitte (Kerzen der Ebene), anker = bis zu zwei Zeitpunkte für den eigenen AVWAP (Micky
-    21.11.2026: selbst verankert; beide gesetzt = Zange), linien_ = gewählte Einblendungen (LINIEN_WAHL: Profil-Details, Market Profile, Livermore), profil = Profil
+    gd = gewählte Durchschnitte (Kerzen der Ebene), linien_ = gewählte Einblendungen (LINIEN_WAHL: Profil-Details, Market Profile, Livermore), profil = Profil
     am eigenen Anker (zonen.profil_seit) statt des Profils ab Beginn der Spanne, fest = zonen.stellungen der Ebene; woche =
     (Lage, Beginn, Name) der höheren Ebene als Rahmen (nur in der Stunde: die Base des Tages). Aufgeräumt 22.11.2026:
     ohne PbD, Phasenband, Szenarien, Gedächtnis, Treppe, Wanderung, Korridor und alte Spannen-Kästen.
@@ -135,7 +131,6 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
     Phase) und Momentum 🚀 am Ende der RS-Linie (tk = Ticker für Zirkel und Momentum). position = die gehaltene
     Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt (Kronleuchter; Depot-Seite,
     Micky 26.11.2026: derselbe Chart wie die Titelseite, mit der Frontkarte)."""
-    import avwap
     import rueckenwind
     import tiefe
     import zeichen
@@ -184,15 +179,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
             werte += [x_ for x_ in (ne["hoch52"], ne["hinter"][0], ne["rueck_unten"])   # Layout: höchstens eine
                       if x_ == x_ and l.min() - spanne_ <= x_ <= h.max() + spanne_]      # Bildhöhe weit
     linien = {g: df["Close"].rolling(g).mean().reindex(d.index) for g in gd if not (ist_tag and g in ORIENT_LINIEN)}
-    eigene = [avwap.reihe(df, a_).reindex(d.index) if a_ is not None else None for a_ in anker]
-    ereig = {}                                                       # Tag: AVWAP ab Jahresbeginn, Zahlentag, Ereignis
-    if ist_tag and "ereignisse" in linien_:
-        try:
-            a_auto = avwap.anker(df, e.get("zahltag"))
-        except Exception:  # noqa: BLE001 – ohne Anker keine Linien
-            a_auto = {}
-        ereig = {k_: (a_auto[k_], avwap.reihe(df, a_auto[k_]).reindex(d.index)) for k_ in EREIGNIS_ANKER if k_ in a_auto}
-    for r_ in list(linien.values()) + [x for x in eigene if x is not None]:
+    for r_ in linien.values():
         werte += [float(x) for x in r_.dropna() if l.min() * 0.7 <= x <= h.max() * 1.3]   # Layout: wie LINIEN_SPIEL
     pmin, pmax = min(werte), max(werte)
     rand = (pmax - pmin) * RAND_SPIEL or 1
@@ -365,25 +352,6 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
             mitte_ = (ne["rueck_unten"] + ne["rueck_oben"]) / 2
             if pmin <= mitte_ <= pmax:
                 orient_etikett(mitte_, f"Rücksetzer-Zone {zahl(ne['rueck_unten'])}–{zahl(ne['rueck_oben'])}", ORIENT_FARBE["hoch10"])
-    if len(eigene) == 2 and all(x is not None for x in eigene):                     # Zange schattiert
-        a_, b_ = eigene[0].to_numpy(float), eigene[1].to_numpy(float)
-        pkt = [(X(i), Y(p), Y(q)) for i, (p, q) in enumerate(zip(a_, b_)) if not (np.isnan(p) or np.isnan(q))]
-        if len(pkt) >= 2:
-            A('<polygon points="' + " ".join(f"{x:.1f},{p:.1f}" for x, p, _ in pkt) + " "
-              + " ".join(f"{x:.1f},{q:.1f}" for x, _, q in reversed(pkt)) + f'" fill="{ANKER_FARBE[0]}" fill-opacity="0.08"/>')  # Layout
-    for k_, (tag_, r_) in ereig.items():                                            # Ereignis-AVWAP (Tag)
-        name_, farbe_ = EREIGNIS_ANKER[k_]
-        kurve(r_, farbe_, 1.3, ' stroke-dasharray="6 3"')                           # Layout
-        w_ = r_.dropna()
-        if len(w_) and pmin <= w_.iloc[-1] <= pmax:
-            etiketten.append((Y(float(w_.iloc[-1])), f"AVWAP {name_} {pd.Timestamp(tag_):%d.%m.} {zahl(float(w_.iloc[-1]))}", farbe_))
-    for k, r_ in enumerate(eigene):                                                 # eigener AVWAP
-        if r_ is None:
-            continue
-        kurve(r_, ANKER_FARBE[k], 1.9)                                              # Layout
-        w_ = r_.dropna()
-        if len(w_):
-            etiketten.append((Y(float(w_.iloc[-1])), f"AVWAP {k + 1} {zahl(float(w_.iloc[-1]))}", ANKER_FARBE[k]))
     bw = max(1.0, breite / NZ * 0.6)                                                # Layout: Kerzenbreite
     n_ges = len(df)
     for i in range(N):
@@ -520,7 +488,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), anker=(), lin
             A(f'<rect x="{mitte_x + 1:.1f}" y="{y1 + 0.3:.1f}" width="{bv:.1f}" height="{hh:.1f}" fill="none" stroke="{POC_FARBE}" stroke-width="1.2"/>')  # Layout
         if mp_an and det and z_ == 1 and any(e0 <= (a_ + b_) / 2 <= e1 for e0, e1 in det["einzel"]):   # Einzeldruck
             A(f'<rect x="{mitte_x - 1 - bz:.1f}" y="{y1 + 0.3:.1f}" width="{bz:.1f}" height="{hh:.1f}" fill="{EINZEL_FARBE}"/>')  # Layout
-    A(f'<text x="{ende + PROFIL_W / 2:.1f}" y="{OBEN - 4}" fill="{TEXT_3 if profil is None else ANKER_FARBE[0]}" font-size="10" '  # Layout
+    A(f'<text x="{ende + PROFIL_W / 2:.1f}" y="{OBEN - 4}" fill="{TEXT_3 if profil is None else PROFIL_ANKER_FARBE}" font-size="10" '  # Layout
       f'text-anchor="middle">{"Zeit ◂ ▸ " if mp_an else ""}Käufer | Verkäufer (geschätzt) seit {pd.Timestamp(pr["ab"]):%d.%m.}{" (eigener Anker)" if profil else ""}</text>')                                    # Layout
     ab_ = pd.Timestamp(pr["ab"])                                                     # Zeitraum unter dem Profil
     n_pr = int((df.index >= ab_).sum())                                             # (Micky 24.11.2026)
@@ -706,10 +674,6 @@ def legende():
              (WERT_FARBE, "Profil-Details: VAH/VAL = Wertzone (70 % des Volumens, kräftig) · ◀ Knoten (dicke Stellen) · "
               "blauer Streifen = dünne Stelle · dunkel im Zeitprofil = Einzeldruck (nur eine Kerze)"),
              (WOCHE_FARBE, "Rahmen in der Stunde: die Spanne des Tages"),
-             (ANKER_FARBE[0], "eigener AVWAP 1 · AVWAP 2 orange · dazwischen die Zange"),
-             (EREIGNIS_ANKER["jahr"][1], "- - AVWAP ab Ereignis (Tag, Schalter „AVWAP Jahr · Zahlen · Ereignis“): lila ab "
-              "Jahresbeginn · braun ab dem letzten Zahlentag · petrol ab der jüngsten Lücke ab 4 % bzw. dem doppelten Volumen "
-              "mit 3 % Bewegung (höchstens 6 Monate) – Beschreibung, ungemessen"),
              (WENDE_FARBE, "● Wendepunkte: Schwunghochs und -tiefs ab 2 ATR (Livermores 6 Punkte in ATR) – hohl = noch "
               "nicht bestätigt, klein und blass = Secondary (kein neues Extrem); aus ihnen entstehen Notizbuch, Spanne und "
               "Stellungen"),
@@ -747,7 +711,7 @@ def legende():
               "nächste Termin · Momentum 🚀 am Ende der RS-Linie"),
              (SCHNITT_FARBE, "Weiße Linie im Volumen: Schnitt der letzten 50 Tage (Woche: 10 Wochen) – Balken darüber "
               "kräftig, darunter blass · unter dem Profil sein Zeitraum"),
-             (TEXT_3, "Über jeder Kerze: Balkennummer (von rechts) für den eigenen AVWAP")]
+             (TEXT_3, "Über jeder Kerze: Balkennummer (von rechts) für den eigenen Anker des Profils")]
     return (f'<details><summary style="cursor:pointer;color:{TEXT_2};font-size:14px">Legende</summary>'
             f'<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:{TEXT_2}">'
             + "".join(f'<span><span style="display:inline-block;width:14px;height:4px;background:{f};vertical-align:middle;'

@@ -2256,3 +2256,10 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
     +0,77 R); über alle Titel Zahlentag über +0,68 gegen unter +0,47, in der Truppe verschwunden.
   - Beliebige Tage und Rückeroberung als Einstieg: kein Vorteil (über dem steigenden AVWAP eher schlechter).
 - Regelkarte: jeder AVWAP-Eintrag mit dem Ergebnis; `stand` heißt „wie weit der Code rechnet“, nicht Edge.
+- **AVWAP ganz entfernt** (Micky 03.12.2026 nach einstieg23: „ganz entfernen“): Linien im Tageschart (Jahr, Zahlen,
+  Ereignis), eigene AVWAP 1/2 und Zange (Eingabe nur noch „Profil · Balken-Nr.“; `zonenseite.profil_anker_laden/
+  _setzen`, Datei `avwap_anker.json` bleibt, Platz 3), AVWAP-Karte der Analyse-Seite (`avwap_zeilen`, `tiefe.avwap_liste`,
+  Zange, Deckel, doppelte Marke), AVWAP als Marke der Umkehrkerzen (`zeichen._marken`), `zeichen.avwap_zahltag`.
+  `kern/avwap.py` behält nur die Anker des Volumenprofils (letztes Hoch, Tief der Bewegung, Hoch des Rückgangs,
+  `balance_beginn`, `profil_anker`) und `zahlentag`; entfernt: `reihe`, `ANKER_NAME`, Jahresbeginn, Zahlentag- und
+  Ereignis-Anker, Börsengang, Ausbruch, letztes höheres Tief. Der Kalender-Anker von heute ist damit wieder raus.

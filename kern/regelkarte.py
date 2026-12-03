@@ -125,46 +125,21 @@ WERKZEUGE = {
                                  "unter der fallenden Linie; aus Jahreszeit 4 immer erst in die Basis (frühestens nach 8 Wochen).",
              messung=["phase.rechnen", "phase.aktuell", "zeichen.kreislauf"], stand="gemessen",
              pruefer=["Kreislauf/Phase"]),
-        dict(name="AVWAP letztes Hoch", regel="Letztes Hoch = jüngstes Hoch, das der Kurs nicht überschritten hat und "
-                                              "das bestätigt ist (Rückgang ab 8 % danach oder Wochen-Schwunghoch mit 2 "
-                                              "fertige Wochen davor und danach tiefer). Steht der Kurs über allen bestätigten Hochs, "
-                                              "ankert die App am jüngsten Wochen-Schwunghoch und nennt es Ausbruchspunkt. Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
+        dict(name="Anker letztes Hoch", regel="Letztes Hoch = jüngstes Hoch, das der Kurs nicht überschritten hat und "
+                                              "das bestätigt ist (Rückgang ab 8 % danach oder Wochen-Schwunghoch). Anker "
+                                              "der Mauer im Volumenprofil, wenn kein Hoch des Rückgangs da ist. Die AVWAP-"
+                                              "Linien sind seit 03.12.2026 entfernt (einstieg23.py: kein Edge als "
+                                              "Stütze/Widerstand, Filter oder Rückeroberung; Micky: ganz entfernen).",
              messung=["avwap.anker"], stand="gemessen", pruefer=["AVWAP letztes Hoch"]),
-        dict(name="AVWAP Hoch des Rückgangs", regel="Hoch des Rückgangs = der Gipfel der ganzen Korrektur: das höchste "
+        dict(name="Anker Hoch des Rückgangs", regel="Hoch des Rückgangs = der Gipfel der ganzen Korrektur: das höchste "
                                                     "bestätigte Hoch der letzten 2 Jahre, das der Kurs nicht überschritten "
-                                                    "hat (fehlt, wenn er dasselbe ist wie das letzte Hoch). Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
+                                                    "hat. Anker der Mauer im Volumenprofil.",
              messung=["avwap.anker"], stand="gemessen", pruefer=["AVWAP Hoch des Rückgangs"]),
-        dict(name="AVWAP Tief der Bewegung", regel="Tief der Bewegung = das Tief, an dem der Trend zum letzten Hoch begann "
-                                                   "(tiefstes Tief zwischen dem früheren, höheren Hoch und dem letzten "
-                                                   "Hoch; ist es gebrochen, das tiefste Tief seit dem letzten Hoch, sobald "
-                                                   "der Kurs 1 ATR darüber steht). Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
+        dict(name="Anker Tief der Bewegung", regel="Tief der Bewegung = das Tief, an dem der Trend zum letzten Hoch begann "
+                                                   "(tiefstes Tief zwischen dem früheren, höheren Hoch und dem letzten Hoch; "
+                                                   "ist es gebrochen, das tiefste Tief seit dem letzten Hoch, sobald der "
+                                                   "Kurs 1 ATR darüber steht). Anker der Stütze im Volumenprofil.",
              messung=["avwap.anker"], stand="gemessen", pruefer=["AVWAP Tief der Bewegung"]),
-        dict(name="AVWAP letztes höheres Tief", regel="Letztes höheres Tief = das Tief des letzten Rückgangs ab 8 % "
-                                                       "(dieselbe Bestätigung wie beim Hoch), aus dem der Anstieg zum "
-                                                       "letzten Hoch kam – Shannons Stopp-Anker; nur nach dem "
-                                                       "Trendstart-Tief und solange der Kurs nicht darunter fiel (Plan 20, "
-                                                       "Micky 16.11.2026: beide Tiefs). Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
-             messung=["avwap.anker", "avwap._hoeheres_tief"], stand="gemessen", pruefer=["AVWAP letztes höheres Tief"]),
-        dict(name="AVWAP Zahlentag", regel="Zahlentag = der letzte Zahlentag (jeder, gleich wie stark die Reaktion), "
-                                           "höchstens 6 Monate zurück – eigene Linie (Shannon: mehrere Ereignisse "
-                                           "übereinander; Micky 16.11.2026). Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
-             messung=["avwap.anker", "avwap.zahlentag"], stand="gemessen", pruefer=["AVWAP Zahlentag"]),
-        dict(name="AVWAP Lücke/Volumen", regel="Lücke/Volumen = die jüngste Lücke ab 4 % oder Volumenspitze ab doppeltem "
-                                               "Schnitt mit Bewegung ab 3 % (6 Monate), die nicht auf den Zahlentag fällt. Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
-             messung=["avwap.anker"], stand="gemessen", pruefer=["AVWAP Lücke/Volumen"]),
-        dict(name="AVWAP Jahresbeginn", regel="Jahresbeginn = der erste Handelstag des laufenden Jahres – der einzige "
-                                              "Kalender-Anker (Shannon: Fonds werden am Kalenderjahr gemessen; Micky "
-                                              "03.12.2026). Im Tageschart mit Zahlentag und Lücke/Volumen gestrichelt "
-                                              "(Schalter „AVWAP Jahr · Zahlen · Ereignis“), Beschreibung, ungemessen. Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
-             messung=["avwap.anker", "zonenchart.bild"], stand="gemessen", pruefer=[]),
-        dict(name="AVWAP Börsengang", regel="Börsengang = der erste Handelstag einer jungen Aktie (ihre Kursreihe beginnt "
-                                            "mehr als 30 Tage nach der des Index) – Shannons wichtigster Anker bei "
-                                            "Neuemissionen (Micky 16.11.2026). Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
-             messung=["avwap.anker", "avwap._boersengang"], stand="gemessen", pruefer=["AVWAP Börsengang"]),
-        dict(name="AVWAP Ausbruch (Handoff)", regel="Ausbruch = der Tag des laufenden Ausbruchs aus der Spanne (ohne "
-                                                    "Fehlausbruch) – Shannons Handoff: nach dem Ausbruch die neue Stütze "
-                                                    "(Micky 16.11.2026). Edge gemessen (einstieg23.py, 03.12.2026, Tag): keiner – als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung ohne Vorteil; Beschreibung.",
-             messung=["avwap.anker", "avwap._ausbruch"], stand="gemessen", pruefer=["AVWAP Ausbruch (Handoff)"]),
         dict(name="Volumenprofil", regel="Volumenprofil der Balance ab dem ersten Tag, ab dem sich die Tagesspannen "
                                          "überlappen (Dalton).",
              messung=["avwap.profil_anker", "volumenprofil.verankert"], stand="gemessen",
@@ -218,7 +193,7 @@ ZEICHEN = [
                "größten Abgabetag der 10 Tage davor, die 5 Tage davor zusammen höchstens +3 %.",
          messung=["zeichen.akkumulation"], pruefer=["Test am Rand: Zeichen"]),
     dict(name="Umkehrkerzen", art="Struktur", meister="Homma (Regeln nach Nison)",
-         regel="Nur an einer Marke (höchstens 1 ATR von 52-Wochen-Hoch/-Tief, Rand der Spanne oder AVWAP-Linie) und nach "
+         regel="Nur an einer Marke (höchstens 1 ATR von 52-Wochen-Hoch/-Tief oder Rand der Spanne; AVWAP seit 03.12.2026 nicht mehr) und nach "
                "einem Trend, den sie umkehren kann (Vortag gegen 5 Tage davor): Hammer (unterer Schatten mindestens "
                "2-mal der Körper, oberer höchstens 10 % der Spanne) und Shooting Star (gespiegelt), Engulfing (der Körper "
                "umschließt den des Vortags in Gegenfarbe), Morning/Evening Star (langer Körper, Stern höchstens 35 % "
@@ -386,14 +361,13 @@ BEREICHE = [
                "der vorigen Wertzone mit eigenem POC darin, nackte POCs der letzten 60 Kerzen.",
          messung=["tiefe.wanderung", "tiefe.klasse", "marketprofile.klasse", "analyse_seite.wander_zeilen"], pruefer=[],
          luecke="kein Prüfer – neu aus der Titel-Analyse"),
-    dict(name="Tiefenanalyse: Zange, Stärke in der Schwäche, CMF, Sektor-Rang", quelle="Shannon, O'Neil, Chaikin, Titel-Analyse",
-         regel="Zange: Abstand der AVWAP vom letzten Hoch und vom Tief der Bewegung vor 5 Tagen → heute; Kurs bis 2 % unter "
-               "einer AVWAP = nächster Deckel. Stärke in der Schwäche: besser als der S&P 500 an seinen Distributionstagen der "
+    dict(name="Tiefenanalyse: Stärke in der Schwäche, CMF, Sektor-Rang", quelle="O'Neil, Chaikin, Titel-Analyse",
+         regel="Stärke in der Schwäche: besser als der S&P 500 an seinen Distributionstagen der "
                "letzten 25 Sitzungen, an der Mehrheit 🦈. CMF 20 Tage, über +0,05 Zufluss, unter −0,05 Abfluss. Sektor-Rang "
-               "der 11 Sektor-ETFs über 1M/3M/6M, im Mittel bis 3,5 🌞, ab 8 ❄️.",
-         messung=["tiefe.avwap_liste", "tiefe.cmf", "tiefe.sektor_rang", "tiefe.leistung",
-                  "analyse_seite.avwap_zeilen", "analyse_seite.rs_zeilen", "analyse_seite.geld_zeilen",
-                  "analyse_seite.seite_analyse", "analyse_seite.material"], pruefer=[],
+               "der 11 Sektor-ETFs über 1M/3M/6M, im Mittel bis 3,5 🌞, ab 8 ❄️. AVWAP und Zange seit 03.12.2026 entfernt "
+               "(einstieg23.py, ohne Edge).",
+         messung=["tiefe.cmf", "tiefe.sektor_rang", "tiefe.leistung", "analyse_seite.rs_zeilen", "analyse_seite.geld_zeilen",
+                  "analyse_seite.seite_analyse"], pruefer=[],
          luecke="kein Prüfer – neu aus der Titel-Analyse"),
     dict(name="Spannen, Phasen und das eine Profil (schlankes Cockpit)", quelle="Livermore, Minervini, O'Neil, Kullamägi, Dalton, Micky 22./25.11.2026",
          regel="Woche und Tag: Livermores Spanne (vcp_zone.zone, livermore.spanne – Oberkante = letzter Pivotal Point "

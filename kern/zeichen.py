@@ -324,9 +324,8 @@ def akkumulation(df, tage=VOLUMEN_TAGE):
 
 def _marken(df):
     """Marken je Tag für die Umkehrkerzen: [(Name, Werte je Tag)] – 52-Wochen-Hoch und -Tief (vor dem Tag),
-    Ober- und Unterkante der laufenden Spanne (ab ihrem Beginn), AVWAP vom letzten Hoch, vom Hoch des Rückgangs, vom
-    Trendstart und vom letzten höheren Tief (ab ihrem Anker)."""
-    import avwap
+    Ober- und Unterkante der laufenden Spanne (ab ihrem Beginn). Die AVWAP-Linien sind seit 03.12.2026 keine Marke mehr
+    (gemessen ohne Edge, einstieg23.py)."""
     import vcp_zone
     n = len(df)
     aus = [("52-Wochen-Hoch", df["High"].rolling(JAHR_TAGE, min_periods=MARKEN_START).max().shift().to_numpy(float)),
@@ -342,14 +341,6 @@ def _marken(df):
                 r = np.full(n, np.nan)
                 r[ab:] = wert
                 aus.append((name, r))
-    try:
-        a = avwap.anker(df)
-    except Exception:  # noqa: BLE001
-        a = {}
-    for k, name in (("hoch", "AVWAP letztes Hoch"), ("gipfel", "AVWAP Hoch des Rückgangs"),
-                    ("tief", "AVWAP Tief der Bewegung"), ("hoeher", "AVWAP letztes höheres Tief")):
-        if k in a:
-            aus.append((name, avwap.reihe(df, a[k]).reindex(df.index).to_numpy(float)))
     return aus
 
 
@@ -780,17 +771,6 @@ def _traegt(liste):
     höheres (tieferes) Tief ist Struktur, gegen den Index gemessen RS – zählt sie mit einem zweiten RS-Zeichen."""
     arten = {x["art"] for x in liste} | {"struktur" for x in liste if x.get("auch_struktur")}
     return "struktur" in arten and bool(arten & {"volumen", "rs"})
-
-
-def avwap_zahltag(df, gewinne):
-    """Reaktionstag der jüngsten Zahlen (avwap.zahlentag) oder None."""
-    if gewinne is None:
-        return None
-    import avwap
-    try:
-        return avwap.zahlentag(df, gewinne)
-    except Exception:  # noqa: BLE001 – Technik: ohne lesbare Zahlen kein Zahlentag
-        return None
 
 
 def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None):

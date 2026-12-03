@@ -1,61 +1,36 @@
-"""Anchored VWAP nach Brian Shannon und die Anker des Volumenprofils nach James Dalton – eine Quelle für Chart,
-Lagekarte und Zustand. Grundsatz (Micky 13.11.2026: „Die Verankerung ist extrem wichtig – falsch verankert führen beide
-zu falschen Annahmen“): Anker aus Ereignis und Struktur; dazu seit 03.12.2026 ein Kalender-Anker, der Jahresbeginn
-(Micky; Shannon: Fonds werden am Kalenderjahr gemessen – vorher galt „nie aus dem Kalender“, strenger als Shannon).
-
-Neu am 14.11.2026 nach den Meistern (LUV: das alte „Hoch der 52 Wochen“ hing am 17.02., das Tief am 02.04. – beide aus
-einem Zyklus, der im April endete; die Linien lagen flach und sagten nichts über den laufenden Schub):
-  Shannon: Ein Hoch wird erst zum Anker, wenn der Rückgang danach zeigt, dass es wichtig war („Nobody knew it was the
-  high at that point … after it broke down … that's when we set that anchor“). Anker: das Pivot-Hoch bzw. -Tief, das
-  einen Trend gestartet hat, das jüngste große Hoch, der Tag der Zahlen; mehrere übereinander. Stopp unter dem
-  jüngsten relevanten höheren Tief.
-  Dalton: Der Markt geht von Balance zu Balance; die Balance erkennt man an überlappendem Wert, das Profil fasst sie
-  zusammen.
+"""Anker des Volumenprofils nach James Dalton (und Brian Shannon) – letztes Hoch, Tief der Bewegung, Hoch des
+Rückgangs, Beginn der Balance – und der Zahlentag. Grundsatz (Micky 13.11.2026: „Die Verankerung ist extrem wichtig“).
+Die AVWAP-Linien selbst sind seit 03.12.2026 entfernt (Micky: „ganz entfernen“): gemessen ohne Edge (einstieg23.py –
+als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung
+ohne Vorteil). Der Name der Datei bleibt, weil Profil und Zeichen die Anker von hier lesen.
 
   hoch      letztes Hoch: das jüngste Hoch, das der Kurs seitdem nicht überschritten hat und das bestätigt ist – durch
-            einen Rückgang von mindestens 8 % danach (Micky 14.11.2026, sonst kam der Anker bis zu 2 Wochen zu spät)
-            oder als Schwunghoch der Wochenkerzen (n = 2). Steht der Kurs über allen, das letzte Schwunghoch (der
-            Ausbruchspunkt). Ohne Schwunghoch: das höchste Hoch (bis 2 Jahre, nicht am Rand).
+            einen Rückgang von mindestens 8 % danach (Micky 14.11.2026) oder als Schwunghoch der Wochenkerzen (n = 2).
+            Steht der Kurs über allen, das letzte Schwunghoch (der Ausbruchspunkt). Ohne Schwunghoch: das höchste Hoch
+            (bis 2 Jahre, nicht am Rand).
   tief      Tief der Bewegung = das Tief, an dem der Trend begann, der zum letzten Hoch führte (Shannon: „the pivot low
-            that launched the trend“; Micky 14.11.2026: nur dieses, kein Rücksetzer-Tief): das tiefste Tief zwischen dem
-            früheren, höheren Hoch (dem Gipfel davor; ohne ihn 52 Wochen zurück, liegt das Tief am Rand des Fensters, bis 2 Jahre) und dem letzten Hoch. Fiel der
-            Kurs seitdem darunter, ist der Trend gebrochen: dann das tiefste Tief seit dem letzten Hoch, wenn der Kurs
-            mindestens 1 ATR darüber steht und es nicht von heute ist (sonst hat keine Bewegung begonnen).
-  hoeher    letztes höheres Tief (Plan 20, Micky 16.11.2026: beide Linien): das Tief des letzten Rückgangs ab 8 %,
-            aus dem der Anstieg zum letzten Hoch kam (Shannons Stopp-Anker); nur nach dem Trendstart-Tief und solange
-            der Kurs nicht darunter fiel.
+            that launched the trend“): das tiefste Tief zwischen dem früheren, höheren Hoch (ohne ihn 52 Wochen zurück,
+            liegt das Tief am Rand des Fensters, bis 2 Jahre) und dem letzten Hoch. Fiel der Kurs seitdem darunter, ist
+            der Trend gebrochen: dann das tiefste Tief seit dem letzten Hoch, wenn der Kurs mindestens 1 ATR darüber
+            steht und es nicht von heute ist.
   gipfel    Hoch des Rückgangs: das höchste bestätigte Hoch der letzten 2 Jahre, das der Kurs seitdem nicht
-            überschritten hat – der Gipfel, von dem die ganze Korrektur ausging (14.11.2026, vorher schied es aus, wenn der
-            Kurs danach tiefer fiel als seit dem letzten Hoch). Nur, wenn es nicht das letzte Hoch ist.
-  zahlen    der letzte Zahlentag (jeder, gleich wie stark die Reaktion), höchstens 6 Monate zurück – eigene Linie seit
-            16.11.2026 (Shannon: mehrere Ereignisse übereinander; vorher verdrängte eine spätere Lücke den Zahlentag).
-  jahr      erster Handelstag des laufenden Jahres (Shannon: AVWAP seit Jahresbeginn, der Bezugspunkt der Fonds).
-  ipo       Tag des Börsengangs bei jungen Aktien (Kursreihe jünger als die des Index; Shannon).
-  ausbruch  Handoff nach Shannon: der Tag des laufenden Ausbruchs aus der Spanne (ohne Fehlausbruch).
-  ereignis  die Neubewertung ohne Zahlen (Shannon: Lücke, große Nachricht): die jüngste Lücke ab 4 % und Volumenspitze (mindestens doppeltes 50-Tage-Volumen bei einer Bewegung
-            ab 3 % – ein Tag mit viel Volumen und ohne Bewegung, etwa eine Indexanpassung, ist kein Ereignis), höchstens
-            6 Monate zurück (Micky 14.11.2026; vorher nur Lücken mit doppeltem Volumen).
-Letztes Hoch und Tief zusammen sind Shannons Zange („Pinch“).
+            überschritten hat – der Gipfel, von dem die ganze Korrektur ausging. Nur, wenn es nicht das letzte Hoch ist.
 Volumenprofil (profil_anker): grau ab dem Beginn der laufenden Balance nach Dalton – dem ersten Tag, ab dem sich die
-Tagesspannen überlappen (balance_beginn; Micky 14.11.2026, vorher ab der Wertzone des Market Profile, also immer an einem
-Montag, mit Trendtagen und Lücken im Profil). Ist die laufende Balance kürzer als 2 Wochen (der Wert wandert seit
-wenigen Tagen), ab dem Beginn der Balance davor; gibt es keine, ab der Spanne des Scanners, sonst ab dem Tief der
-Bewegung. Mauer: Knoten über dem Kurs im Profil ab dem Gipfel (sonst ab dem letzten
-Hoch); Stütze: Knoten unter dem Kurs im Profil ab dem Tief der Bewegung.
-Bis 14.11.2026: Hoch = höchstes Hoch der 52 Wochen, grau = der jüngere von Spanne und Ereignis."""
+Tagesspannen überlappen (balance_beginn). Ist die laufende Balance kürzer als 2 Wochen, ab dem Beginn der Balance davor;
+gibt es keine, ab der Spanne des Scanners, sonst ab dem Tief der Bewegung. Mauer: Knoten über dem Kurs im Profil ab dem
+Gipfel (sonst ab dem letzten Hoch); Stütze: Knoten unter dem Kurs im Profil ab dem Tief der Bewegung."""
 import numpy as np
 import pandas as pd
 from masse import ATR_N  # noqa: E402
 
-LUECKE, VOLUMEN_FACH = 0.04, 2.0
 RAND = 5                      # ein Extrem in den ersten 5 Tagen des Fensters ist kein Anker, sondern der Rand
 TIEF_ATR = 1.0                # Tief der Bewegung: der Kurs steht mindestens 1 ATR darüber – sonst hat keine Bewegung begonnen
 PROFIL_MIN_TAGE = 10          # Profil mindestens 2 Wochen
 WOCHEN_N = 2                  # Schwunghoch der Wochenkerzen: höher als je 2 Wochen davor und danach
 TREND_FENSTER = 252           # ohne früheres, höheres Hoch: Start des Trends höchstens 52 Wochen vor dem letzten Hoch
+WOCHE_KALENDERTAGE = 7         # eine Woche (fertige Wochenkerzen)
 WOCHE_TAGE = 5                # ein Hoch der 8-%-Regel ist zugleich das höchste der Woche davor (Gipfel, keine Stufe)
 HOCH_RUECKGANG = 0.08         # ein Hoch ist bestätigt, sobald der Kurs 8 % darunter fiel (Micky 14.11.2026)
-SPITZE_BEWEGUNG = 0.03        # Volumenspitze zählt als Ereignis erst mit einer Bewegung ab 3 % (Schluss zu Schluss)
 BALANCE_BLOCK = 5             # Balance: in Blöcken zu 5 Tagen zurück (eine Rotation dauert oft eine Woche)
 BALANCE_FEHL = 2              # höchstens 2 Blöcke in Folge ohne Überlappung (Rotation zum Rand), dann Ende
 BALANCE_MAX = 65 * 5          # höchstens 65 Wochen zurück
@@ -63,13 +38,9 @@ LUECKE_BALANCE = 0.02         # eine Lücke ab 2 % beendet die Balance (Plan 10,
 
 
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
-HALBJAHR = 126          # ein halbes Jahr in Handelstagen (Ereignis-Anker höchstens so alt)
+HALBJAHR = 126          # ein halbes Jahr in Handelstagen (Fenster des Extrems verlängern)
 JAHR = 252              # 52 Wochen in Handelstagen
 ZWEI_JAHRE = 504        # 2 Jahre in Handelstagen (Hoch des Rückgangs, Fenster des Tiefs)
-WOCHE_KALENDERTAGE = 7  # eine Woche
-NACHRICHT_KALENDERTAGE = 1   # Lücke oder Spitze bis 1 Tag neben dem Zahlentag ist die Reaktion auf die Zahlen
-JUNG_KALENDERTAGE = 30       # Börsengang: die Kursreihe beginnt mehr als 30 Tage nach der des Index
-AUSBRUCH_SPEICHER = 500      # Technik: so viele Ausbrüche im Zwischenspeicher
 KERN_UNTEN = 25         # Kern der Balance: mittlere Hälfte der typischen Preise (25. …
 KERN_OBEN = 75          # … bis 75. Perzentil)
 
@@ -119,14 +90,9 @@ def _wochen_hochs(df):
     return aus
 
 
-ANKER_NAME = {"gipfel": "Hoch des Rückgangs", "hoch": "letztes Hoch", "tief": "Tief der Bewegung",   # Anker in Worten
-              "hoeher": "letztes höheres Tief", "zahlen": "Zahlentag", "ereignis": "Lücke/Volumen", "jahr": "Jahresbeginn",
-              "ipo": "Börsengang", "ausbruch": "Ausbruch (Handoff)"}
-
-
-def anker(df, zahltag=None):
-    """{"hoch"|"tief"|"hoeher"|"gipfel"|"zahlen"|"ereignis"|"jahr"|"ipo"|"ausbruch": Tag} aus Tageskerzen (fehlt ein Anker, fehlt der Schlüssel). zahltag:
-    Reaktionstag der Zahlen (zahlentag()), wenn bekannt."""
+def anker(df):
+    """{"hoch"|"tief"|"gipfel": Tag} aus Tageskerzen (fehlt ein Anker, fehlt der Schlüssel); "ausbruchspunkt": True, wenn
+    kein bestätigtes Hoch mehr über dem Kurs steht."""
     if df is None or len(df) < 30 or not {"High", "Low", "Close", "Volume"} <= set(df.columns):
         return {}
     h, l = df["High"], df["Low"]
@@ -154,9 +120,6 @@ def anker(df, zahltag=None):
     t_ = _trendstart(df, hoch)
     if t_ is not None:
         aus["tief"] = t_
-    hh = _hoeheres_tief(df, hoch, t_)
-    if hh is not None:
-        aus["hoeher"] = hh
     # Hoch des Rückgangs = der Gipfel, von dem die ganze Korrektur ausging: das höchste bestätigte Hoch, das der Kurs
     # seitdem nicht überschritten hat (Chart-Prüfer 14.11.2026, KBH/BAX/ORA: vorher schied jedes Hoch aus, nach dem der
     # Kurs tiefer fiel als seit dem letzten Hoch – lag das letzte Hoch nach dem Tief, blieb nur das letzte Hoch selbst)
@@ -165,64 +128,7 @@ def anker(df, zahltag=None):
         g = max(kand)[1]
         if g != hoch:
             aus["gipfel"] = g
-    grenze = df.index[max(0, n - HALBJAHR)]
-    # Zahlentag als eigene Linie (Shannon: mehrere Ereignisse übereinander, nicht nur das jüngste – Micky 16.11.2026);
-    # Lücke und Volumenspitze als zweite Linie, wenn sie nicht auf den Zahlentag fallen
-    zt_ = pd.Timestamp(zahltag) if zahltag is not None and pd.Timestamp(zahltag) >= grenze else None
-    if zt_ is not None:
-        aus["zahlen"] = zt_
-    tage = []
-    if "Open" in df.columns:
-        d = df.iloc[-HALBJAHR:]
-        vol50 = df["Volume"].rolling(50).mean().shift(1).reindex(d.index)
-        luecke = (d["Open"] / df["Close"].shift(1).reindex(d.index) - 1).abs()
-        bewegung = (d["Close"] / df["Close"].shift(1).reindex(d.index) - 1).abs()
-        tage = list(d.index[(luecke >= LUECKE) | ((d["Volume"] >= VOLUMEN_FACH * vol50) & (bewegung >= SPITZE_BEWEGUNG))])
-    tage = [t for t in tage if zt_ is None or abs((t - zt_).days) > NACHRICHT_KALENDERTAGE]
-    if tage:
-        aus["ereignis"] = max(tage)
-    jahr_ = df.index[df.index.year == df.index[-1].year]
-    if len(jahr_) and jahr_[0] > df.index[0]:                 # erster Handelstag des Jahres, wenn die Kurse davor beginnen
-        aus["jahr"] = jahr_[0]
-    ipo = _boersengang(df)
-    if ipo is not None:
-        aus["ipo"] = ipo
-    br = _ausbruch(df)
-    if br is not None:
-        aus["ausbruch"] = br
     return aus
-
-
-_INDEX_START = {}
-_AUSBRUCH = {}
-
-
-def _boersengang(df):
-    """Erster Handelstag, wenn die Aktie jünger ist als die Kursreihe des Index (Shannon: bei jungen Aktien ist der Tag
-    des Börsengangs der wichtigste Anker – Micky 16.11.2026; vorher galt der Rand nie als Anker) – sonst None."""
-    try:
-        if "start" not in _INDEX_START:
-            import daten
-            _INDEX_START["start"] = daten.kurse_gespeichert(daten.INDEX).index[0]
-        return df.index[0] if df.index[0] > _INDEX_START["start"] + pd.Timedelta(days=JUNG_KALENDERTAGE) else None
-    except Exception:  # noqa: BLE001 – ohne Index kein Urteil
-        return None
-
-
-def _ausbruch(df):
-    """Tag des laufenden Ausbruchs aus der Spanne (vcp_zone.ausbruch, ohne Fehlausbruch) – Shannons „Handoff“: nach dem
-    Ausbruch die AVWAP ab dem Ausbruchstag als neue Stütze (Micky 16.11.2026) – sonst None."""
-    schl = (len(df), df.index[-1], float(df["Close"].iloc[-1]))
-    if schl not in _AUSBRUCH:
-        import vcp_zone
-        try:
-            br = vcp_zone.ausbruch(df)
-        except Exception:  # noqa: BLE001
-            br = None
-        if len(_AUSBRUCH) > AUSBRUCH_SPEICHER:
-            _AUSBRUCH.clear()
-        _AUSBRUCH[schl] = br["tag"] if br and not br.get("fehl") else None
-    return _AUSBRUCH[schl]
 
 
 def _trendstart(df, hoch):
@@ -244,30 +150,6 @@ def _trendstart(df, hoch):
     atr = atr_.wert(df) or float((h - l).iloc[-ATR_N:].mean())      # die eine ATR der App
     if tag != df.index[-1] and float(df["Close"].iloc[-1]) >= float(seit.min()) + TIEF_ATR * atr:
         return tag
-    return None
-
-
-def _hoeheres_tief(df, hoch, tief):
-    """Tag des letzten höheren Tiefs (Plan 20, Micky 16.11.2026: neben dem Trendstart-Tief) oder None: das Tief des
-    letzten Rückgangs ab 8 % (dieselbe Bestätigung wie beim Hoch), aus dem der Anstieg zum letzten Hoch kam – Shannons
-    „most recent and relevant higher low“, unter dem sein Stopp sitzt. Nur nach dem Trendstart-Tief und solange der
-    Kurs nicht darunter fiel."""
-    hv, lv = df["High"].to_numpy(float), df["Low"].to_numpy(float)
-    ih = df.index.get_loc(hoch)
-    it = df.index.get_loc(tief) if tief is not None else max(0, len(df) - ZWEI_JAHRE)
-    for i in range(ih - 1, it, -1):                       # vom letzten Hoch zurück: das jüngste bestätigte Hoch davor
-        if hv[i] < hv[max(0, i - WOCHE_TAGE):i + 1].max():
-            continue
-        ueber = np.nonzero(hv[i + 1:ih + 1] > hv[i])[0]    # der Anstieg zum letzten Hoch hat es überschritten
-        if not len(ueber) or ueber[0] == 0:
-            continue
-        rueck = lv[i + 1:i + 1 + ueber[0]]
-        if rueck.min() > hv[i] * (1 - HOCH_RUECKGANG):
-            continue
-        k = i + 1 + int(rueck.argmin())
-        if k <= it or (lv[k + 1:] < lv[k]).any():         # nicht nach dem Trendstart oder seitdem unterschritten
-            return None
-        return df.index[k]
     return None
 
 
@@ -311,9 +193,9 @@ def balance_beginn(df, bis=None):
     return i
 
 
-def profil_anker(df, zahltag=None, zone_start=None):
+def profil_anker(df, zone_start=None):
     """Anker des Volumenprofils → {"grau": (Tag, Art), "mauer": Tag, "stuetze": Tag} (siehe oben)."""
-    a = anker(df, zahltag)
+    a = anker(df)
     if not a:
         return {}
     lang = lambda t: t is not None and (df.index >= pd.Timestamp(t)).sum() >= PROFIL_MIN_TAGE   # noqa: E731
@@ -336,12 +218,3 @@ def profil_anker(df, zahltag=None, zone_start=None):
         grau = (a.get("tief", a["hoch"]), "Tief" if "tief" in a else "Hoch")
     return {"grau": grau, "mauer": a.get("gipfel", a["hoch"]), "stuetze": a.get("tief"),
             "hoch": a["hoch"], "tief": a.get("tief")}
-
-
-def reihe(df, ab):
-    """AVWAP ab dem Tag `ab` (typischer Preis × Volumen, aufsummiert) als Reihe; leer, wenn zu wenig Kerzen."""
-    t_ = df[df.index >= pd.Timestamp(ab)]
-    if len(t_) < 2:
-        return pd.Series(dtype=float)
-    tp = (t_["High"] + t_["Low"] + t_["Close"]) / 3
-    return ((tp * t_["Volume"]).cumsum() / t_["Volume"].cumsum().replace(0, np.nan)).dropna()

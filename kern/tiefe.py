@@ -13,8 +13,7 @@ Quelle: TitelAnalyse/kern/rechnen.py (Stand 20.11.2026), dort mit Herkunft. Übe
                      Pivot der Enge (vcp_zone).
   Spring/Upthrust,   Cockpit (vcp_zone.spring_upthrust, vcp_zone.ausbruch) – hier nur gelesen.
   Fehlausbruch
-  AVWAP              Anker des Cockpits (avwap.anker); dazu Shannons Zange gemessen: Abstand der AVWAP vom letzten Hoch
-                     und vom Tief der Bewegung vor 5 Tagen → heute, Kurs über, unter oder zwischen den Linien.
+  AVWAP              seit 03.12.2026 entfernt (gemessen ohne Edge, einstieg23.py; Micky: „ganz entfernen“).
 """
 import numpy as np
 import pandas as pd
@@ -36,11 +35,6 @@ PIVOT_TEST = 0.01            # Test der Kante: Hoch höchstens 1 % unter dem Piv
 ALT_MIN = 10                 # alte Balance: mindestens 10 Tage
 ALT_SUCHE = 40               # … gesucht bis 40 Tage vor dem Anker
 NAH_PCT = 0.08               # alte Wertzone „in Reichweite“: POC höchstens 8 % vom Kurs (🪝)
-
-# ── AVWAP nach Shannon ────────────────────────────────────────────────────────────────────────────────────────────
-ZANGE_TAGE = 5               # Zange: Abstand vor 5 Tagen → heute
-DECKEL_PCT = 2.0             # Kurs bis 2 % unter einer AVWAP: sie ist der nächste Deckel (🪝)
-DOPPEL_PCT = 0.01            # AVWAP vom Zahlentag höchstens 1 % neben POC bzw. Unterkante: doppelte Marke
 
 # ── Relative Stärke und Geldfluss ─────────────────────────────────────────────────────────────────────────────────
 PERIODEN = {"1W": WOCHE, "1M": MONAT_TAGE, "3M": 3 * MONAT_TAGE, "6M": 6 * MONAT_TAGE}
@@ -217,7 +211,7 @@ def anker(df, zahltag=None, a_serie=None, zone_start=None):
     a_serie = atr_modul.reihe(df) if a_serie is None else a_serie
     start = _balance(df)
     try:
-        g_tag, g_art = (avwap.profil_anker(df, zahltag, zone_start) or {}).get("grau") or (df.index[start], "Balance")
+        g_tag, g_art = (avwap.profil_anker(df, zone_start) or {}).get("grau") or (df.index[start], "Balance")
     except (ValueError, IndexError, KeyError):   # Technik: zu kurze Reihe der Ebene
         g_tag, g_art = df.index[start], "Balance"
     g_i = min(int(df.index.searchsorted(pd.Timestamp(g_tag))), len(df) - 1)
@@ -285,32 +279,6 @@ def alte_balance(df, vor_index):
                        "hoch": float(teil["High"].max())})
             return pr
     return None
-
-
-# ── AVWAP: Zange ──────────────────────────────────────────────────────────────────────────────────────────────────
-def avwap_liste(df, zahltag=None):
-    """Alle AVWAP des Cockpits (avwap.anker) mit Wert und Abstand des Kurses; dazu die Zange."""
-    import avwap
-    kurs = float(df["Close"].iloc[-1])
-    a = avwap.anker(df, zahltag) or {}
-    erg = []
-    for k, tag in a.items():
-        if not isinstance(tag, pd.Timestamp):
-            continue
-        r = avwap.reihe(df, tag)
-        if not len(r):
-            continue
-        erg.append({"anker": k, "tag": tag, "wert": float(r.iloc[-1]), "linie": r,
-                    "abstand": round((kurs / float(r.iloc[-1]) - 1) * 100, 2)})
-    lh = next((e for e in erg if e["anker"] == "hoch"), None)
-    lt = next((e for e in erg if e["anker"] == "tief"), None)
-    zange = None
-    if lh and lt and min(len(lh["linie"]), len(lt["linie"])) > 1:
-        zurueck = min(ZANGE_TAGE, len(lh["linie"]) - 1, len(lt["linie"]) - 1)
-        zange = {"vorher": round(float(lh["linie"].iloc[-1 - zurueck] - lt["linie"].iloc[-1 - zurueck]), 2),
-                 "heute": round(lh["wert"] - lt["wert"], 2), "tage": zurueck,
-                 "ueber": kurs > max(lh["wert"], lt["wert"]), "unter": kurs < min(lh["wert"], lt["wert"])}
-    return erg, zange
 
 
 # ── Relative Stärke und Geldfluss ─────────────────────────────────────────────────────────────────────────────────
@@ -440,7 +408,7 @@ def ebene(name, df, d30, zahltag=None, tage=None):
     st_ = struktur(df, fein, ebene_zeit(df, zahltag, name))
     a = st_["atr"]
     return {"name": name, "df": df, "struktur": st_, "atr": a, "alt": alte_balance(df, st_["anker_i"]),
-            "fein": fein, "zahltag": zahltag,
+            "fein": fein,
             "wander": None if name in INTRADAY else wanderung(df, d30 if name == "Tag" else h1, "D" if name == "Tag" else "W", a)}
 
 

@@ -1,19 +1,7 @@
-"""Zahlen-Reaktion (12.11.2026, Micky): Setup nach einem Zahlentermin, long und short – die Drift nach den Zahlen
-(Post-Earnings-Announcement Drift: Ball und Brown 1968, Bernard und Thomas 1989; Bondes „Delayed Reaction“, Shannons
-Anker am Ereignistag). Reagiert der Kurs klar auf die Zahlen, kaufen bzw. verkaufen die Fonds oft über Wochen nach.
-
-Reaktionstag = erster Handelstag nach der Meldung (nach Börsenschluss gemeldet → Folgetag), wie „E +x %“ im Chart.
-Voraussetzung: Reaktion ab REAKTION_PCT (Short ab −REAKTION_PCT) vor höchstens FENSTER Handelstagen (jüngste Meldung).
-Regeln für grün (long; Short gespiegelt):
-  1. Volumen am Reaktionstag über dem 50-Tage-Schnitt (Mickys Maßstab)
-  2. Schluss im oberen Drittel der Tagesspanne (Short: unteres Drittel) – ein abverkaufter Tag zeigt keine Nachfrage
-  3. Seitdem kein Schluss unter dem Tief des Reaktionstags und keiner unter dem AVWAP ab dem Reaktionstag
-     (Short: über dem Hoch bzw. über dem AVWAP)
-  4. Kurs über dem GD50 (Short: darunter) – Kullamägis Maßstab für Momentum, nicht die volle Trendvorlage
-gelb = genau eine Regel fehlt; sonst rot (keine Reihe).
-Einstieg: der ruhige Rücksetzer an den AVWAP ab dem Reaktionstag – „pivot“ ist dieser AVWAP, die Zone reicht bis 5 %
-darüber (Short: darunter). Stopp im Chart wie überall 1,5 ATR; zusätzlich das Tief (Short: Hoch) des Reaktionstags.
-Ohne Gewinndaten (Termin unbekannt) kein Setup – erfunden wird nichts."""
+"""Reaktionstag der Zahlen (12.11.2026, Micky): erster Handelstag nach der Meldung (nach Börsenschluss gemeldet →
+Folgetag), wie „E +x %“ im Chart. Gelesen von den Zeichen (Ereignis: Lücke gekauft/verkauft, Reaktion ab REAKTION_PCT)
+und als Zahlentag für den Anker des Profils (avwap.zahlentag). Das Setup „Zahlen-Reaktion“ mit dem AVWAP ab dem
+Reaktionstag ist entfernt (Setups seit 02.12.2026 E1–E5; AVWAP seit 03.12.2026 gemessen ohne Edge)."""
 import pandas as pd
 
 REAKTION_PCT = 3.0            # Micky 12.11.2026
