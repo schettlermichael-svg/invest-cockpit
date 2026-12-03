@@ -151,6 +151,11 @@ WERKZEUGE = {
         dict(name="AVWAP Lücke/Volumen", regel="Lücke/Volumen = die jüngste Lücke ab 4 % oder Volumenspitze ab doppeltem "
                                                "Schnitt mit Bewegung ab 3 % (6 Monate), die nicht auf den Zahlentag fällt.",
              messung=["avwap.anker"], stand="gemessen", pruefer=["AVWAP Lücke/Volumen"]),
+        dict(name="AVWAP Jahresbeginn", regel="Jahresbeginn = der erste Handelstag des laufenden Jahres – der einzige "
+                                              "Kalender-Anker (Shannon: Fonds werden am Kalenderjahr gemessen; Micky "
+                                              "03.12.2026). Im Tageschart mit Zahlentag und Lücke/Volumen gestrichelt "
+                                              "(Schalter „AVWAP Jahr · Zahlen · Ereignis“), Beschreibung, ungemessen.",
+             messung=["avwap.anker", "zonenchart.bild"], stand="ungemessen", pruefer=[]),
         dict(name="AVWAP Börsengang", regel="Börsengang = der erste Handelstag einer jungen Aktie (ihre Kursreihe beginnt "
                                             "mehr als 30 Tage nach der des Index) – Shannons wichtigster Anker bei "
                                             "Neuemissionen (Micky 16.11.2026).",

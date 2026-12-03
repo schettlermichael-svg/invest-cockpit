@@ -2240,3 +2240,8 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Depot-Hitze entfernt (Micky: „erst einmal raus – um das Depot kümmern wir uns noch einmal gesondert“): `depot.hitze`,
   `hitze_max_pct`, Anzeige in der Depotleiste; „Ohne Stopp“ bleibt. Risiko je Trade bleibt 1 % bis zur Depot-Runde.
 - Pendeln weggelassen (Micky). Kalender-Anker: Jahresbeginn kommt dazu – erst die Ereignisse festlegen.
+- AVWAP Jahresbeginn (Micky 03.12.2026: „jahresbeginn und earning bzw. an ereignissen“): `avwap.anker` liefert
+  `jahr` = erster Handelstag des laufenden Jahres (einziger Kalender-Anker; Shannon). Ereignisse bleiben wie festgelegt
+  (Micky): Zahlentag = jeder der letzten 6 Monate; Lücke/Volumen = Lücke ab 4 % oder doppeltes Volumen mit 3 % Bewegung.
+  Tageschart: Schalter „AVWAP Jahr · Zahlen · Ereignis“ (an), drei gestrichelte Linien lila/braun/petrol mit Etikett;
+  `tiefe.ebene` gibt den Zahltag mit. Beschreibung, ungemessen.

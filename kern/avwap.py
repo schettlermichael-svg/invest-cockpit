@@ -1,6 +1,7 @@
 """Anchored VWAP nach Brian Shannon und die Anker des Volumenprofils nach James Dalton – eine Quelle für Chart,
 Lagekarte und Zustand. Grundsatz (Micky 13.11.2026: „Die Verankerung ist extrem wichtig – falsch verankert führen beide
-zu falschen Annahmen“): Anker nur aus Ereignis und Struktur, nie aus dem Kalender.
+zu falschen Annahmen“): Anker aus Ereignis und Struktur; dazu seit 03.12.2026 ein Kalender-Anker, der Jahresbeginn
+(Micky; Shannon: Fonds werden am Kalenderjahr gemessen – vorher galt „nie aus dem Kalender“, strenger als Shannon).
 
 Neu am 14.11.2026 nach den Meistern (LUV: das alte „Hoch der 52 Wochen“ hing am 17.02., das Tief am 02.04. – beide aus
 einem Zyklus, der im April endete; die Linien lagen flach und sagten nichts über den laufenden Schub):
@@ -28,6 +29,7 @@ einem Zyklus, der im April endete; die Linien lagen flach und sagten nichts übe
             Kurs danach tiefer fiel als seit dem letzten Hoch). Nur, wenn es nicht das letzte Hoch ist.
   zahlen    der letzte Zahlentag (jeder, gleich wie stark die Reaktion), höchstens 6 Monate zurück – eigene Linie seit
             16.11.2026 (Shannon: mehrere Ereignisse übereinander; vorher verdrängte eine spätere Lücke den Zahlentag).
+  jahr      erster Handelstag des laufenden Jahres (Shannon: AVWAP seit Jahresbeginn, der Bezugspunkt der Fonds).
   ipo       Tag des Börsengangs bei jungen Aktien (Kursreihe jünger als die des Index; Shannon).
   ausbruch  Handoff nach Shannon: der Tag des laufenden Ausbruchs aus der Spanne (ohne Fehlausbruch).
   ereignis  die Neubewertung ohne Zahlen (Shannon: Lücke, große Nachricht): die jüngste Lücke ab 4 % und Volumenspitze (mindestens doppeltes 50-Tage-Volumen bei einer Bewegung
@@ -118,12 +120,12 @@ def _wochen_hochs(df):
 
 
 ANKER_NAME = {"gipfel": "Hoch des Rückgangs", "hoch": "letztes Hoch", "tief": "Tief der Bewegung",   # Anker in Worten
-              "hoeher": "letztes höheres Tief", "zahlen": "Zahlentag", "ereignis": "Lücke/Volumen",
+              "hoeher": "letztes höheres Tief", "zahlen": "Zahlentag", "ereignis": "Lücke/Volumen", "jahr": "Jahresbeginn",
               "ipo": "Börsengang", "ausbruch": "Ausbruch (Handoff)"}
 
 
 def anker(df, zahltag=None):
-    """{"hoch"|"tief"|"hoeher"|"gipfel"|"zahlen"|"ereignis"|"ipo"|"ausbruch": Tag} aus Tageskerzen (fehlt ein Anker, fehlt der Schlüssel). zahltag:
+    """{"hoch"|"tief"|"hoeher"|"gipfel"|"zahlen"|"ereignis"|"jahr"|"ipo"|"ausbruch": Tag} aus Tageskerzen (fehlt ein Anker, fehlt der Schlüssel). zahltag:
     Reaktionstag der Zahlen (zahlentag()), wenn bekannt."""
     if df is None or len(df) < 30 or not {"High", "Low", "Close", "Volume"} <= set(df.columns):
         return {}
@@ -179,6 +181,9 @@ def anker(df, zahltag=None):
     tage = [t for t in tage if zt_ is None or abs((t - zt_).days) > NACHRICHT_KALENDERTAGE]
     if tage:
         aus["ereignis"] = max(tage)
+    jahr_ = df.index[df.index.year == df.index[-1].year]
+    if len(jahr_) and jahr_[0] > df.index[0]:                 # erster Handelstag des Jahres, wenn die Kurse davor beginnen
+        aus["jahr"] = jahr_[0]
     ipo = _boersengang(df)
     if ipo is not None:
         aus["ipo"] = ipo

@@ -440,7 +440,7 @@ def ebene(name, df, d30, zahltag=None, tage=None):
     st_ = struktur(df, fein, ebene_zeit(df, zahltag, name))
     a = st_["atr"]
     return {"name": name, "df": df, "struktur": st_, "atr": a, "alt": alte_balance(df, st_["anker_i"]),
-            "fein": fein,
+            "fein": fein, "zahltag": zahltag,
             "wander": None if name in INTRADAY else wanderung(df, d30 if name == "Tag" else h1, "D" if name == "Tag" else "W", a)}
 
 
