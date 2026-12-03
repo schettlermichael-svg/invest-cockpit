@@ -1,0 +1,85 @@
+Kauf nach der Rückkehr an die 50er · Stopp 3 ATR, Ø R gekappt bei 10 R; vorn = Abschnitte vor „Zufall + Rang ≥ 90“
+
+--- alle Titel · 20 Tage ---
+ab                                                                  17-19  20-21  22-23  24-26      n  Titel   Ø R  Treffer %  vorn
+name                                                                                                                               
+zurückerobert (Schluss wieder über der 50er) · ohne Überdehnung      0.15   0.20   0.12   0.16  35539   1691  0.15       52.0     3
+erster Schluss unter der 50er · nach Überdehnung                     0.14   0.13  -0.04   0.20  12693   1630  0.14       52.0     2
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · ohne Überdehnung   0.13   0.16   0.08   0.16  34763   1684  0.13       51.0     3
+erster Schluss unter der 50er · ohne Überdehnung                     0.16   0.25  -0.09   0.20  18740   1671  0.13       52.0     3
+nah an der 50er (0–1 ATR darüber) · ohne Überdehnung                 0.12   0.18   0.08   0.17  32711   1685  0.13       52.0     3
+Zufall + Rang ≥ 90                                                   0.10   0.13   0.05   0.19  56539   1423  0.12       50.0     0
+Zufall nach Überdehnung                                              0.03   0.12  -0.02   0.16  96566   1638  0.10       51.0     0
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · nach Überdehnung   0.12   0.08  -0.05   0.16  12653   1617  0.10       50.0     1
+nah an der 50er (0–1 ATR darüber) · nach Überdehnung                 0.14   0.10  -0.11   0.16  15913   1631  0.10       51.0     1
+zurückerobert (Schluss wieder über der 50er) · nach Überdehnung      0.09   0.08  -0.01   0.15  11542   1617  0.10       50.0     0
+
+--- alle Titel · 70 Tage ---
+ab                                                                  17-19  20-21  22-23  24-26      n  Titel   Ø R  Treffer %  vorn
+name                                                                                                                               
+Zufall + Rang ≥ 90                                                   0.12   0.37   0.18   0.46  56539   1423  0.31       39.0     0
+zurückerobert (Schluss wieder über der 50er) · ohne Überdehnung      0.19   0.49   0.12   0.38  35539   1691  0.29       41.0     2
+nah an der 50er (0–1 ATR darüber) · ohne Überdehnung                 0.16   0.47   0.11   0.40  32711   1685  0.28       41.0     2
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · ohne Überdehnung   0.17   0.46   0.10   0.38  34763   1684  0.27       40.0     2
+erster Schluss unter der 50er · ohne Überdehnung                     0.08   0.57  -0.04   0.42  18740   1671  0.27       42.0     1
+erster Schluss unter der 50er · nach Überdehnung                     0.06   0.19   0.04   0.40  12693   1630  0.23       40.0     0
+nah an der 50er (0–1 ATR darüber) · nach Überdehnung                 0.10   0.17   0.05   0.35  15913   1631  0.22       39.0     0
+Zufall nach Überdehnung                                              0.07   0.24  -0.00   0.34  96566   1638  0.21       40.0     0
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · nach Überdehnung   0.09   0.14   0.05   0.36  12653   1617  0.21       38.0     0
+zurückerobert (Schluss wieder über der 50er) · nach Überdehnung      0.03   0.12   0.07   0.32  11542   1617  0.17       38.0     0
+
+--- Kraft · steigt · Rang ≥ 90 am Einstiegstag · 20 Tage ---
+ab                                                                  17-19  20-21  22-23  24-26      n  Titel   Ø R  Treffer %  vorn
+name                                                                                                                               
+zurückerobert (Schluss wieder über der 50er) · ohne Überdehnung      0.39   0.31  -0.10   0.51    518    375  0.33       56.0     3
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · ohne Überdehnung   0.27   0.23  -0.19   0.47    642    451  0.26       54.0     3
+erster Schluss unter der 50er · nach Überdehnung                     0.18   0.34  -0.09   0.26   1118    548  0.22       53.0     3
+erster Schluss unter der 50er · ohne Überdehnung                     0.07   0.25  -0.13   0.45    407    302  0.22       56.0     2
+nah an der 50er (0–1 ATR darüber) · ohne Überdehnung                 0.16   0.15  -0.10   0.37    848    537  0.20       51.0     2
+zurückerobert (Schluss wieder über der 50er) · nach Überdehnung      0.14   0.27  -0.18   0.31    952    548  0.20       51.0     3
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · nach Überdehnung   0.09   0.26  -0.14   0.25   1280    612  0.17       50.0     2
+Zufall + Rang ≥ 90                                                   0.09   0.19  -0.04   0.23  29561   1278  0.16       51.0     0
+nah an der 50er (0–1 ATR darüber) · nach Überdehnung                 0.14   0.22  -0.12   0.21   1876    713  0.16       51.0     2
+Zufall nach Überdehnung                                              0.09   0.30  -0.11   0.17   7273    860  0.15       50.0     1
+
+--- Kraft · steigt · Rang ≥ 90 am Einstiegstag · 70 Tage ---
+ab                                                                  17-19  20-21  22-23  24-26      n  Titel   Ø R  Treffer %  vorn
+name                                                                                                                               
+zurückerobert (Schluss wieder über der 50er) · ohne Überdehnung      0.32   0.65   0.09   0.77    518    375  0.53       43.0     3
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · nach Überdehnung   0.23   0.56   0.08   0.70   1280    612  0.48       41.0     3
+nah an der 50er (0–1 ATR darüber) · nach Überdehnung                 0.25   0.47   0.13   0.64   1876    713  0.46       42.0     3
+zurückerobert (Schluss wieder über der 50er) · nach Überdehnung      0.24   0.54  -0.08   0.68    952    548  0.45       42.0     3
+erster Schluss unter der 50er · nach Überdehnung                     0.13   0.59   0.14   0.60   1118    548  0.44       42.0     2
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · ohne Überdehnung   0.27   0.63  -0.18   0.65    642    451  0.42       39.0     3
+erster Schluss unter der 50er · ohne Überdehnung                    -0.06   0.40  -0.06   0.81    407    302  0.39       42.0     1
+Zufall nach Überdehnung                                              0.24   0.64  -0.02   0.38   7273    860  0.37       40.0     2
+Zufall + Rang ≥ 90                                                   0.17   0.40   0.14   0.51  29561   1278  0.36       39.0     0
+nah an der 50er (0–1 ATR darüber) · ohne Überdehnung                 0.16   0.47  -0.03   0.54    848    537  0.35       41.0     2
+
+--- Kraft · steigt · Rang ≥ 90 am Tag der Überdehnung (Vergleich: Zufall + Rang am Einstiegstag) · 20 Tage ---
+ab                                                                  17-19  20-21  22-23  24-26      n  Titel   Ø R  Treffer %  vorn
+name                                                                                                                               
+erster Schluss unter der 50er · ohne Überdehnung                     0.72   0.22  -0.05   0.39    129    124  0.42       53.0     3
+zurückerobert (Schluss wieder über der 50er) · ohne Überdehnung      0.42   0.18   0.09   0.23    309    270  0.25       52.0     2
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · ohne Überdehnung   0.37   0.20  -0.02   0.22    337    288  0.24       55.0     3
+erster Schluss unter der 50er · nach Überdehnung                     0.28   0.22  -0.02   0.28   1741    766  0.23       54.0     4
+nah an der 50er (0–1 ATR darüber) · ohne Überdehnung                 0.34   0.10  -0.18   0.23    358    304  0.19       51.0     1
+Zufall nach Überdehnung                                              0.11   0.07   0.06   0.27   1051    528  0.17       51.0     3
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · nach Überdehnung   0.16   0.22  -0.05   0.22   1809    765  0.17       50.0     2
+nah an der 50er (0–1 ATR darüber) · nach Überdehnung                 0.18   0.23  -0.07   0.21   2306    817  0.17       51.0     2
+Zufall + Rang ≥ 90                                                   0.10   0.18  -0.04   0.23  29822   1278  0.16       51.0     0
+zurückerobert (Schluss wieder über der 50er) · nach Überdehnung      0.15   0.15  -0.07   0.21   1626    753  0.14       48.0     1
+
+--- Kraft · steigt · Rang ≥ 90 am Tag der Überdehnung (Vergleich: Zufall + Rang am Einstiegstag) · 70 Tage ---
+ab                                                                  17-19  20-21  22-23  24-26      n  Titel   Ø R  Treffer %  vorn
+name                                                                                                                               
+erster Schluss unter der 50er · ohne Überdehnung                     0.97  -0.03   0.80   0.83    129    124  0.68       49.0     3
+nah an der 50er (0–1 ATR darüber) · nach Überdehnung                 0.26   0.39   0.14   0.64   2306    817  0.43       42.0     2
+erster Schluss unter der 50er · nach Überdehnung                     0.27   0.41   0.08   0.60   1741    766  0.41       42.0     3
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · ohne Überdehnung   0.49   0.28   0.21   0.45    337    288  0.40       41.0     2
+berührt die 50er (Tief ≤ 50er, Schluss darüber) · nach Überdehnung   0.25   0.37   0.12   0.56   1809    765  0.39       41.0     2
+Zufall + Rang ≥ 90                                                   0.17   0.40   0.14   0.50  29822   1278  0.36       39.0     0
+Zufall nach Überdehnung                                              0.05   0.40   0.10   0.54   1051    528  0.36       40.0     1
+nah an der 50er (0–1 ATR darüber) · ohne Überdehnung                 0.47   0.21  -0.18   0.57    358    304  0.36       40.0     2
+zurückerobert (Schluss wieder über der 50er) · nach Überdehnung      0.21   0.34   0.09   0.41   1626    753  0.31       39.0     1
+zurückerobert (Schluss wieder über der 50er) · ohne Überdehnung      0.40  -0.10   0.31   0.31    309    270  0.24       37.0     2
