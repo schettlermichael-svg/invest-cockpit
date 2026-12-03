@@ -117,6 +117,19 @@ def signale(df):
     return [k for k in EINSTIEGE if len(vl[k]) and vl[k][-1]]
 
 
+def _ueber_werte(df):
+    """Nur die Reihen der Überdehnung (schnell für den Nachtlauf über alle Titel) – dieselbe Rechnung wie in _werte."""
+    d = df.dropna(subset=["High", "Low", "Close"])
+    h, l, c = (d[k].to_numpy(float) for k in ("High", "Low", "Close"))
+    tr = atr_modul._tr(d)
+    cs = pd.Series(c)
+    m50, m2 = cs.rolling(LINIE).mean().to_numpy(), cs.rolling(KREUZ_LANGSAM).mean().to_numpy()
+    a20 = pd.Series(tr).ewm(alpha=1 / UEBER_ATR_TAGE, adjust=False, min_periods=UEBER_ATR_TAGE).mean().to_numpy()
+    with np.errstate(invalid="ignore"):
+        return {"d": d, "n": len(c), "m50": m50, "ueber_linie": m2 + UEBER_ATR * a20, "ueber_abst": (c - m2) / a20,
+                "an50": l <= m50}
+
+
 def ueberdehnung(df, w=None):
     """Überdehnung am letzten Schluss (Micky 03.12.2026: „ständig den Überblick … wer sich auf eine Überdehnung zubewegt,
     wie weit entfernt, ob schon überdehnt, ob durch einen Rücksetzer wieder normalisiert“). Gemessen (einstieg15–19):
@@ -124,7 +137,7 @@ def ueberdehnung(df, w=None):
     50er ist der Kauf wieder normal (+0,45). Stand: über (≥ 10 ATR) · wirkt (war seit der letzten Berührung der 50er
     überdehnt) · normalisiert (50er berührt, bis 20 Tage) · nah (7–10 ATR, nur Hinweis: gemessen +0,52, keine Warnung)
     · normal. → dict abstand (ATR), linie, m50, stand, seit (erster überdehnter Tag), normal_tag, oder None."""
-    w = w or _werte(df)
+    w = w or _ueber_werte(df)
     n, ab_, an = w["n"], w["ueber_abst"], w["an50"]
     if n < KREUZ_LANGSAM + 1 or ab_[-1] != ab_[-1]:
         return None
