@@ -1,0 +1,135 @@
+Bringt der AVWAP einen Edge? (03.12.2026, Micky: „ja mess das. dann wissen wir es. messe auch generell einmal, ob ein
+
+
+
+1 · Abprall: echte Linie gegen dieselbe Linie um 4 % verschoben · Weg 10 T in ATR in Richtung der Reaktion · hält = 5 Tage kein Schluss 0,5 ATR jenseits · vorn = Abschnitte, in denen der Weg der echten Linie größer ist
+
+--- alle Titel ---
+                          n            Weg 10 T (ATR)            hält %            vorn (von 4)
+linie                  echt verschoben           echt verschoben   echt verschoben             
+anker    art                                                                                   
+ereignis Stütze      268136     356226          0.266      0.262   49.2       48.8            2
+         Widerstand  263210     355503         -0.255     -0.258   43.8       43.7            3
+hoch     Stütze      226495     335842          0.244      0.261   48.4       49.6            1
+         Widerstand  350829     417722         -0.250     -0.270   44.4       43.0            4
+jahr     Stütze      176551     291849          0.242      0.208   48.0       47.4            1
+         Widerstand  169627     290986         -0.199     -0.198   41.5       42.3            3
+tief     Stütze       85464     122016          0.191      0.219   47.5       49.1            1
+         Widerstand   87306     111890         -0.207     -0.204   43.1       43.8            3
+zahlen   Stütze      223484     295733          0.208      0.236   48.5       47.8            1
+         Widerstand  221060     301928         -0.213     -0.226   43.1       43.5            2
+
+--- Truppe ---
+                         n            Weg 10 T (ATR)            hält %            vorn (von 4)
+linie                 echt verschoben           echt verschoben   echt verschoben             
+anker    art                                                                                  
+ereignis Stütze      16055      21901          0.395      0.379   54.1       51.8            2
+         Widerstand  13995      21719         -0.361     -0.366   42.6       43.4            2
+hoch     Stütze       9324      13980          0.360      0.390   52.1       53.1            2
+         Widerstand  18433      19516         -0.380     -0.370   43.9       44.2            2
+jahr     Stütze       3867       7097          0.488      0.332   55.9       54.6            3
+         Widerstand   2993       5820         -0.415     -0.372   38.8       38.9            2
+tief     Stütze       2162       2940          0.497      0.479   51.0       52.0            2
+         Widerstand   2230       2967         -0.480     -0.484   41.1       43.9            2
+zahlen   Stütze       9953      16504          0.362      0.357   54.3       52.6            2
+         Widerstand   8032      14957         -0.312     -0.315   42.0       42.4            2
+
+2 · E1–E5 nach Lage zum AVWAP am Kauftag
+
+--- alle Titel ---
+                  Gruppe      n  Ø R 70 T  Ø R Kronleuchter  vorn ggü. alle (von 4)
+                    alle 138936      0.28              0.55                     NaN
+             jahr · über 108695      0.28              0.54                     3.0
+            jahr · unter  28880      0.27              0.60                     1.0
+    jahr · über steigend 104236      0.29              0.55                     3.0
+           zahlen · über  68974      0.37              0.68                     3.0
+          zahlen · unter  24843      0.20              0.47                     1.0
+  zahlen · über steigend  62714      0.36              0.68                     3.0
+         ereignis · über  78491      0.29              0.58                     2.0
+        ereignis · unter  37750      0.34              0.68                     2.0
+ereignis · über steigend  68879      0.28              0.55                     2.0
+             hoch · über  67676      0.24              0.51                     2.0
+            hoch · unter  52227      0.40              0.69                     2.0
+    hoch · über steigend  37388      0.16              0.41                     1.0
+             tief · über  65271      0.37              0.65                     3.0
+            tief · unter   5718      0.40              0.67                     3.0
+    tief · über steigend  30042      0.34              0.63                     3.0
+
+--- Truppe ---
+                  Gruppe    n  Ø R 70 T  Ø R Kronleuchter  vorn ggü. alle (von 4)
+                    alle 9736      0.58              0.74                     NaN
+             jahr · über 9036      0.57              0.76                     2.0
+            jahr · unter  582      0.56              0.32                     1.0
+    jahr · über steigend 8857      0.57              0.76                     2.0
+           zahlen · über 5164      0.61              0.76                     2.0
+          zahlen · unter 1737      0.55              0.77                     2.0
+  zahlen · über steigend 4805      0.58              0.73                     2.0
+         ereignis · über 4987      0.53              0.73                     3.0
+        ereignis · unter 3726      0.65              0.74                     1.0
+ereignis · über steigend 4044      0.51              0.72                     3.0
+             hoch · über 2121      0.59              0.76                     2.0
+            hoch · unter 5842      0.60              0.72                     2.0
+    hoch · über steigend  642      0.62              0.68                     2.0
+             tief · über 5580      0.63              0.74                     2.0
+            tief · unter  730      0.47              0.72                     1.0
+    tief · über steigend 2228      0.58              0.70                     1.0
+
+3 · Beliebiger Tag (jeder 5.) nach Lage zum AVWAP
+
+--- alle Titel ---
+                  Gruppe      n  Ø R 70 T  Ø R Kronleuchter  vorn ggü. alle (von 4)
+                    alle 611279      0.26              0.42                     NaN
+             jahr · über 359858      0.24              0.41                     2.0
+            jahr · unter 251108      0.27              0.43                     2.0
+    jahr · über steigend 317339      0.25              0.42                     2.0
+           zahlen · über 236430      0.24              0.44                     1.0
+          zahlen · unter 186510      0.32              0.49                     3.0
+  zahlen · über steigend 169894      0.24              0.46                     2.0
+         ereignis · über 276855      0.25              0.45                     2.0
+        ereignis · unter 201932      0.30              0.47                     3.0
+ereignis · über steigend 192275      0.22              0.41                     1.0
+             hoch · über 259074      0.23              0.40                     2.0
+            hoch · unter 274954      0.32              0.48                     4.0
+    hoch · über steigend  99720      0.17              0.35                     1.0
+             tief · über 192639      0.28              0.48                     2.0
+            tief · unter  53324      0.27              0.44                     2.0
+    tief · über steigend  90424      0.28              0.49                     2.0
+
+--- Truppe ---
+                  Gruppe     n  Ø R 70 T  Ø R Kronleuchter  vorn ggü. alle (von 4)
+                    alle 29550      0.36              0.51                     NaN
+             jahr · über 27857      0.37              0.52                     3.0
+            jahr · unter  1648      0.29              0.20                     1.0
+    jahr · über steigend 26770      0.37              0.53                     2.0
+           zahlen · über 18007      0.38              0.57                     2.0
+          zahlen · unter  3946      0.40              0.55                     3.0
+  zahlen · über steigend 14642      0.37              0.58                     2.0
+         ereignis · über 19426      0.34              0.51                     2.0
+        ereignis · unter  6300      0.47              0.51                     1.0
+ereignis · über steigend 13104      0.31              0.48                     2.0
+             hoch · über 10507      0.40              0.57                     2.0
+            hoch · unter  9491      0.44              0.53                     2.0
+    hoch · über steigend  2349      0.35              0.50                     1.0
+             tief · über 12956      0.41              0.51                     2.0
+            tief · unter  1000      0.60              0.68                     2.0
+    tief · über steigend  5133      0.46              0.60                     2.0
+
+3b · Rückeroberung (Schluss kreuzt von unten über den AVWAP) als Einstieg gegen beliebige Tage
+
+--- alle Titel ---
+                Gruppe      n  Ø R 70 T  Ø R Kronleuchter  vorn (von 4)
+        beliebiger Tag 611279      0.26              0.42           NaN
+    Rückeroberung jahr  68733      0.20              0.37           1.0
+  Rückeroberung zahlen  86675      0.24              0.42           1.0
+Rückeroberung ereignis 101600      0.31              0.51           2.0
+    Rückeroberung hoch 134165      0.28              0.46           2.0
+    Rückeroberung tief  34916      0.25              0.46           2.0
+
+--- Truppe ---
+                Gruppe     n  Ø R 70 T  Ø R Kronleuchter  vorn (von 4)
+        beliebiger Tag 29550      0.36              0.51           NaN
+    Rückeroberung jahr  1198      0.36              0.39           2.0
+  Rückeroberung zahlen  3378      0.32              0.47           2.0
+Rückeroberung ereignis  5480      0.39              0.52           1.0
+    Rückeroberung hoch  6899      0.38              0.53           1.0
+    Rückeroberung tief   909      0.48              0.65           2.0

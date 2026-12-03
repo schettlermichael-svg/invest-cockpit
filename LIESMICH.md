@@ -2245,3 +2245,14 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   (Micky): Zahlentag = jeder der letzten 6 Monate; Lücke/Volumen = Lücke ab 4 % oder doppeltes Volumen mit 3 % Bewegung.
   Tageschart: Schalter „AVWAP Jahr · Zahlen · Ereignis“ (an), drei gestrichelte Linien lila/braun/petrol mit Etikett;
   `tiefe.ebene` gibt den Zahltag mit. Beschreibung, ungemessen.
+
+### 03.12.2026 · Bringt der AVWAP einen Edge? (einstieg23, Micky: „ja mess das. dann wissen wir es.“)
+- Kausal je Tag nachgebildet: Jahresbeginn, Zahlentag, Lücke/Volumen, letztes Hoch, Tief der Bewegung; Ebene Tag,
+  10 Jahre. Ergebnis: **kein Edge.**
+  - Abprall (Stütze/Widerstand): echte Linie wie dieselbe Linie um 4 % verschoben (z. B. alle Titel Lücke/Volumen-
+    Stütze +0,266 gegen +0,262 ATR in 10 Tagen, hält 49,2 gegen 48,8 %); einzig Jahresbeginn-Stütze in der Truppe +0,49
+    gegen +0,33 (3 von 4, n 3 867) – allein, nicht belastbar.
+  - Filter für E1–E5 (Kurs über/unter dem AVWAP): in der Truppe ohne Unterschied (z. B. Zahlentag über +0,76, unter
+    +0,77 R); über alle Titel Zahlentag über +0,68 gegen unter +0,47, in der Truppe verschwunden.
+  - Beliebige Tage und Rückeroberung als Einstieg: kein Vorteil (über dem steigenden AVWAP eher schlechter).
+- Regelkarte: jeder AVWAP-Eintrag mit dem Ergebnis; `stand` heißt „wie weit der Code rechnet“, nicht Edge.
