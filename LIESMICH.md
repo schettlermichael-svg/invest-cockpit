@@ -2316,3 +2316,9 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Dicht unter der Front (≤ 1 ATR) +0,61 (0 von 4); ✈️ frei +0,73 – kein Vorteil.
 - Livermores Einstieg (Front fällt, Regel 10a/10d) ohne Edge: +0,34 gegen +0,42 am beliebigen Tag (Truppe +0,43 / +0,49).
 - Noch nichts umgebaut (Entscheidung bei Micky).
+
+### 04.12.2026 · Leiter entfernt (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, beim Bau von G am 03.12. vergessen)
+- `oberflaeche/leiter.py` und `bericht.leiter` gelöscht; der Lagebericht zeigt die vier Ebenen über die ganze Breite.
+  Decke, Front, Boden, Unterkante stehen im Chart. `regelkarte.GEFALLEN` / `GEFALLEN_MODULE` enthalten jetzt `leiter`,
+  damit der Wächter (`einheit()`) meldet, falls sie wiederkommt. Systemkarte und Regelkarte nachgezogen; E1–E6 statt
+  E1–E5 in zwei Texten der Titelseite und in der Systemkarte.

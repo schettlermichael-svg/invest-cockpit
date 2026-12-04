@@ -427,15 +427,15 @@ BEREICHE = [
                "abwärts, verengt sich, weitet sich), nächste Decke und nächster Boden mit Abprallern, die alte "
                "Plattform (Rollentausch: durchbrochene Pivotal Points auf der anderen Seite des Kurses, innerhalb 1 ATR "
                "eine Plattform – im Weg voraus zählt sie wie eine Stellung, nicht bei Chop und Gewicht), in der Woche der Abstand zum 52-Wochen-Hoch. "
-               "Leiter: alle Stellungen aller Ebenen auf einer Achse, innerhalb ½ Tages-ATR eine Sprosse, Lücken über 3 "
-               "ATR „sauber“. Urteil = Gelände, Truppe mit 🎖️ Elite und der Einstieg (02.12.2026). Beobachten: erster "
+               "Die Leiter daneben ist seit 04.12.2026 entfernt (Entscheidung 29.11.2026: die Skizze – Decke, Front, Boden, "
+               "Unterkante im Chart – ersetzt sie). Urteil = Gelände, Truppe mit 🎖️ Elite und der Einstieg (02.12.2026). Beobachten: erster "
                "Schritt auf der Stunde, auf dem Tag unser Einstieg, sonst die Kante (Front bzw. Unterkante, beschreibend), dahinter die nächste Stellung oder die alte Plattform; "
                "Gegenzeichen = Treppen gegen die Richtung, Stellungen in Richtung mit ab 2 Abprallern, alte Plattform "
                "im Weg. Story und Strömung: Kraft, Nachschub (mit CMF 20 des Titels), Zirkel und Key Price "
                "in je einer Zeile.",
          messung=["bericht.alle", "bericht.ebene", "bericht.treppe", "bericht.saetze", "bericht.beobachten",
-                  "bericht.gegenzeichen", "bericht.leiter", "livermore.gefallene", "tiefe.vier_stunden",
-                  "zonenseite.lagebericht", "leiter.bild"], pruefer=[], luecke="kein Prüfer – ungemessen, gesetzte Voreinstellungen"),
+                  "bericht.gegenzeichen", "livermore.gefallene", "tiefe.vier_stunden",
+                  "zonenseite.lagebericht"], pruefer=[], luecke="kein Prüfer – ungemessen, gesetzte Voreinstellungen"),
     dict(name="Alarm für TradingView 🔔", quelle="Micky 27.11.2026",
          regel="Unter „Long/Short beobachten“ steht je Seite der Alarm, den Micky selbst bei TradingView setzt: Kurs "
                "kreuzt die Linie unseres Einstiegs (sonst Front bzw. Unterkante) aufwärts bzw. abwärts – dann hinschauen. "
@@ -571,7 +571,7 @@ BEREICHE = [
 TECHNIK = {
     **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")}, "zonenchart.GD_WAHL": "Anzeige (Auswahl der Durchschnitte)",
     "zonenseite.ANKER_PLAETZE": "Speicher der eigenen Anker", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
-    **{f"leiter.{n_}": "Layout" for n_ in ("B", "H", "X0", "X1", "OBEN", "UNTEN", "ETIKETT_ABSTAND", "LEITER_ATR")}, "zonenseite.PROFIL_PLATZ": "Speicher der eigenen Anker", 
+    "zonenseite.PROFIL_PLATZ": "Speicher der eigenen Anker", 
     "quellen.GUELTIG_STUNDEN": "Datenpflege",
     "revier_pflege.HOECHSTENS": "Datenpflege", "revier_pflege.REVIER_WERT": "Datenpflege (Grenze des Reviers)",
     "revier_pflege.SMALL_WERT": "Datenpflege (Grenze des Reviers, Small Caps)",
@@ -634,8 +634,9 @@ WOERTERBUCH = (
          nebenwoerter=(r"Markt-Ampel nach O'Neil",)),
 )
 # Gefallene Doppelrechnungen: diese Namen dürfen nicht wiederkommen (eine Sache, eine Rechnung)
-GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken")
-GEFALLEN_MODULE = ("chart",)          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
+GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken",
+            "leiter", "LEITER_ATR")       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
+GEFALLEN_MODULE = ("chart", "leiter")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
 
 
 def einheit():

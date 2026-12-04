@@ -1,5 +1,5 @@
 """Titelseite des schlanken Cockpits (Micky 21./22.11.2026; seit 26.11.2026 der Lagebericht über vier Ebenen): Kopfzeile,
-darunter der Bericht (Urteil mit dem Einstieg, Woche · Tag · 4 Stunden · Stunde neben der Leiter, Beobachten, Story und
+darunter der Bericht (Urteil mit dem Einstieg, Woche · Tag · 4 Stunden · Stunde, Beobachten, Story und
 Strömung), darunter der Zonenchart mit Reitern je Ebene."""
 import os
 import time
@@ -135,7 +135,7 @@ def _urteil(r, be):
     tr = r["fuehrte"]["trade"]
     steigt = einstieg.gelaende()
     m_g = _marke("Gelände steigt" if steigt else "Gelände steigt nicht", GRUEN if steigt else ROT,
-                 "S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen (Tag). Nur dann tragen E1–E5.")
+                 "S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen (Tag). Nur dann tragen E1–E6.")
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
     kl = x.get("klasse")
     kraft = kl in rueckenwind.ANGRIFF_KLASSEN
@@ -150,7 +150,7 @@ def _urteil(r, be):
         m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
                      {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
-        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E5 feuern nur an einzelnen Tagen")
+        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E6 feuern nur an einzelnen Tagen")
     satz = []
     ei = r["fuehrte"].get("einigkeit")
     if ei and ei["alle"]:
@@ -356,16 +356,13 @@ def _block(inhalt):
 
 def lagebericht(r):
     """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM): Urteil mit dem Einstieg, je Ebene zwei, drei
-    Sätze neben der Leiter aller Stellungen, was ich beobachten würde (long, short, Gegenzeichen), Story und Strömung.
-    Dieselben Regeln auf jeder Ebene (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich."""
+    Sätze, was ich beobachten würde (long, short, Gegenzeichen), Story und Strömung. Dieselben Regeln auf jeder Ebene
+    (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich. Die Leiter daneben ist seit 04.12.2026 entfernt
+    (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“: Decke, Front, Boden, Unterkante stehen im Chart)."""
     import bericht
-    import leiter
     be = bericht.alle(r)
     ebenen_ = "".join(_ebene_html(n, b) for n, b in be.items())
-    mitte = (f'<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:flex-start">'
-             f'<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:10px">{ebenen_}</div>'
-             f'<div style="flex:1 1 340px;min-width:0;background:{KARTE};border:1px solid {RAND};border-radius:10px;padding:12px 14px">'
-             f'<b style="font-size:15px">Die Leiter · alle Ebenen</b>{leiter.bild(bericht.leiter(be))}</div></div>')
+    mitte = f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>'
     return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(be, r)) + _block(_story_html(r)))
 
 
