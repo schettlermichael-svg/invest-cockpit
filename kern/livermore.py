@@ -32,17 +32,10 @@ BESTAETIGUNG = 1.0        # Livermores ~3 Punkte = 1 × ATR
 STELLUNG_JAHRE = 2        # Stellungen: stehende Pivotal Points der letzten 2 Jahre (so weit reichen die Massive-Tage der
                           # Liste – Titelseite, Chart, Liste und Zeichen sehen dieselben Stellungen)
 STELLUNG_ATR = 0.5        # Pivotal Points innerhalb ½ ATR sind eine Stellung (Gewicht = wie viele dort stehen)
-# Ort nach Harry Sharp, auf Livermores Stellungen gerechnet (Micky 26.11.2026, ungemessen, gesetzte Voreinstellungen):
 ABPRALL_ATR = 0.25        # Abpraller: ein Docht kommt bis ¼ ATR an die Stellung, der Schluss bleibt auf seiner Seite
-WEG_ATR = 3.0             # Weg voraus: die nächsten 3 ATR (Schwung 2 ATR + Bestätigung 1 ATR = ein ganzer Zug)
-UNRUHIG_AB = 2            # ab 2 Stellungen auf dem Weg voraus: unruhig (Sharps Zwischenniveaus, Fallen)
-CHOP_AB = 3               # Chop: Gefechtspause und ab 3 Stellungen zwischen Front und Unterkante (Micky 26.11.2026)
-WEIT_SCHWUENGE = 3        # weit gelaufen: ≥ 3 Schwünge (3 × 2 ATR) seit dem letzten Pivotal Point der Gegenseite
-DRITTEL = ("unteres Drittel", "Mitte", "oberes Drittel")
 SPALTEN = {"SE": "Sekundäre Erholung", "NE": "Natürliche Erholung", "AT": "Aufwärtstrend",
            "AB": "Abwärtstrend", "NR": "Natürliche Reaktion", "SR": "Sekundäre Reaktion"}
 REIHE = ("SE", "NE", "AT", "AB", "NR", "SR")                  # Reihenfolge der Spalten im Buch
-TINTE = {"AT": "schwarz", "AB": "rot"}                        # die übrigen Spalten in Bleistift
 ZEICHEN = {"AT": "📈", "AB": "📉", "NE": "↗", "NR": "↘", "SE": "⤴", "SR": "⤵"}
 EREIGNIS = {"auf_vorbei": "Aufwärtstrend vorbei (Regel 10b)", "ab_vorbei": "Abwärtstrend vorbei (Regel 10d)",
             "gefahr_auf": "Gefahrensignal: die Erholung stockte unter dem Pivotal Point (Regel 10e)",
@@ -249,34 +242,6 @@ def steht(c, a, p_):
     return not weg.any()
 
 
-def gefallene(df, nb=None):
-    """Alte Plattform (Micky 26.11.2026, Rollentausch): durchbrochene Pivotal Points der letzten STELLUNG_JAHRE Jahre,
-    die jetzt auf der anderen Seite des Kurses stehen – ein gebrochener Boden über dem Kurs wird zur Decke, eine
-    gebrochene Decke unter dem Kurs zum Boden. Punkte innerhalb BESTAETIGUNG × ATR (gemessen vom untersten) bilden eine
-    Plattform. Leiter und
-    Bericht zeigen sie; im Weg voraus (ort) zählt sie wie eine Stellung (Micky 26.11.2026), bei Chop und Gewicht nicht.
-    → [{unten, oben, rolle: "decke"/"boden", n}] nach Abstand zum Kurs."""
-    import vcp_zone
-    nb = nb or notizbuch(df)
-    if not nb:
-        return []
-    kurs = float(df["Close"].iloc[-1])
-    a = float(vcp_zone.atr(df).iloc[-1] or 0)
-    ab = df.index[-1] - pd.DateOffset(years=STELLUNG_JAHRE)
-    k_offen = {(p_["i"], p_["art"]) for p_ in offene(df, nb)}
-    weg = [p_ for p_ in nb["pivotal"] if pd.Timestamp(p_["tag"]) >= ab and (p_["i"], p_["art"]) not in k_offen
-           and ((p_["art"] == "tief" and p_["preis"] > kurs) or (p_["art"] == "hoch" and p_["preis"] < kurs))]
-    aus = []
-    for p_ in sorted(weg, key=lambda x: x["preis"]):
-        rolle = "decke" if p_["preis"] > kurs else "boden"
-        g = next((g for g in aus if g["rolle"] == rolle and p_["preis"] - g["unten"] <= BESTAETIGUNG * a), None)
-        if g:
-            g["oben"], g["n"] = float(p_["preis"]), g["n"] + 1
-            continue
-        aus.append({"unten": float(p_["preis"]), "oben": float(p_["preis"]), "rolle": rolle, "n": 1})
-    return sorted(aus, key=lambda g: min(abs(g["unten"] - kurs), abs(g["oben"] - kurs)))
-
-
 def front(df, nb=None):
     """Die Frontkarte (Micky 26.11.2026): Livermores stehende Pivotal Points nach Rang → {offen: [alle stehenden],
     stark: {(i, art)}, oben, unten (die Front = Spanne, sofern sie steht), ziel (nächste stehende Stellung über dem
@@ -371,53 +336,6 @@ def gruppen(df, nb=None, fr=None):
             g["preis"] = float(k)
         g["abpraller"] = abpraller(df, g["preis"], g["i"], "oben" if g["seite"] > 0 else "unten")
     return sorted(aus, key=lambda g: g["preis"])
-
-
-def ort(df, nb=None, fr=None, ab=None):
-    """Ort nach Sharp auf Livermores Karte: Lage in der Spanne (Drittel), Weg voraus je Richtung (Stellungen und alte
-    Plattformen in den nächsten WEG_ATR × ATR: 0 = sauber, ab UNRUHIG_AB = unruhig), Chop (Gefechtspause und ab CHOP_AB Stellungen zwischen
-    Front und Unterkante), weit gelaufen (oberes Drittel bzw. über der Front und ≥ WEIT_SCHWUENGE Schwünge seit dem
-    letzten Pivotal Point unten; gespiegelt). ab = {"oben"/"unten": Preis}, von wo der Weg voraus zählt (beim Setup,
-    das noch wartet, die Kante – die Front ist dann der Auslöser, kein Hindernis), sonst der Kurs. → dict oder None."""
-    import vcp_zone
-    nb = nb or notizbuch(df)
-    if not nb:
-        return None
-    fr = fr or front(df, nb)
-    kurs = float(df["Close"].iloc[-1])
-    a = float(vcp_zone.atr(df).iloc[-1] or 0)
-    gr = gruppen(df, nb, fr)
-    o_, u_ = (fr["oben"] or {}).get("preis"), (fr["unten"] or {}).get("preis")
-    drittel = None
-    if o_ and u_ and o_ > u_:
-        x = (kurs - u_) / (o_ - u_)
-        drittel = ("über der Front" if x > 1 else "unter der Unterkante" if x < 0
-                   else DRITTEL[min(len(DRITTEL) - 1, int(x * len(DRITTEL)))])
-    weg = {}
-    alt = gefallene(df, nb)                       # die alte Plattform steht im Weg wie eine Stellung (Micky 26.11.2026)
-    for seite, sg in (("oben", 1), ("unten", -1)):
-        ref = (ab or {}).get(seite) or kurs
-        rand = a * STELLUNG_ATR if ref != kurs else 0                   # die Kante selbst zählt nicht mit
-        hindernis = gr + [{"preis": g_["unten"] if sg > 0 else g_["oben"]} for g_ in alt
-                          if g_["rolle"] == ("decke" if sg > 0 else "boden")]   # vorderer Rand der Plattform
-        voraus = [g for g in hindernis if rand < sg * (g["preis"] - ref) <= WEG_ATR * a]
-        naechste = min((g for g in hindernis if sg * (g["preis"] - ref) > rand), key=lambda g: abs(g["preis"] - ref),
-                       default=None)
-        weg[seite] = {"n": len(voraus), "sauber": not voraus, "unruhig": len(voraus) >= UNRUHIG_AB, "ab": ref,
-                      "von_kante": ref != kurs,
-                      "bis": round((naechste["preis"] / kurs - 1) * 100, 1) if naechste else None}
-    chop = False
-    if o_ and u_ and nb["spalte"] not in ("AT", "AB"):
-        innen = [g for g in gr if u_ + a * STELLUNG_ATR < g["preis"] < o_ - a * STELLUNG_ATR]
-        chop = len(innen) >= CHOP_AB
-    weit = None
-    tiefs = [p_ for p_ in nb["pivotal"] if p_["art"] == "tief"]
-    hochs = [p_ for p_ in nb["pivotal"] if p_["art"] == "hoch"]
-    if a and tiefs and drittel in ("oberes Drittel", "über der Front") and kurs - tiefs[-1]["preis"] >= WEIT_SCHWUENGE * SCHWUNG * a:
-        weit = "auf"
-    if a and hochs and drittel in (DRITTEL[0], "unter der Unterkante") and hochs[-1]["preis"] - kurs >= WEIT_SCHWUENGE * SCHWUNG * a:
-        weit = "ab"
-    return {"drittel": drittel, "weg": weg, "chop": chop, "weit": weit, "gruppen": gr}
 
 
 LAGE = {"AT": ("🟢", "Vormarsch"), "AB": ("🔴", "Rückzug")}   # eine Sprache für Titel und Markt (Micky 26.11.2026);

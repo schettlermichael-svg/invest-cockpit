@@ -410,40 +410,32 @@ BEREICHE = [
                "Titelseite; aus der Liste seit 01.12.2026 raus (Überhang gemessen ohne eigenen Beitrag).",
          messung=["livermore.frei", "zonen.frei", "zirkel._titel", "rueckenwind_seite.bahn"], pruefer=[],
          luecke="kein Prüfer"),
-    dict(name="Kerzenfarben (Rest der drei Tore)", quelle="Harry Sharp (Zwei-Kerzen-Regel), Micky 26.11.2026; Tore entfallen 02.12.2026",
-         regel="Die Zwei-Kerzen-Regel (letzte abgeschlossene Wochen- und Tageskerze: beide grün aufwärts, beide rot "
-               "abwärts, bei gemischt entscheidet die Lage der Woche, ruht sie, die Tageskerze) dient nur noch dem "
-               "Lagebericht: Farbe der letzten Kerze je Ebene und Gegenzeichen. Die drei Tore (Richtung → Ort → Auslöser) "
-               "sind entfallen: gemessen (Long-Setups, Tag, 10 Jahre, robust) trugen Richtung und Ort nicht, und der "
-               "Auslöser an der Kante brachte mit Stopp keinen Vorteil (✓-Tag +0,24 R gegen beliebigen Tag derselben "
-               "Truppe +0,30 R, in 4 von 4 Abschnitten dahinter; ausloeser_r.py).",
-         messung=["tore.zwei_kerzen", "tore.richtung", "bericht.gegenzeichen", "livermore.ort"], pruefer=[],
-         luecke="kein Prüfer"),
-    dict(name="Lagebericht über vier Ebenen", quelle="Micky 26.11.2026 (Analyse HWM: „so und genauso möchte ich in der "
-         "app informiert werden“), Livermore, Sharp",
+    dict(name="Kerzenfarben", quelle="Micky 04.12.2026 („die letzte Kerze auf Wochenebene war grün“)",
+         regel="Im Lagebericht je Ebene die letzte abgeschlossene Kerze mit Datum (grün, rot, Doji); in der Woche dazu "
+               "die laufende Woche „bisher“, solange sie nicht zu Ende ist. Nur Anzeige. Die Zwei-Kerzen-Regel, "
+               "Gegenzeichen und tore.py sind seit 04.12.2026 entfernt; die drei Tore (Richtung → Ort → Auslöser) "
+               "entfielen 02.12.2026 (ausloeser_r.py: ✓-Tag +0,24 R gegen beliebigen Tag +0,30 R).",
+         messung=["bericht.kerze"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+    dict(name="Lagebericht über vier Ebenen", quelle="Micky 26.11.2026 (Analyse HWM); verschlankt 04.12.2026 (Micky: „auf "
+         "der Titelseite ist sehr viel Altes drin und gemischt“)",
          regel="Woche, Tag, 4 Stunden (wie TradingView: 9:30–13:30 und 13:30–16:00 New York, aus 30 Minuten) und Stunde "
-               "mit denselben Regeln: Livermores Notizbuch auf den Kerzen der Ebene. Je Ebene Lage und letzte Kerze, "
-               "Spanne mit Drittel, die Treppe der letzten 3 Hochs und 3 Tiefs (steigend/fallend: Treppe aufwärts, "
-               "abwärts, verengt sich, weitet sich), nächste Decke und nächster Boden mit Abprallern, die alte "
-               "Plattform (Rollentausch: durchbrochene Pivotal Points auf der anderen Seite des Kurses, innerhalb 1 ATR "
-               "eine Plattform – im Weg voraus zählt sie wie eine Stellung, nicht bei Chop und Gewicht), in der Woche der Abstand zum 52-Wochen-Hoch. "
-               "Die Leiter daneben ist seit 04.12.2026 entfernt (Entscheidung 29.11.2026: die Skizze – Decke, Front, Boden, "
-               "Unterkante im Chart – ersetzt sie). Urteil = Gelände, Truppe mit 🎖️ Elite und der Einstieg (02.12.2026). Beobachten: erster "
-               "Schritt auf der Stunde, auf dem Tag unser Einstieg, sonst die Kante (Front bzw. Unterkante, beschreibend), dahinter die nächste Stellung oder die alte Plattform; "
-               "Gegenzeichen = Treppen gegen die Richtung, Stellungen in Richtung mit ab 2 Abprallern, alte Plattform "
-               "im Weg. Story und Strömung: Kraft, Nachschub (mit CMF 20 des Titels), Zirkel und Key Price "
-               "in je einer Zeile.",
-         messung=["bericht.alle", "bericht.ebene", "bericht.treppe", "bericht.saetze", "bericht.beobachten",
-                  "bericht.gegenzeichen", "livermore.gefallene", "tiefe.vier_stunden",
-                  "zonenseite.lagebericht"], pruefer=[], luecke="kein Prüfer – ungemessen, gesetzte Voreinstellungen"),
-    dict(name="Alarm für TradingView 🔔", quelle="Micky 27.11.2026",
-         regel="Unter „Long/Short beobachten“ steht je Seite der Alarm, den Micky selbst bei TradingView setzt: Kurs "
-               "kreuzt die Linie unseres Einstiegs (sonst Front bzw. Unterkante) aufwärts bzw. abwärts – dann hinschauen. "
-               "Der Einstieg bleibt der Tagesschluss: Messung 26.11.2026 über 38.618 Ausbrüche des Reviers "
-               "(12/2023–09/2026, 20 Tage oder Stopp): Kauf am Schluss +0,16 R je Ausbruch, Sharps Stopp-Kauf beim "
-               "Kreuzen des Hochs der Bestätigungskerze +0,10 bis +0,11 R. Der eigene Wächter (Yahoo-Minutenkerzen) ist "
-               "entfernt: TradingView meldet zuverlässiger.",
-         messung=["bericht.beobachten"], pruefer=[], luecke="kein Prüfer"),
+               "je eine kurze Karte aus Livermores Notizbuch auf den Kerzen der Ebene: Kerze mit Datum, Lage (🟢 Vormarsch · "
+               "🟡 Gefechtspause · 🔴 Rückzug), Front und Unterkante, nächste Decke und nächster Boden. Gekennzeichnet als "
+               "„Karte zum Lesen, ungemessen – kein Urteil“ (einstieg27: Lage, Front und Livermores Einstieg tragen als Befehl "
+               "nicht). Entfallen 04.12.2026: Leiter, Treppe, alte Plattform, Abpraller, Drittel und Chop, Abstand zum "
+               "52-Wochen-Hoch in der Woche (eine Zahl: „Hoch“ in der Strömung, Schlusskurs), Gegenzeichen, Einigkeit im "
+               "Urteil, Kante und Short-Kante unter „Beobachten“.",
+         messung=["bericht.alle", "bericht.ebene", "bericht.saetze", "bericht.kurzurteil", "tiefe.vier_stunden",
+                  "zonenseite.lagebericht"], pruefer=[], luecke="kein Prüfer – ungemessen, Karte"),
+    dict(name="Alarm für TradingView 🔔", quelle="Micky 27.11.2026; neu 04.12.2026 aus unserem System",
+         regel="Unter „🔔 Beobachten“ stehen die Linien, an denen Micky selbst bei TradingView Alarm setzt – dann "
+               "hinschauen, gekauft wird am Schluss, wenn der Einstieg feuert. Long: ist heute ein Einstieg da, sein Plan; "
+               "sonst E1/E5 Rücksetzer-Zone (oberer Rand, abwärts; nur über der 50er), E6 Flaggenhoch einer Flagge, die "
+               "sich bildet (aufwärts), E4 52-Wochen-Schlusshoch mit der Pause in Tagen (aufwärts). E2 und E3 haben keine "
+               "Preislinie. Short: nur der gefallene Anführer. Vorher (bis 04.12.2026) stand hier die Kante (Front bzw. "
+               "Unterkante) – Livermores Einstieg, gemessen ohne Vorteil (einstieg27: +0,34 R gegen +0,42 am beliebigen "
+               "Tag). Einstieg am Schluss statt Sharps Stopp-Kauf: Messung 26.11.2026 (+0,16 R gegen +0,10 bis +0,11 R).",
+         messung=["bericht.beobachten", "zonenseite._beobachten_html"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Abpraller (Dochte stärken eine Stellung)", quelle="Harry Sharp, Micky 26.11.2026",
          regel="Eine Kerze nach dem Pivotal Point, deren Hoch bis ¼ ATR an eine Decke kam und deren Schluss darunter "
                "blieb, ist ein Abpraller (am Boden gespiegelt); im Etikett neben dem Gewicht als 🛡 mit der Zahl.",
@@ -616,8 +608,6 @@ WOERTERBUCH = (
          quelle="livermore.offene → livermore.stellungen", nebenwoerter=(r"Festung", r"— oben")),
     dict(sache="Freie Bahn", wort="✈️ freie Bahn", quelle="livermore.frei", nebenwoerter=()),
     dict(sache="Einstieg", wort="E1 … E6 mit Stufe 🟢 voll · 🟡 schwächer · ⚪ ohne", quelle="einstieg.stufe", nebenwoerter=()),
-    dict(sache="Weg voraus", wort="sauber · unruhig · n Niveaus", quelle="livermore.ort", nebenwoerter=(r"Zwischenniveau",)),
-    dict(sache="Hin und Her ohne Ränder", wort="⚪ Chop", quelle="livermore.ort", nebenwoerter=()),
     dict(sache="Spanne", wort="Spanne", quelle="livermore.spanne → zonen.lage",
          nebenwoerter=(r"(?<![-\w])(?<!dünne )(?<!Dünne )Zonen?\b", r"Wochenzone", r"Tageszone"),
          module_aus=("lage", "uebersicht", "tiefe", "volumenprofil", "marketprofile", "zahlen_reaktion", "regelkarte")),
@@ -635,8 +625,8 @@ WOERTERBUCH = (
 )
 # Gefallene Doppelrechnungen: diese Namen dürfen nicht wiederkommen (eine Sache, eine Rechnung)
 GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken",
-            "leiter", "LEITER_ATR")       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
-GEFALLEN_MODULE = ("chart", "leiter")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
+            "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen")       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
+GEFALLEN_MODULE = ("chart", "leiter", "tore")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
 
 
 def einheit():

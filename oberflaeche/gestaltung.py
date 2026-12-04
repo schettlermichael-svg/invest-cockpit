@@ -158,7 +158,6 @@ def zeichen_legende():
             + "".join(f'<span>{z} {t(b)}</span>' for z, b in ZEICHEN_LISTE) + '</div></details>')
 
 
-LOGO_GRAU = "#404040"      # das Dunkelgrau des MARAGA-Logos (nicht umfärben)
 
 
 def marke(pfad):

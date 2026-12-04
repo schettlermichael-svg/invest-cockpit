@@ -127,8 +127,9 @@ def _marke(text, farbe, grund=""):
 
 
 def _urteil(r, be):
-    """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Gelände, Truppe mit 🎖️ Elite und der Einstieg des Tages als
-    drei Marken, darunter die Einigkeit der Ebenen; der Plan steht seit 03.12.2026 nur noch in Karte 3 am Chart."""
+    """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Gelände, Truppe mit Rang und der Einstieg des Tages als
+    drei Marken; der Plan steht seit 03.12.2026 nur noch in Karte 3 am Chart. Die Einigkeit der Ebenen ist seit
+    04.12.2026 nicht mehr im Urteil (ungemessen)."""
     import einstieg
     import rueckenwind
     import zirkel
@@ -139,10 +140,13 @@ def _urteil(r, be):
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
     kl = x.get("klasse")
     kraft = kl in rueckenwind.ANGRIFF_KLASSEN
+    rang = x.get("rang")
+    voll = rang is not None and rang >= einstieg.RANG_VOLL
     m_k = _marke((f"{kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
-                 + (f" · 🎖️ Elite (Rang {x['rang']})" if einstieg.elite(x) else f" · Rang {x['rang']}" if x.get("rang") is not None else ""),
-                 GRUEN if kraft and einstieg.elite(x) else GELB if kraft else TEXT_2,
-                 "Truppe Kraft = Klasse 1 Garde oder 2 Angriff; 🎖️ Elite = RS-Rang ab 90 (bei allen Einstiegen am stärksten)")
+                 + (f" · Rang {rang}" if rang is not None else "") + (" · 🎖️ Elite" if einstieg.elite(x) else ""),
+                 GRUEN if kraft and voll else GELB if kraft else TEXT_2,
+                 f"Truppe Kraft = Klasse 1 Garde oder 2 Angriff; volle Stufe ab Rang {einstieg.RANG_VOLL}, darunter schwächer "
+                 f"(einstieg24); 🎖️ Elite = Rang ab {einstieg.RANG_ELITE} (Zeichen)")
     if tr and tr["art"] == "anfuehrer":
         m_e = _marke(f'{tr["zeichen"]} {tr["name"]} short', ROT, "gefallener Anführer: Stufe 4, Erholung scheitert an der fallenden Linie")
     elif tr:
@@ -151,14 +155,8 @@ def _urteil(r, be):
                      {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
         m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E6 feuern nur an einzelnen Tagen")
-    satz = []
-    ei = r["fuehrte"].get("einigkeit")
-    if ei and ei["alle"]:
-        satz.append("⬆ Einigkeit: Vormarsch auf allen Ebenen." if ei["alle"] == "auf" else
-                    "⬇ Einigkeit: Rückzug auf allen Ebenen.")
     return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>'
-            + (f'<div style="font-size:14px;color:{TEXT_2}">{t(" ".join(satz))}</div>' if satz else ""))
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>')
 
 
 KARTE_FARBE = ("#C9B79C", "#378ADD", "#2B4A52")   # Layout: Randfarbe der drei Karten über dem Chart
@@ -184,8 +182,9 @@ def einstieg_karten(r):
           f'<span style="color:{TEXT_3}">(S&amp;P 500 über steigender 200er)</span>',
           f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
           + (" ✓" if kl in rueckenwind.ANGRIFF_KLASSEN else f' <span style="color:{TEXT_3}">(Kraft = 1–2)</span>'),
-          (f'Rang <b>{x["rang"]}</b>' + (" · 🎖️ Elite" if einstieg.elite(x) else
-                                         f' <span style="color:{TEXT_3}">(Elite ab {einstieg.RANG_ELITE})</span>'))
+          (f'Rang <b>{x["rang"]}</b>' + (" ✓" if x["rang"] >= einstieg.RANG_VOLL else "")
+           + f' <span style="color:{TEXT_3}">(volle Stufe ab {einstieg.RANG_VOLL})</span>'
+           + (" · 🎖️ Elite" if einstieg.elite(x) else ""))
           if x.get("rang") is not None else "Rang –",
           f'Lage {ampel} {t(wort)}']
     if einstieg.uebernahme(df):                                        # 🤝 festgenagelt (03.12.2026)
@@ -278,14 +277,12 @@ def _ebene_html(n, b):
             f'<div style="font-size:14px;color:{TEXT_2};margin-top:4px;line-height:1.5">{t(text)}</div></div>')
 
 
-def _beobachten_html(be, r):
+def _beobachten_html(r):
+    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E6, Short der gefallene Anführer."""
     import bericht
-    import tore
-    tr = r["fuehrte"]["trade"]
-    ri = tore.richtung(r["df"].dropna(subset=["High", "Low", "Close"]), bool(r.get("laufend")))
-    bo = bericht.beobachten(be, tr)
-    spalten = (("Long beobachten", GRUEN, bo["long"]), ("Short beobachten", ROT, bo["short"]),
-               ("Gegenzeichen", GELB, bericht.gegenzeichen(be, (ri or {}).get("wert"))))
+    bo = bericht.beobachten(r, r["fuehrte"]["trade"])
+    spalten = (("🔔 Long beobachten · Linien der Einstiege", GRUEN, bo["long"]),
+               ("🔔 Short beobachten", ROT, bo["short"]))
     return ('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">'
             + "".join(f'<div><b style="color:{f_}">{k_}</b>'
                       + "".join(f'<div style="font-size:14px;color:{TEXT_2};margin-top:3px">{t(z)}</div>' for z in zs)
@@ -302,7 +299,7 @@ def _zirkel_zeile(tk):
     if not z["phase"]:
         return "🔄 Zirkel: jung – noch keine Jahreszeit (unter 300 Handelstagen)", ""
     sym, wort, grund = zeichen.halt(z)
-    return (f'🔄 Zirkel: Jahreszeit {z["phase"]} · {zeichen.PHASE_NAME[z["phase"]]}'
+    return (f'🔄 Zirkel (ungemessen): Jahreszeit {z["phase"]} · {zeichen.PHASE_NAME[z["phase"]]}'
             + (f' · {z["wochen"]} Wo.' if z["wochen"] else "") + (f' · → {z["ziel"]} zeichnet sich ab' if z["ziel"] else "")
             + (f' · {sym} {wort}' + (f' – {grund}' if grund else "") if sym else ""),
             f'{z["rolle"][0]}: {"; ".join(z["traegt"]) or "–"} · {z["rolle"][1]}: {"; ".join(z["keim"]) or "–"}')
@@ -318,7 +315,7 @@ def _key_price(r):
     if not (kp and kp["nb"] and nb):
         return ""
     gleich = kp["nb"].get("trend") == nb.get("trend")
-    return (f'🔑 Key Price mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
+    return (f'🔑 Key Price (ungemessen) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
             + ("✓ bestätigt den Trend" if gleich else "✗ bestätigt den Trend nicht – vielleicht ein Einzelfall"))
 
 
@@ -355,15 +352,18 @@ def _block(inhalt):
 
 
 def lagebericht(r):
-    """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM): Urteil mit dem Einstieg, je Ebene zwei, drei
-    Sätze, was ich beobachten würde (long, short, Gegenzeichen), Story und Strömung. Dieselben Regeln auf jeder Ebene
+    """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM; seit 04.12.2026 verschlankt): Urteil mit dem
+    Einstieg, je Ebene eine kurze Karte (Kerze mit Datum, Lage, Kanten, nächste Stellung – ungemessen), 🔔 Beobachten
+    aus unserem System (Linien der Einstiege, gefallener Anführer), Story und Strömung. Dieselben Regeln auf jeder Ebene
     (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich. Die Leiter daneben ist seit 04.12.2026 entfernt
     (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“: Decke, Front, Boden, Unterkante stehen im Chart)."""
     import bericht
     be = bericht.alle(r)
     ebenen_ = "".join(_ebene_html(n, b) for n, b in be.items())
-    mitte = f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>'
-    return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(be, r)) + _block(_story_html(r)))
+    mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Karte zum Lesen, '
+             f'ungemessen – kein Urteil</div>'
+             f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>')
+    return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(r)) + _block(_story_html(r)))
 
 
 def kopf(r):

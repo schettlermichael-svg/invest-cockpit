@@ -1,26 +1,21 @@
-"""Lagebericht über alle Ebenen (Micky 26.11.2026: „so und genauso möchte ich in der app informiert werden“ – die
-Analyse von HWM über Woche, Tag, 4 Stunden und Stunde). Ein System mit wenig Variablen (Sharp): jede Ebene wird mit
-denselben Regeln gelesen – Livermores Notizbuch auf den Kerzen der Ebene – und in Sätzen erzählt.
+"""Lagebericht über alle Ebenen – seit 04.12.2026 eine kurze Karte (Micky: „auf der Titelseite ist sehr viel Altes
+drin und gemischt“). Je Ebene (Woche, Tag, 4 Stunden, Stunde) aus Livermores Notizbuch auf den Kerzen der Ebene:
 
-  Je Ebene  Lage (🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug), letzte abgeschlossene Kerze, Spanne (Front und
-            Unterkante) mit dem Drittel des Kurses, die Treppe der letzten Pivotal Points (Hochs und Tiefs steigend
-            oder fallend), die nächste Decke und der nächste Boden mit ihren Abprallern, die alte Plattform
-            (livermore.gefallene, Rollentausch; im Weg voraus zählt sie wie eine Stellung) und in der Woche der Abstand zum Jahreshoch.
-  Urteil    Gelände, Truppe mit 🎖️ Elite, der Einstieg E1–E5 (einstieg.py; die drei Tore entfallen seit 02.12.2026).
-  Beobachten  long und short: der erste Schritt auf der Stunde, der Auslöser auf dem Tag (Front bzw. Unterkante oder
-            unser Einstieg), der Weg danach; Gegenzeichen = was auf den Ebenen gegen die Richtung spricht.
+  Kerze     die letzte abgeschlossene Kerze mit Datum; in der Woche dazu die laufende Woche bisher
+  Lage      🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug (Spalte des Notizbuchs)
+  Kanten    Front und Unterkante (letzter Pivotal Point oben bzw. unten, solange er steht)
+  Stellung  nächste Decke über und nächster Boden unter dem Kurs (stehende Pivotal Points, livermore.gruppen)
 
-Kein neuer Rechenweg: Notizbuch, Frontkarte, Stellungen, Ort – aus livermore.py; die Kerzenfarben aus tore.py.
+Alles beschreibend und ungemessen (einstieg27.py: Lage, Front und Livermores Einstieg tragen nicht als Befehl) – eine
+Karte zum Lesen, kein Urteil. Entfallen am 04.12.2026: Treppe, alte Plattform, Abpraller, Drittel und Chop, Gegenzeichen,
+Einigkeit im Urteil, Kante und Short-Kante unter „Beobachten“ (gemessen ohne Vorteil), tore.py.
+
+Beobachten  🔔 die Alarme aus unserem System: die Linien, an denen ein gemessener Einstieg (E1–E6) entstehen kann,
+            short nur der gefallene Anführer.
 """
 import livermore
-import tore
 import vcp_zone
-from masse import JAHR_WOCHEN   # Abstand zum Hoch der letzten 52 Wochen – eine Quelle
 
-TREPPE_PUNKTE = 3          # die letzten 3 Hochs und 3 Tiefs des Notizbuchs bilden die Treppe (zwei Stufen je Seite)
-TREPPE_WORT = {("auf", "auf"): "Treppe aufwärts", ("ab", "ab"): "Treppe abwärts",
-               ("ab", "auf"): "die Spanne verengt sich – fallende Hochs, steigende Tiefs",
-               ("auf", "ab"): "die Spanne weitet sich"}
 
 
 def _zahl(x, n=2):
@@ -28,40 +23,44 @@ def _zahl(x, n=2):
 
 
 def _pz(x, kurs):
-    return tore._pz((x / kurs - 1) * 100)
+    v = (x / kurs - 1) * 100
+    return f"{'+' if v >= 0 else '−'}{abs(v):.1f} %".replace(".", ",")
 
 
-def _gang(werte):
-    """auf, ab oder None (nicht durchgehend) für eine Folge von Preisen."""
-    if len(werte) < 2:
-        return None
-    if all(b > a for a, b in zip(werte, werte[1:])):
-        return "auf"
-    if all(b < a for a, b in zip(werte, werte[1:])):
-        return "ab"
-    return None
+def _farbe(o, c):
+    return "grün" if c > o else "rot" if c < o else "doji"
 
 
-def treppe(nb):
-    """Die letzten TREPPE_PUNKTE Hochs und Tiefs des Notizbuchs → {hochs, tiefs, gang_h, gang_t, wort}."""
-    hochs = [p_["preis"] for p_ in nb["pivotal"] if p_["art"] == "hoch"][-TREPPE_PUNKTE:]
-    tiefs = [p_["preis"] for p_ in nb["pivotal"] if p_["art"] == "tief"][-TREPPE_PUNKTE:]
-    gh, gt = _gang(hochs), _gang(tiefs)
-    return {"hochs": hochs, "tiefs": tiefs, "gang_h": gh, "gang_t": gt, "wort": TREPPE_WORT.get((gh, gt))}
+KERZE_WORT = {"grün": "🟢 grün", "rot": "🔴 rot", "doji": "⚪ Doji"}
 
 
-def _kerze(name, df, laufend):
-    """Farbe der letzten abgeschlossenen Kerze der Ebene: Woche und Tag wie die Zwei-Kerzen-Regel (tore.zwei_kerzen),
-    4 Stunden und Stunde die letzte Kerze."""
-    if name in ("Woche", "Tag"):
-        zk = tore.zwei_kerzen(df, laufend)
-        return (zk or {}).get("woche" if name == "Woche" else "tag")
-    return tore._farbe(float(df["Open"].iloc[-1]), float(df["Close"].iloc[-1]))
+def kerze(name, df, tage=None, laufend=False):
+    """Die letzte abgeschlossene Kerze der Ebene mit Datum → Text. Woche: aus den Tageskerzen; ist die Woche noch nicht
+    zu Ende (letzter Kurstag Mo–Do), zählt die Vorwoche, die laufende Woche steht als „bisher“ dabei (Micky 04.12.2026:
+    „die letzte Kerze auf Wochenebene war grün“ – er sah die laufende Woche). Tag: bei laufend=True der Vortag."""
+    import tiefe
+    if name == "Woche":
+        d = tage if tage is not None else df
+        d = d.iloc[:-1] if laufend and len(d) > 1 else d
+        w = tiefe.woche(d)
+        if not len(w):
+            return ""
+        offen = d.index[-1].weekday() < tiefe.FREITAG and len(w) > 1
+        fertig = w.iloc[-2] if offen else w.iloc[-1]
+        txt = f'Wochenkerze bis {w.index[-2 if offen else -1]:%d.%m.} {KERZE_WORT[_farbe(fertig["Open"], fertig["Close"])]}'
+        if offen:
+            txt += f' · laufende Woche bisher {KERZE_WORT[_farbe(w["Open"].iloc[-1], w["Close"].iloc[-1])]}'
+        return txt
+    d = df.iloc[:-1] if laufend and name == "Tag" and len(df) > 1 else df
+    if not len(d):
+        return ""
+    wort = {"Tag": f'Tageskerze {d.index[-1]:%d.%m.}', "4 Stunden": "letzte 4-Stunden-Kerze",
+            "Stunde": "letzte Stundenkerze"}.get(name, "letzte Kerze")
+    return f'{wort} {KERZE_WORT[_farbe(float(d["Open"].iloc[-1]), float(d["Close"].iloc[-1]))]}'
 
 
 def ebene(name, df, tage=None, laufend=False):
-    """Eine Ebene in Zahlen → dict oder None (zu wenig Kerzen). df = Kerzen der Ebene, tage = Tageskerzen (für die
-    Kerzenfarbe der Woche)."""
+    """Eine Ebene in Zahlen → dict oder None (zu wenig Kerzen). df = Kerzen der Ebene, tage = Tageskerzen."""
     if df is None or not len(df):
         return None
     df = df.dropna(subset=["High", "Low", "Close"])
@@ -69,95 +68,43 @@ def ebene(name, df, tage=None, laufend=False):
     if not nb:
         return None
     fr = livermore.front(df, nb)
-    ot = livermore.ort(df, nb, fr)
     kurs = fr["kurs"]
-    gr = ot["gruppen"]
+    gr = livermore.gruppen(df, nb, fr)
     decke = min((g for g in gr if g["preis"] > kurs), key=lambda g: g["preis"], default=None)
     boden = max((g for g in gr if g["preis"] < kurs), key=lambda g: g["preis"], default=None)
-    alt = livermore.gefallene(df, nb)
-    hoch = None
-    if name == "Woche":
-        h_ = float(df["High"].iloc[-JAHR_WOCHEN:].max())
-        hoch = {"preis": h_, "abstand": (kurs / h_ - 1) * 100}
     return {"name": name, "df": df, "nb": nb, "lage": livermore.lage(nb["spalte"]), "spalte": nb["spalte"],
-            "kerze": _kerze(name, tage if name == "Woche" and tage is not None else df, laufend),
-            "front": (fr["oben"] or {}).get("preis"), "unterkante": (fr["unten"] or {}).get("preis"),
-            "drittel": ot["drittel"], "chop": ot["chop"], "weg": ot["weg"], "gruppen": gr, "kurs": kurs,
-            "decke": decke, "boden": boden, "alt": {r_: next((g for g in alt if g["rolle"] == r_), None)
-                                                    for r_ in ("decke", "boden")},
-            "treppe": treppe(nb), "hoch": hoch, "atr": float(vcp_zone.atr(df).iloc[-1] or 0)}
-
-
-IM = {"unteres Drittel": "im unteren Drittel", "Mitte": "in der Mitte", "oberes Drittel": "im oberen Drittel"}
-
-
-def _stelle(g, wort, kurs, kante=None, atr=0):
-    """„Decke 212,00 (+0,4 % · 2 🛡)“; enthält sie die Kante, trägt sie deren Preis (livermore.gruppen) und heißt
-    „Decke = Front“."""
-    if not g:
-        return ""
-    pr = g["preis"]
-    if kante and pr == kante:
-        wort += " = Front" if wort == "Decke" else " = Unterkante"
-    zus = [_pz(pr, kurs)] + ([f'{g["abpraller"]} 🛡'] if g.get("abpraller") else []) + (
-        [f'{g["gewicht"]} Punkte'] if g.get("gewicht", 1) > 1 else [])
-    return f'{wort} {_zahl(pr)} ({" · ".join(zus)})'
-
-
-def _plattform(g):
-    return _zahl(g["unten"]) if g["unten"] == g["oben"] else f'{_zahl(g["unten"])}–{_zahl(g["oben"])}'
+            "kerze": kerze(name, df, tage, laufend), "front": (fr["oben"] or {}).get("preis"),
+            "unterkante": (fr["unten"] or {}).get("preis"), "kurs": kurs,
+            "decke": decke["preis"] if decke else None, "boden": boden["preis"] if boden else None,
+            "atr": float(vcp_zone.atr(df).iloc[-1] or 0)}
 
 
 def saetze(b):
-    """Die Ebene in zwei, drei Sätzen – immer in derselben Reihenfolge: Spanne, Treppe, Decke und Boden, alte
-    Plattform, (Woche) Jahreshoch."""
+    """Die Ebene in zwei kurzen Sätzen: die Kanten, dann die nächste Stellung über und unter dem Kurs."""
     if not b:
         return []
     kurs, aus = b["kurs"], []
-    if b["front"] and b["unterkante"]:
-        aus.append(f'Spanne {_zahl(b["unterkante"])}–{_zahl(b["front"])}, Kurs {_zahl(kurs)} '
-                   + IM.get(b["drittel"], b["drittel"] or "") + "."
-                   + (" ⚪ Chop: viele Stellungen in der Spanne." if b["chop"] else ""))
-    elif b["front"]:
-        aus.append(f'Front {_zahl(b["front"])} ({_pz(b["front"], kurs)}), keine Unterkante mehr.')
-    elif b["unterkante"]:
-        aus.append(f'Unterkante {_zahl(b["unterkante"])} ({_pz(b["unterkante"], kurs)}), keine Front mehr.')
-    tr = b["treppe"]
-    if len(tr["hochs"]) > 1 and len(tr["tiefs"]) > 1:
-        pf = lambda xs: " → ".join(_zahl(x) for x in xs)                                   # noqa: E731
-        aus.append(f'Hochs {pf(tr["hochs"])} · Tiefs {pf(tr["tiefs"])}' + (f': {tr["wort"]}.' if tr["wort"] else "."))
+    k = [f'{w} {_zahl(x)} ({_pz(x, kurs)})' for w, x in (("Front", b["front"]), ("Unterkante", b["unterkante"])) if x]
+    aus.append((" · ".join(k) if k else "Keine Kante – weder Front noch Unterkante steht.") + ".")
     st_ = []
-    for g, wort, kante, sg in ((b["decke"], "Decke", b["front"], 1), (b["boden"], "Boden", b["unterkante"], -1)):
-        x = _stelle(g, wort, kurs, kante, b["atr"])
-        if x and kante and g["preis"] == kante:          # die Stellung ist die Kante: die nächste dahinter dazu, damit
-            hinter = min((h for h in b["gruppen"] if sg * (h["preis"] - g["preis"]) > 0),   # Bericht und Chart
-                         key=lambda h: abs(h["preis"] - g["preis"]), default=None)          # dieselben Stellungen nennen
-            if hinter:
-                x += f' · dahinter {wort} {_zahl(hinter["preis"])} ({_pz(hinter["preis"], kurs)})'
-        if x:
-            st_.append(x)
-    if not b["decke"]:
-        st_.insert(0, "✈️ keine Decke – freie Bahn nach oben")
-    if not b["boden"]:
-        st_.append("✈️↓ kein Boden – freie Bahn nach unten")
+    for x, wort, kante, kname in ((b["decke"], "Nächste Decke", b["front"], "Front"),
+                                  (b["boden"], "nächster Boden", b["unterkante"], "Unterkante")):
+        if x is None:
+            st_.append(f'{wort.replace("Nächste", "keine").replace("nächster", "kein")} – keine Stellung '
+                       f'{"darüber" if "Decke" in wort else "darunter"}')
+        elif kante and x == kante:
+            st_.append(f'{wort} = {kname}')
+        else:
+            st_.append(f'{wort} {_zahl(x)} ({_pz(x, kurs)})')
     aus.append(" · ".join(st_) + ".")
-    for r_, wort in (("decke", "über dem Kurs: gebrochene Unterstützung, jetzt Decke"),
-                     ("boden", "unter dem Kurs: überwundene Decke, jetzt Boden")):
-        g = b["alt"][r_]
-        if g:
-            aus.append(f'Alte Plattform {_plattform(g)} {wort}.')
-    if b["hoch"]:
-        aus.append(f'{_zahl(abs(b["hoch"]["abstand"]), 1)} % unter dem Hoch der letzten 52 Wochen '
-                   f'({_zahl(b["hoch"]["preis"])}).' if b["hoch"]["abstand"] < 0 else "Kurs am Hoch der letzten 52 Wochen.")
     return aus
 
 
 def kurzurteil(b):
-    """Die Zeile rechts im Kopf der Ebene: letzte Kerze und Lage, dazu die Treppe in einem Wort."""
+    """Die Zeile rechts im Kopf der Ebene: Kerze mit Datum und Lage."""
     if not b:
         return ""
-    k = {"grün": "🟢 letzte Kerze grün", "rot": "🔴 letzte Kerze rot", "doji": "⚪ letzte Kerze Doji"}.get(b["kerze"], "")
-    return " · ".join(x for x in (k, f'{b["lage"][0]} {b["lage"][1]}') if x)
+    return " · ".join(x for x in (b["kerze"], f'{b["lage"][0]} {b["lage"][1]}') if x)
 
 
 def alle(r):
@@ -173,73 +120,39 @@ def alle(r):
     return aus
 
 
-def beobachten(be, tr=None):
-    """Was ich beobachten würde → {"long": [...], "short": [...]}: der erste Schritt auf der Stunde, auf dem Tag unser
-    Einstieg (E1–E5 bzw. Anführer), sonst die Kante (Front bzw. Unterkante – beschreibt, seit 02.12.2026 kein Auslöser mehr), der Alarm für TradingView an derselben Linie (Micky 27.11.2026:
-    die Alarme setzt er selbst bei TradingView), der Weg dahinter (Weg voraus ab der Kante)."""
-    t_, h_ = be.get("Tag"), be.get("Stunde")
+def beobachten(r, tr=None):
+    """🔔 Beobachten (04.12.2026): die Linien aus unserem System, an denen TradingView Alarm geben soll → {"long": [...],
+    "short": [...]}. Long: ist heute ein Einstieg da, sein Plan; sonst die Linien, an denen E1/E5 (Rücksetzer-Zone,
+    über der 50er), E6 (Flaggenhoch einer Flagge, die sich bildet) und E4 (52-Wochen-Schlusshoch nach langer Pause)
+    entstehen. E2 Enge und E3 Gap haben keine Preislinie. Short: nur der gefallene Anführer. Der Alarm heißt
+    „hinschauen“ – gekauft wird am Schluss, wenn der Einstieg feuert."""
+    import einstieg
+    import zonen
     aus = {"long": [], "short": []}
-    if not t_:
-        return aus
-    kurs = t_["kurs"]
-    for seite, sg, kante, wort in (("long", 1, t_["front"], "über der Front"), ("short", -1, t_["unterkante"],
-                                                                                 "unter der Unterkante")):
-        z = aus[seite]
-        naechst = (h_ or {}).get("decke" if sg > 0 else "boden")
-        if naechst and (not kante or sg * (kante - naechst["preis"]) > 0):
-            z.append(f'Erster Schritt: Stundenschluss {"über" if sg > 0 else "unter"} {_zahl(naechst["preis"])}.')
-        linie = tr["pivot"] if tr and (tr["richtung"] > 0) == (sg > 0) else kante
-        if tr and (tr["richtung"] > 0) == (sg > 0):
-            import zonen
-            z.append(f'Unser Einstieg {tr["name"]}: {zonen.plan_kurz(tr, _zahl)}.')
-        elif kante:
-            dazw = [g for g in t_["gruppen"] if sg * (g["preis"] - kurs) > 0 and sg * (kante - g["preis"]) > 0]
-            z.append(f'Kante: Tagesschluss {wort} {_zahl(kante)} ({_pz(kante, kurs)}; gemessen kein Einstiegsvorteil)'
-                     + (f' – bis dahin {len(dazw)} {"Stellung" if len(dazw) == 1 else "Stellungen"} im Weg.'
-                        if dazw else "."))
-        elif t_["decke" if sg > 0 else "boden"]:            # keine Kante, aber noch Stellungen: kein ✈️ (27.11.2026)
-            g = t_["decke" if sg > 0 else "boden"]
-            z.append(f'Keine {"Front" if sg > 0 else "Unterkante"} mehr – {"nächste Decke" if sg > 0 else "nächster Boden"} '
-                     f'{_zahl(g["preis"])} ({_pz(g["preis"], kurs)}).')
-        else:
-            z.append("Keine Kante mehr – ✈️ freie Bahn." if sg > 0 else "Keine Kante mehr – ✈️↓ freie Bahn.")
-        if linie:
-            z.append(f'🔔 Alarm in TradingView: Kurs kreuzt {_zahl(linie)} {"aufwärts" if linie > kurs else "abwärts"} – '
-                     f'dann hinschauen.')
-        if kante:
-            jenseits = [g for g in t_["gruppen"] if sg * (g["preis"] - kante) > t_["atr"] * livermore.STELLUNG_ATR]
-            ziel = min(jenseits, key=lambda g: abs(g["preis"] - kante), default=None)
-            alt = t_["alt"]["decke" if sg > 0 else "boden"]
-            if alt and sg * (alt["unten" if sg > 0 else "oben"] - kante) > 0 and (
-                    not ziel or abs(alt["unten" if sg > 0 else "oben"] - kante) < abs(ziel["preis"] - kante)):
-                z.append(f'Dahinter wartet die alte Plattform {_plattform(alt)}.')
-            elif ziel:
-                z.append(f'Dahinter die nächste Stellung {_zahl(ziel["preis"])} ({_pz(ziel["preis"], kurs)}).')
-            else:
-                z.append("Dahinter sauber – keine Stellung mehr." if sg > 0 else "Dahinter sauber – kein Boden mehr.")
+    df = (r.get("ebenen") or {}).get("Tag", {}).get("df") if (r.get("ebenen") or {}).get("Tag") else r["df"]
+    df = df.dropna(subset=["High", "Low", "Close"])
+    if tr and tr.get("richtung", 1) > 0:
+        aus["long"].append(f'Heute Einstieg {tr["name"]}: {zonen.plan_kurz(tr, _zahl)}.')
+    ne = einstieg.naehe(df)
+    if ne:
+        kurs = ne["kurs"]
+        if kurs > ne["rueck_oben"] and kurs > ne["m50"]:
+            aus["long"].append(f'E1/E5 Rücksetzer-Zone {_zahl(ne["rueck_unten"])}–{_zahl(ne["rueck_oben"])} '
+                               f'({_pz(ne["rueck_oben"], kurs)}) – 🔔 Kurs kreuzt {_zahl(ne["rueck_oben"])} abwärts.')
+        w = einstieg._werte(df)
+        fl = einstieg.flagge_letzte(w, einstieg.verlauf(df)["e6"]) if w else None
+        if fl and fl["ausbruch_tag"] is None:
+            aus["long"].append(f'E6 Flagge Tag {fl["tage"]} (zählt ab Tag {einstieg.FLAGGE_TAGE[0]}): Flaggenhoch '
+                               f'{_zahl(fl["hoch"])} ({_pz(fl["hoch"], kurs)}) – 🔔 Kurs kreuzt {_zahl(fl["hoch"])} aufwärts.')
+        sh = ne["seit_hoch"]
+        if ne["hoch52"] == ne["hoch52"] and ne["hoch52"] > kurs and sh is not None:
+            aus["long"].append(f'E4 52-Wochen-Schlusshoch {_zahl(ne["hoch52"])} ({_pz(ne["hoch52"], kurs)}), Pause {sh} T. '
+                               + ("– lang genug" if sh >= einstieg.BASE_TAGE else f'(zählt ab {einstieg.BASE_TAGE} T.)')
+                               + f' – 🔔 Kurs kreuzt {_zahl(ne["hoch52"])} aufwärts.')
+    if not aus["long"]:
+        aus["long"].append("Keine Preislinie für E1–E6 in Reichweite (E2 Enge und E3 Gap haben keine Linie).")
+    if tr and tr.get("art") == "anfuehrer":
+        aus["short"].append(f'Gefallener Anführer: {zonen.plan_kurz(tr, _zahl)}.')
+    else:
+        aus["short"].append("Short nur als gefallener Anführer – heute keiner.")
     return aus
-
-
-def gegenzeichen(be, richtung):
-    """Was auf den Ebenen gegen die Richtung spricht (richtung = "auf"/"ab"/None): Treppen in Gegenrichtung, Stellungen
-    in Richtung, an denen Dochte mehrfach abprallten, die alte Plattform im Weg."""
-    if richtung not in ("auf", "ab"):
-        return ["Richtung offen – beide Seiten beobachten, erst die Kerze entscheidet."]
-    gegen, aus = ("ab" if richtung == "auf" else "auf"), []
-    for n, b in be.items():
-        if not b:
-            continue
-        tr = b["treppe"]
-        reihe = tr["hochs"] if richtung == "auf" else tr["tiefs"]
-        if (tr["gang_h"] if richtung == "auf" else tr["gang_t"]) == gegen and len(reihe) > 1:
-            aus.append(f'{n}: {"Hochs fallen" if richtung == "auf" else "Tiefs steigen"} '
-                       + " → ".join(_zahl(x) for x in reihe) + ".")
-        g = b["decke" if richtung == "auf" else "boden"]
-        if g and g.get("abpraller", 0) >= 2:
-            aus.append(f'{n}: {"Decke" if richtung == "auf" else "Boden"} {_zahl(g["preis"])} – {g["abpraller"]} Abpraller.')
-    t_ = be.get("Tag")
-    if t_:
-        alt = t_["alt"]["decke" if richtung == "auf" else "boden"]
-        if alt:
-            aus.append(f'Alte Plattform {_plattform(alt)} {"über" if richtung == "auf" else "unter"} dem Kurs.')
-    return aus or ["Keine Gegenzeichen auf den Ebenen."]

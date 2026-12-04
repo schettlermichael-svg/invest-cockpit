@@ -2323,3 +2323,17 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   damit der Wächter (`einheit()`) meldet, falls sie wiederkommt. Systemkarte und Regelkarte nachgezogen; E1–E6 statt
   E1–E5 in zwei Texten der Titelseite und in der Systemkarte.
 - 04.12.2026: tote Funktionen entfernt: zirkel.markt_text, einstieg.stufe_wort, tiefe.zone_beginn, titel.maerkte (nirgends aufgerufen).
+
+### 04.12.2026 · Titelseite aufgeräumt (Micky: „sehr viel Altes drin und gemischt, die Informationen stimmen nicht“)
+- Lagebericht je Ebene nur noch eine kurze Karte, gekennzeichnet „Karte zum Lesen, ungemessen – kein Urteil“: Kerze
+  mit Datum (`bericht.kerze`; Woche = abgeschlossene Woche + „laufende Woche bisher“ – vorher stand nur „letzte Kerze
+  rot“ für die Vorwoche, Micky sah die laufende grüne Woche), Lage, Front und Unterkante, nächste Decke und Boden.
+  Entfernt: Treppe, alte Plattform (`livermore.gefallene`), Abpraller im Text, Drittel/Chop/Weg voraus
+  (`livermore.ort` und seine Zahlen), Abstand zum 52W-Hoch in der Woche (eine Zahl: „Hoch“ in der Strömung).
+- 🔔 Beobachten neu aus unserem System (`bericht.beobachten(r, tr)`): Long = heutiger Einstieg oder die Linien von E1/E5
+  (Rücksetzer-Zone), E6 (Flaggenhoch einer Flagge, die sich bildet), E4 (52W-Schlusshoch mit Pause); Short nur der
+  gefallene Anführer. Vorher: Kante an der Front (Long-Alarm „abwärts“, wenn der Kurs schon darüber stand) und
+  Short-Kante – Livermores Einstieg, gemessen ohne Vorteil.
+- Urteil ohne Einigkeit; Rang mit „volle Stufe ab 70“ statt „Elite ab 90“ (auch Karte 1). Gegenzeichen und
+  `tore.py` gelöscht. Zirkel und Key Price als „ungemessen“ gekennzeichnet. RS-Linie im Chart: „Index, Start 100;
+  kein Rang“. Wächter: `tore`, `treppe`, `gegenzeichen`, `zwei_kerzen` in GEFALLEN.
