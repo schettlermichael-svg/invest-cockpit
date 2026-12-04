@@ -2282,3 +2282,10 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Chart (04.12.2026, Micky: „die letzte Flagge zeichnen“): `einstieg.flagge_letzte` – die jüngste Flagge, die sich
   bildet, sonst die des letzten E6. `zonenchart.bild` zeichnet die Stange als Strich mit %, die Flagge als Rahmen bis
   zum Ausbruch (bzw. bis heute) und, solange sie sich bildet, das Flaggenhoch gestrichelt als Auslöser mit „Tag n“.
+
+### 04.12.2026 · Bärische Flagge gemessen – ohne Edge (einstieg25)
+- Spiegelbild von E6 (Stange ≥ −25 % in ≤ 20 T, Flagge 5–20 T, Erholung ≤ 25 % und ≤ ½ Stange, erster Schluss unter
+  dem Flaggentief, unter der 50er, Volumen über dem Schnitt), Short am Schluss, Stopp 3 ATR; raus an Tag 5 und
+  gespiegelter Kronleuchter 8 ATR. Alle Titel: Flagge −0,03 R (Tag 5) gegen −0,04 am beliebigen Tag, Kronleuchter
+  −0,56 gegen −0,38. In keinem Umfeld (Gelände fällt, Korrektur 10–20 %, Rang < 30, Rückzug, Kombinationen) positiv
+  und beständig vorn. Kein Einstieg, kein Zeichen. Shorts verlieren im Schnitt über 10 Jahre in jedem Umfeld.
