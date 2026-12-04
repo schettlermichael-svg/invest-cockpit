@@ -1,0 +1,79 @@
+Gruppe 3 und 4, Teil 3 (einstieg35.py, 04.12.2026) – Stichtage jeder 20. Handelstag; Vergleich = dieselben Stichtage ohne das Zeichen; Zahlen gegen alle Stichtage. vorn = Abschnitte (Kron).
+
+Zustand am Stichtag – alle Titel
+                         Zeichen      n  Treffer %  Ø R 70 T  Ø R Kron                                     je Abschnitt  vorn
+                  alle Stichtage 156979       21.3      0.27      0.45 +0.20 / +0.60 / +0.28 / +0.64  (Vergleich +0.45)   0.0
+         führt aus der Korrektur  10785       26.2      0.38      0.51 -0.04 / +1.24 / +0.24 / +0.45  (Vergleich +0.45)   1.0
+              hält im Bärenmarkt     49        NaN       NaN       NaN                                                    NaN
+    höheres Tief gegen den Index   4480       26.0      0.22      0.36 +0.55 / +0.77 / +0.18 / +0.54  (Vergleich +0.46)   2.0
+          Schwäche in der Stärke  31271       20.4      0.19      0.30 +0.02 / +0.43 / +0.19 / +0.42  (Vergleich +0.49)   0.0
+            RS-Linie am 52W-Tief  16166       17.5      0.18      0.31 -0.09 / +0.43 / +0.10 / +0.53  (Vergleich +0.47)   0.0
+   tieferes Hoch gegen den Index  21881       26.0      0.26      0.52 -0.12 / +0.73 / +0.17 / +0.67  (Vergleich +0.44)   2.0
+       RS steigt, Kurs gibt nach   4908       23.4      0.47      0.74 +1.30 / +0.74 / +0.32 / +1.48  (Vergleich +0.44)   4.0
+  RS höheres Tief, Kurs tieferes  13940       20.7      0.37      0.47 +0.38 / +0.84 / +0.28 / +0.56  (Vergleich +0.45)   2.0
+           RS fällt, Kurs steigt   9367       17.9      0.34      0.62 +0.62 / +0.52 / +0.47 / +0.82  (Vergleich +0.44)   3.0
+  RS tieferes Hoch, Kurs höheres  20390       17.9      0.20      0.42 +0.29 / +0.49 / +0.29 / +0.56  (Vergleich +0.46)   2.0
+           Fehlausbruch in 10 T.   2434       23.8      0.31      0.51 +0.48 / +0.36 / +0.47 / +0.66  (Vergleich +0.45)   3.0
+                        Rücktest   2954       18.0      0.18      0.35 +0.05 / +0.38 / +0.27 / +0.53  (Vergleich +0.45)   0.0
+    Decke der Gefangenen ≤ 3 ATR    666       20.1      0.23      0.35 -0.08 / +0.59 / +0.11 / +0.54  (Vergleich +0.45)   0.0
+     🛡 Boden mit Abprall ≤ 1 ATR  46632       21.8      0.32      0.46 +0.28 / +0.60 / +0.30 / +0.64  (Vergleich +0.45)   3.0
+     🛡 Decke mit Abprall ≤ 1 ATR  46242       21.1      0.30      0.47 +0.26 / +0.60 / +0.30 / +0.66  (Vergleich +0.45)   4.0
+             Key Price bestätigt 108333       21.5      0.27      0.47 +0.21 / +0.64 / +0.27 / +0.66  (Vergleich +0.42)   3.0
+       Key Price nicht bestätigt  47835       21.0      0.28      0.42 +0.18 / +0.47 / +0.31 / +0.61  (Vergleich +0.47)   1.0
+          RS gegen Sektor steigt  77388       20.8      0.28      0.47 +0.18 / +0.65 / +0.24 / +0.69  (Vergleich +0.44)   2.0
+         RS gegen Sektor am Hoch   9608       19.4      0.32      0.52 +0.36 / +0.46 / +0.47 / +0.69  (Vergleich +0.45)   3.0
+         Hochs > Tiefs im Revier 124412       20.2      0.26      0.42 +0.12 / +0.65 / +0.16 / +0.62  (Vergleich +0.57)   1.0
+         Tiefs > Hochs im Revier  32567       25.6      0.32      0.57 +0.69 / +0.10 / +0.50 / +0.74  (Vergleich +0.42)   3.0
+Überhang unteres Drittel (wenig)  52362       19.4      0.27      0.41 +0.28 / +0.38 / +0.34 / +0.57  (Vergleich +0.47)   2.0
+      Überhang mittleres Drittel  52295       21.8      0.31      0.51 +0.22 / +0.70 / +0.31 / +0.71  (Vergleich +0.42)   4.0
+  Überhang oberes Drittel (viel)  52322       22.6      0.24      0.43 +0.09 / +0.71 / +0.20 / +0.64  (Vergleich +0.46)   2.0
+
+Reaktion auf die Zahlen als Kauftag – alle Titel
+                                        Zeichen     n  Treffer %  Ø R 70 T  Ø R Kron                                     je Abschnitt  vorn
+                                  Lücke gekauft  2508       21.7      0.27      0.50 +0.03 / +0.62 / +0.25 / +0.83  (Vergleich +0.45)     2
+                                 Lücke verkauft  2922       24.4      0.35      0.56 -0.01 / +0.91 / +0.32 / +0.76  (Vergleich +0.45)     3
+Nachfrage trägt (schlechte Zahlen, Kurs steigt)  2092       19.9      0.24      0.49 +0.14 / +0.48 / +0.21 / +0.91  (Vergleich +0.45)     1
+     Käufer erschöpft (gute Zahlen, Kurs fällt)  7084       22.3      0.30      0.47 -0.03 / +0.72 / +0.21 / +0.69  (Vergleich +0.45)     2
+                       gute Zahlen, Kurs ≥ +3 %  9341       22.6      0.31      0.52 -0.08 / +0.83 / +0.44 / +0.72  (Vergleich +0.45)     3
+                  schlechte Zahlen, Kurs ≤ −3 %  3699       21.6      0.29      0.50 -0.11 / +0.60 / +0.28 / +0.94  (Vergleich +0.45)     2
+                        Abverkauf zurückgekauft 11906       20.6      0.29      0.49 -0.10 / +0.57 / +0.27 / +0.86  (Vergleich +0.45)     1
+                               Zahlen verworfen 11939       21.7      0.27      0.40 +0.11 / +0.60 / +0.15 / +0.67  (Vergleich +0.45)     2
+
+Zustand am Stichtag – Gelände steigt
+                         Zeichen      n  Treffer %  Ø R 70 T  Ø R Kron                                     je Abschnitt  vorn
+                  alle Stichtage 119783       20.5      0.26      0.43 +0.03 / +0.60 / +0.46 / +0.51  (Vergleich +0.43)   0.0
+         führt aus der Korrektur   9451       27.5      0.45      0.56 -0.06 / +1.24 / +0.64 / +0.37  (Vergleich +0.42)   2.0
+              hält im Bärenmarkt      1        NaN       NaN       NaN                                                    NaN
+    höheres Tief gegen den Index   1976       26.5      0.23      0.46 -0.02 / +0.77 / +0.49 / +0.33  (Vergleich +0.43)   2.0
+          Schwäche in der Stärke  28780       20.7      0.22      0.33 +0.00 / +0.43 / +0.38 / +0.41  (Vergleich +0.46)   0.0
+            RS-Linie am 52W-Tief  14957       17.4      0.19      0.31 -0.14 / +0.43 / +0.29 / +0.47  (Vergleich +0.45)   0.0
+   tieferes Hoch gegen den Index  20322       26.9      0.30      0.58 -0.13 / +0.73 / +0.60 / +0.66  (Vergleich +0.40)   3.0
+       RS steigt, Kurs gibt nach    939       23.5      0.72      0.86 +0.28 / +0.74 / +0.49 / +1.47  (Vergleich +0.43)   4.0
+  RS höheres Tief, Kurs tieferes   8586       20.2      0.43      0.49 +0.19 / +0.84 / +0.41 / +0.46  (Vergleich +0.42)   2.0
+           RS fällt, Kurs steigt   7561       17.9      0.34      0.61 +0.20 / +0.52 / +1.07 / +0.62  (Vergleich +0.42)   3.0
+  RS tieferes Hoch, Kurs höheres  16755       17.7      0.21      0.43 +0.11 / +0.49 / +0.65 / +0.47  (Vergleich +0.43)   2.0
+           Fehlausbruch in 10 T.   1631       20.6      0.23      0.34 +0.24 / +0.36 / +0.49 / +0.34  (Vergleich +0.43)   2.0
+                        Rücktest   2457       17.9      0.16      0.30 -0.15 / +0.38 / +0.51 / +0.38  (Vergleich +0.43)   1.0
+    Decke der Gefangenen ≤ 3 ATR    551       20.1      0.26      0.42 -0.19 / +0.59 / +0.59 / +0.49  (Vergleich +0.43)   1.0
+     🛡 Boden mit Abprall ≤ 1 ATR  33696       20.7      0.30      0.43 +0.06 / +0.60 / +0.52 / +0.48  (Vergleich +0.43)   3.0
+     🛡 Decke mit Abprall ≤ 1 ATR  34116       19.9      0.28      0.45 +0.03 / +0.60 / +0.47 / +0.55  (Vergleich +0.42)   4.0
+             Key Price bestätigt  82572       20.5      0.26      0.45 +0.05 / +0.64 / +0.46 / +0.51  (Vergleich +0.38)   4.0
+       Key Price nicht bestätigt  36588       20.4      0.27      0.39 -0.01 / +0.47 / +0.47 / +0.51  (Vergleich +0.45)   2.0
+          RS gegen Sektor steigt  58745       20.7      0.29      0.46 +0.01 / +0.65 / +0.46 / +0.57  (Vergleich +0.40)   3.0
+         RS gegen Sektor am Hoch   7563       19.8      0.33      0.49 +0.17 / +0.46 / +0.62 / +0.67  (Vergleich +0.43)   3.0
+         Hochs > Tiefs im Revier 107985       20.4      0.27      0.44         +0.65 / +0.46 / +0.52  (Vergleich +0.36)   2.0
+         Tiefs > Hochs im Revier  11798       21.2      0.16      0.36  +nan / +0.10 / +0.53 / +0.44  (Vergleich +0.44)   1.0
+Überhang unteres Drittel (wenig)  39954       18.9      0.27      0.40 +0.08 / +0.38 / +0.63 / +0.50  (Vergleich +0.45)   2.0
+      Überhang mittleres Drittel  39904       21.1      0.30      0.49 +0.07 / +0.70 / +0.51 / +0.56  (Vergleich +0.40)   4.0
+  Überhang oberes Drittel (viel)  39925       21.4      0.22      0.40 -0.06 / +0.71 / +0.25 / +0.47  (Vergleich +0.44)   1.0
+
+Reaktion auf die Zahlen als Kauftag – Gelände steigt
+                                        Zeichen    n  Treffer %  Ø R 70 T  Ø R Kron                                     je Abschnitt  vorn
+                                  Lücke gekauft 1928       22.5      0.29      0.47 -0.12 / +0.62 / +0.56 / +0.61  (Vergleich +0.43)     3
+                                 Lücke verkauft 2342       24.2      0.38      0.62 -0.02 / +0.91 / +0.74 / +0.65  (Vergleich +0.43)     3
+Nachfrage trägt (schlechte Zahlen, Kurs steigt) 1552       20.2      0.28      0.54 +0.02 / +0.48 / +0.68 / +0.76  (Vergleich +0.43)     2
+     Käufer erschöpft (gute Zahlen, Kurs fällt) 5674       22.6      0.32      0.48 -0.14 / +0.72 / +0.46 / +0.56  (Vergleich +0.43)     2
+                       gute Zahlen, Kurs ≥ +3 % 7245       23.0      0.34      0.53 -0.13 / +0.83 / +0.92 / +0.53  (Vergleich +0.43)     3
+                  schlechte Zahlen, Kurs ≤ −3 % 2783       21.6      0.29      0.50 -0.23 / +0.60 / +0.59 / +0.79  (Vergleich +0.43)     3
+                        Abverkauf zurückgekauft 9740       21.4      0.33      0.53 -0.17 / +0.57 / +0.70 / +0.74  (Vergleich +0.43)     2
+                               Zahlen verworfen 8777       22.3      0.33      0.46 -0.09 / +0.64 / +0.46 / +0.61  (Vergleich +0.43)     2
