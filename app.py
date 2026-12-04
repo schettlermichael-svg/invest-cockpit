@@ -278,8 +278,8 @@ def performance_zeigen():
         with _fenster("＋ Woche eintragen"):
             with st.form("perf_woche"):
                 heute = dt.date.today()
-                freitag = heute - dt.timedelta(days=(heute.weekday() - 4) % 7)
-                tag = st.date_input("Freitag", value=freitag, format="DD.MM.YYYY")
+                letzter_fr = heute - dt.timedelta(days=(heute.weekday() - 4) % 7)
+                tag = st.date_input("Freitag", value=letzter_fr, format="DD.MM.YYYY")
                 wert = st.number_input("Depotwert (€)", min_value=0.0, step=10.0, format="%.2f")
                 ein = st.number_input("Einzahlung (+) bzw. Auszahlung (−) in dieser Woche (€)", step=10.0, format="%.2f")
                 if st.form_submit_button("Speichern", use_container_width=True) and wert:

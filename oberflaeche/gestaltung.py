@@ -138,8 +138,8 @@ ZEICHEN_LISTE = (("🦬", "Käufer haben die Kontrolle (long)"), ("🐻", "Verk�
                  ("⚡", "RS-Tempo – die RS-Linie steigt in 4 Wochen unter den besten 10 % des Reviers"),
                  ("🧲", "Absorption – nach einem Fall schlucken die Käufer das Angebot (Wyckoff)"),
                  ("🐺", "Einzelkämpfer – stark, aber die Branche liegt hinten"),
-                 ("🏜️", "Volumen trocknet aus – kaum noch Verkäufer (Minervini)"),
-                 ("✈️", "freie Bahn – keine Stellung über dem Kurs (↓ darunter), Livermores Linie des geringsten Widerstands"))
+                 ("🏜️", "Volumen trocknet aus – kaum noch Verkäufer (Minervini)")
+                 )
 ZEICHEN = tuple(z for z, _ in ZEICHEN_LISTE)
 
 

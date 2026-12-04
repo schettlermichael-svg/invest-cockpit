@@ -324,7 +324,7 @@ def _story_html(r):
     Geld des Titels (CMF 20), der Zirkel und der Key Price in je einer Zeile."""
     import rueckenwind_seite
     import tiefe
-    karten_ = rueckenwind_seite.titel_karten(r["tk"], r["fuehrte"].get("frei"))
+    karten_ = rueckenwind_seite.titel_karten(r["tk"])
     c = r["cmf"]
     geld = ("🌞 Geld fließt zu" if c is not None and c > tiefe.CMF_GRENZE else
             "❄️ Geld fließt ab" if c is not None and c < -tiefe.CMF_GRENZE else "🟡 Geld neutral")

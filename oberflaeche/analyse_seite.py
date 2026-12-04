@@ -52,14 +52,10 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
         z.append(("🪝", f"Front (letzter Pivotal Point oben) {_k(fr['oben']['preis'])} ({_d(fr['oben']['tag'])})"))
     if fr["unten"]:
         z.append(("🪝", f"Unterkante (letzter Pivotal Point unten) {_k(fr['unten']['preis'])} ({_d(fr['unten']['tag'])})"))
-    fb = livermore.frei(df, nb)                   # ✈️ = keine Stellung mehr, auch nicht Front bzw. Unterkante
-    for p_, wort_, frei_, offen_ in ((fr["ziel"], "Decke", "freie Bahn darüber – keine Stellung über dem Kurs", fb["oben"]),
-                                     (fr["boden"], "Boden", "freie Bahn darunter – keine Stellung unter dem Kurs", fb["unten"])):
+    for p_, wort_ in ((fr["ziel"], "Decke"), (fr["boden"], "Boden")):   # ✈️ seit 04.12.2026 raus (einstieg27)
         if p_:
             z.append(("🪝", f"Nächste {wort_} (stehender Pivotal Point): {_k(p_['preis'])} ({_d(p_['tag'])}) – "
                             f"{_p((p_['preis'] / fr['kurs'] - 1) * 100)} vom Kurs"))
-        elif offen_:
-            z.append(("✈️", frei_))
     z.append(("⚪", f"{len(fr['offen'])} Pivotal Points stehen noch (gefallen erst mit einem Schluss 1 ATR jenseits)"))
     if la and la.get("zone"):
         z.append(("🟡" if la["richtung"] == 0 else "🦬" if la["richtung"] > 0 else "🐻",

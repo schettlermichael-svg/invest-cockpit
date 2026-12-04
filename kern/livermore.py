@@ -281,14 +281,6 @@ def stellungen(df, nb=None, je_seite=None):
     return aus
 
 
-def frei(df, nb=None):
-    """✈️ freie Bahn (Livermores Linie des geringsten Widerstands): {"oben": keine Stellung über dem Kurs (auch nicht
-    die Front), "unten": keine darunter} – aus derselben Liste wie Frontkarte und Stellungen."""
-    kurs = float(df["Close"].iloc[-1])
-    o = offene(df, nb)
-    return {"oben": not any(p_["preis"] > kurs for p_ in o), "unten": not any(p_["preis"] < kurs for p_ in o)}
-
-
 def abpraller(df, preis, ab_i, seite):
     """Wie oft ein Docht an der Stellung abprallte (Sharp: viele Dochte machen ein Niveau stärker): Kerzen nach ab_i,
     deren Hoch (Decke, seite "oben") bis ABPRALL_ATR × ATR an den Preis kam und deren Schluss darunter blieb –

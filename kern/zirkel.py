@@ -103,9 +103,7 @@ def _titel(tk, start=None):
         t = zonen.trade(e, la, ba)                          # E1–E5 oder der gefallene Anführer (02.12.2026)
         h, l = df["High"].to_numpy(float), df["Low"].to_numpy(float)
         nb_ = ba.get("nb") or {}
-        import livermore
         feld = {"phase": la["phase"] if la else None, "lv_spalte": nb_.get("spalte"),   # Livermores Spalte = Lage
-                "frei": livermore.frei(df, nb_ or None),        # ✈️ aus denselben Kursen wie die Titelseite (Audit 26.11.)
                 "pivot": la["pivot"] if la else None, "kurs": la["kurs"] if la else None,   # ▲▲▲-Liste (23.11.2026)
                 "trade": {x: t.get(x) for x in TRADE_FELDER} if t else None,
                 "hoch52": bool(len(h) >= JAHR_TAGE and h[-1] >= h[-JAHR_TAGE:].max()),

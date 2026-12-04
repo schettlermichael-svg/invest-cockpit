@@ -2337,3 +2337,13 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Urteil ohne Einigkeit; Rang mit „volle Stufe ab 70“ statt „Elite ab 90“ (auch Karte 1). Gegenzeichen und
   `tore.py` gelöscht. Zirkel und Key Price als „ungemessen“ gekennzeichnet. RS-Linie im Chart: „Index, Start 100;
   kein Rang“. Wächter: `tore`, `treppe`, `gegenzeichen`, `zwei_kerzen` in GEFALLEN.
+
+### 04.12.2026 · Ganze App: gemessen ohne Vorteil entfernt (Micky: „dann leg los“)
+- Zeichen „Freitag ohne Gewinnmitnahme“ (`zeichen.freitag`, einstieg26) aus dem Zeichenkatalog des Zirkels.
+- ✈️ freie Bahn (`livermore.frei`, `zonen.frei`, `rueckenwind_seite.bahn`, Feld `frei` im Zirkel-Lauf, Chart-Etikett,
+  Kraft-Karte, Analyse-Seite, Zeichenliste, Handbuch) – einstieg27: kein Vorteil.
+- 🦬 „Ausbruch über die Front“ in der Zeichenleiste des Charts – Livermores Einstieg, einstieg27 ohne Vorteil.
+- Lage-Seite: Markt (Spitze und Heer) bleibt Beschreibung, die Index-Zeilen ohne Ampelfarbe, Hinweis „gemessen ohne
+  Beitrag zum Gelände“. Das Gelände ist die eine Ampel.
+- Kraft-Karte: „🎖️ Elite (Rang ab 90, Zeichen)“ statt „bei allen Einstiegen am stärksten“.
+- Wächter: `freitag`, `FREITAG_SCHLUSS_PCT`, `bahn` in GEFALLEN.

@@ -3,7 +3,7 @@
 Kursfeld: Kerzen; die Spanne von heute (Livermores Spanne seit 25.11.2026, in der Stunde die Balance) als gelber Rahmen mit
 Namen, Front und POC; in der Stunde die
 Base des Tages als feiner Rahmen; Schluchten quer über das Gelände; Livermores stehende Pivotal Points als Linie bis zum Rand (Front und nächste Stellung kräftig)
-(Stellungen seit 25.11.2026 nicht mehr als Band, nur als ✈️); der Trade (Kauf, Stopp 3 ATR, Risiko; Kipp-Zone und Ziel raus
+(Stellungen seit 25.11.2026 nicht mehr als Band; ✈️ seit 04.12.2026 raus); der Trade (Kauf, Stopp 3 ATR, Risiko; Kipp-Zone und Ziel raus
 03.12.2026); auf dem Tag die gemessene Orientierung der Einstiege (Micky 03.12.2026: Gelände-Streifen, E-Plaketten,
 10-Tage-Hoch mit Rücksetzer-Zone, 50/100/350, E4-Linie, Hinterherlauf-Zone, Enge-Band; seit 04.12.2026 die jüngste Flagge); nach Wahl Durchschnitte und
 auf Wunsch ein eigener Anker des Profils (AVWAP seit 03.12.2026 entfernt: gemessen ohne Edge). Rechts das eine Profil der Ebene: Zeit und Volumen gespiegelt, ab Beginn des
@@ -126,7 +126,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
     ohne PbD, Phasenband, Szenarien, Gedächtnis, Treppe, Wanderung, Korridor und alte Spannen-Kästen.
     Der Zirkel im Chart (Micky 22.11.2026): Wendepunkte (Schwunghochs und -tiefs ab 2 ATR, vcp_zone.zigzag – dieselbe
     Rechnung wie Notizbuch und Stellungen) als Punkte; die eine Front als gestrichelte dunkle Linie (blass ohne Setup) und als Raute auf seinem Wendepunkt (Micky 23.11.2026),
-    Fehlausbruch, Rücktest und Decke der Gefangenen (ba = zonen.basis), ✈️ freie Bahn als Etikett, darunter die
+    Fehlausbruch, Rücktest und Decke der Gefangenen (ba = zonen.basis), darunter die
     Zeichenleiste (🦬 Ausbruch, 🏜️ leisester Tag seit 50 Kerzen, 🧲 Absorption, am Ende der Halt der
     Phase) und Momentum 🚀 am Ende der RS-Linie (tk = Ticker für Zirkel und Momentum). position = die gehaltene
     Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt (Kronleuchter-Exit; Depot-Seite,
@@ -468,11 +468,6 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
                   f'stroke-width="1.2" stroke-dasharray="6 4"><title>Decke der Gefangenen: Hoch des Fehlausbruchs '
                   f'{zahl(h_g)} – wer dort kaufte, sitzt im Verlust und verkauft gern bei Einstand</title></line>')
                 etiketten.append((Y(h_g), f"Decke der Gefangenen {zahl(h_g)}", ROT))
-    if fest is not None and e["name"] not in tiefe.INTRADAY:                                  # ✈️ freie Bahn (Livermore)
-        if not fest.get("oben"):
-            etiketten.append((OBEN + 4, "✈️ freie Bahn", GRUEN))   # Layout: ganz oben
-        if not fest.get("unten"):
-            etiketten.append((OBEN + KURS_H - 4, "✈️↓ freie Bahn", ROT))   # Layout: ganz unten
     if t:                                                                           # Risiko vom Einstieg bis zum Stopp
         x_t = X(max(0, N - 12))                                                     # Layout: 12 Kerzen (Ziel raus 03.12.:
         ein_, stopp_ = t["einstieg"], t["stopp"]                                     # die nächste Stellung ist kein gemessenes Ziel)
@@ -603,12 +598,6 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
             leiste.setdefault(pos(x["tag"]), []).append(
                 ("🧲", f'Absorption an {x["marke"]}: {zahl(x["volumen"], 1)}-faches Volumen, enge Spanne – die Käufer '
                        f'schlucken das Angebot (Wyckoff; gemessen: Umkehr nach oben E20 1,38 gegen 1,19 (robust: Ausreißer bei 15 ATR gekappt; ungekappt 1,88))'))
-    a_b = (ba or {}).get("ausbruch") if e["name"] not in tiefe.INTRADAY else None
-    if a_b:                                                                         # 🦬 Ausbruch
-        tag_ = a_b["tag"]                                                           # (📒 und 🦊 raus 03.12.2026)
-        if tag_ is not None and pd.Timestamp(tag_) >= d.index[0]:
-            leiste.setdefault(pos(tag_), []).append(("🦬", "Ausbruch über die Front"
-                                                     + (" mit Volumen" if a_b["mit_volumen"] else " ohne Volumen")))
     if tk and e["name"] not in tiefe.INTRADAY:                                                # Halt der Jahreszeit: jetzt
         zk = zeichen.zirkel((zeichen.laden().get("titel") or {}).get(tk))
         sym, wort, grund = zeichen.halt(zk)                                         # Halt der Phase (24.11.2026)
@@ -736,7 +725,6 @@ def legende():
             (TEXT_2, "Gewicht einer Stellung: „· 4 Böden“ am Etikett = so viele stehende Pivotal Points liegen innerhalb "
                      "½ ATR zusammen; „· 🛡3“ = 3 Abpraller: so oft kam ein Docht bis ¼ ATR heran und der Schluss blieb "
                      "auf seiner Seite (Sharp: Dochte machen ein Niveau stärker)"),
-            (GRUEN, "✈️ freie Bahn: keine Stellung über dem Kurs (✈️↓ darunter) – Livermores Linie des geringsten Widerstands"),
             (WOCHE_FARBE, "Rahmen in der Stunde: die Spanne des Tages"),
             (TEXT_3, "Über jeder Kerze: Balkennummer (von rechts) für den eigenen Anker des Profils")]),
         ("④ Profil rechts (Volumen- bzw. Market Profile)", W_, [

@@ -189,7 +189,7 @@ def seite_uebersicht():
     except Exception:  # noqa: BLE001
         mm = None
     markt_mehr = "".join(ampelzeile(f'{n}: {x.get("spalte", "")} {x.get("bestaetigt", "")} · Zirkel {x["name"]} ({x["wort"]})',
-                                    x["ampel"],
+                                    "grau",              # gemessen ohne Beitrag zum Gelände (einstieg27)
                                     " · ".join([f"trägt – {y}" for y in x.get("traegt") or []]
                                                + [f"Keim – {y}" for y in x.get("keim") or []]) or "keine Zeichen gemessen")
                          for n, x in ((mm or {}).get("indizes") or {}).items())
@@ -213,7 +213,9 @@ def seite_uebersicht():
                     f'tragen E1–E6 (Ø R nach 70 Tagen bis +0,86 gegen +0,38 am beliebigen Tag). Alles darunter ist '
                     f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
     kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)
-        _kachel("Markt · Beschreibung", "grau", mm["wort"], "", "", markt_mehr,
+        _kachel("Markt · Beschreibung", "grau", mm["wort"], "",
+                "Spitze und Heer im Notizbuch – gemessen ohne Beitrag zum Gelände (einstieg27: grün +0,77 R, alle +0,75)",
+                markt_mehr,
                 (f'<div style="font-size:14px;color:{TEXT};line-height:1.5">{t(blut(m))}</div>' if blut(m) else "")
                 + _markt_spalten(mm))
         if mm else "",   # eine Ampel (Micky 12.11.2026), seit 26.11.2026 Spitze und Heer

@@ -222,7 +222,7 @@ def main():
 
 
 QUELLEN_DATENSTAND = {                       # Teil der App → woher sein Kurstag kommt (Datenstand-Wache, 12.11.2026)
-    "Massive-Tageskurse": "Rückenwind (RS-Rang, Klassen, Momentum, ✈️), Rudel, Breite",
+    "Massive-Tageskurse": "Rückenwind (RS-Rang, Klassen, Momentum), Rudel, Breite",
     "Yahoo-Tageskurse": "Charts, Zirkel, Einstiege, Morgenmeldung",
     "Indizes (SPY, QQQ)": "Markt-Ampel (Zirkel der Indizes)",
     "Marktdaten (Sektor-ETFs)": "Pendel, Sektor-Rotation, Wirtschaftswetter (Yahoo)",

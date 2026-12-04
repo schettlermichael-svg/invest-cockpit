@@ -207,11 +207,6 @@ ZEICHEN = [
                "Volumen; die Spiegelung nach einem Anstieg (Kraft ohne Weg oben) drehte nicht (E10 0,98) und ist raus. "
                "Im Chart 🧲, im Katalog Stärke, nach dem Kauf Warnzeichen für Shorts.",
          messung=["zeichen.absorption", "zeichen.kreislauf"], pruefer=["Test am Rand: Zeichen"]),
-    dict(name="Freitag ohne Gewinnmitnahme", art="Volumen", meister="Micky (13.11.2026)",
-         regel="Nach einer Woche von mindestens 2 Wochen-ATR keine Gewinnmitnahme: der letzte Handelstag der Woche "
-               "schließt im oberen Drittel seiner Spanne und nicht schwächer als −0,5 %, die Woche im oberen Viertel – die "
-               "Käufer trauen dem Lauf. Gespiegelt keine Eindeckung nach einer schwachen Woche.",
-         messung=["zeichen.freitag"], pruefer=["Test am Rand: Zeichen", "Ungleichgewicht"]),
     dict(name="Stärke in der Schwäche", art="RS", meister="Micky, Minervini, O'Neil",
          regel="Das Fenster der Korrektur öffnet sich, wenn das Lagebild von heute (Spitze und Heer; der Nachtlauf rechnet es vorab) nicht auf "
                "🟢 steht oder der Index ≥ 3 % unter dem Hoch der 60 Tage liegt; es wirkt bis 45 Handelstage nach dem Tief "
@@ -346,7 +341,7 @@ BEREICHE = [
     dict(name="Tiefenanalyse: Struktur nach Livermore, Gelände nach Dalton",
          quelle="Livermore (Market Key), Dalton (Mind Over Markets), Titel-Analyse; auf Livermore umgestellt Micky 26.11.2026",
          regel="Struktur aus derselben Fährte wie Titelseite und Chart (zonenseite.rechnen): Lage nach Livermores Spalte, "
-               "Frontkarte (Front oben, Unterkante, nächste stehende Stellung darüber und darunter oder ✈️ freie Bahn, Zahl "
+               "Frontkarte (Front oben, Unterkante, nächste stehende Stellung darüber und darunter, Zahl "
                "der stehenden Pivotal Points), Spanne und Phase der Tagesebene, Setup mit Position 1 an der Kante und Position 2 bei "
                "📒, Kipp-Zone je 1 ATR um die Kante, Einigkeit der Ebenen, Fallen (Spring, Upthrust, Fehlausbruch). "
                "Gelände nach Dalton als Zeichen: das Profil der Spanne wie im Chart (ohne Spanne ab "
@@ -396,19 +391,12 @@ BEREICHE = [
     dict(name="Stellungen", quelle="Livermore (Pivotal Points), Micky 25./26.11.2026 (vorher Swing-Kanten nach O'Neil/Dalton)",
          regel="Eine Rechnung (Micky 26.11.2026): livermore.offene liefert jeden Pivotal Point der letzten 2 Jahre, der "
                "noch steht – durchbrochen erst bei einem Schluss 1 ATR jenseits (Livermores 3 Punkte); daraus Frontkarte, "
-               "Stellungen und ✈️. Wörterbuch: Front = letzter Pivotal Point oben, Unterkante = letzter unten, über dem "
+               "Stellungen (✈️ seit 04.12.2026 raus). Wörterbuch: Front = letzter Pivotal Point oben, Unterkante = letzter unten, über dem "
                "Kurs eine Decke, darunter ein Boden, in Richtung des Setups das Ziel. Innerhalb ½ ATR eine Stellung "
                "(Gewicht = so viele Pivotal Points). Je Richtung die 2 nächsten geben das Ziel des Schlachtplans (short: "
                "der nächste Boden). Im Chart steht jeder als Linie bis zum rechten Rand, kräftig Front, Unterkante und je "
                "die nächste Decke und der nächste Boden, die übrigen blass.",
          messung=["livermore.offene", "livermore.front", "livermore.stellungen", "zonen.stellungen"], pruefer=[],
-         luecke="kein Prüfer"),
-    dict(name="Freie Bahn ✈️", quelle="Livermore (Linie des geringsten Widerstands), Micky 22./25./26.11.2026",
-         regel="✈️ = keine Stellung mehr über dem Kurs, auch nicht die Front (dieselbe Liste wie die Frontkarte, zwei "
-               "Jahre zurück); ✈️↓ = keine darunter. Reines Zeichen ohne Schwelle; wie leicht der Kurs läuft, zeigen "
-               "Front, Volumen-Spur, 🏜️ und 🧲 Absorption. Rückenwind-Zeile, Lagebericht, Kopf und Chart der "
-               "Titelseite; aus der Liste seit 01.12.2026 raus (Überhang gemessen ohne eigenen Beitrag).",
-         messung=["livermore.frei", "zonen.frei", "zirkel._titel", "rueckenwind_seite.bahn"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="Kerzenfarben", quelle="Micky 04.12.2026 („die letzte Kerze auf Wochenebene war grün“)",
          regel="Im Lagebericht je Ebene die letzte abgeschlossene Kerze mit Datum (grün, rot, Doji); in der Woche dazu "
@@ -606,7 +594,6 @@ WOERTERBUCH = (
          nebenwoerter=(r"Spanne unten", r"Zone unten", r"— unten")),
     dict(sache="Stehender Pivotal Point", wort="Stellung (über dem Kurs Decke, darunter Boden, in Richtung des Setups Ziel)",
          quelle="livermore.offene → livermore.stellungen", nebenwoerter=(r"Festung", r"— oben")),
-    dict(sache="Freie Bahn", wort="✈️ freie Bahn", quelle="livermore.frei", nebenwoerter=()),
     dict(sache="Einstieg", wort="E1 … E6 mit Stufe 🟢 voll · 🟡 schwächer · ⚪ ohne", quelle="einstieg.stufe", nebenwoerter=()),
     dict(sache="Spanne", wort="Spanne", quelle="livermore.spanne → zonen.lage",
          nebenwoerter=(r"(?<![-\w])(?<!dünne )(?<!Dünne )Zonen?\b", r"Wochenzone", r"Tageszone"),
@@ -625,7 +612,8 @@ WOERTERBUCH = (
 )
 # Gefallene Doppelrechnungen: diese Namen dürfen nicht wiederkommen (eine Sache, eine Rechnung)
 GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken",
-            "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen")       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
+            "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen",
+            "freitag", "FREITAG_SCHLUSS_PCT", "bahn")   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
 GEFALLEN_MODULE = ("chart", "leiter", "tore")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
 
 

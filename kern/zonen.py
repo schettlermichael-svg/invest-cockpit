@@ -22,8 +22,7 @@ Profil (Micky 21.11.2026: nur eines, aber aussagekräftig): Zeit und Volumen ges
 Stellungen (Micky 25./26.11.2026, nur Livermore, eine Rechnung: livermore.offene → front, stellungen, frei): jeder
 Pivotal Point der letzten 2 Jahre, den kein Schluss 1 ATR jenseits durchbrochen hat; über dem Kurs eine Decke, darunter
 ein Boden, in Richtung des Setups das Ziel; je Richtung die 2 nächsten.
-Freie Bahn ✈️ (Micky 22.11.2026, Livermores Linie des geringsten Widerstands): über dem Kurs steht keine Stellung mehr
-(auch nicht die Front); ✈️↓ gespiegelt für den Short.
+Freie Bahn ✈️ ist seit 04.12.2026 entfernt (einstieg27: ohne Vorteil).
 Reines Zeichen ohne Schwelle: wie leicht der Kurs läuft, zeigen Front, Volumen-Spur, 🏜️ und 🧲 Absorption.
 """
 import numpy as np
@@ -297,14 +296,6 @@ def stellungen(e):
     return livermore.stellungen(df, je_seite=STELLUNGEN_JE_SEITE)
 
 
-def frei(e):
-    """✈️ freie Bahn der Ebene (livermore.frei) oder None (zu kurz)."""
-    import livermore
-    if not e or len(e["df"]) < vcp_zone.ATR_TAGE + 2:
-        return None
-    return livermore.frei(e["df"].dropna(subset=["High", "Low", "Close"]))
-
-
 def fuehrte(ebenen):
     """Alles für Kopfzeile und Chart: Livermores Spanne je Ebene (sein Notizbuch auf den Kerzen jeder Ebene – eine
     Sprache auf allen Ebenen), Lage je Ebene, Stellungen, der Trade (Tag), die Einigkeit der Ebenen."""
@@ -319,7 +310,7 @@ def fuehrte(ebenen):
     ba = ba_e.get("Tag")
     la = {n: lage(ebenen.get(n), ba_e.get(n)) for n in EBENEN}
     fest = {n: stellungen(ebenen.get(n)) for n in EBENEN}
-    return {"lage": la, "trade": trade(tag, la["Tag"], ba), "stellungen": fest, "basis": ba, "frei": frei(tag),
+    return {"lage": la, "trade": trade(tag, la["Tag"], ba), "stellungen": fest, "basis": ba,
             "einigkeit": einigkeit(la)}
 
 

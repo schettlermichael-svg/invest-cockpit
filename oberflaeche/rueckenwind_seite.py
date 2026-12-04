@@ -462,7 +462,7 @@ def kraft_ampel(x):
             else "gelb" if k in rueckenwind.VORNE_KLASSEN else "rot")
 
 
-def titel_karten(tk, frei=None):
+def titel_karten(tk):
     """Rückenwind eines Titels für den Kopf der Titelseite (Micky 23.11.2026: Karten, je eine Frage mit eigener Ampel
     und einer Angabe pro Zeile. ▲▲▲ seit 01.12.2026: Kraft und Nachschub grün und „führt“ – das steht in der
     Kraft-Karte): ⚔️ Kraft (Kurs), 💰 Nachschub (Geld). Die Karte 📊 Fundament ist seit 03.12.2026 entfernt (Ampel
@@ -475,17 +475,15 @@ def titel_karten(tk, frei=None):
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
     import einstieg
     import rueckenwind
-    import zirkel
-    b_ = bahn(frei if frei is not None else zirkel.feld(tk).get("frei"))
     front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse") + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
              f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
              + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers" if x.get("rs_tempo_spitze") else ""),
-             f'Rang {x["rang_vor4"]} → {x["rang"]}' + (" · 🎖️ Elite (ab Rang 90: bei allen Einstiegen am stärksten)"
+             f'Rang {x["rang_vor4"]} → {x["rang"]}' + (f" · 🎖️ Elite (Rang ab {einstieg.RANG_ELITE}, Zeichen)"
                                                        if einstieg.elite(x) else ""),
              *(["führt aus der Korrektur: seit dem Markttief klar vor dem Index, nahe am Hoch"
                 + (" · ▲▲▲" if rueckenwind.dreifach(x) else "")] if x.get("fuehrt") else []),
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
-             (f"Hoch −{zahl(ab, 0)} %" if ab is not None else "Hoch –") + (f" · {b_}" if b_ else "")]   # ohne Punkt (01.12.)
+             (f"Hoch −{zahl(ab, 0)} %" if ab is not None else "Hoch –")]   # ✈️ seit 04.12.2026 raus (einstieg27)
     zb = _branche_zirkel(tk)
     nachschub = ["Volumen " + (_zufluss(x.get("zufluss"), x.get("trocken")) or "–"),
                  f'Sektor {x["sektor"]} ({_fn(x["sektor_feld"]) or "–"}{", stabil" if x.get("sektor_stabil") else ""})',
@@ -507,13 +505,6 @@ def zirkel_wort(z, vor=""):
     der Halt der Phase (🏰 hält · 🌊 Welle · ⛈️ Sturm, zeichen.halt)."""
     import zeichen
     return f'{vor}{z["wort"]} ({z["name"]}) {zeichen.halt(z)[0]}'.strip()
-
-
-def bahn(fr, wort=" freie Bahn"):
-    """✈️ freie Bahn (Livermore: Linie des geringsten Widerstands) aus livermore.frei (Feld des Zirkel-Laufs bzw.
-    Fährte der Titelseite – dieselben Yahoo-Kurse): keine Stellung über dem Kurs,
-    ✈️↓ keine darunter; sonst leer. In der Liste ohne Wort (wort=""), die Spalte heißt schon „Bahn“."""
-    return " ".join(z + wort for z, ja in (("✈️", (fr or {}).get("oben")), ("✈️↓", (fr or {}).get("unten"))) if ja)
 
 
 def _momentum(x):

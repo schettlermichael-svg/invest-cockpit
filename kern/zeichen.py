@@ -71,10 +71,6 @@ PP_ABGABE_TAGE = 10         # … Volumen über dem größten Abgabetag der 10 T
 AKKU_SALDO = 3              # Akkumulation/Distribution: Saldo der Kauf- und Abgabetage mindestens 3 (und doppelt so viele)
 MARKEN_TAGE = 260           # Tagesmarken im Chart: die letzten 260 Handelstage
 MARKEN_START = 60           # … erst ab Tag 60 (GD50 und Volumen-Schnitt stehen)
-W_ATR_FENSTER = 15          # Freitag: Wochen-ATR der 14 Wochen davor
-FREITAG_SCHLUSS_PCT = 0.5   # … letzter Handelstag nicht schwächer als −0,5 % (gespiegelt +0,5 %)
-FREITAG_WOCHE_OBEN = 0.75   # … Woche im oberen Viertel ihrer Spanne
-FREITAG_WOCHE_UNTEN = 0.25  # … gespiegelt im unteren Viertel
 KORREKTUR_FENSTER = 60      # Korrektur des Index: Hoch und Tief in 60 Handelstagen
 DIV_ABSTAND_TAGE = 3        # Divergenz: das eigene Tief (Hoch) mindestens 3 Handelstage vor dem des Index
 DIV_FALL_MIN = 5.0          # … der Titel fiel mindestens 5 % …
@@ -437,44 +433,6 @@ def absorption(df, tage=KOW_TAGE, unten=None, alle=False):
     return aus if alle else None
 
 
-def freitag(df, n_atr=2.0):
-    """Keine Gewinnmitnahme am Freitag (Micky 13.11.2026): Wer nach einer starken Woche am Freitagabend nicht
-    verkauft, trägt zwei Tage Risiko ohne Handel – die Käufer trauen dem Lauf. Letzte fertige Woche: Wochenschluss
-    mindestens 2 Wochen-ATR über dem Freitag davor (ATR der 14 Wochen davor), der letzte Handelstag der Woche schließt
-    im oberen Drittel seiner Spanne und nicht schwächer als −0,5 %, die Woche im oberen Viertel ihrer Spanne.
-    Spiegelbild (Schwäche): nach einer Woche von mindestens −2 Wochen-ATR keine Eindeckung – Schluss im unteren
-    Drittel, nicht stärker als +0,5 %, Woche im unteren Viertel. → Zeichen oder None."""
-    if df is None or len(df) < 120:
-        return None
-    w = wochenkerzen(df)
-    w = w[w.index <= df.index[-1]]                # nur fertige Wochen (Freitag erreicht)
-    if len(w) < 17:
-        return None
-    tr = pd.concat([w["High"] - w["Low"], (w["High"] - w["Close"].shift()).abs(),
-                    (w["Low"] - w["Close"].shift()).abs()], axis=1).max(axis=1)
-    watr = float(tr.iloc[-W_ATR_FENSTER:-1].mean())
-    zug = float(w["Close"].iloc[-1] - w["Close"].iloc[-2])
-    sp_w = float(w["High"].iloc[-1] - w["Low"].iloc[-1])
-    if not watr or sp_w <= 0 or abs(zug) < n_atr * watr:
-        return None
-    lage_w = (float(w["Close"].iloc[-1]) - float(w["Low"].iloc[-1])) / sp_w
-    tag = df.index[df.index <= w.index[-1]][-1]
-    i = df.index.get_loc(tag)
-    h, l, c = (float(df[x].iloc[i]) for x in ("High", "Low", "Close"))
-    pct = (c / float(df["Close"].iloc[i - 1]) - 1) * 100
-    lage = (c - l) / (h - l) if h > l else LAGE_MITTE
-    woche = (float(w["Close"].iloc[-1]) / float(w["Close"].iloc[-2]) - 1) * 100
-    if zug > 0 and lage >= 2 / 3 and pct >= -FREITAG_SCHLUSS_PCT and lage_w >= FREITAG_WOCHE_OBEN:
-        return _zeichen("stärke", "volumen", f"keine Gewinnmitnahme am {tag:%d.%m.}: Woche {_z(woche, '+.1f')} % "
-                        f"({_z(zug / watr, '.1f')} Wochen-ATR), Schluss im oberen Drittel ({_z(pct, '+.1f')} %) – die "
-                        "Käufer halten über das Wochenende", 1, tag)
-    if zug < 0 and lage <= 1 / 3 and pct <= FREITAG_SCHLUSS_PCT and lage_w <= FREITAG_WOCHE_UNTEN:
-        return _zeichen("schwäche", "volumen", f"keine Eindeckung am {tag:%d.%m.}: Woche {_z(woche, '+.1f')} % "
-                        f"({_z(-zug / watr, '.1f')} Wochen-ATR), Schluss im unteren Drittel ({_z(pct, '+.1f')} %) – die "
-                        "Verkäufer halten über das Wochenende", 1, tag)
-    return None
-
-
 # ── Relativ zum Markt ─────────────────────────────────────────────────────────────────────────────────────────────
 def korrekturfenster(idx, ampel=None):
     """Fenster der Marktschwäche → (start, ende) oder None; ende ist None, solange sie läuft. Läuft: das Lagebild von
@@ -832,9 +790,6 @@ def kreislauf(df, idx=None, gewinne=None, mp=None, fehlausbruch=None, start=None
         stand = {True: "bestätigt", False: "nicht bestätigt", None: "Bestätigung steht aus"}[u["bestaetigt"]]
         zs.append(_zeichen(u["seite"], "struktur", f"{u['name']} am {u['tag']:%d.%m.} an der Marke {u['marke']} "
                            f"({stand}, Homma/Nison)", 2 if u["bestaetigt"] else 1, tag=u["tag"]))
-    fr = freitag(df)
-    if fr:
-        zs.append(fr)
     rel = None
     if idx is not None:
         rel = relativ(df, idx, start)

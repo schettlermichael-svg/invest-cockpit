@@ -18,7 +18,7 @@ der Index bestätigt. Position 1 an der Front, Position 2 eigenständig bei 📒
 | Balance | die Waage mit zwei Schalen (*bilanx*) | Heraklits Bogen | Livermore, Steidlmayer, Dalton | Spanne auf jeder Ebene, Kipp-Zone um die Front, 🏜️ |
 | Disbalance | eine Schale wiegt schwerer | Kanōs gebrochenes Gleichgewicht | Livermore | 🦬 Ausbruch, Setup ✓/✗ |
 | Widerstand | was dagegen steht, formt die Stärke | Marc Aurels Hindernis | Livermore, O'Neil | stehende Pivotal Points (Front, Ziel, Boden; „· 4 Böden“) |
-| Reibung | 🧲 Absorption; der geringste Widerstand | Laozis Wasser, das Flugzeug | Livermore, Wyckoff | ✈️ freie Bahn, 🏜️ |
+| Reibung | 🧲 Absorption; der geringste Widerstand | Laozis Wasser, das Flugzeug | Livermore, Wyckoff | 🧲, 🏜️ (✈️ freie Bahn seit 04.12.2026 raus: gemessen ohne Vorteil) |
 
 Zirkel: 1 Basis → 2 Aufwärts → 3 Verteilung → 4 Abwärts → 1 Basis. Ein Keim keimt nicht von selbst: Stärke trägt den
 Keim der Schwäche (🍂) erst, wenn sie Widerstand nicht mehr überwindet oder Druck nicht mehr aushält; Schwäche trägt den
