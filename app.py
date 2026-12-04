@@ -467,7 +467,7 @@ def verbindungen_zeigen():
     (Micky: „Strategen-Call entfernen“) – die App ruft kein Modell mehr auf."""
     import meldung
     with st.expander("⚙ Verbindungen · Handy"):
-        st.markdown("**Handy:** Jeden Morgen kommen über die kostenlose App **ntfy** die heißen Titel (5 Long, 5 Short), "
+        st.markdown("**Handy:** Jeden Morgen kommen über die kostenlose App **ntfy** alle Einstiege (🟢 und 🟡 einzeln, ⚪ gezählt, Short alle; lange Meldungen in Teilen), "
                     "dazu Warnungen, wenn der Nachtlauf scheitert. "
                     "In ntfy auf **+** tippen und diesen Kanal eintragen (Server bleibt ntfy.sh):")
         st.code(meldung.kanal(), language=None)

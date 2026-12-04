@@ -24,7 +24,6 @@ from masse import JAHR_TAGE
 KURSE_MIN = 60                  # Technik: darunter weder Base noch Kreislauf
 TRADE_FELDER = ("art", "arten", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet",
                 "tag", "frist", "frist_tag")
-MELDUNG_JE_SEITE = 5           # Morgenmeldung: die ersten 5 Long und 5 Short
 
 
 def _gewinne(tk):
@@ -384,11 +383,13 @@ def short_gelaende(idx=None):
     return "🔴", "tiefer Bärenmarkt – Short kommt zu spät", ab
 
 
-def heisse(n=MELDUNG_JE_SEITE):
+def heisse():
     """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E5 am letzten
     Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang; Short =
     gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
-    Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). → (Text, Anzahl)."""
+    Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). Seit 04.12.2026 ohne Grenze (Micky: „warum nur 10?“ – vorher 5 + 5):
+    alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Einstiege; Short alle einzeln.
+    → (Text, Anzahl)."""
     import daten
     import einstieg
     import rueckenwind
@@ -415,15 +416,18 @@ def heisse(n=MELDUNG_JE_SEITE):
         s_ = stufe(tk, t, rw, steigt)
         return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), sorted(einstieg.EINSTIEGE).index(t["art"]),
                 not dreifach(tk, t, rw), klasse_nr(tk), -((rw.get(tk) or {}).get("rang") or 0))
-    lang = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)[:n]
+    alle_lang = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
+    lang = [tk for tk in alle_lang if (stufe(tk, f_[tk]["trade"], rw, steigt) or ("ohne",))[0] != "ohne"]
+    ohne = len(alle_lang) - len(lang)
     kurz = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") == "anfuehrer"),
-                  key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))[:n]
+                  key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
     gel = "Gelände steigt" if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
     zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
-             ([zeile(tk, "🦬") for tk in lang] or ["⚪ Long: heute kein Einstieg E1–E5"]) + \
+             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E5 in voller oder schwächerer Stufe"]) + \
+             ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])
     zeilen += ueberdehnung_meldung(rw)
-    return "\n".join(zeilen), len(lang) + len(kurz)
+    return "\n".join(zeilen), len(alle_lang) + len(kurz)
 
 
 def ueberdehnung_meldung(rw=None):

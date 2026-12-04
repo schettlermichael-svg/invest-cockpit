@@ -34,6 +34,18 @@ def _kopfwert(x):
     return x if x.isascii() else "=?UTF-8?B?" + base64.b64encode(x.encode("utf-8")).decode("ascii") + "?="
 
 
+def teile(text, grenze=NTFY_GRENZE):
+    """Text an Zeilengrenzen in Stücke ≤ grenze Bytes teilen (Morgenmeldung ohne Grenze, Micky 04.12.2026)."""
+    stuecke, jetzt = [], ""
+    for z in text.split("\n"):
+        neu = f"{jetzt}\n{z}" if jetzt else z
+        if jetzt and len(neu.encode("utf-8")) > grenze - 60:     # Technik: Platz für den Hinweis beim Kürzen
+            stuecke.append(jetzt)
+            neu = z
+        jetzt = neu
+    return stuecke + ([jetzt] if jetzt else [])
+
+
 def senden(text, titel="MARAGA INVESTMENT APP", wichtig=False, seite=None, warnung=None):
     """Meldung an den Kanal; True bei Erfolg. seite: Ansicht der App, die ein Tipp auf die Meldung öffnet. wichtig = hohe
     Priorität (kommt als Push durch); warnung = ⚠️-Zeichen (Standard: wie wichtig)."""

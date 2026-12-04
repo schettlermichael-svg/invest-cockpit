@@ -187,9 +187,13 @@ def main():
         _mitteilung(f"🔴 gescheitert: {', '.join(fehler)}", True)   # Titel und Fehler des Laufs
     try:                                          # Morgenmeldung: Einstiege E1–E5 nach Stufe (02.12.2026)
         import zirkel
+        import meldung
         text_, n_ = zirkel.heisse()
-        if not _mitteilung(text_, True, titel=f"Einstiege: {n_}", seite="Einstiege", warnung=False):   # hohe Priorität: kommt als Push durch (Micky 27.11.2026)
-            raise RuntimeError("ntfy nahm die Meldung nicht an")
+        stuecke = meldung.teile(text_)                # ohne Grenze (04.12.2026): lange Meldung in Teilen statt gekürzt
+        for k_, st_ in enumerate(stuecke, 1):
+            titel_ = f"Einstiege: {n_}" + (f" ({k_}/{len(stuecke)})" if len(stuecke) > 1 else "")
+            if not _mitteilung(st_, True, titel=titel_, seite="Einstiege", warnung=False):   # hohe Priorität: Push (27.11.)
+                raise RuntimeError("ntfy nahm die Meldung nicht an")
     except Exception as e:  # noqa: BLE001 – ohne Liste läuft der Lauf weiter, aber nie still (Micky 27.11.2026)
         import traceback as tb_
         print(f"Heiße Titel: {e}\n{tb_.format_exc()}", flush=True)
