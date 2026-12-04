@@ -690,56 +690,112 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
 
 
 def legende():
-    """Erklärung der Farben unter dem Chart (aufklappbar)."""
+    """„So ist der Chart aufgebaut“ (Micky 04.12.2026: Aufklappfeld unter dem Chart, das den Aufbau und die Indikatoren
+    erklärt) – oben eine Skizze der Stockwerke, darunter je Stockwerk jedes Element mit Farbe, Bedeutung und Ebene.
+    Ersetzt die flache Legende (alle ihre Einträge stehen weiter darin)."""
     from gestaltung import t
-    teile = [(ZONE_FARBE, "Spanne von heute: zwischen Front (letzter Pivotal Point oben) und Unterkante (letzter "
-                          "Pivotal Point unten); in der Stunde ohne Notizbuch die Balance · POC grün gepunktet"),
-             (DUENN_FARBE, "Schlucht: dünne Stelle des Profils quer über das Gelände – dort fällt der Kurs durch"),
-             (GRUEN, "Profil rechts: Käufer grün | Verkäufer rot – geschätzt aus steigenden und fallenden Kerzen; mit dem Schalter „Market Profile“ links davon die Zeit (lila, Zeit-POC, Einzeldrucke)"),
-             (WERT_FARBE, "Profil-Details: VAH/VAL = Wertzone (70 % des Volumens, kräftig) · ◀ Knoten (dicke Stellen) · "
-              "blauer Streifen = dünne Stelle · dunkel im Zeitprofil = Einzeldruck (nur eine Kerze)"),
-             (WOCHE_FARBE, "Rahmen in der Stunde: die Spanne des Tages"),
-             (WENDE_FARBE, "● Wendepunkte: Schwunghochs und -tiefs ab 2 ATR (Livermores 6 Punkte in ATR) – hohl = noch "
-              "nicht bestätigt, klein und blass = Secondary (kein neues Extrem); aus ihnen entstehen Notizbuch, Spanne und "
-              "Stellungen"),
-             (PIVOT_FARBE, "- - Front (◆ auf ihrem Wendepunkt): die Kante, an der die Waage kippt – Livermores letzter "
-              "Pivotal Point oben (Livermores Pivot)"),
-             (ROT, "— Livermores Pivotal Points (Schalter „Livermore“, auf jeder Ebene aus ihren Kerzen; im Notizbuch doppelt unterstrichen): rot aus "
-              "Aufwärtstrend und Reaktion, grau (im Buch schwarz) aus Abwärtstrend und Erholung; jeder, der noch steht, "
-              "als Linie ab seinem Tag bis zum rechten Rand – kräftig mit Preis Front und Unterkante und je die nächste "
-              "Stellung über dem Kurs (Decke) und darunter (Boden), die übrigen blass; gefallen (Schluss 1 ATR jenseits) = weg"),
-             (TEXT_2, "Gewicht einer Stellung: „· 4 Böden“ am Etikett = so viele stehende Pivotal Points liegen "
-              "innerhalb ½ ATR zusammen; „· 🛡3“ = 3 Abpraller: so oft kam ein Docht bis ¼ ATR heran und der Schluss blieb "
-              "auf seiner Seite (Sharp: Dochte machen ein Niveau stärker)"),
-             (EINSTIEG_FARBE, "Tag: Kauf am Schluss und Stopp 3 ATR, dazwischen rot das Risiko (kein Ziel – die nächste "
-              "Stellung ist kein gemessenes Ziel)"),
-             (ORIENT_FARBE["plakette"], "Tag · E1–E6 als Plakette unter der Kerze: dort hat ein Einstieg gefeuert (Maus darauf: welcher)"),
-             (ORIENT_FARBE["flagge"], "Tag · die jüngste Flagge: Stange als Strich mit %, Flagge als Rahmen bis zum Ausbruch; "
-                                      "bildet sie sich noch, das Flaggenhoch gestrichelt – der erste Schluss darüber ist E6"),
-             (GRUEN, "Tag · Streifen ganz oben = Gelände: grün, wenn der S&P 500 über seiner steigenden 200-Tage-Linie steht – "
-              "nur dann tragen E1–E5"),
-             (ORIENT_FARBE["hoch10"], "Tag · 10-Tage-Hoch (Linie) mit der Rücksetzer-Zone 1,5–3 ATR darunter (hellblau, letzte 40 "
-              "Tage): dort feuern E1 und E5"),
-             (ORIENT_FARBE[50], "Tag · 50er (E1, E2 und E5 nur darüber) · grün 100er · schwarz 350er – die Kreuzung 100 über 350 "
-              "öffnet 60 Tage lang E1"),
-             (ORIENT_FARBE["e4"], "Tag · E4-Linie gestrichelt: höchster Schluss der 52 Wochen – ein Schluss darüber nach "
-              "mindestens 120 Tagen Pause (ohne neues Hoch) ist E4"),
-             (ORIENT_FARBE["ueber"], "Tag · rot gestrichelt: überdehnt ab 350er + 10 ATR – dort zu kaufen ist gemessen der "
-              "schlechteste Einstieg (kein Short); erst an der 50er wieder normal"),
-             (ORIENT_FARBE["hinter_f"], "Tag · Hinterherlauf-Zone: höchstens 3 % unter dem höchsten Schluss – dort zu kaufen "
-              "brachte gemessen keinen Vorteil"),
-             (GRUEN, "Tag · Enge-Band unter dem Volumen: dunkelgrün = Schwankung 5 Tage unter 60 % der 50 Tage (E2), hellgrün "
-              "unter 80 %"),
-             (TEXT_2, "Tag · liegt eine Stellung (Front, Unterkante, Decke, Boden) bis 1 ATR an einer dieser Linien, steht sie "
-              "im selben Etikett"),
-             (GRUEN, "✈️ freie Bahn: keine Stellung über dem Kurs (✈️↓ darunter) – Livermores Linie des geringsten Widerstands"),
-             (TEXT_2, "Zeichenleiste: 🦬 Ausbruch · 🏜️ leisestes Volumen seit 50 Kerzen · 🧲 Absorption · "
-              "Halt der Jahreszeit (Zirkel) rechts, jetzt (🏰 hält · 🌊 Welle · ⛈️ Sturm · 🌱 Aufbruch naht) · E Zahlentag (Maus darauf: Reaktion des Kurses), rechts 📅 der "
-              "nächste Termin · Momentum 🚀 am Ende der RS-Linie"),
-             (SCHNITT_FARBE, "Weiße Linie im Volumen: Schnitt der letzten 50 Tage (Woche: 10 Wochen) – Balken darüber "
-              "kräftig, darunter blass · unter dem Profil sein Zeitraum"),
-             (TEXT_3, "Über jeder Kerze: Balkennummer (von rechts) für den eigenen Anker des Profils")]
-    return (f'<details><summary style="cursor:pointer;color:{TEXT_2};font-size:14px">Legende</summary>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:{TEXT_2}">'
-            + "".join(f'<span><span style="display:inline-block;width:14px;height:4px;background:{f};vertical-align:middle;'
-                      f'margin-right:6px"></span>{t(x)}</span>' for f, x in teile) + '</div></details>')
+    W_, T_ = "alle Ebenen", "nur Tag"
+    stockwerke = [
+        ("① Gelände-Streifen", T_, [
+            (GRUEN, "Streifen ganz oben: grün, wenn der S&P 500 über seiner 200-Tage-Linie steht und die höher liegt als "
+                    "vor 20 Tagen – nur dann tragen die Einstiege E1–E6 (gemessen); rot = Gelände steigt nicht")]),
+        ("② Kursfeld · gemessene Orientierung der Einstiege", T_, [
+            (ORIENT_FARBE[50], "50er blau (E1, E2, E5 und E6 nur darüber) · grün 100er · schwarz 350er – die Kreuzung "
+                               "100 über 350 öffnet 60 Tage lang E1"),
+            (ORIENT_FARBE["hoch10"], "Blauer Kanal: dunkelblaue Linie = 10-Tage-Hoch, hellblaues Band darunter = "
+                                     "Rücksetzer-Zone 1,5–3 ATR unter diesem Hoch (letzte 40 Kerzen). Ein Schluss im Band "
+                                     "über der 50er ist ein Rücksetzer: kurz nach der Kreuzung 100/350 = E1, mit leisem "
+                                     "Volumen (3 Tage unter 70 % des Schnitts) = E5"),
+            (ORIENT_FARBE["e4"], "E4-Linie lila gestrichelt: höchster Schluss der 52 Wochen – ein Schluss darüber nach "
+                                 "mindestens 120 Tagen Pause (ohne neues Hoch) ist E4"),
+            (ORIENT_FARBE["flagge"], "Flagge (petrol): die jüngste Flagge – Stange als Strich mit %, Flagge als Rahmen bis "
+                                     "zum Ausbruch; bildet sie sich noch, das Flaggenhoch gestrichelt – der erste Schluss "
+                                     "darüber (ab Tag 5) ist E6"),
+            (ORIENT_FARBE["plakette"], "Plakette E1–E6 unter der Kerze: dort hat ein Einstieg gefeuert (Maus darauf: welcher)"),
+            (ORIENT_FARBE["ueber"], "Rot gestrichelt: überdehnt ab 350er + 10 ATR – dort zu kaufen ist gemessen der "
+                                    "schlechteste Einstieg (kein Short); erst an der 50er wieder normal"),
+            (ORIENT_FARBE["hinter_f"], "Hinterherlauf-Zone (orange): höchstens 3 % unter dem höchsten Schluss – dort zu "
+                                       "kaufen brachte gemessen keinen Vorteil"),
+            (EINSTIEG_FARBE, "Plan: Kauf am Schluss und Stopp 3 ATR, dazwischen rot das Risiko (kein Ziel – die nächste "
+                             "Stellung ist kein gemessenes Ziel)"),
+            (TEXT_2, "Liegt eine Stellung (Front, Unterkante, Decke, Boden) bis 1 ATR an einer dieser Linien, steht sie im "
+                     "selben Etikett rechts")]),
+        ("③ Kursfeld · Spanne und Stellungen (Livermore, Auction Market)", W_, [
+            (ZONE_FARBE, "Spanne von heute (gelb): zwischen Front (letzter Pivotal Point oben) und Unterkante (letzter "
+                         "Pivotal Point unten); in der Stunde ohne Notizbuch die Balance · POC grün gepunktet"),
+            (WENDE_FARBE, "● Wendepunkte: Schwunghochs und -tiefs ab 2 ATR (Livermores 6 Punkte in ATR) – hohl = noch "
+                          "nicht bestätigt, klein und blass = Secondary (kein neues Extrem); aus ihnen entstehen "
+                          "Notizbuch, Spanne und Stellungen"),
+            (PIVOT_FARBE, "- - Front (◆ auf ihrem Wendepunkt): die Kante, an der die Waage kippt – Livermores letzter "
+                          "Pivotal Point oben"),
+            (ROT, "— Livermores Pivotal Points (Schalter „Livermore“, im Notizbuch doppelt unterstrichen): rot aus "
+                  "Aufwärtstrend und Reaktion, grau (im Buch schwarz) aus Abwärtstrend und Erholung; jeder, der noch "
+                  "steht, als Linie ab seinem Tag bis zum rechten Rand – kräftig mit Preis Front und Unterkante und je die "
+                  "nächste Stellung über dem Kurs (Decke) und darunter (Boden), die übrigen blass; gefallen (Schluss 1 ATR "
+                  "jenseits) = weg"),
+            (TEXT_2, "Gewicht einer Stellung: „· 4 Böden“ am Etikett = so viele stehende Pivotal Points liegen innerhalb "
+                     "½ ATR zusammen; „· 🛡3“ = 3 Abpraller: so oft kam ein Docht bis ¼ ATR heran und der Schluss blieb "
+                     "auf seiner Seite (Sharp: Dochte machen ein Niveau stärker)"),
+            (GRUEN, "✈️ freie Bahn: keine Stellung über dem Kurs (✈️↓ darunter) – Livermores Linie des geringsten Widerstands"),
+            (WOCHE_FARBE, "Rahmen in der Stunde: die Spanne des Tages"),
+            (TEXT_3, "Über jeder Kerze: Balkennummer (von rechts) für den eigenen Anker des Profils")]),
+        ("④ Profil rechts (Volumen- bzw. Market Profile)", W_, [
+            (GRUEN, "Käufer grün | Verkäufer rot – geschätzt aus steigenden und fallenden Kerzen; mit dem Schalter „Market "
+                    "Profile“ links davon die Zeit (lila, Zeit-POC, Einzeldrucke)"),
+            (WERT_FARBE, "Details: VAH/VAL = Wertzone (70 % des Volumens, kräftig) · ◀ Knoten (dicke Stellen) · blauer "
+                         "Streifen = dünne Stelle · dunkel im Zeitprofil = Einzeldruck (nur eine Kerze)"),
+            (DUENN_FARBE, "Schlucht: dünne Stelle des Profils quer über das Gelände – dort fällt der Kurs durch"),
+            (TEXT_3, "Unter dem Profil sein Zeitraum (Anker: letztes Hoch, Tief der Bewegung, Hoch des Rückgangs, "
+                     "Balance – oder die eigene Balkennummer)")]),
+        ("⑤ Volumen und Enge", W_ + " · Enge-Band nur Tag", [
+            (SCHNITT_FARBE, "Dunkle Linie im Volumen: Schnitt der letzten 50 Tage (Woche: 10 Wochen) – Balken darüber "
+                            "kräftig, darunter blass"),
+            (GRUEN, "Enge-Band unter dem Volumen (Tag): dunkelgrün = Schwankung der 5 Tage unter 60 % der 50 Tage (E2), "
+                    "hellgrün unter 80 %; rechts die Enge von heute in %")]),
+        ("⑥ Zeichenleiste", W_, [
+            (TEXT_2, "🦬 Ausbruch · 🏜️ leisestes Volumen seit 50 Kerzen · 🧲 Absorption · Halt der Jahreszeit (Zirkel) "
+                     "rechts, jetzt (🏰 hält · 🌊 Welle · ⛈️ Sturm · 🌱 Aufbruch naht) · E Zahlentag (Maus darauf: "
+                     "Reaktion des Kurses), rechts 📅 der nächste Termin – die übrigen Zeichen unter „Zeichen“")]),
+        ("⑦ Relative Stärke", W_, [
+            (BLAU, "Blaue Linie: Kurs geteilt durch den S&P 500 (steigt = stärker als der Markt), mit Pfeil der Richtung"),
+            (LILA, "Lila gestrichelt: dasselbe gegen den Sektor"),
+            (RS_HOCH_FARBE, "● RS-Hoch vor Kurs: die RS-Linie macht ein Jahreshoch, der Kurs noch nicht (🦈, gemessen 1,43 "
+                            "gegen 1,23)"),
+            (RS_TIEF_FARBE, "● RS-Tief vor Kurs: die RS-Linie macht ein Jahrestief, der Kurs noch nicht"),
+            (TEXT_2, "Momentum am Ende der Linie: Rendite 1, 3, 6 Monate; 🚀 = unter den besten 2 % des Reviers (Kullamägi)")])]
+    balken = (8, 12, 6, 15, 9, 7, 18, 10, 6, 5, 14, 8, 11, 6, 20, 9, 7, 12, 8, 10, 13, 6, 9, 16)   # Layout: Skizze
+    skizze = ('<svg width="100%" viewBox="0 0 640 210" style="max-width:640px;margin:8px 0 4px">'          # Layout: Skizze
+              f'<rect x="10" y="6" width="470" height="8" fill="{GRUEN}" fill-opacity=".55"/>'
+              f'<text x="490" y="14" font-size="11" fill="{TEXT_2}">① Gelände (Tag)</text>'
+              f'<rect x="10" y="22" width="400" height="96" fill="none" stroke="{RAND}"/>'
+              f'<polyline points="20,100 60,90 100,95 140,70 180,76 220,55 260,62 300,48 340,58 380,44" fill="none" '
+              f'stroke="{TEXT_2}" stroke-width="1.5"/>'
+              f'<polyline points="20,104 100,98 180,84 260,72 340,64 400,58" fill="none" stroke="{ORIENT_FARBE[50]}"/>'
+              f'<rect x="300" y="52" width="100" height="14" fill="{ORIENT_FARBE["zone"]}" fill-opacity=".55"/>'
+              f'<rect x="410" y="30" width="70" height="80" fill="none" stroke="{RAND}" stroke-dasharray="3 3"/>'
+              f'<rect x="412" y="50" width="40" height="8" fill="{GRUEN}" fill-opacity=".5"/>'
+              f'<rect x="412" y="60" width="58" height="8" fill="{ROT}" fill-opacity=".4"/>'
+              f'<text x="490" y="60" font-size="11" fill="{TEXT_2}">② ③ Kursfeld</text>'
+              f'<text x="490" y="76" font-size="11" fill="{TEXT_2}">④ Profil rechts</text>'
+              f'<rect x="10" y="124" width="400" height="22" fill="none" stroke="{RAND}"/>'
+              + "".join(f'<rect x="{20 + 16 * k}" y="{146 - h_}" width="9" height="{h_}" fill="{TEXT_3}" opacity=".5"/>'   # Layout
+                        for k, h_ in enumerate(balken))
+              + f'<rect x="10" y="149" width="400" height="5" fill="{GRUEN}" fill-opacity=".4"/>'
+              f'<text x="490" y="142" font-size="11" fill="{TEXT_2}">⑤ Volumen · Enge</text>'
+              f'<text x="14" y="168" font-size="11">🦬 🏜️ E</text>'
+              f'<text x="490" y="168" font-size="11" fill="{TEXT_2}">⑥ Zeichen</text>'
+              f'<polyline points="20,200 100,194 180,190 260,186 340,180 400,176" fill="none" stroke="{BLAU}" stroke-width="1.5"/>'
+              f'<circle cx="400" cy="176" r="3" fill="{RS_HOCH_FARBE}"/>'
+              f'<text x="490" y="194" font-size="11" fill="{TEXT_2}">⑦ Relative Stärke</text></svg>')
+    teile = []
+    for titel, ebene, elemente in stockwerke:
+        teile.append(f'<div style="margin-top:10px"><b style="color:{TEXT_2}">{titel}</b> '
+                     f'<span style="color:{TEXT_3};font-size:12px">· {ebene}</span>'
+                     + "".join(f'<div style="margin:3px 0 0 4px"><span style="display:inline-block;width:14px;height:4px;'
+                               f'background:{f};vertical-align:middle;margin-right:8px"></span>{t(x)}</div>'
+                               for f, x in elemente) + '</div>')
+    return (f'<details><summary style="cursor:pointer;color:{TEXT_2};font-size:14px">So ist der Chart aufgebaut – '
+            f'Stockwerke, Linien und Indikatoren</summary><div style="font-size:13px;color:{TEXT_2};line-height:1.5">'
+            f'<div style="margin-top:6px">Von oben nach unten sieben Stockwerke. Die Ebene (Woche, Tag, 4 Stunden, '
+            f'Stunde) wählst du über dem Chart; was „nur Tag“ trägt, ist die gemessene Orientierung der Einstiege.</div>'
+            + skizze + "".join(teile) + '</div></details>')

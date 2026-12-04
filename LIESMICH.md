@@ -2289,3 +2289,7 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   gespiegelter Kronleuchter 8 ATR. Alle Titel: Flagge −0,03 R (Tag 5) gegen −0,04 am beliebigen Tag, Kronleuchter
   −0,56 gegen −0,38. In keinem Umfeld (Gelände fällt, Korrektur 10–20 %, Rang < 30, Rückzug, Kombinationen) positiv
   und beständig vorn. Kein Einstieg, kein Zeichen. Shorts verlieren im Schnitt über 10 Jahre in jedem Umfeld.
+- Unter dem Chart (04.12.2026, Micky): die Legende ist jetzt das Aufklappfeld „So ist der Chart aufgebaut“ –
+  Skizze der sieben Stockwerke (Gelände, Kursfeld Orientierung, Kursfeld Spanne/Stellungen, Profil, Volumen/Enge,
+  Zeichen, Relative Stärke), je Stockwerk die Ebene und jedes Element mit Farbe und Bedeutung; alle Einträge der
+  alten Legende stehen darin, neu erklärt: der blaue Kanal (10-Tage-Hoch + Rücksetzer-Zone) und die RS-Linien.
