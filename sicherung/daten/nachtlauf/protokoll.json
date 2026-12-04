@@ -1,54 +1,54 @@
 {
- "start": "03.12.2026 06:05",
- "ende": "03.12.2026 07:44",
+ "start": "04.12.2026 06:10",
+ "ende": "04.12.2026 07:07",
  "schritte": [
   {
    "name": "Massive: Tageskurse und Splits",
    "ok": true,
-   "text": "bis 02.12.2026",
-   "sekunden": 13
+   "text": "bis 03.12.2026",
+   "sekunden": 5
   },
   {
    "name": "Rudel, Kursverwandte, Themen-Gruppen",
    "ok": true,
-   "text": "Stand 02.12.2026",
-   "sekunden": 113
+   "text": "Stand 03.12.2026",
+   "sekunden": 0
   },
   {
    "name": "30-Minuten-Kerzen (Yahoo)",
    "ok": true,
-   "text": "2169 von 2189 Titeln ergänzt",
-   "sekunden": 639
+   "text": "1665 von 2189 Titeln ergänzt",
+   "sekunden": 612
   },
   {
    "name": "Tageskurse und Wechselkurse",
    "ok": true,
    "text": "2190 Titel",
-   "sekunden": 348
+   "sekunden": 339
   },
   {
    "name": "TradingView-Kennzahlen",
    "ok": true,
-   "text": "2167 Titel (99%)",
+   "text": "2166 Titel (99%)",
    "sekunden": 1
   },
   {
    "name": "Zahlen nach den Terminen neu laden",
    "ok": true,
-   "text": "38 Titel nach ihren Zahlen neu geladen",
-   "sekunden": 146
+   "text": "19 Titel nach ihren Zahlen neu geladen",
+   "sekunden": 107
   },
   {
    "name": "Rückenwind (RS-Dynamik, Geldfluss, Zahlen)",
    "ok": true,
-   "text": "Stand 2026-12-02: Garde 443, Angriff 607, Einzelkämpfer 150, Vorhut 140, Rückzug 801",
-   "sekunden": 2689
+   "text": "Stand 2026-12-03: Garde 459, Angriff 555, Einzelkämpfer 159, Vorhut 192, Rückzug 776",
+   "sekunden": 633
   },
   {
    "name": "Zirkel (Kreislauf, Einstiege, Hochs/Tiefs, Markt-Ampel)",
    "ok": true,
-   "text": "2167 Titel, 50 mit Einstieg · 74 Hochs, 11 Tiefs · Lage Vormarsch: Spitze 302↑ 25↓ · Heer 362↑ 237↓",
-   "sekunden": 1735
+   "text": "2166 Titel, 83 mit Einstieg · 79 Hochs, 36 Tiefs · Lage Vormarsch: Spitze 316↑ 23↓ · Heer 400↑ 279↓",
+   "sekunden": 1472
   },
   {
    "name": "Lage (Markt-Ampel, Wetter, Pendel, Breite)",
@@ -59,18 +59,18 @@
   {
    "name": "Schrank: Titelseiten der Rückenwind-Titel und der Watchlist",
    "ok": true,
-   "text": "125 von 125 Titelseiten abgelegt",
-   "sekunden": 242
+   "text": "147 von 147 Titelseiten abgelegt",
+   "sekunden": 250
   }
  ],
- "pid": 244621,
+ "pid": 277151,
  "datenstand": {
-  "Massive-Tageskurse": "2026-12-02",
-  "Yahoo-Tageskurse": "2026-12-02",
-  "Indizes (SPY, QQQ)": "2026-12-02",
-  "Marktdaten (Sektor-ETFs)": "2026-12-02",
-  "Rückenwind": "2026-12-02",
-  "Zirkel": "2026-12-02"
+  "Massive-Tageskurse": "2026-12-03",
+  "Yahoo-Tageskurse": "2026-12-03",
+  "Indizes (SPY, QQQ)": "2026-12-03",
+  "Marktdaten (Sektor-ETFs)": "2026-12-03",
+  "Rückenwind": "2026-12-03",
+  "Zirkel": "2026-12-03"
  },
  "massive_durchgaenge": 1
 }
