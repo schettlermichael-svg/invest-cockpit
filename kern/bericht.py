@@ -87,12 +87,12 @@ def saetze(b):
     k = [f'{w} {_zahl(x)} ({_pz(x, kurs)})' for w, x in (("Front", b["front"]), ("Unterkante", b["unterkante"])) if x]
     aus.append((" · ".join(k) if k else "Keine Kante – weder Front noch Unterkante steht.") + ".")
     st_ = []
-    for x, wort, kante, kname in ((b["decke"], "Nächste Decke", b["front"], "Front"),
-                                  (b["boden"], "nächster Boden", b["unterkante"], "Unterkante")):
+    for x, wort in ((b["decke"], "Nächste Decke"), (b["boden"], "nächster Boden")):
+        kname = "Front" if x is not None and x == b["front"] else "Unterkante" if x is not None and x == b["unterkante"] else None
         if x is None:
             st_.append(f'{wort.replace("Nächste", "keine").replace("nächster", "kein")} – keine Stellung '
                        f'{"darüber" if "Decke" in wort else "darunter"}')
-        elif kante and x == kante:
+        elif kname:
             st_.append(f'{wort} = {kname}')
         else:
             st_.append(f'{wort} {_zahl(x)} ({_pz(x, kurs)})')
