@@ -148,6 +148,14 @@ def seite_performance():
         f'<td style="text-align:right;color:{GRUEN if z["rendite"] >= 0 else ROT}">{_pct(z["rendite"], 2)}</td>'
         f'<td style="text-align:right">{zahl(z["ziel"], 0)} €</td>'
         f'<td style="text-align:right">{zahl(z["unterwasser"], 1)} %</td></tr>' for z in reversed(p["wochen"]))
+    if tabelle:                                  # W 0 = Start (Micky 04.12.2026: „woher nimmst du die 527?“)
+        import datetime as dt_
+        sd = d.get("start_datum") or (dt_.date.fromisoformat(p["wochen"][0]["datum"])
+                                      - dt_.timedelta(weeks=1)).isoformat()           # ohne Startdatum: Freitag vor W 1
+        tabelle += (f'<tr style="color:{TEXT_2}"><td>W 0</td><td>{sd[8:10]}.{sd[5:7]}.{sd[:4]}</td>'  # Technik: TT.MM.JJJJ
+                    f'<td style="text-align:right">{zahl(d["start"], 0)} €</td><td style="text-align:right">Start</td>'
+                    f'<td style="text-align:right">–</td><td style="text-align:right">{zahl(d["start"], 0)} €</td>'
+                    f'<td style="text-align:right">0,0 %</td></tr>')
     tab = (f'<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;color:{TEXT}">'
            f'<tr style="color:{TEXT_2};text-align:left"><th>Woche</th><th>Freitag</th><th style="text-align:right">Depotwert</th>'
            f'<th style="text-align:right">Ein-/Auszahlung</th><th style="text-align:right">Rendite</th>'
