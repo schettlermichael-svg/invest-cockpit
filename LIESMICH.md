@@ -2373,3 +2373,7 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Lücke am Reaktionstag ≤ −3 ATR (durch den Anfangsstopp): alle 4,8 %, Truppe 2,4 % – an anderen Tagen 0,04 % bzw.
   0,02 %; ≤ −5 ATR 1,3 % bzw. 0,3 %. Nach oben ≥ +3 ATR: Truppe 11,7 %.
 - Noch nichts umgebaut (Entscheidung bei Micky): 📅 als Risiko-Hinweis mit gemessener Quote.
+- 📅 Lückenrisiko eingebaut (Micky „ja bitte“): `einstieg.zahlen_tage`, `einstieg.zahlen_luecke` (≤ 7 Kalendertage
+  ≈ 5 Handelstage), am Einstieg „· 📅 Zahlen in n T – Lückenrisiko“ (Liste Einstiege, Morgenmeldung, Titelseite),
+  Karte 3 · Plan mit dem Text der Messung, Depot „Nach dem Kauf“ gelb, Truppen-Spalte 📅 mit ⚠️.
+  `gestaltung.termin_ampel` (rot/gelb/grün) entfernt.

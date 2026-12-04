@@ -310,7 +310,9 @@ def einstieg_wort(tk, t, rw=None, steigt=None):
               " · ↘ an der 50er" if u.get("an50") and not u.get("heute") else
               " · ⚠️ überdehnt" if u.get("stand") in ("über", "wirkt") else "")
     rueck = " · 🚩 Rückeroberung" if t.get("rueck") else ""                      # einstieg28.py (04.12.2026)
-    return f'{einstieg.STUFE[s_[0]]} {t["name"]}{rueck}{zusatz}'
+    zt = einstieg.zahlen_luecke(x_)                                              # 📅 Lückenrisiko (einstieg29.py)
+    zahlen = f" · 📅 Zahlen in {zt} T – Lückenrisiko" if zt is not None else ""
+    return f'{einstieg.STUFE[s_[0]]} {t["name"]}{rueck}{zusatz}{zahlen}'
 
 
 _GRUPPEN = {}

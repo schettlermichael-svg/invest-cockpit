@@ -134,6 +134,28 @@ def verlauf(df):
     return {k: x & gueltig for k, x in aus.items()}
 
 
+ZAHLEN_LUECKE_TAGE = 7     # Zahlen in höchstens 7 Kalendertagen (≈ 5 Handelstage): Lückenrisiko (einstieg29.py)
+ZAHLEN_LUECKE_TEXT = ("Lücke durch den Stopp in etwa 1 von 40 Fällen (Truppe; alle Titel 1 von 20) – Verlust ≤ −2 R 2,6-mal "
+                      "so oft; im Schnitt kein Schaden. Knock-out: Abstand ≥ 5 ATR oder Aktie statt Knock-out")
+
+
+def zahlen_tage(x, heute=None):
+    """Kalendertage bis zu den nächsten Zahlen aus dem Rückenwind-Titel x (x["zahlen"]["termin"]) oder None."""
+    d = pd.to_datetime(((x or {}).get("zahlen") or {}).get("termin"), errors="coerce")
+    if pd.isna(d):
+        return None
+    t = (d.normalize() - pd.Timestamp(heute or pd.Timestamp.today()).normalize()).days
+    return t if t >= 0 else None
+
+
+def zahlen_luecke(x, heute=None):
+    """📅 Lückenrisiko (Micky 04.12.2026, einstieg29.py): Zahlen in höchstens ZAHLEN_LUECKE_TAGE Tagen → Tage oder None.
+    Gemessen: Ø R vor den Zahlen nicht schlechter, aber der Ausreißer – am Reaktionstag Lücke ≤ −3 ATR (durch den
+    Anfangsstopp) Truppe 2,4 %, alle 4,8 % gegen 0,02 % an anderen Tagen; Verlust ≤ −2 R 1,8 % gegen 0,7 %."""
+    t = zahlen_tage(x, heute)
+    return t if t is not None and t <= ZAHLEN_LUECKE_TAGE else None
+
+
 def _flagge(w):
     """E6 Flagge je Tag (einstieg24.py): erster Schluss über dem Flaggenhoch (höchstes Hoch der 5–20 Tage davor), über
     der 50er, Volumen über dem Schnitt; Stange ≥ 25 % in ≤ 20 Tagen bis zum Flaggenhoch; Rückgang ≤ 25 % und ≤ ½ Stange."""

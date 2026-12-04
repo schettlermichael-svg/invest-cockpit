@@ -21,6 +21,7 @@ KOPF_SCHRIFT = 12        # Schriftgröße der Kopfzeile
 KOPF_ABSTAND = 8         # Abstand der Kopfzeile
 KARTE_RAND = 8           # Rand der Wetterkarte
 TERMIN_TAGE_ZEIGEN = 60  # „in n T.“ zeigen bis 60 Tage
+TERMIN_LISTE_TAGE = 14   # Spalte 📅 Zahlen: Termin in höchstens 14 Tagen
 THEMA_ZEICHEN = 40       # Layout: Thema höchstens 40 Zeichen
 
 
@@ -426,9 +427,11 @@ def _termin(x, stand):
     tage = (d - pd.Timestamp(stand)).days
     if tage < 0:                                 # Termin vorbei, die neuen Daten kommen mit dem nächsten Laden
         return "", False
-    import gestaltung
-    amp = gestaltung.termin_ampel(tage)             # eine Regel für die App: bis 7 Tage rot, bis 14 gelb
-    return f'{d:%d.%m.}' + (f" (in {tage} T.)" if 0 <= tage <= TERMIN_TAGE_ZEIGEN else ""), (amp if amp in ("rot", "gelb") else False)
+    import einstieg
+    zeigen = tage <= TERMIN_LISTE_TAGE              # in der Liste: Zahlen in höchstens 14 Tagen
+    luecke = tage <= einstieg.ZAHLEN_LUECKE_TAGE    # 📅 Lückenrisiko (einstieg29.py, 04.12.2026)
+    return (f'{d:%d.%m.}' + (f" (in {tage} T.)" if 0 <= tage <= TERMIN_TAGE_ZEIGEN else "")
+            + (" · Lückenrisiko" if luecke else "")), zeigen
 
 
 PFEIL = {"steigt schneller": "⏫", "dreht nach oben": "↗️", "steigt": "⬆️", "dreht nach unten": "↘️", "fällt": "⬇️"}
@@ -593,8 +596,9 @@ SPALTEN_HILFE = {
     "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (1,30 gegen 1,20)",
     "Volumen": "🏜️ trocken: kaum noch Verkäufer vor dem Ausbruch (Minervini; an Setups 1,50 gegen 1,23) · 🧲 Absorption in "
                "den letzten 10 Tagen an der Stütze (Wyckoff; nur kurzfristig: E20 1,38 gegen 1,19)",
-    "📅 Zahlen": "Zahlentermin in den nächsten 14 Tagen – nur Hinweis, keine Ampel: gemessen schadet ein Einstieg bis 5 Tage "
-                 "vor den Zahlen nicht (einstieg22); bei Knock-outs bleibt das Risiko einer Lücke über den Stopp hinweg"}
+    "📅 Zahlen": "Zahlentermin in den nächsten 14 Tagen. ⚠️ = in höchstens 7 Tagen: Lückenrisiko (einstieg29) – im Schnitt "
+                 "kein Schaden, aber am Reaktionstag Lücke durch den Stopp in etwa 1 von 40 Fällen (Truppe; alle 1 von 20), "
+                 "Verlust ≤ −2 R 2,6-mal so oft; Knock-out: Abstand ≥ 5 ATR oder Aktie statt Knock-out"}
 
 
 def liste(erg, nur=None):
@@ -623,7 +627,7 @@ def liste(erg, nur=None):
             "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),
-            "📅 Zahlen": (f'📅 {termin.split(" (")[0]}' if warn else "")})   # ohne Ampel (einstieg22, 04.12.2026)
+            "📅 Zahlen": (f'📅 {termin.split(" (")[0]}' + (" ⚠️" if "Lückenrisiko" in termin else "") if warn else "")})
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
         if nur and o["tk"] not in wl[nur]:
             continue

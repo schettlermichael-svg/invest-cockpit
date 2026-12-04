@@ -304,10 +304,14 @@ BEREICHE = [
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten",
                   "rueckenwind_seite.dreifach_block"], pruefer=[],
          luecke="kein Prüfer sieht die Rückenwind-Seite (der Gruppen-Prüfer sieht nur Geldfluss und Feld der Gruppen)"),
-    dict(name="Termine der Zahlen", quelle="Micky (Zahlen nicht im Trade überraschen lassen)",
-         regel="Nächste Zahlen in höchstens 7 Tagen rot, 8–14 Tage gelb, später grün.",
-         messung=["gestaltung.termin_ampel"], pruefer=[],
-         luecke="kein Prüfer – eine Kalenderregel"),
+    dict(name="Termine der Zahlen 📅", quelle="Micky (Zahlen nicht im Trade überraschen lassen); gemessen einstieg22/29 (04.12.2026)",
+         regel="Kein Ertrags-Signal: Einstiege bis 5 Handelstage vor den Zahlen bringen im Schnitt nicht weniger "
+               "(Truppe +0,89 gegen +0,86 R). Aber Lückenrisiko: Zahlen in höchstens 7 Kalendertagen (≈ 5 Handelstage) = ⚠️ "
+               "in der Liste, „📅 Zahlen in n T – Lückenrisiko“ am Einstieg (Liste, Morgenmeldung) und in Karte 3 · Plan. "
+               "Gemessen am Reaktionstag Lücke ≤ −3 ATR (durch den Anfangsstopp) Truppe 2,4 %, alle Titel 4,8 % gegen "
+               "0,02 % an anderen Tagen; Verlust ≤ −2 R 1,8 % gegen 0,7 %. Knock-out: Abstand ≥ 5 ATR oder Aktie.",
+         messung=["einstieg.zahlen_tage", "einstieg.zahlen_luecke", "rueckenwind_seite._termin"], pruefer=[],
+         luecke="kein Prüfer – Kalenderregel mit gemessener Quote"),
     dict(name="▲▲▲ Dreifacher Rückenwind", quelle="Micky 23.11.2026; neu gemessen 01.12.2026 (dreifach.py, dreifach2.py)",
          regel="Kraft (Klasse 1 Garde oder 2 Angriff) und 💰 Geld grün und „führt“ aus der Korrektur (seit dem Markttief "
                "klar vor dem Index, nahe am Hoch). Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen 1,19; "

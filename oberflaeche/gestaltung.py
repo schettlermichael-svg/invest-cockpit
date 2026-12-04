@@ -101,16 +101,6 @@ def klapp(titel, zeile_, inhalt):
 
 
 
-TERMIN_ROT, TERMIN_GELB = 7, 14     # Zahlen nah: eine Regel für die ganze App (Prüf-Agent 12.11.2026: vorher 7/10/14)
-
-
-def termin_ampel(tage):
-    """Ampel der nächsten Zahlen: höchstens 7 Tage rot, 8–14 Tage gelb, später grün, unbekannt grau."""
-    if tage is None or tage < 0:
-        return "grau"
-    return "rot" if tage <= TERMIN_ROT else "gelb" if tage <= TERMIN_GELB else "grün"
-
-
 
 
 def ampelzeile(name, ampel, text="", hilfe=""):

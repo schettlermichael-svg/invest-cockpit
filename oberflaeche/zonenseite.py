@@ -253,6 +253,9 @@ def einstieg_karten(r):
               f'({p(-einstieg.KAUF_STOPP_ATR * a_ / ne["kurs"] * 100)})']
     k3.append((f'<span style="color:#BA7517">Kurs in der Hinterherlauf-Zone</span> (ab {z(hinter)})' if ne["kurs"] >= hinter
                else f'Nicht hinterherlaufen: ab {z(hinter)} (≤ 3 % unter dem Hoch)'))
+    zt = einstieg.zahlen_luecke(x)                                      # 📅 Lückenrisiko (einstieg29, 04.12.2026)
+    if zt is not None:
+        k3.append(f'<b style="color:{GELB}">📅 Zahlen in {zt} T – Lückenrisiko</b>: {t(einstieg.ZAHLEN_LUECKE_TEXT)}')
 
     def kt(n_, titel, zeilen):
         return (f'<div style="flex:{"1.4" if n_ == 1 else "1"} 1 260px;background:{KARTE};border:1px solid {RAND};'

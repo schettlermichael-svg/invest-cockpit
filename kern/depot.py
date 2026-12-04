@@ -251,6 +251,11 @@ def _nach_dem_kauf(p, df):
                                 f"im Gewinn (gemessen: zweite im Gewinn +0,72 R, erste +0,75 R)"))
         else:
             aus.append(("grau", "Position 2 beim nächsten Einstieg E1–E6 des Titels, solange Position 1 im Gewinn ist"))
+    import einstieg
+    import rueckenwind
+    zt = einstieg.zahlen_luecke(((rueckenwind.laden() or {}).get("titel") or {}).get(p.get("ticker", "")))
+    if zt is not None:                                                    # 📅 Lückenrisiko (einstieg29, 04.12.2026)
+        aus.append(("gelb", f"📅 Zahlen in {zt} T – Lückenrisiko über Nacht: {einstieg.ZAHLEN_LUECKE_TEXT}"))
     for art, tag in reiten.zeichen_nach_dem_kauf(df, p.get("datum"), p.get("seite", "long")):   # bis 03.12. Ausstieg
         aus.append(("gelb", f"⚠ Zeichen: {art} am {pd.Timestamp(tag):%d.%m.} – der Stopp führt"))
     for art, tag in reiten.ende_zeichen(df, p.get("seite", "long")):   # Reibung: nur noch Zeichen (25.11.2026)
