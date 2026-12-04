@@ -275,9 +275,9 @@ STOPP_ERKLAERUNG = ("Abstand zum Stopp (3 ATR unter dem Kauf): 🟢 bis 8 % · �
 
 
 def einstiege_block(erg):
-    """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E5 am letzten Schluss über alle
-    Titel, nach Stufe 🟢 🟡 ⚪, darin E1 vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang (dieselbe Folge wie die
-    Morgenmeldung); je Titel Klasse, Einstieg mit Überdehnung, Plan mit erklärter Stopp-Ampel. Dann Short: gefallene
+    """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E6 am letzten Schluss über alle
+    Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py,
+    04.12.2026; dieselbe Folge wie die Morgenmeldung); je Titel Klasse, Einstieg mit Überdehnung, Plan mit erklärter Stopp-Ampel. Dann Short: gefallene
     Anführer. Nichts gefiltert. Ebene Tag."""
     import einstieg
     import watchlists
@@ -289,8 +289,8 @@ def einstiege_block(erg):
     def folge(tk):
         t_ = feld[tk]["trade"]
         s_ = zirkel.stufe(tk, t_, rw, steigt)
-        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), sorted(einstieg.EINSTIEGE).index(t_["art"]),
-                not zirkel.dreifach(tk, t_, rw), klasse(rw.get(tk) or {}) or len(KLASSEN) + 1, -((rw.get(tk) or {}).get("rang") or 0))
+        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), einstieg.folge_gruppe(t_, rw.get(tk)),
+                klasse(rw.get(tk) or {}) or len(KLASSEN) + 1)
     lang = sorted((tk for tk, f in feld.items() if (f.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
     kurz = sorted((tk for tk, f in feld.items() if (f.get("trade") or {}).get("art") == "anfuehrer"),
                   key=lambda tk: (-(klasse(rw.get(tk) or {}) or 0), (rw.get(tk) or {}).get("rang") or 0))
@@ -298,8 +298,9 @@ def einstiege_block(erg):
     for tk in lang:
         s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
         gruppen_[s_[0] if s_ else "ohne"].append(tk)
-    wort = {"voll": "volle Stufe – Elite (Rang ≥ 90), Truppe Kraft, Gelände steigt",
-            "schwach": "schwächer – E1 oder E2 bei Rang 70–89", "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
+    wort = {"voll": "volle Stufe – Truppe Kraft, Gelände steigt, Rang ≥ 70 · Reihenfolge: ▲▲▲, dann Enge 0,5–0,8, dann der Rest",
+            "schwach": "schwächer – Truppe Kraft, Gelände steigt, Rang unter 70",
+            "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
 
     def tabelle(tks, short=False):
         z_ = []
@@ -328,9 +329,9 @@ def einstiege_block(erg):
            f'<b style="color:{ROT}">🔴 Gelände steigt nicht – Einstiege ohne gemessenen Vorteil</b>')
     return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
-                 f'Schluss. Gemessen Ø R nach 70 Tagen (volle Stufe, Stopp 3 ATR): E1 +0,86 · E2 +0,83 · E3 +0,71 · E4 '
-                 f'+0,66 · E5 +0,54 · beliebiger Tag +0,38. Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: '
-                 f'Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
+                 f'Schluss. Gemessen mit dem Kronleuchter (Ausstieg der App, Truppe Kraft, Gelände steigt, Stopp 3 ATR): '
+                 f'E1–E5 +0,74 R · E6 Flagge +0,77 R · beliebiger Tag +0,51 R; ▲▲▲ +1,04 R. Übernahmetitel (🤝) sind kein '
+                 f'Einstieg (gemessen −1,57 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
 
@@ -579,10 +580,11 @@ SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "M
 # Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R, O und A (A: ausloeser_r.py, ✓-Tag mit Stopp +0,24 R gegen
 # beliebigen Tag +0,30 R; der Stand „läuft“ steht schon im Setup) – auf der Titelseite stehen sie weiter als Beschreibung.
 SPALTEN_HILFE = {
-    "Einstieg": "Einstieg am letzten Schluss mit Stufe (02.12.2026): 🟢 voll = 🎖️ Elite, Truppe Kraft, Gelände steigt · "
-                "🟡 schwächer = E1/E2 bei Rang 70–89 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): E1 Rücksetzer "
-                "nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Neues Hoch nach langer Pause +0,66 · E5 leiser Rücksetzer +0,54 · "
-                "beliebiger Tag +0,38. 🐻 gefallener Anführer: short, 5 Tage",
+    "Einstieg": "Einstieg am letzten Schluss mit Stufe (04.12.2026): 🟢 voll = Truppe Kraft, Gelände steigt, Rang ≥ 70 · "
+                "🟡 schwächer = Truppe Kraft, Gelände steigt, Rang unter 70 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): "
+                "E1 Rücksetzer nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Neues Hoch nach langer Pause +0,66 · "
+                "E5 leiser Rücksetzer +0,54 · E6 Flagge +0,45 (mit Kronleuchter +0,77) · beliebiger Tag +0,38. 🤝 Übernahme sperrt "
+                "E2 und E5. 🐻 gefallener Anführer: short, 5 Tage",
     "🌡️ Überdehnung": "Abstand des Schlusses zur 350-Tage-Linie in ATR 20 (Faith; 03.12.2026). ⚠️ überdehnt ab 10 ATR: "
                       "dort zu kaufen ist gemessen der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T), ein Short "
                       "verliert trotzdem · ⚠️ wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste "
@@ -592,8 +594,8 @@ SPALTEN_HILFE = {
                       "🤝 Übernahme?: Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und ≤ ⅓ der üblichen) – Überdehnung und "
                       "Enge sagen dann nichts",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
-                "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (bei allen "
-                "Einstiegen am stärksten)",
+                "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (Zeichen; mit "
+                "dem Kronleuchter nicht stärker als Rang 70–89, einstieg24)",
     "RS": "🦈 RS-Hoch vor Kurs (1,43 gegen 1,23) · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
           "besten 10 % des Reviers (beim Einstieg E1 und E3 hilfreich, bei der Enge nicht) · Pfeil = Richtung der RS-Linie (entscheidet die Klasse) · Steigung in 4 Wochen",
     "Momentum": "🚀 unter den besten 2 % des Reviers über 1, 3 oder 6 Monate (Kullamägi; 1,52 gegen 1,22)",

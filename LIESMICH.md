@@ -2263,3 +2263,19 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   `kern/avwap.py` behält nur die Anker des Volumenprofils (letztes Hoch, Tief der Bewegung, Hoch des Rückgangs,
   `balance_beginn`, `profil_anker`) und `zahlentag`; entfernt: `reihe`, `ANKER_NAME`, Jahresbeginn, Zahlentag- und
   Ereignis-Anker, Börsengang, Ausbruch, letztes höheres Tief. Der Kalender-Anker von heute ist damit wieder raus.
+
+### 04.12.2026 · Setups besser: 🤝 sperrt, volle Stufe ab Rang 70, E6 Flagge, neue Folge (Micky, einstieg24)
+- Anlass: Morgenmeldung mit nur 10 Titeln aus über 1 000 („da stimmt etwas nicht“). Gemessen in
+  `werkzeuge/messung/einstieg24.py` (Kauf am Schluss, Stopp 3 ATR, Kronleuchter 8 ATR, Ø R gekappt).
+- 🤝 Übernahme sperrt E2 und E5 (`einstieg._werte` → `w["uebern"]` je Tag, dieselbe Regel wie `uebernahme`):
+  mit 🤝 −1,57 R (alle Titel) / −0,69 R (Truppe), ohne +0,58 / +0,74.
+- Stufe (`einstieg.stufe`, `RANG_VOLL = 70`): 🟢 voll = Kraft · Gelände steigt · Rang ≥ 70 (70–79 +0,73 · 80–89
+  +0,74 · 90+ +0,74); 🟡 = Kraft · Gelände steigt · Rang < 70 (+0,70); sonst ⚪. `SCHWACH_ERLAUBT` entfällt.
+  🎖️ Elite bleibt Zeichen (Rang ≥ 90 ohne Kraft nur +0,56).
+- E6 Flagge (`einstieg._flagge`): Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ ½ Stange,
+  erster Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt. Truppe +0,77 (3 von 4),
+  fest 70 T +0,45. Ausbruch aus der Konsolidierung (+0,66, 2 von 4, 2017–19 negativ) bleibt draußen.
+- Folge in der Stufe (`einstieg.folge_gruppe`, Morgenmeldung `zirkel.heisse` und Seite Einstiege): ▲▲▲ (+1,04, 4 von 4),
+  dann Enge ATR5/ATR50 0,5–0,8 (+1,07 / +0,85, 3 von 4), dann der Rest, je nach Klasse. Rang und E-Nummer ordnen
+  nicht mehr (gemessen ohne Ordnung). `plan` trägt dafür `enge`.
+- Karten (zonenseite: E6 in „Wie nah ist ein Einstieg?“), Spaltenhilfe, Regelkarte, Systemkarte (Skizze E6).

@@ -384,8 +384,9 @@ def short_gelaende(idx=None):
 
 
 def heisse():
-    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E5 am letzten
-    Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang; Short =
+    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E6 am letzten
+    Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach
+    Klasse (einstieg24.py, 04.12.2026); Short =
     gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
     Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). Seit 04.12.2026 ohne Grenze (Micky: „warum nur 10?“ – vorher 5 + 5):
     alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Einstiege; Short alle einzeln.
@@ -414,8 +415,8 @@ def heisse():
     def folge(tk):
         t = f_[tk]["trade"]
         s_ = stufe(tk, t, rw, steigt)
-        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), sorted(einstieg.EINSTIEGE).index(t["art"]),
-                not dreifach(tk, t, rw), klasse_nr(tk), -((rw.get(tk) or {}).get("rang") or 0))
+        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE),
+                einstieg.folge_gruppe(t, rw.get(tk)), klasse_nr(tk))   # ▲▲▲, Enge 0,5–0,8, Rest (einstieg24, 04.12.)
     alle_lang = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
     lang = [tk for tk in alle_lang if (stufe(tk, f_[tk]["trade"], rw, steigt) or ("ohne",))[0] != "ohne"]
     ohne = len(alle_lang) - len(lang)
@@ -423,7 +424,7 @@ def heisse():
                   key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
     gel = "Gelände steigt" if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
     zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
-             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E5 in voller oder schwächerer Stufe"]) + \
+             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E6 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])
     zeilen += ueberdehnung_meldung(rw)

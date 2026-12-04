@@ -448,23 +448,30 @@ BEREICHE = [
          regel="Eine Kerze nach dem Pivotal Point, deren Hoch bis ¼ ATR an eine Decke kam und deren Schluss darunter "
                "blieb, ist ein Abpraller (am Boden gespiegelt); im Etikett neben dem Gewicht als 🛡 mit der Zahl.",
          messung=["livermore.abpraller", "livermore.gruppen"], pruefer=[], luecke="kein Prüfer"),
-    dict(name="Morgenmeldung: Einstiege", quelle="Micky 17.11.2026, umgestellt 22.11.2026 (Schlachtordnung), 02.12.2026 (E1–E5)",
-         regel="Nach dem Nachtlauf eine Meldung aufs Handy: zuerst das Gelände (S&P 500 steigt oder nicht), dann bis 5 "
-               "Long mit einem Einstieg E1–E5 am letzten Schluss – 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin E1 "
-               "vor E2 …, ▲▲▲ zuerst, dann Klasse und Rang – und bis 5 Short (gefallener Anführer, Rückzug zuerst); je Titel "
+    dict(name="Morgenmeldung: Einstiege", quelle="Micky 17.11.2026, umgestellt 22.11.2026 (Schlachtordnung), 02.12.2026 (E1–E5), 04.12.2026 (alle, Folge nach einstieg24)",
+         regel="Nach dem Nachtlauf eine Meldung aufs Handy (in Teilen, wenn sie zu lang ist): zuerst das Gelände (S&P 500 "
+               "steigt oder nicht), dann alle 🟢 und 🟡 Long mit einem Einstieg E1–E6 am letzten Schluss einzeln, ⚪ nur "
+               "gezählt; in der Stufe ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse – und alle Short "
+               "(gefallener Anführer, Rückzug zuerst); je Titel "
                "Kürzel mit Firmenname (daten.kurzname), Stufe und Einstieg, Klasse, ▲▲▲, Plan (Kauf am "
                "Schluss, Stopp 3 ATR, Risiko-Ampel); ohne Einstieg sagt die Meldung das.",
-         messung=["zirkel.heisse", "zirkel.einstieg_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – eine Auswahl"),
-    dict(name="Einstiege E1–E5 mit Stufe", quelle="Messungen 01./02.12.2026 (werkzeuge/messung/einstieg*.py, "
+         messung=["zirkel.heisse", "zirkel.einstieg_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – nichts gefiltert"),
+    dict(name="Einstiege E1–E6 mit Stufe", quelle="Messungen 01./02.12.2026 und 04.12.2026 (werkzeuge/messung/einstieg*.py, "
          "kreuz_*.py, ausloeser_r.py), Micky 02.12.2026 („so machen wir es“, 3 ATR); Minervini, Crabel, Kullamägi, O'Neil",
          regel="Ebene Tag, Kauf am Schluss des Signaltags, Stopp 3 ATR (ATR 14 Tage) darunter. E1 erster Rücksetzer nach "
                "der Kreuzung 100/350 (innerhalb 60 Tagen der erste Tag 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er) · "
                "E2 Enge (ATR 5 Tage unter 60 % der ATR 50 Tage, über der 50er) · E3 EP-Gap (Eröffnung ≥ 10 % über dem "
                "Vortag, Volumen ≥ 3×) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
-               "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts). Stufe "
-               "(ersetzt die Note): 🟢 voll = 🎖️ Elite (RS-Rang ≥ 90), Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
-               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen) · 🟡 schwächer = E1/E2 bei Rang 70–89 · "
-               "⚪ ohne gemessenen Vorteil, mit Grund. Gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
+               "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
+               "(04.12.2026: erster Schluss über dem Flaggenhoch, Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang "
+               "≤ 25 % und ≤ ½ Stange, über der 50er, Volumen über dem 50-Tage-Schnitt; Truppe +0,45 R nach 70 T, mit "
+               "Kronleuchter +0,77). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
+               "(04.12.2026, einstieg24 mit Kronleuchter): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
+               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
+               "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
+               "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4), Enge 0,5–0,8 (+1,07 / +0,85, "
+               "3 von 4), Rest; Rang und E-Nummer ordnen nicht. Vorher (02.12.): voll erst ab Rang 90, gemessen mit festem "
+               "Ausstieg nach 70 Tagen. Gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
                "Gewinne bei 10 R gekappt; beliebiger Tag +0,16 / +0,38): E1 +0,43 / +0,86 · E2 +0,33 / +0,83 · E3 +0,32 / "
                "+0,71 · E4 +0,28 / +0,66 · E5 +0,25 / +0,54 (20 / 70 Tage). Ohne Edge und darum keine Einstiege: Auslöser "
                "an der Kante, Ausbruch, Kauf am Hoch, Rücksetzer an die 20er, Wendetag, NR7, Innenstab, Pocket Pivot, "
@@ -472,7 +479,7 @@ BEREICHE = [
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
                   "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
-                  "einstieg.verlauf", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
+                  "einstieg.verlauf", "einstieg.folge_gruppe", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🤝 Übernahme? (Kurs festgenagelt)", quelle="Micky 03.12.2026 (SLN und SGRY als E2 Enge und überdehnt: Fehlsignal)",
          regel="Schwankung der letzten 5 Tage höchstens 1 % des Kurses und höchstens ein Drittel der üblichen (Median des "
                "Jahres davor ohne die letzten 20 Tage), Spanne der Schlusskurse 5 Tage höchstens 3 % → 🤝 Übernahme? am "

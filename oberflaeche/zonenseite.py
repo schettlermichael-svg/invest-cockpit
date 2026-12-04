@@ -231,7 +231,10 @@ def einstieg_karten(r):
     k2 = [f'<b>{einstieg.EINSTIEGE[k_][0]}</b> {"<b>feuert heute</b> · " if k_ in feuert else ""}{t(einstieg.EINSTIEGE[k_][1])}: {w_}'
           for k_, w_ in (("e1", e1), ("e2", e2), ("e3", f'kommt nur mit einem Ereignis (Lücke ≥ '
                                                        f'{zahl((einstieg.GAP - 1) * 100, 0)} %, {zahl(einstieg.GAP_VOLUMEN, 0)}× Volumen)'),
-                         ("e4", e4), ("e5", e5))]
+                         ("e4", e4), ("e5", e5),
+                         ("e6", f'kommt mit dem ersten Schluss über dem Flaggenhoch (Stange ≥ {zahl(einstieg.FLAGGE_STANGE * 100, 0)} % '
+                                f'in ≤ {einstieg.FLAGGE_STANGE_TAGE} T., Flagge {einstieg.FLAGGE_TAGE[0]}–{einstieg.FLAGGE_TAGE[1]} T., '
+                                f'Rückgang ≤ {zahl(einstieg.FLAGGE_TIEFE * 100, 0)} %)'))]
     if u and u["stand"] in ("über", "wirkt") and not u["an50"]:
         k2.insert(0, f'<b style="color:{ROT}">⚠️ Überdehnt: Einstiege tragen erst wieder an der 50er</b> '
                      f'<span style="color:{TEXT_3}">(E5 danach gemessen schwächer)</span>')

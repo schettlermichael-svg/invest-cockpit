@@ -250,7 +250,7 @@ def _nach_dem_kauf(p, df):
             aus.append(("grün", f"Position 2 eigenständig eröffnen: heute {t2.get('name', 'ein Einstieg')} – Position 1 "
                                 f"im Gewinn (gemessen: zweite im Gewinn +0,72 R, erste +0,75 R)"))
         else:
-            aus.append(("grau", "Position 2 beim nächsten Einstieg E1–E5 des Titels, solange Position 1 im Gewinn ist"))
+            aus.append(("grau", "Position 2 beim nächsten Einstieg E1–E6 des Titels, solange Position 1 im Gewinn ist"))
     for art, tag in reiten.zeichen_nach_dem_kauf(df, p.get("datum"), p.get("seite", "long")):   # bis 03.12. Ausstieg
         aus.append(("gelb", f"⚠ Zeichen: {art} am {pd.Timestamp(tag):%d.%m.} – der Stopp führt"))
     for art, tag in reiten.ende_zeichen(df, p.get("seite", "long")):   # Reibung: nur noch Zeichen (25.11.2026)

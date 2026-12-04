@@ -210,7 +210,7 @@ def seite_uebersicht():
                     f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen ({zahl(gw["linie_vor"])}) · '
                     f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>'
                     f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
-                    f'tragen E1–E5 (Ø R nach 70 Tagen bis +0,86 gegen +0,38 am beliebigen Tag). Alles darunter ist '
+                    f'tragen E1–E6 (Ø R nach 70 Tagen bis +0,86 gegen +0,38 am beliebigen Tag). Alles darunter ist '
                     f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
     kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)
         _kachel("Markt · Beschreibung", "grau", mm["wort"], "", "", markt_mehr,

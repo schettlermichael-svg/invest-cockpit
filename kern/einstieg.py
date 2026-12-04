@@ -1,4 +1,4 @@
-"""Die Einstiege E1–E5 (gemessen 01./02.12.2026, Micky: „so machen wir es“; ersetzen Aufbruch, Fortsetzung, Rücktest,
+"""Die Einstiege E1–E6 (E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
 beliebigen Tag derselben Truppe +0,30 R).
 
@@ -18,11 +18,19 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
   E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
      1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen der letzten 3 Tage unter 70 % des 50-Tage-Schnitts;
      die Nähe zur 50er macht keinen Unterschied.
+  E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Truppe +0,45 R (70 T) · +0,77 R Kronleuchter
+     Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
+     Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
+  🤝 Übernahme sperrt E2 und E5 (04.12.2026, einstieg24.py: mit 🤝 −1,57 R über alle Titel, ohne +0,58 R): ein am
+     Angebotspreis festgenagelter Kurs ist keine Enge.
 
-Stufe (statt der Note; gezeigt, nicht gefiltert):
-  🟢 voll       Elite (Rang ≥ 90) · Truppe Kraft · Gelände steigt
-  🟡 schwächer  E1 oder E2 mit Rang 70–89 · Truppe Kraft · Gelände steigt (E1 +0,65, E2 +0,42 bis +0,68; einstieg13.py)
-  ⚪ ohne       sonst – mit Grund (unter Rang 70, Truppe 3–5 oder Gelände nicht steigend: gemessen ohne Edge)
+Stufe (statt der Note; gezeigt, nicht gefiltert) – seit 04.12.2026 nach dem Kronleuchter (einstieg24.py, Micky):
+  🟢 voll       Truppe Kraft · Gelände steigt · Rang ≥ 70 (Rang 90+ +0,74 · 80–89 +0,74 · 70–79 +0,73 R)
+  🟡 schwächer  Truppe Kraft · Gelände steigt · Rang unter 70 (+0,70 R)
+  ⚪ ohne       sonst – mit Grund (Truppe 3–5 oder Gelände nicht steigend; Rang ≥ 90 ohne Kraft nur +0,56 R)
+  Vorher (02.12.) galt voll erst ab Rang 90 – gemessen mit festem Ausstieg nach 70 Tagen, der die großen Läufe abschnitt.
+Reihenfolge in einer Stufe (einstieg24.py): ▲▲▲ (+1,04 gegen +0,67, 4 von 4), dann Enge 0,5–0,8 (ATR 5 ÷ ATR 50;
++1,07 / +0,85, 3 von 4), dann der Rest, je nach Klasse. Rang und E-Nummer sortieren nicht (gemessen ohne Ordnung).
 Stopp-Abstand 1,5–5 ATR gemessen (einstieg14.py): bestes Feld 2–3 ATR; 3 ATR einheitlich (Micky 02.12.2026).
 """
 import numpy as np
@@ -32,8 +40,12 @@ import atr as atr_modul
 from masse import JAHR_TAGE, VOL_TAGE
 
 KAUF_STOPP_ATR = 3.0       # Stopp 3 ATR unter dem Kauf (gemessen 2–3 ATR am besten, Micky 02.12.2026)
-RANG_ELITE = 90            # Elite: RS-Rang ab 90 (einstieg13.py: bei allen Einstiegen am stärksten)
-RANG_KRAFT = 70            # darunter trägt kein Einstieg (einstieg13.py)
+RANG_ELITE = 90            # 🎖️ Elite: RS-Rang ab 90 (Zeichen; die Stufe hängt seit 04.12.2026 nicht mehr daran)
+RANG_VOLL = 70             # volle Stufe ab Rang 70 (einstieg24.py, Kronleuchter: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R)
+FOLGE_ENGE = (0.5, 0.8)    # Reihenfolge: Enge 0,5–0,8 nach ▲▲▲ (einstieg24.py: +1,07 / +0,85 R, 3 von 4)
+FLAGGE_STANGE, FLAGGE_STANGE_TAGE = 0.25, 20          # E6 Flagge: Stange ≥ +25 % in höchstens 20 Tagen
+FLAGGE_TAGE = (5, 20)                                 # … Flagge 5–20 Tage seit dem Flaggenhoch
+FLAGGE_TIEFE, FLAGGE_ANTEIL = 0.25, 0.5               # … Rückgang ≤ 25 % und ≤ 50 % der Stange
 ENGE_KURZ, ENGE_LANG, ENGE_ANTEIL = 5, 50, 0.6        # Enge: ATR 5 Tage unter 60 % der ATR 50 Tage
 RUECK_HOCH, RUECK_VON, RUECK_BIS = 10, 1.5, 3.0      # Rücksetzer: 1,5–3 ATR unter dem 10-Tage-Hoch
 LINIE = 50                                            # … über der 50-Tage-Linie
@@ -52,8 +64,8 @@ UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehn
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
 EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
-             "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54)}   # Name, gemessen Ø R 70 T
-SCHWACH_ERLAUBT = ("e1", "e2")
+             "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54),
+             "e6": ("E6", "Flagge", 0.45)}   # Name, gemessen Ø R 70 T (E6: Truppe einstieg24; Kronleuchter +0,77)
 STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
 STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
 
@@ -83,6 +95,10 @@ def _werte(df):
         w["ueber_linie"] = w["m2"] + UEBER_ATR * w["a20"]                  # Überdehnung: Abstand zur 350er in ATR 20
         w["ueber_abst"] = (c - w["m2"]) / w["a20"]
         w["an50"] = l <= w["m50"]                                           # berührt die 50er: dort normalisiert
+        ueblich = pd.Series(tr / c).rolling(JAHR_TAGE, min_periods=JAHR_TAGE // 2).median().shift(UEBERNAHME_VOR).to_numpy()
+        a5 = pd.Series(tr).rolling(UEBERNAHME_TAGE).mean().to_numpy() / c
+        sp5 = ((cs.rolling(UEBERNAHME_TAGE).max() - cs.rolling(UEBERNAHME_TAGE).min()) / cs).to_numpy()
+        w["uebern"] = (a5 <= UEBERNAHME_ATR) & (ueblich >= UEBERNAHME_FAKTOR * a5) & (sp5 <= UEBERNAHME_SPANNE)   # 🤝 je Tag
     ue, m2 = w["ue"], w["m2"]
     w["kreuz"] = np.nonzero(ue[1:] & ~ue[:-1] & ~np.isnan(m2[:-1]))[0] + 1 if len(c) > 1 else np.array([], int)
     return w
@@ -107,6 +123,9 @@ def verlauf(df):
         aus["e2"] = (w["a_k"] < ENGE_ANTEIL * w["a_l"]) & (c > w["m50"])
         aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:])
         aus["e5"] = w["rueck"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
+        aus["e2"] &= ~w["uebern"]                                 # 🤝 festgenagelt ist keine Enge (04.12.2026)
+        aus["e5"] &= ~w["uebern"]
+    aus["e6"] = _flagge(w)
     hochs = np.nonzero(w["neu"])[0]                               # E4: erstes 52-Wochen-Hoch nach ≥ 120 Tagen Base
     for p_, q_ in zip(hochs[:-1], hochs[1:]):
         if q_ - p_ >= BASE_TAGE:
@@ -114,8 +133,32 @@ def verlauf(df):
     return {k: x & gueltig for k, x in aus.items()}
 
 
+def _flagge(w):
+    """E6 Flagge je Tag (einstieg24.py): erster Schluss über dem Flaggenhoch (höchstes Hoch der 5–20 Tage davor), über
+    der 50er, Volumen über dem Schnitt; Stange ≥ 25 % in ≤ 20 Tagen bis zum Flaggenhoch; Rückgang ≤ 25 % und ≤ ½ Stange."""
+    h, l, c, v, n = w["h"], w["l"], w["c"], w["v"], w["n"]
+    aus = np.zeros(n, bool)
+    tmin, tmax = FLAGGE_TAGE
+    hmax = pd.Series(h).rolling(tmax).max().shift(1).to_numpy()
+    with np.errstate(invalid="ignore"):
+        kand = (c > hmax) & (np.r_[np.inf, c[:-1]] <= hmax) & (c > w["m50"]) & (v > w["v50"])
+    for i in np.nonzero(kand)[0]:
+        if i < FLAGGE_STANGE_TAGE + tmax + 1:
+            continue
+        j = i - tmax + int(np.argmax(h[i - tmax:i]))             # Flaggenhoch
+        if not tmin <= i - j <= tmax:
+            continue
+        tief = l[j + 1:i].min() if i > j + 1 else l[j]
+        fuss = l[max(0, j - FLAGGE_STANGE_TAGE):j + 1].min()
+        if fuss <= 0 or h[j] / fuss - 1 < FLAGGE_STANGE:
+            continue
+        if 1 - tief / h[j] <= FLAGGE_TIEFE and (h[j] - tief) <= FLAGGE_ANTEIL * (h[j] - fuss):
+            aus[i] = True
+    return aus
+
+
 def signale(df):
-    """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e5") in dieser Folge."""
+    """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e6") in dieser Folge."""
     vl = verlauf(df)
     return [k for k in EINSTIEGE if len(vl[k]) and vl[k][-1]]
 
@@ -183,7 +226,8 @@ def uebernahme(df):
     """🤝 Übernahme? (Micky 03.12.2026): Kurs am Angebotspreis festgenagelt – die Schwankung der letzten 5 Tage ist höchstens
     1 % des Kurses und höchstens ein Drittel der üblichen (Median des Jahres davor, ohne die letzten 20 Tage), die Spanne
     der Schlusskurse der 5 Tage höchstens 3 %. Dann erzeugen E2 (Enge) und die Überdehnung (winzige ATR) Fehlsignale.
-    Geprüft an SLN (Merck KGaA, 19.10.2026) und den Übernahmetiteln ITGR, TECH, UTZ, HZO; gezeigt, nicht gefiltert."""
+    Geprüft an SLN (Merck KGaA, 19.10.2026) und den Übernahmetiteln ITGR, TECH, UTZ, HZO. Seit 04.12.2026 sperrt 🤝 E2 und
+    E5 (verlauf, w["uebern"] – dieselbe Regel je Tag; einstieg24.py: mit 🤝 −1,57 R)."""
     d = df.dropna(subset=["High", "Low", "Close"])
     if len(d) < JAHR_TAGE // 2:
         return False
@@ -257,7 +301,23 @@ def plan(df, arten):
     return {"art": art, "arten": list(arten), "name": trade_name(arten),
             "zeichen": EINSTIEGE[art][0], "richtung": 1, "einstieg": kurs, "stopp": stopp, "risiko": risiko,
             "ampel": "🟢" if risiko <= zonen.MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
-            "tag": f"{d.index[-1]:%Y-%m-%d}"}
+            "tag": f"{d.index[-1]:%Y-%m-%d}", "enge": _enge_heute(d)}
+
+
+def _enge_heute(d):
+    """Enge am letzten Schluss: ATR 5 ÷ ATR 50 (für die Reihenfolge, einstieg24.py) oder None."""
+    tr = pd.Series(atr_modul._tr(d))
+    k_, l_ = tr.iloc[-ENGE_KURZ:].mean(), tr.iloc[-ENGE_LANG:].mean()
+    return float(k_ / l_) if len(tr) >= ENGE_LANG and l_ else None
+
+
+def folge_gruppe(t, x):
+    """Reihenfolge in einer Stufe (einstieg24.py): 0 = ▲▲▲, 1 = Enge 0,5–0,8, 2 = Rest."""
+    import rueckenwind
+    if rueckenwind.dreifach(x):
+        return 0
+    e = (t or {}).get("enge")
+    return 1 if e is not None and FOLGE_ENGE[0] <= e <= FOLGE_ENGE[1] else 2
 
 
 def gelaende(idx=None):
@@ -304,7 +364,8 @@ def elite(x):
 
 def stufe(t, x, steigt):
     """Stufe eines Long-Einstiegs → ("voll" | "schwach" | "ohne", Grund). t = Trade (plan), x = Titel des Rückenwinds,
-    steigt = gelaende(). Short (gefallener Anführer) → None."""
+    steigt = gelaende(). Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter): voll = Kraft,
+    Gelände steigt, Rang ≥ 70; schwächer = Kraft, Gelände steigt, Rang unter 70."""
     if not t or t.get("richtung", 1) <= 0 or t.get("art") not in EINSTIEGE:
         return None
     import rueckenwind
@@ -314,15 +375,11 @@ def stufe(t, x, steigt):
         fehlt.append("Gelände steigt nicht")
     if kl not in rueckenwind.ANGRIFF_KLASSEN:
         fehlt.append(f"Truppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
-    if rang is None or rang < RANG_KRAFT:
-        fehlt.append(f"Rang {rang if rang is not None else '–'}")
     if fehlt:
         return "ohne", "ohne gemessenen Vorteil: " + ", ".join(fehlt)
-    if rang >= RANG_ELITE:
-        return "voll", f"🎖️ Elite (Rang {rang}), Truppe Kraft, Gelände steigt"
-    if any(a_ in SCHWACH_ERLAUBT for a_ in t.get("arten") or [t["art"]]):
-        return "schwach", f"Rang {rang} (unter 90): E1/E2 tragen schwächer"
-    return "ohne", f"ohne gemessenen Vorteil: Rang {rang} – E3–E5 brauchen die Elite"
+    if rang is not None and rang >= RANG_VOLL:
+        return "voll", f"Truppe Kraft, Gelände steigt, Rang {rang}"
+    return "schwach", f"Truppe Kraft, Gelände steigt, Rang {rang if rang is not None else '–'} (unter 70: +0,70 statt +0,74 R)"
 
 
 def stufe_wort(t, x, steigt):
