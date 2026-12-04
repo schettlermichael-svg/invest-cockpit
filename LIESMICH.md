@@ -2307,3 +2307,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   mit dem Kronleuchter“ statt „Teilgewinne sichern, Stopps eng“.
 - 04.12.2026: Name in der App jetzt „Kronleuchter-Exit“ (Micky).
 - 04.12.2026: Aufklappfeld „So funktioniert der Kronleuchter-Exit“ (depotleiste.kronleuchter_erklaerung) auf Depot- und System-Seite: Name, Regel in 5 Schritten, Skizze, Zahlenbeispiel, warum 8 ATR mit Messung.
+
+### 04.12.2026 · Livermores Notizbuch gemessen (einstieg27)
+- Markt-Ampel (Spitze + Heer) bringt zum Gelände nichts: grün +0,77 R ≈ alle +0,75, gelb +0,57 (3 von 4 darunter);
+  bei nicht steigendem Gelände rettet grün nichts (−0,16). S&P-Notizbuch ohne Ordnung.
+- Lage Tag 🟢 +0,92 (4 von 4) – trägt nur über „Front gefallen, ältere Stellung darüber“: +1,28 (4 von 4, n 3225);
+  sonst Tag 🟢 +0,73 wie alle. Lage Woche ohne Ordnung (🟡 +0,86 vor 🟢 +0,69).
+- Dicht unter der Front (≤ 1 ATR) +0,61 (0 von 4); ✈️ frei +0,73 – kein Vorteil.
+- Livermores Einstieg (Front fällt, Regel 10a/10d) ohne Edge: +0,34 gegen +0,42 am beliebigen Tag (Truppe +0,43 / +0,49).
+- Noch nichts umgebaut (Entscheidung bei Micky).
