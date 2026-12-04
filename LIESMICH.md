@@ -2365,3 +2365,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Analyse: Livermore-Karte ohne Spanne/🦬 Ausbruch/📒, ohne doppelten Einstieg und Einigkeit; Fallen ohne Trade
   (Einstieg/Stopp/Ziel – Short nur der gefallene Anführer); Abschnitte als „ungemessen“ gekennzeichnet.
 - Depot „Nach dem Kauf“: Zirkel grau als „ungemessen“ statt ✓ grün bzw. ⚠ gelb.
+
+### 04.12.2026 · Zahlentermin: Streuung (einstieg29.py)
+- E1–E6, Kronleuchter-Exit, Lücken zum Eröffnungskurs. Ø R: Zahlen in 1–5 T +0,85 gegen später +0,66 (alle), Truppe
+  +0,89 gegen +0,86 – im Schnitt kein Schaden. Aber das Ende: Truppe Verlust ≤ −2 R 1,8 % gegen 0,7 % (2,6-fach),
+  ≤ −3 R 0,42 % gegen 0,24 %, 1-%-Quantil −2,4 R gegen −1,8 R.
+- Lücke am Reaktionstag ≤ −3 ATR (durch den Anfangsstopp): alle 4,8 %, Truppe 2,4 % – an anderen Tagen 0,04 % bzw.
+  0,02 %; ≤ −5 ATR 1,3 % bzw. 0,3 %. Nach oben ≥ +3 ATR: Truppe 11,7 %.
+- Noch nichts umgebaut (Entscheidung bei Micky): 📅 als Risiko-Hinweis mit gemessener Quote.

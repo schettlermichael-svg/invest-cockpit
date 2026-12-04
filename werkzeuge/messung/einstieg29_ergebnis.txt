@@ -1,0 +1,22 @@
+Zahlentermin: Streuung statt Schnitt (einstieg29.py, 04.12.2026). E1–E6, Stopp 3 ATR, Kronleuchter-Exit, Lücken zum Eröffnungskurs.
+
+alle Titel mit Gewinndaten
+          Gruppe     n  Ø R Kron  Median R  ≤ −1,5 R %  ≤ −2 R %  ≤ −3 R %  1-%-Quantil R  schlimmster R  ≥ +3 R %
+ Zahlen in 1–5 T  5215      0.85      -1.0         2.4      1.02      0.31          -2.02          -10.3      16.4
+Zahlen in 6–15 T 15155      0.55      -1.0         2.5      0.99      0.20          -1.97           -8.4      13.4
+   Zahlen später 78487      0.66      -1.0         1.5      0.70      0.22          -1.73         -353.5      14.1
+
+Truppe (Kraft · Gelände steigt · Rang ≥ 70)
+          Gruppe     n  Ø R Kron  Median R  ≤ −1,5 R %  ≤ −2 R %  ≤ −3 R %  1-%-Quantil R  schlimmster R  ≥ +3 R %
+ Zahlen in 1–5 T  1181      0.89     -0.98         3.8      1.78      0.42          -2.42           -3.2      15.7
+Zahlen in 6–15 T  3391      0.70     -1.00         2.6      0.88      0.12          -1.90           -6.5      13.7
+   Zahlen später 19187      0.86     -0.83         1.4      0.68      0.24          -1.77           -6.6      15.3
+
+Lücke über Nacht in ATR (abwärts ≤ −3 ATR = durch den Anfangsstopp eines Kaufs am Vortag)
+     Sicht          Tag      n  ≤ −3 ATR %  ≤ −5 ATR %  ≤ −8 ATR %  ≥ +3 ATR %  1-%-Quantil ATR
+alle Titel Reaktionstag  32731        4.78        1.25        0.24        5.66             -5.4
+alle Titel  anderer Tag 423065        0.04        0.01        0.00        0.05             -0.9
+    Truppe Reaktionstag   4981        2.35        0.32        0.04       11.68             -3.7
+    Truppe  anderer Tag  68851        0.02        0.01        0.00        0.09             -0.9
+
+Positionen mit Zahlen in 1–5 T, Lücke am Reaktionstag (n 5109): ≤ −3 ATR 4.0 % · ≤ −5 ATR 1.1 % · ≥ +3 ATR 5.2 %
