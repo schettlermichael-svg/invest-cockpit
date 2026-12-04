@@ -29,7 +29,8 @@ Stufe (statt der Note; gezeigt, nicht gefiltert) – seit 04.12.2026 nach dem Kr
   🟡 schwächer  Truppe Kraft · Gelände steigt · Rang unter 70 (+0,70 R)
   ⚪ ohne       sonst – mit Grund (Truppe 3–5 oder Gelände nicht steigend; Rang ≥ 90 ohne Kraft nur +0,56 R)
   Vorher (02.12.) galt voll erst ab Rang 90 – gemessen mit festem Ausstieg nach 70 Tagen, der die großen Läufe abschnitt.
-Reihenfolge in einer Stufe (einstieg24.py): ▲▲▲ (+1,04 gegen +0,67, 4 von 4), dann Enge 0,5–0,8 (ATR 5 ÷ ATR 50;
+Reihenfolge in einer Stufe (einstieg24/28.py): ▲▲▲ (+1,04 gegen +0,67, 4 von 4) und 🚩 Rückeroberung (+1,28 gegen
++0,69, 4 von 4), dann Enge 0,5–0,8 (ATR 5 ÷ ATR 50;
 +1,07 / +0,85, 3 von 4), dann der Rest, je nach Klasse. Rang und E-Nummer sortieren nicht (gemessen ohne Ordnung).
 Stopp-Abstand 1,5–5 ATR gemessen (einstieg14.py): bestes Feld 2–3 ATR; 3 ATR einheitlich (Micky 02.12.2026).
 """
@@ -340,7 +341,16 @@ def plan(df, arten):
     return {"art": art, "arten": list(arten), "name": trade_name(arten),
             "zeichen": EINSTIEGE[art][0], "richtung": 1, "einstieg": kurs, "stopp": stopp, "risiko": risiko,
             "ampel": "🟢" if risiko <= zonen.MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
-            "tag": f"{d.index[-1]:%Y-%m-%d}", "enge": _enge_heute(d)}
+            "tag": f"{d.index[-1]:%Y-%m-%d}", "enge": _enge_heute(d), "rueck": _rueck(d)}
+
+
+def _rueck(d):
+    """🚩 Rückeroberung am letzten Schluss (livermore.rueckeroberung) – Zeichen und Reihenfolge (einstieg28.py)."""
+    import livermore
+    try:
+        return livermore.rueckeroberung(d)
+    except Exception:  # noqa: BLE001 – ohne Notizbuch kein Zeichen
+        return False
 
 
 def _enge_heute(d):
@@ -351,9 +361,9 @@ def _enge_heute(d):
 
 
 def folge_gruppe(t, x):
-    """Reihenfolge in einer Stufe (einstieg24.py): 0 = ▲▲▲, 1 = Enge 0,5–0,8, 2 = Rest."""
+    """Reihenfolge in einer Stufe (einstieg24/28.py): 0 = ▲▲▲ oder 🚩 Rückeroberung, 1 = Enge 0,5–0,8, 2 = Rest."""
     import rueckenwind
-    if rueckenwind.dreifach(x):
+    if rueckenwind.dreifach(x) or (t or {}).get("rueck"):
         return 0
     e = (t or {}).get("enge")
     return 1 if e is not None and FOLGE_ENGE[0] <= e <= FOLGE_ENGE[1] else 2

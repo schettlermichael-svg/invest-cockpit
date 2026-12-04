@@ -242,6 +242,23 @@ def steht(c, a, p_):
     return not weg.any()
 
 
+def rueckeroberung(df, nb=None):
+    """🚩 Rückeroberung (Micky 04.12.2026, einstieg27/28.py): die Front (letzter Pivotal Point oben) ist gefallen –
+    ein Schluss 1 ATR darüber –, aber eine ältere Stellung der letzten STELLUNG_JAHRE Jahre steht noch über dem Kurs:
+    der Titel holt sich Gelände zurück, das er schon einmal gehalten hat. Gemessen an E1–E6 der Truppe (Kronleuchter-
+    Exit): mit +1,28 R gegen +0,69 R ohne, 4 von 4 Abschnitten; trägt in E2 (+2,12 gegen +0,85), E6 (+1,34 gegen +0,74)
+    und E5 (+1,14 gegen +0,63), nicht in E1, E3, E4. → bool."""
+    nb = nb or notizbuch(df)
+    if not nb:
+        return False
+    kurs = float(df["Close"].iloc[-1])
+    stehend = offene(df, nb)
+    if not any(p_["preis"] > kurs for p_ in stehend):
+        return False
+    hochs = [p_ for p_ in nb["pivotal"] if p_["art"] == "hoch"]
+    return bool(hochs) and not any(p_ is hochs[-1] for p_ in stehend)
+
+
 def front(df, nb=None):
     """Die Frontkarte (Micky 26.11.2026): Livermores stehende Pivotal Points nach Rang → {offen: [alle stehenden],
     stark: {(i, art)}, oben, unten (die Front = Spanne, sofern sie steht), ziel (nächste stehende Stellung über dem

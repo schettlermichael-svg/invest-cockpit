@@ -298,7 +298,7 @@ def einstiege_block(erg):
     for tk in lang:
         s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
         gruppen_[s_[0] if s_ else "ohne"].append(tk)
-    wort = {"voll": "volle Stufe – Truppe Kraft, Gelände steigt, Rang ≥ 70 · Reihenfolge: ▲▲▲, dann Enge 0,5–0,8, dann der Rest",
+    wort = {"voll": "volle Stufe – Truppe Kraft, Gelände steigt, Rang ≥ 70 · Reihenfolge: ▲▲▲ und 🚩, dann Enge 0,5–0,8, dann der Rest",
             "schwach": "schwächer – Truppe Kraft, Gelände steigt, Rang unter 70",
             "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
 
@@ -330,7 +330,7 @@ def einstiege_block(erg):
     return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
                  f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Truppe Kraft, Gelände steigt, Stopp 3 ATR): '
-                 f'E1–E5 +0,74 R · E6 Flagge +0,77 R · beliebiger Tag +0,51 R; ▲▲▲ +1,04 R. Übernahmetitel (🤝) sind kein '
+                 f'E1–E5 +0,74 R · E6 Flagge +0,77 R · beliebiger Tag +0,51 R; ▲▲▲ +1,04 R; 🚩 Rückeroberung +1,28 R. Übernahmetitel (🤝) sind kein '
                  f'Einstieg (gemessen −1,57 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
@@ -575,7 +575,7 @@ SPALTEN_HILFE = {
                 "🟡 schwächer = Truppe Kraft, Gelände steigt, Rang unter 70 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): "
                 "E1 Rücksetzer nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Neues Hoch nach langer Pause +0,66 · "
                 "E5 leiser Rücksetzer +0,54 · E6 Flagge +0,45 (mit Kronleuchter-Exit +0,77) · beliebiger Tag +0,38. 🤝 Übernahme sperrt "
-                "E2 und E5. 🐻 gefallener Anführer: short, 5 Tage",
+                "E2 und E5. 🚩 Rückeroberung (Front gefallen, ältere Stellung darüber): mit +1,28 R gegen +0,69 (E2, E5, E6). 🐻 gefallener Anführer: short, 5 Tage",
     "🌡️ Überdehnung": "Abstand des Schlusses zur 350-Tage-Linie in ATR 20 (Faith; 03.12.2026). ⚠️ überdehnt ab 10 ATR: "
                       "dort zu kaufen ist gemessen der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T), ein Short "
                       "verliert trotzdem · ⚠️ wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste "

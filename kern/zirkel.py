@@ -23,7 +23,7 @@ from masse import JAHR_TAGE
 
 KURSE_MIN = 60                  # Technik: darunter weder Base noch Kreislauf
 TRADE_FELDER = ("art", "arten", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet",
-                "tag", "frist", "frist_tag")
+                "tag", "frist", "frist_tag", "enge", "rueck")   # enge und rueck für die Reihenfolge (04.12.2026)
 
 
 def _gewinne(tk):
@@ -309,7 +309,8 @@ def einstieg_wort(tk, t, rw=None, steigt=None):
     zusatz = (" · 🤝 Übernahme? – Kurs festgenagelt" if x_.get("uebernahme") else
               " · ↘ an der 50er" if u.get("an50") and not u.get("heute") else
               " · ⚠️ überdehnt" if u.get("stand") in ("über", "wirkt") else "")
-    return f'{einstieg.STUFE[s_[0]]} {t["name"]}{zusatz}'
+    rueck = " · 🚩 Rückeroberung" if t.get("rueck") else ""                      # einstieg28.py (04.12.2026)
+    return f'{einstieg.STUFE[s_[0]]} {t["name"]}{rueck}{zusatz}'
 
 
 _GRUPPEN = {}

@@ -187,6 +187,9 @@ def einstieg_karten(r):
            + (" · 🎖️ Elite" if einstieg.elite(x) else ""))
           if x.get("rang") is not None else "Rang –",
           f'Lage {ampel} {t(wort)}']
+    if livermore.rueckeroberung(df):                                       # 🚩 Rückeroberung (einstieg28, 04.12.2026)
+        k1.append(f'<b style="color:{GRUEN}">🚩 Rückeroberung</b> – die Front ist gefallen, eine ältere Stellung steht noch '
+                  f'darüber · mit E2, E5 oder E6 gemessen +1,28 R gegen +0,69 R')
     if einstieg.uebernahme(df):                                        # 🤝 festgenagelt (03.12.2026)
         k1.append(f'<b style="color:{GELB}">🤝 Übernahme?</b> – Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und höchstens '
                   f'ein Drittel der üblichen): E2 Enge und die Überdehnung sagen hier nichts')

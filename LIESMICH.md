@@ -2347,3 +2347,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Beitrag zum Gelände“. Das Gelände ist die eine Ampel.
 - Kraft-Karte: „🎖️ Elite (Rang ab 90, Zeichen)“ statt „bei allen Einstiegen am stärksten“.
 - Wächter: `freitag`, `FREITAG_SCHLUSS_PCT`, `bahn` in GEFALLEN.
+
+### 04.12.2026 · 🚩 Rückeroberung (einstieg28.py)
+- Front (letzter Pivotal Point oben) gefallen, ältere Stellung der letzten 2 Jahre steht noch über dem Kurs
+  (`livermore.rueckeroberung`). E1–E6 Truppe: mit +1,28 R gegen +0,69 R ohne (4 von 4); E2 +2,12 / +0,85 (4 von 4),
+  E6 +1,34 / +0,74 (4 von 4), E5 +1,14 / +0,63 (3 von 4); E1, E3, E4 ohne Unterschied. Alle Rangbänder 70–100 vorn,
+  alle Titel vorn (4 von 4); bei nicht steigendem Gelände nicht.
+- Eingebaut: `einstieg.plan` trägt `rueck`, `zirkel.TRADE_FELDER` speichert jetzt `enge` und `rueck` (enge fehlte –
+  die Sortierung nach Enge griff in Liste und Morgenmeldung bisher nicht), `einstieg.folge_gruppe`: 🚩 wie ▲▲▲ zuerst,
+  `zirkel.einstieg_wort`: „· 🚩 Rückeroberung“ (Liste Einstiege, Morgenmeldung, Titelseite), Karte „Wo stehe ich?“.
