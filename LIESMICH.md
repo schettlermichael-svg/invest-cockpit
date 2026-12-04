@@ -2356,3 +2356,12 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
 - Eingebaut: `einstieg.plan` trägt `rueck`, `zirkel.TRADE_FELDER` speichert jetzt `enge` und `rueck` (enge fehlte –
   die Sortierung nach Enge griff in Liste und Morgenmeldung bisher nicht), `einstieg.folge_gruppe`: 🚩 wie ▲▲▲ zuerst,
   `zirkel.einstieg_wort`: „· 🚩 Rückeroberung“ (Liste Einstiege, Morgenmeldung, Titelseite), Karte „Wo stehe ich?“.
+
+### 04.12.2026 · Seiten geprüft (Lage, Einstiege, Truppen, Strömung, Analyse, Depot)
+- Lage: Hinweis „Spitze und Heer – gemessen ohne Beitrag zum Gelände“ in der Markt-Kachel; Gelände-Text mit den
+  Zahlen des Kronleuchter-Exits (+0,75 R, steigt nicht −0,06 R) statt der alten 70-Tage-Werte.
+- Truppen: 📅 Zahlen ohne 🔴/🟡 (einstieg22: Einstieg vor den Zahlen schadet nicht), Hinweis auf Lücken bei Knock-outs.
+- Strömung: Spalte „Jahreszeit (ungemessen)“.
+- Analyse: Livermore-Karte ohne Spanne/🦬 Ausbruch/📒, ohne doppelten Einstieg und Einigkeit; Fallen ohne Trade
+  (Einstieg/Stopp/Ziel – Short nur der gefallene Anführer); Abschnitte als „ungemessen“ gekennzeichnet.
+- Depot „Nach dem Kauf“: Zirkel grau als „ungemessen“ statt ✓ grün bzw. ⚠ gelb.

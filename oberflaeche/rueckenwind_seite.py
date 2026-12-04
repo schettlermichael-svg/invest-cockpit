@@ -154,7 +154,7 @@ def wetterkarte(erg, art):
     kopf = (f'<div style="display:grid;grid-template-columns:minmax(140px,260px) repeat(5,30px) 1fr;gap:6px;'
             f'font-size:11px;color:{TEXT_3};padding:0 0 4px">'
             f'<span>{art}</span><span>−4</span><span>−3</span><span>−2</span><span>−1</span><span>heute</span>'
-            f'<span>Jahreszeit</span></div>')
+            f'<span title="Zirkel der Branche – Beschreibung, ungemessen">Jahreszeit (ungemessen)</span></div>')
     teile = []
     for feld in ordnung:
         liste = sorted((g for g in gr if g["feld"] == feld),
@@ -593,7 +593,8 @@ SPALTEN_HILFE = {
     "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (1,30 gegen 1,20)",
     "Volumen": "🏜️ trocken: kaum noch Verkäufer vor dem Ausbruch (Minervini; an Setups 1,50 gegen 1,23) · 🧲 Absorption in "
                "den letzten 10 Tagen an der Stütze (Wyckoff; nur kurzfristig: E20 1,38 gegen 1,19)",
-    "📅 Zahlen": "Zahlentermin in den nächsten 14 Tagen – kein Signal, sondern Risiko (🔴 bis 7 Tage · 🟡 bis 14 Tage)"}
+    "📅 Zahlen": "Zahlentermin in den nächsten 14 Tagen – nur Hinweis, keine Ampel: gemessen schadet ein Einstieg bis 5 Tage "
+                 "vor den Zahlen nicht (einstieg22); bei Knock-outs bleibt das Risiko einer Lücke über den Stopp hinweg"}
 
 
 def liste(erg, nur=None):
@@ -622,7 +623,7 @@ def liste(erg, nur=None):
             "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x), "Momentum": _momentum_zeichen(x),
             "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),
-            "📅 Zahlen": (f'{"🔴" if warn == "rot" else "🟡"} {termin.split(" (")[0]}' if warn else "")})
+            "📅 Zahlen": (f'📅 {termin.split(" (")[0]}' if warn else "")})   # ohne Ampel (einstieg22, 04.12.2026)
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
         if nur and o["tk"] not in wl[nur]:
             continue

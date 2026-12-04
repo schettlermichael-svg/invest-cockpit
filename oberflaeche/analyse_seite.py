@@ -9,7 +9,6 @@ Woche) · Relative Stärke · Geldfluss. AVWAP und Zange seit 03.12.2026 entfern
 import pandas as pd
 
 import gestaltung
-import zonen
 from gestaltung import TEXT_2, karte, seite, t, zeilen
 
 # ── Feste Regeln der Anzeige ─────────────────────────────────────────────────────────────────────────────────────────
@@ -34,17 +33,14 @@ def _p(x):
 
 
 # ── Struktur nach Livermore (26.11.2026) ─────────────────────────────────────────────────────────────────────────
-def livermore_zeilen(rz, fallen, mit_ebenen=True):
-    """Struktur nach Livermore aus der Fährte der Titelseite (rz = zonenseite.rechnen): Lage, Frontkarte, Spanne und
-    Phase der Tagesebene, Einstieg (E1–E5 oder gefallener Anführer), Einigkeit der Ebenen, Fallen. mit_ebenen=False:
-    auf der Seite steht die Einigkeit schon im Lagebericht (🧭) – nicht doppelt."""
+def livermore_zeilen(rz, fallen):
+    """Struktur nach Livermore aus der Fährte der Titelseite (rz = zonenseite.rechnen): Lage und Frontkarte der
+    Tagesebene, Fallen als Zeichen – Karte, ungemessen (seit 04.12.2026 ohne Spanne/Ausbruch, Einstieg, Einigkeit)."""
     import livermore
     df = rz["df"].dropna(subset=["High", "Low", "Close"])
     nb = livermore.notizbuch(df)
     if not nb:
         return [("⚪", "Livermores Notizbuch: zu wenige Kerzen")]
-    fu = rz["fuehrte"]
-    la, tr = fu["lage"]["Tag"], fu["trade"]
     fr = livermore.front(df, nb)
     a_, w_ = livermore.lage(nb["spalte"])
     z = [(a_, f"Lage {w_} – Livermore schreibt heute in der Spalte {livermore.SPALTEN[nb['spalte']]}")]
@@ -54,30 +50,13 @@ def livermore_zeilen(rz, fallen, mit_ebenen=True):
         z.append(("🪝", f"Unterkante (letzter Pivotal Point unten) {_k(fr['unten']['preis'])} ({_d(fr['unten']['tag'])})"))
     for p_, wort_ in ((fr["ziel"], "Decke"), (fr["boden"], "Boden")):   # ✈️ seit 04.12.2026 raus (einstieg27)
         if p_:
-            z.append(("🪝", f"Nächste {wort_} (stehender Pivotal Point): {_k(p_['preis'])} ({_d(p_['tag'])}) – "
+            z.append(("🪝", f"{'Nächste' if wort_ == 'Decke' else 'Nächster'} {wort_} (stehender Pivotal Point): {_k(p_['preis'])} ({_d(p_['tag'])}) – "
                             f"{_p((p_['preis'] / fr['kurs'] - 1) * 100)} vom Kurs"))
     z.append(("⚪", f"{len(fr['offen'])} Pivotal Points stehen noch (gefallen erst mit einem Schluss 1 ATR jenseits)"))
-    if la and la.get("zone"):
-        z.append(("🟡" if la["richtung"] == 0 else "🦬" if la["richtung"] > 0 else "🐻",
-                  f"{la['name']} {_k(la['zone'][0])}–{_k(la['zone'][1])}: {la['zeichen']} {la['wort']}"
-                  + (f" · {la['info']}" if la.get("info") else "")))
-    elif la:
-        z.append(("🐻" if la["richtung"] < 0 else "🦬", f"{la['zeichen']} {la['wort']}"
-                  + (f" ({_k(la['kante'])})" if la.get("kante") else "")))
-    if tr:                                        # der Einstieg (02.12.2026): E1–E5 oder der gefallene Anführer
-        import zirkel
-        z.append(("🦬" if tr["richtung"] > 0 else "🐻",
-                  f"Einstieg {zirkel.einstieg_wort(rz['tk'], tr) or tr['name']} {'long' if tr['richtung'] > 0 else 'short'}: "
-                  + zonen.plan_kurz(tr, gestaltung.zahl)))
-    else:
-        z.append(("⚪", "Kein Einstieg heute"))
-    ei = fu.get("einigkeit")
-    if ei and mit_ebenen:
-        z.append(({"auf": "🦬", "ab": "🐻"}.get(ei["alle"], "🟡"),
-                  "Ebenen: " + " · ".join(f"{n} {a__} {w__}" for n, (a__, w__) in ei["ebenen"].items())
-                  + {"auf": " – Einigkeit: Vormarsch auf allen drei", "ab": " – Einigkeit: Rückzug auf allen drei"}.get(ei["alle"], "")))
-    for f in fallen:
-        z.append(("🦊", f))
+    # Spanne mit Ausbruch/📒, Einstieg (steht im Urteil) und Einigkeit sind seit 04.12.2026 raus: Livermores Ausbruch
+    # gemessen ohne Vorteil (einstieg27), 📒 seit 03.12. entfernt, Einigkeit ungemessen
+    for f in fallen:                              # Fallen als Zeichen, ohne Trade (Short nur der gefallene Anführer)
+        z.append(("🦊", f.split(" · Einstieg ")[0]))
     if not fallen:
         z.append(("🟢", "Keine Falle: kein Spring, Upthrust oder Fehlausbruch nach den Regeln des Cockpits"))
     return z
@@ -306,16 +285,16 @@ def seite_analyse(tk):
                    + gestaltung.zeichen_legende(), f"{r['tk']} · Tiefenanalyse")]
     import zonenseite
     teile.append(karte(zonenseite.lagebericht(r["rz"])
-                       + zeilen(livermore_zeilen(r["rz"], r["fallen"], mit_ebenen=False)), "Struktur nach Livermore · Frontkarte"))
+                       + zeilen(livermore_zeilen(r["rz"], r["fallen"])), "Struktur nach Livermore · Frontkarte (Karte, ungemessen)"))
     pr, quelle = _profil_tag(r)
     if et:
-        teile.append(karte(zeilen(gelaende_zeilen(pr, et["alt"], kurs, quelle)), "Gelände nach Dalton · Profil der Spanne"))
+        teile.append(karte(zeilen(gelaende_zeilen(pr, et["alt"], kurs, quelle)), "Gelände nach Dalton · Profil der Spanne (ungemessen)"))
         ew = r["ebenen"]["Woche"]
         teile.append(karte('<div style="font-weight:600">je Tag</div>'
                            + zeilen(wander_zeilen(et["wander"], kurs, "Tag", "30-Minuten-Kerzen"))
                            + '<div style="font-weight:600;margin-top:10px">je Woche</div>'
                            + zeilen(wander_zeilen(ew["wander"] if ew else None, kurs, "Woche", "Stundenkerzen")),
-                           "Wertwanderung · POC je Kerze"))
+                           "Wertwanderung · POC je Kerze (ungemessen)"))
     tab = [(f"Titel {r['tk']}", tiefe.leistung(df["Close"])), ("S&P 500", tiefe.leistung(idx["Close"]))]
     for name, sym in ((f"Sektor {sektoren.SEKTOREN.get(r['sek'], '')}", r["sek"]), ("Branche", r["bra"])):
         if sym and r["alle"].get(sym) is not None:

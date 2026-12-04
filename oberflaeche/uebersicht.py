@@ -210,13 +210,13 @@ def seite_uebersicht():
                     f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen ({zahl(gw["linie_vor"])}) · '
                     f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>'
                     f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
-                    f'tragen E1–E6 (Ø R nach 70 Tagen bis +0,86 gegen +0,38 am beliebigen Tag). Alles darunter ist '
+                    f'tragen E1–E6 (Kronleuchter-Exit, Truppe: +0,75 R; steigt das Gelände nicht: −0,06 R). Alles darunter ist '
                     f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
     kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)
-        _kachel("Markt · Beschreibung", "grau", mm["wort"], "",
-                "Spitze und Heer im Notizbuch – gemessen ohne Beitrag zum Gelände (einstieg27: grün +0,77 R, alle +0,75)",
-                markt_mehr,
+        _kachel("Markt · Beschreibung", "grau", mm["wort"], "", "", markt_mehr,
                 (f'<div style="font-size:14px;color:{TEXT};line-height:1.5">{t(blut(m))}</div>' if blut(m) else "")
+                + f'<div style="font-size:12px;color:{TEXT_3}">Spitze und Heer im Notizbuch – gemessen ohne Beitrag zum '
+                  f'Gelände (einstieg27: Einstiege bei „Vormarsch“ +0,77 R, alle +0,75 R)</div>'
                 + _markt_spalten(mm))
         if mm else "",   # eine Ampel (Micky 12.11.2026), seit 26.11.2026 Spitze und Heer
         _kachel("Moral der Truppe · Beschreibung", "grau", p["zone"], "", pendel_zeile, pendel),
