@@ -2293,3 +2293,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Skizze der sieben Stockwerke (Gelände, Kursfeld Orientierung, Kursfeld Spanne/Stellungen, Profil, Volumen/Enge,
   Zeichen, Relative Stärke), je Stockwerk die Ebene und jedes Element mit Farbe und Bedeutung; alle Einträge der
   alten Legende stehen darin, neu erklärt: der blaue Kanal (10-Tage-Hoch + Rücksetzer-Zone) und die RS-Linien.
+
+### 04.12.2026 · Schluss des Tages und des Freitags gemessen – kein Signal (einstieg26)
+- Schlusslage (oberes / unteres Fünftel der Tagesspanne), Richtung, Freitag gegen Mo–Do, gute Woche mit starkem
+  oder schwachem Freitag; Wirkung in ATR auf Lücke, T+1, T+5, T+20 (3,5 Mio. Tage). Unterschiede höchstens einige
+  Hundertstel ATR, eher umgekehrt: nach schwachem Schluss T+1 +0,034 gegen +0,015 nach starkem; gute Woche +
+  starker Freitag: Montag +0,002, Woche danach +0,07 gegen +0,10 bei allen Freitagen. These „starker Freitag = Stärke“
+  nicht bestätigt. E1–E6 in der Truppe: Schluss des Signaltags ohne Unterschied (stark +0,77 · Mitte +0,73 ·
+  schwach +0,79). Nichts eingebaut.
