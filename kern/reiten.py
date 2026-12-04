@@ -1,9 +1,9 @@
 """Der nachgezogene Stopp und die Reibung nach dem Kauf (Gefechtsordnung Schritt 5).
 
-  nachgezogen(...)     Der Kronleuchter (Micky 03.12.2026, einstieg21.py): der Stopp liegt 8 ATR unter dem höchsten Schluss
+  nachgezogen(...)     Der Kronleuchter-Exit (Micky 03.12.2026, einstieg21.py): der Stopp liegt 8 ATR unter dem höchsten Schluss
                        seit dem Kauf und steigt nur, nie unter den Anfangsstopp (3 ATR); er steht im Markt (Tief berührt =
                        raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage gehalten),
-                       in 4 von 4 Abschnitten vorn. Short (gefallener Anführer): kein Kronleuchter – Stopp über dem
+                       in 4 von 4 Abschnitten vorn. Short (gefallener Anführer): kein Kronleuchter-Exit – Stopp über dem
                        Erholungshoch, raus am Schluss von Tag 5 (zonen.SHORT_FRIST, gemessen 30.11.2026).
                        Vorher (25.11.–03.12.2026) Livermore: ¼ ATR unter jedem Pivotal Point, Regel 10b, 20er ab Tag 3 –
                        10b, 10e und der 20er stehen seitdem nur noch als Zeichen (zeichen_nach_dem_kauf).
@@ -24,7 +24,7 @@ KRONLEUCHTER_ATR = 8.0      # Stopp 8 ATR unter dem höchsten Schluss seit dem K
 
 
 def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
-    """Kronleuchter einer Position → {stopp, linie, regel, raus, raus_grund, tag_nr, hoechst}.
+    """Kronleuchter-Exit einer Position → {stopp, linie, regel, raus, raus_grund, tag_nr, hoechst}.
       stopp    höchster Schluss seit dem Kauf (Kauftag eingeschlossen) − 8 ATR (14 Tage, am Tag dieses Schlusses), steigt
                nur und liegt nie unter dem Anfangsstopp; gilt ab dem Tag danach.
       raus     ein Tief nach dem Kauf hat den Stopp berührt, der an jenem Tag galt (Stopp im Markt).
@@ -61,7 +61,7 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
             kand = bester - KRONLEUCHTER_ATR * a[i]
             if kand > stopp:
                 stopp = float(kand)
-                aus.update(linie="Kronleuchter",
+                aus.update(linie="Kronleuchter-Exit",
                            regel=f"8 ATR unter dem höchsten Schluss seit dem Kauf {bester:.2f} ({df.index[i]:%d.%m.})")
     aus.update(stopp=stopp, hoechst=bester)
     return aus

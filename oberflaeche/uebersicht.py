@@ -79,7 +79,7 @@ def blut(m):
     """🩸 Blut auf den Straßen (Rothschild; Marks: gierig, wenn andere ängstlich sind) – ein Zeichen statt einer Ampel
     (Micky 01.12.2026): nur wenn der VIX-Rang in 10 Jahren ab 80 steht, sonst "". Gemessen (Ebene Tag, Long-Setups,
     robust): VIX-Rang ab 80 E70 1,62 · 50–80 1,25 · unter 50 1,10; in 3 von 4 Zeitabschnitten vorn, 2022 nicht
-    (die Angst hielt monatelang an). Mit E1–E5 und Kronleuchter (einstieg22.py, 03.12.2026): alle Titel +1,12 R gegen
+    (die Angst hielt monatelang an). Mit E1–E5 und Kronleuchter-Exit (einstieg22.py, 03.12.2026): alle Titel +1,12 R gegen
     +0,36 bei Rang < 50, 3 von 4 Abschnitten vorn; in der Truppe (Gelände steigt) +1,48 gegen +0,62, aber nur 1 von 4 –
     getragen von 2020–21. Wirkt auf den ganzen Markt, nicht auf einzelne Titel."""
     if not m or m.get("vix_rang") is None or m["vix_rang"] < BLUT_RANG:

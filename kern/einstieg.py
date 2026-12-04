@@ -18,13 +18,13 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
   E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
      1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen der letzten 3 Tage unter 70 % des 50-Tage-Schnitts;
      die Nähe zur 50er macht keinen Unterschied.
-  E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Truppe +0,45 R (70 T) · +0,77 R Kronleuchter
+  E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Truppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
      Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
      Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
   🤝 Übernahme sperrt E2 und E5 (04.12.2026, einstieg24.py: mit 🤝 −1,57 R über alle Titel, ohne +0,58 R): ein am
      Angebotspreis festgenagelter Kurs ist keine Enge.
 
-Stufe (statt der Note; gezeigt, nicht gefiltert) – seit 04.12.2026 nach dem Kronleuchter (einstieg24.py, Micky):
+Stufe (statt der Note; gezeigt, nicht gefiltert) – seit 04.12.2026 nach dem Kronleuchter-Exit (einstieg24.py, Micky):
   🟢 voll       Truppe Kraft · Gelände steigt · Rang ≥ 70 (Rang 90+ +0,74 · 80–89 +0,74 · 70–79 +0,73 R)
   🟡 schwächer  Truppe Kraft · Gelände steigt · Rang unter 70 (+0,70 R)
   ⚪ ohne       sonst – mit Grund (Truppe 3–5 oder Gelände nicht steigend; Rang ≥ 90 ohne Kraft nur +0,56 R)
@@ -41,7 +41,7 @@ from masse import JAHR_TAGE, VOL_TAGE
 
 KAUF_STOPP_ATR = 3.0       # Stopp 3 ATR unter dem Kauf (gemessen 2–3 ATR am besten, Micky 02.12.2026)
 RANG_ELITE = 90            # 🎖️ Elite: RS-Rang ab 90 (Zeichen; die Stufe hängt seit 04.12.2026 nicht mehr daran)
-RANG_VOLL = 70             # volle Stufe ab Rang 70 (einstieg24.py, Kronleuchter: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R)
+RANG_VOLL = 70             # volle Stufe ab Rang 70 (einstieg24.py, Kronleuchter-Exit: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R)
 FOLGE_ENGE = (0.5, 0.8)    # Reihenfolge: Enge 0,5–0,8 nach ▲▲▲ (einstieg24.py: +1,07 / +0,85 R, 3 von 4)
 FLAGGE_STANGE, FLAGGE_STANGE_TAGE = 0.25, 20          # E6 Flagge: Stange ≥ +25 % in höchstens 20 Tagen
 FLAGGE_TAGE = (5, 20)                                 # … Flagge 5–20 Tage seit dem Flaggenhoch
@@ -65,7 +65,7 @@ UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehn
 
 EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
              "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54),
-             "e6": ("E6", "Flagge", 0.45)}   # Name, gemessen Ø R 70 T (E6: Truppe einstieg24; Kronleuchter +0,77)
+             "e6": ("E6", "Flagge", 0.45)}   # Name, gemessen Ø R 70 T (E6: Truppe einstieg24; Kronleuchter-Exit +0,77)
 STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
 STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
 
@@ -403,7 +403,7 @@ def elite(x):
 
 def stufe(t, x, steigt):
     """Stufe eines Long-Einstiegs → ("voll" | "schwach" | "ohne", Grund). t = Trade (plan), x = Titel des Rückenwinds,
-    steigt = gelaende(). Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter): voll = Kraft,
+    steigt = gelaende(). Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter-Exit): voll = Kraft,
     Gelände steigt, Rang ≥ 70; schwächer = Kraft, Gelände steigt, Rang unter 70."""
     if not t or t.get("richtung", 1) <= 0 or t.get("art") not in EINSTIEGE:
         return None

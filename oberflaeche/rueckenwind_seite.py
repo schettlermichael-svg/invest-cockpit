@@ -329,7 +329,7 @@ def einstiege_block(erg):
            f'<b style="color:{ROT}">🔴 Gelände steigt nicht – Einstiege ohne gemessenen Vorteil</b>')
     return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
-                 f'Schluss. Gemessen mit dem Kronleuchter (Ausstieg der App, Truppe Kraft, Gelände steigt, Stopp 3 ATR): '
+                 f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Truppe Kraft, Gelände steigt, Stopp 3 ATR): '
                  f'E1–E5 +0,74 R · E6 Flagge +0,77 R · beliebiger Tag +0,51 R; ▲▲▲ +1,04 R. Übernahmetitel (🤝) sind kein '
                  f'Einstieg (gemessen −1,57 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
@@ -583,7 +583,7 @@ SPALTEN_HILFE = {
     "Einstieg": "Einstieg am letzten Schluss mit Stufe (04.12.2026): 🟢 voll = Truppe Kraft, Gelände steigt, Rang ≥ 70 · "
                 "🟡 schwächer = Truppe Kraft, Gelände steigt, Rang unter 70 · ⚪ ohne gemessenen Vorteil. Ø R nach 70 Tagen (Stopp 3 ATR): "
                 "E1 Rücksetzer nach Kreuzung +0,86 · E2 Enge +0,83 · E3 EP-Gap +0,71 · E4 Neues Hoch nach langer Pause +0,66 · "
-                "E5 leiser Rücksetzer +0,54 · E6 Flagge +0,45 (mit Kronleuchter +0,77) · beliebiger Tag +0,38. 🤝 Übernahme sperrt "
+                "E5 leiser Rücksetzer +0,54 · E6 Flagge +0,45 (mit Kronleuchter-Exit +0,77) · beliebiger Tag +0,38. 🤝 Übernahme sperrt "
                 "E2 und E5. 🐻 gefallener Anführer: short, 5 Tage",
     "🌡️ Überdehnung": "Abstand des Schlusses zur 350-Tage-Linie in ATR 20 (Faith; 03.12.2026). ⚠️ überdehnt ab 10 ATR: "
                       "dort zu kaufen ist gemessen der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T), ein Short "
@@ -595,7 +595,7 @@ SPALTEN_HILFE = {
                       "Enge sagen dann nichts",
     "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
                 "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (Zeichen; mit "
-                "dem Kronleuchter nicht stärker als Rang 70–89, einstieg24)",
+                "dem Kronleuchter-Exit nicht stärker als Rang 70–89, einstieg24)",
     "RS": "🦈 RS-Hoch vor Kurs (1,43 gegen 1,23) · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
           "besten 10 % des Reviers (beim Einstieg E1 und E3 hilfreich, bei der Enge nicht) · Pfeil = Richtung der RS-Linie (entscheidet die Klasse) · Steigung in 4 Wochen",
     "Momentum": "🚀 unter den besten 2 % des Reviers über 1, 3 oder 6 Monate (Kullamägi; 1,52 gegen 1,22)",

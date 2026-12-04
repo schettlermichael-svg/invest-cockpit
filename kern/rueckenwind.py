@@ -136,7 +136,7 @@ def dreifach(x):
     „führt“ aus der Korrektur (zeichen.fuehrt) zugleich. Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen
     1,19; darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn. Zahlen grün trug nicht (1,35 gegen 1,32) und ist raus.
     ▲▲▲ gibt es darum nur nach einer Korrektur des Markts, solange das Fenster offen ist. Mit E1–E5 (einstieg22.py,
-    03.12.2026, Kronleuchter 8 ATR): in der Truppe +1,04 R gegen +0,67 ohne ▲▲▲, in 4 von 4 Abschnitten vorn."""
+    03.12.2026, Kronleuchter-Exit 8 ATR): in der Truppe +1,04 R gegen +0,67 ohne ▲▲▲, in 4 von 4 Abschnitten vorn."""
     return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" and bool(x.get("fuehrt"))
 
 

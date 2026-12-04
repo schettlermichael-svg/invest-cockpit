@@ -129,7 +129,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
     Fehlausbruch, Rücktest und Decke der Gefangenen (ba = zonen.basis), ✈️ freie Bahn als Etikett, darunter die
     Zeichenleiste (🦬 Ausbruch, 🏜️ leisester Tag seit 50 Kerzen, 🧲 Absorption, am Ende der Halt der
     Phase) und Momentum 🚀 am Ende der RS-Linie (tk = Ticker für Zirkel und Momentum). position = die gehaltene
-    Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt (Kronleuchter; Depot-Seite,
+    Position (depotleiste.positionsmarken): Einstieg ab dem Kauftag, Anfangsstopp, Stopp jetzt (Kronleuchter-Exit; Depot-Seite,
     Micky 26.11.2026: derselbe Chart wie die Titelseite, mit der Frontkarte)."""
     import rueckenwind
     import tiefe

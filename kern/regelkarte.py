@@ -273,16 +273,16 @@ BEREICHE = [
     dict(name="Rotation der Sektoren", quelle="Rotation der Sektoren (RS-Stärke und Schwung gegen den S&P 500)",
          regel="Elf Sektor-ETFs als Rotationsbild über 26 Wochen; Feld aus RS-Stärke und Schwung.",
          messung=["sektoren.rotation"], pruefer=["Feld (Rotation)"]),
-    dict(name="Nach dem Kauf und Depot", quelle="Micky 03.12.2026 (Kronleuchter 8 ATR führt, gemessen einstieg21.py; "
+    dict(name="Nach dem Kauf und Depot", quelle="Micky 03.12.2026 (Kronleuchter-Exit 8 ATR führt, gemessen einstieg21.py; "
                                                 "Livermore, 20er, Zirkel und Reibung sind Zeichen), Minervini (Klumpen, Verlustbremse)",
          regel="Stopp beim Kauf = 3 ATR unter dem Kauf (Einstieg E1–E5; beim gefallenen Anführer über dem Erholungshoch; Vorgabe im Formular mit Stückzahl). Danach "
-               "der Kronleuchter: Stopp 8 ATR unter dem höchsten Schluss seit dem Kauf, er steigt nur und steht im Markt "
+               "der Kronleuchter-Exit: Stopp 8 ATR unter dem höchsten Schluss seit dem Kauf, er steigt nur und steht im Markt "
                "(Tief berührt = raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage), in 4 "
                "von 4 Abschnitten vorn; Klimax als Ausstieg kostet in allen Paarungen Ertrag. Zeichen ohne Befehl: "
                "Livermores Regel 10b / 10e, Schluss unter dem 20er, Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
                "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short (gefallener Anführer): Stopp über dem Erholungshoch, raus am Schluss von Tag 5 (gemessen). Zwei eigenständige Positionen (Micky 29.11.2026), "
                "nie gemischt; die Vorgabe je Position kommt aus dem Einstieg (Stopp 3 ATR, Stückzahl aus dem Risiko je "
-               "Trade). Position 2 gemessen (einstieg22, 03.12.2026, Truppe, Kronleuchter): zweite im Gewinn +0,72 R, erste +0,75 – sie trägt wie eine erste; zweite bei Verlust der ersten +0,80. "
+               "Trade). Position 2 gemessen (einstieg22, 03.12.2026, Truppe, Kronleuchter-Exit): zweite im Gewinn +0,72 R, erste +0,75 – sie trägt wie eine erste; zweite bei Verlust der ersten +0,80. "
                "Kriegskasse: Positionswert über 25 % des Kontos = Klumpen; Konto 10 % unter seinem Höchststand = "
                "Zeichen, das Risiko je Trade zu halbieren. Die Depot-Hitze (6 % nach Elder) ist seit 03.12.2026 entfernt (Micky: erst einmal raus).",
          messung=["depot._nach_dem_kauf", "depot.aus_setup", "atr.stopp", "reiten.nachgezogen", "reiten.zeichen_nach_dem_kauf", "reiten.ende_zeichen",
@@ -318,7 +318,7 @@ BEREICHE = [
                "klar vor dem Index, nahe am Hoch). Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen 1,19; "
                "darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn (🚀 1,61, ⚡ 1,50, Rang ≥ 90 1,48, 🦈 1,39, "
                "Zahlen grün 1,35, 🏜️ 1,27 – jeweils gegen die übrigen). Zahlen grün ist darum raus. ▲▲▲ gibt es nur, "
-               "solange nach einer Korrektur des Markts das Fenster offen ist. Mit E1–E5 (einstieg22, 03.12.2026, Kronleuchter): "
+               "solange nach einer Korrektur des Markts das Fenster offen ist. Mit E1–E5 (einstieg22, 03.12.2026, Kronleuchter-Exit): "
                "in der Truppe ▲▲▲ +1,04 R gegen +0,67 ohne, in 4 von 4 Abschnitten vorn; alle Titel +1,05 gegen +0,53, 4 von 4.",
          messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_block",
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
@@ -334,7 +334,7 @@ BEREICHE = [
     dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",
          regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
                "nichts. Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70): VIX-Rang ab 80 1,62 · 50–80 1,25 · unter 50 1,10; "
-               "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). E1–E5 mit Kronleuchter (einstieg22, "
+               "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). E1–E5 mit Kronleuchter-Exit (einstieg22, "
                "03.12.2026): alle Titel +1,12 R gegen +0,36, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
@@ -465,8 +465,8 @@ BEREICHE = [
                "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
                "(04.12.2026: erster Schluss über dem Flaggenhoch, Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang "
                "≤ 25 % und ≤ ½ Stange, über der 50er, Volumen über dem 50-Tage-Schnitt; Truppe +0,45 R nach 70 T, mit "
-               "Kronleuchter +0,77). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
-               "(04.12.2026, einstieg24 mit Kronleuchter): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
+               "Kronleuchter-Exit +0,77). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
+               "(04.12.2026, einstieg24 mit Kronleuchter-Exit): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
                "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
                "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
                "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4), Enge 0,5–0,8 (+1,07 / +0,85, "

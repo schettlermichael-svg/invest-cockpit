@@ -71,7 +71,7 @@ def leiste():
 
 def positionsmarken(p, df):
     """Marken für den Chart der Position (Depot-Seite): Einstieg, Anfangsstopp und Stopp jetzt (reiten.nachgezogen,
-    Kronleuchter 8 ATR) – dieselbe Rechnung wie „Nach dem Kauf“."""
+    Kronleuchter-Exit 8 ATR) – dieselbe Rechnung wie „Nach dem Kauf“."""
     import reiten
     if df is None or not p.get("einstieg"):
         return {}

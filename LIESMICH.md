@@ -2305,3 +2305,4 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   (eine Erholungswoche 52-mal hochgerechnet = 78 Mio. €, sagt nichts), dafür Kachel „Seit Start“ (Index − 1, ohne
   Einzahlungen); die Hochrechnung mit dem Ø bleibt. Hinweis über dem Zielpfad: „Regeln unverändert, Gewinne laufen
   mit dem Kronleuchter“ statt „Teilgewinne sichern, Stopps eng“.
+- 04.12.2026: Name in der App jetzt „Kronleuchter-Exit“ (Micky).

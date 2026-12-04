@@ -8,7 +8,7 @@ Preise in der Währung des Titels (US-Titel in $), Konto und Risiko in Euro; umg
 (EURUSD=X usw.). Bei Knock-outs bewegt sich das Zertifikat um Basiswert × Bezugsverhältnis.
 Kriegskasse: Risiko je Trade = Konto × risiko_pct (Voreinstellung 1 %); Verlustbremse. Die Depot-Hitze (6 % nach Elder)
 ist seit 03.12.2026 entfernt (Micky: „erst einmal raus – um das Depot kümmern wir uns noch einmal gesondert“).
-Führung nach dem Kauf (Micky 03.12.2026): der Kronleuchter führt (8 ATR unter dem höchsten Schluss); Livermore, 20er,
+Führung nach dem Kauf (Micky 03.12.2026): der Kronleuchter-Exit führt (8 ATR unter dem höchsten Schluss); Livermore, 20er,
 Zirkel und Reibung sind Zeichen (nach_dem_kauf).
 Scalable („Agentic Investing“, MCP): sobald verbunden, schreibt Claude die Positionen über uebernehmen() hierher; Stopps
 und Knock-out-Daten bleiben erhalten, wenn der Titel schon geführt wird.
@@ -67,7 +67,7 @@ def aus_setup(ticker, teil=1):
     """Vorgabe für eine neue Position aus dem Einstieg des letzten Zirkel-Laufs ({seite, einstieg, stopp, stueck})
     oder {}: Kauf am Schluss, Stopp 3 ATR (E1–E5) bzw. über dem Erholungshoch (gefallener Anführer), Stückzahl aus dem
     Risiko je Trade (02.12.2026). Position 2 ist Mickys eigenständige zweite Position mit derselben Vorgabe, wenn der
-    Titel erneut einen Einstieg zeigt – gemessen (einstieg22.py, 03.12.2026, Truppe, Kronleuchter): zweite im Gewinn +0,72 R,
+    Titel erneut einen Einstieg zeigt – gemessen (einstieg22.py, 03.12.2026, Truppe, Kronleuchter-Exit): zweite im Gewinn +0,72 R,
     erste +0,75 R – sie trägt wie eine erste."""
     import zirkel
     t = zirkel.feld(ticker.upper()).get("trade") or {}
@@ -213,8 +213,8 @@ def nach_dem_kauf(p, df):
 
 
 def _nach_dem_kauf(p, df):
-    """Führung nach dem Kauf als Liste (Ampel, Text) – der Kronleuchter führt, der Rest sind Zeichen (Micky 03.12.2026,
-    einstieg21.py; vorher 25.11.2026 Livermore + 20er, 23.11.2026 Zirkel und 10er/20er). Long beschrieben; short (gefallener Anführer) ohne Kronleuchter, raus am Schluss von Tag 5:
+    """Führung nach dem Kauf als Liste (Ampel, Text) – der Kronleuchter-Exit führt, der Rest sind Zeichen (Micky 03.12.2026,
+    einstieg21.py; vorher 25.11.2026 Livermore + 20er, 23.11.2026 Zirkel und 10er/20er). Long beschrieben; short (gefallener Anführer) ohne Kronleuchter-Exit, raus am Schluss von Tag 5:
       Stopp      reiten.nachgezogen: Anfangsstopp 3 ATR, dann 8 ATR unter dem höchsten Schluss seit dem Kauf, steigt nur,
                  im Markt (Tief berührt = raus).
       Position 2 eigenständig, wenn der Titel erneut einen Einstieg zeigt und Position 1 im Gewinn ist (einstieg22.py:
