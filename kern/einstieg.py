@@ -421,12 +421,6 @@ def stufe(t, x, steigt):
     return "schwach", f"Truppe Kraft, Gelände steigt, Rang {rang if rang is not None else '–'} (unter 70: +0,70 statt +0,74 R)"
 
 
-def stufe_wort(t, x, steigt):
-    """„🟢 E2 Enge“ – Stufe und Einstieg in einer Zeile, oder ""."""
-    s_ = stufe(t, x, steigt)
-    return f'{STUFE[s_[0]]} {t["name"]}' if s_ else ""
-
-
 # ── Vorwärts-Protokoll (Micky 02.12.2026): die echte Bestätigung kommt erst mit neuen Daten. Jeder Einstieg des
 # Nachtlaufs wird am Signaltag abgelegt (daten/einstiege/protokoll.json, nur auf Mac bzw. Server) und nach 20 und 70
 # Handelstagen genauso gerechnet wie in der Messung: Kauf am Schluss, Ausstieg am Stopp (oder schlechterer Eröffnung)

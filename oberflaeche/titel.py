@@ -42,11 +42,3 @@ def _rueckenwind(tk):
         _RW_CACHE.update(k=schluessel, titel=((rueckenwind.laden() or {}).get("titel") or {}))
     return _RW_CACHE["titel"].get(tk.upper())
 
-
-def maerkte():
-    """Die eine Markt-Ampel: Lagebild in drei Schichten (zirkel.markt, Micky 26.11.2026) oder None."""
-    try:
-        import zirkel
-        return zirkel.markt()
-    except Exception:  # noqa: BLE001
-        return None

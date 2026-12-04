@@ -478,7 +478,7 @@ BEREICHE = [
                "eingequetscht, Kreuzung 20/70, Ausstieg und Short an der Gegenkreuzung. Stopp-Abstand gemessen 1,5–5 ATR: "
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
-                  "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
+                  "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
                   "einstieg.verlauf", "einstieg.folge_gruppe", "einstieg.flagge_letzte", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🤝 Übernahme? (Kurs festgenagelt)", quelle="Micky 03.12.2026 (SLN und SGRY als E2 Enge und überdehnt: Fehlsignal)",
          regel="Schwankung der letzten 5 Tage höchstens 1 % des Kurses und höchstens ein Drittel der üblichen (Median des "
@@ -615,7 +615,7 @@ WOERTERBUCH = (
     dict(sache="Stehender Pivotal Point", wort="Stellung (über dem Kurs Decke, darunter Boden, in Richtung des Setups Ziel)",
          quelle="livermore.offene → livermore.stellungen", nebenwoerter=(r"Festung", r"— oben")),
     dict(sache="Freie Bahn", wort="✈️ freie Bahn", quelle="livermore.frei", nebenwoerter=()),
-    dict(sache="Einstieg", wort="E1 … E5 mit Stufe 🟢 voll · 🟡 schwächer · ⚪ ohne", quelle="einstieg.stufe_wort", nebenwoerter=()),
+    dict(sache="Einstieg", wort="E1 … E6 mit Stufe 🟢 voll · 🟡 schwächer · ⚪ ohne", quelle="einstieg.stufe", nebenwoerter=()),
     dict(sache="Weg voraus", wort="sauber · unruhig · n Niveaus", quelle="livermore.ort", nebenwoerter=(r"Zwischenniveau",)),
     dict(sache="Hin und Her ohne Ränder", wort="⚪ Chop", quelle="livermore.ort", nebenwoerter=()),
     dict(sache="Spanne", wort="Spanne", quelle="livermore.spanne → zonen.lage",

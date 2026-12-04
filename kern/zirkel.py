@@ -251,22 +251,6 @@ def markt():
             "hochs": b.get("hochs"), "tiefs": b.get("tiefs")}
 
 
-def markt_text(m):
-    """Markt-Ampel in Worten: Spitze, Heer, dann je Index Livermores Spalte mit ✓/✗ und dem Zirkel als Zeichen."""
-    teile = []
-    for wort, k in (("Spitze (Garde und Angriff)", "fuehrer"), ("Heer (alle Titel)", "heer")):
-        x = (m or {}).get(k)
-        if x:
-            teile.append(f'{wort}: {x["auf"]} im Vormarsch, {x.get("pause", 0)} in der Gefechtspause, {x["ab"]} im Rückzug')
-    for name, x in (m or {}).get("indizes", {}).items():
-        teile.append(f'{name}: {x.get("spalte", "")} {x.get("bestaetigt", "")}'
-                     + (f' · Zirkel: Jahreszeit {x["wort"]} ({x["name"]})' if x.get("wort") else "")
-                     + (f' · Keim: {"; ".join(x["keim"])}' if x.get("keim") else ""))
-    if (m or {}).get("hochs") is not None:
-        teile.append(f'neue 52-Wochen-Hochs : Tiefs {m["hochs"]} : {m["tiefs"]}')
-    return teile
-
-
 def feld(tk=None):
     """Phase und Trade aus dem letzten Lauf: alle {tk: feld} oder der eine Titel (dict oder {})."""
     import zeichen

@@ -189,19 +189,6 @@ def _balance(df, bis=None):
     return b if b is not None else max(0, n - BALANCE_MIN)
 
 
-def zone_beginn(df):
-    """Beginn der Zone des Scanners, an der das Profil nicht vorbei darf (Cockpit-Regel): nach einem Ausbruch (bis 4
-    Wochen) die Zone vom Vortag, sonst die Zone jetzt; None ohne fertige Zone. Eine Quelle für Titelseite, Analyse,
-    Kartentisch und Quetschung."""
-    import vcp_zone
-    try:
-        a = vcp_zone.ausbruch(df)
-        z = vcp_zone.datiert(df, a["zone"] if a else vcp_zone.zone(df))
-    except Exception:  # noqa: BLE001 – Technik: zu kurze Reihe
-        return None
-    return z.get("start_t") if z and z.get("zone") else None
-
-
 def anker(df, zahltag=None, a_serie=None, zone_start=None):
     """(Anker-Index, Begründung, Beginn der Balance, Art): der Zahlentag, wenn er eine neue Auktion ausgelöst hat
     (Schluss ≥ 1 ATR vom Vortag) und die Balance daraus hervorging (höchstens 10 Handelstage vor ihrem Beginn) –

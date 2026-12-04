@@ -2322,3 +2322,4 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Decke, Front, Boden, Unterkante stehen im Chart. `regelkarte.GEFALLEN` / `GEFALLEN_MODULE` enthalten jetzt `leiter`,
   damit der Wächter (`einheit()`) meldet, falls sie wiederkommt. Systemkarte und Regelkarte nachgezogen; E1–E6 statt
   E1–E5 in zwei Texten der Titelseite und in der Systemkarte.
+- 04.12.2026: tote Funktionen entfernt: zirkel.markt_text, einstieg.stufe_wort, tiefe.zone_beginn, titel.maerkte (nirgends aufgerufen).
