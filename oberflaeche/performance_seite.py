@@ -139,8 +139,8 @@ def seite_performance():
             ab = (p["wochen"][-1]["wert"] / z_ - 1) * 100
             zeichen += ampelzeile(f'Gegen den Zielpfad: {"+" if ab >= 0 else "−"}{zahl(abs(ab), 1)} % '
                                   f'(Ziel Woche {p["wochen"][-1]["nr"]}: {zahl(z_, 0)} €)', "grau",
-                                  "Weit über dem Zielpfad: Teilgewinne sichern, Stopps eng; darunter: das System prüfen, "
-                                  "nicht die Größe erhöhen")
+                                  "Über dem Zielpfad: Regeln unverändert, Gewinne laufen mit dem Kronleuchter; darunter: "
+                                  "das System prüfen, nicht die Größe erhöhen")
     tabelle = "".join(
         f'<tr><td>W {z["nr"]}</td><td>{z["datum"][8:10]}.{z["datum"][5:7]}.{z["datum"][:4]}</td>'  # Layout
         f'<td style="text-align:right">{zahl(z["wert"], 0)} €</td>'
