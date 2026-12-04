@@ -479,7 +479,7 @@ BEREICHE = [
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
                   "einstieg.stufe_wort", "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
-                  "einstieg.verlauf", "einstieg.folge_gruppe", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
+                  "einstieg.verlauf", "einstieg.folge_gruppe", "einstieg.flagge_letzte", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🤝 Übernahme? (Kurs festgenagelt)", quelle="Micky 03.12.2026 (SLN und SGRY als E2 Enge und überdehnt: Fehlsignal)",
          regel="Schwankung der letzten 5 Tage höchstens 1 % des Kurses und höchstens ein Drittel der üblichen (Median des "
                "Jahres davor ohne die letzten 20 Tage), Spanne der Schlusskurse 5 Tage höchstens 3 % → 🤝 Übernahme? am "

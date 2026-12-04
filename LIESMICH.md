@@ -2279,3 +2279,6 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   dann Enge ATR5/ATR50 0,5–0,8 (+1,07 / +0,85, 3 von 4), dann der Rest, je nach Klasse. Rang und E-Nummer ordnen
   nicht mehr (gemessen ohne Ordnung). `plan` trägt dafür `enge`.
 - Karten (zonenseite: E6 in „Wie nah ist ein Einstieg?“), Spaltenhilfe, Regelkarte, Systemkarte (Skizze E6).
+- Chart (04.12.2026, Micky: „die letzte Flagge zeichnen“): `einstieg.flagge_letzte` – die jüngste Flagge, die sich
+  bildet, sonst die des letzten E6. `zonenchart.bild` zeichnet die Stange als Strich mit %, die Flagge als Rahmen bis
+  zum Ausbruch (bzw. bis heute) und, solange sie sich bildet, das Flaggenhoch gestrichelt als Auslöser mit „Tag n“.

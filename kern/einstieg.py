@@ -157,6 +157,45 @@ def _flagge(w):
     return aus
 
 
+def _flagge_an(w, j, bis):
+    """Die Flagge mit Flaggenhoch j und letztem Flaggentag bis (einschließlich) → dict oder None, wenn Stange oder
+    Rückgang die Regel von E6 verfehlen."""
+    h, l = w["h"], w["l"]
+    a_ = max(0, j - FLAGGE_STANGE_TAGE)
+    f_ = a_ + int(np.argmin(l[a_:j + 1]))
+    fuss = l[f_]
+    if fuss <= 0 or h[j] / fuss - 1 < FLAGGE_STANGE:
+        return None
+    tief = l[j + 1:bis + 1].min() if bis > j else l[j]
+    if 1 - tief / h[j] > FLAGGE_TIEFE or (h[j] - tief) > FLAGGE_ANTEIL * (h[j] - fuss):
+        return None
+    d = w["d"].index
+    return {"fuss_tag": d[f_], "fuss": float(fuss), "hoch_tag": d[j], "hoch": float(h[j]), "tief": float(tief),
+            "stange": h[j] / fuss - 1, "tage": bis - j}
+
+
+def flagge_letzte(w, e6):
+    """Die jüngste Flagge für den Chart (Micky 04.12.2026: „die letzte Flagge zeichnen“): eine, die sich gerade bildet
+    (Flaggenhoch 1–20 Tage zurück, noch kein Schluss darüber, Stange und Rückgang in der Regel), sonst die des letzten
+    E6 → dict mit fuss_tag, fuss, hoch_tag, hoch, tief, stange, tage, ausbruch_tag (None = bildet sich) oder None."""
+    n, h, c = w["n"], w["h"], w["c"]
+    i = n - 1
+    tmax = FLAGGE_TAGE[1]
+    if n > FLAGGE_STANGE_TAGE + tmax + 1:
+        j = i - tmax + int(np.argmax(h[i - tmax:i + 1]))
+        if 1 <= i - j <= tmax and c[i] <= h[j]:
+            f = _flagge_an(w, j, i)
+            if f:
+                return dict(f, ausbruch_tag=None)
+    tage_ = np.nonzero(e6)[0]
+    if not len(tage_):
+        return None
+    i = int(tage_[-1])
+    j = i - tmax + int(np.argmax(h[i - tmax:i]))
+    f = _flagge_an(w, j, i - 1)
+    return dict(f, tage=i - j, ausbruch_tag=w["d"].index[i]) if f else None   # Tage bis zum Ausbruch (Regel 5–20)
+
+
 def signale(df):
     """Welche Einstiege feuern am letzten Schluss der Tageskerzen? → Liste der Kürzel ("e1" … "e6") in dieser Folge."""
     vl = verlauf(df)

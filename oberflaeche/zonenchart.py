@@ -5,7 +5,7 @@ Namen, Front und POC; in der Stunde die
 Base des Tages als feiner Rahmen; Schluchten quer über das Gelände; Livermores stehende Pivotal Points als Linie bis zum Rand (Front und nächste Stellung kräftig)
 (Stellungen seit 25.11.2026 nicht mehr als Band, nur als ✈️); der Trade (Kauf, Stopp 3 ATR, Risiko; Kipp-Zone und Ziel raus
 03.12.2026); auf dem Tag die gemessene Orientierung der Einstiege (Micky 03.12.2026: Gelände-Streifen, E-Plaketten,
-10-Tage-Hoch mit Rücksetzer-Zone, 50/100/350, E4-Linie, Hinterherlauf-Zone, Enge-Band); nach Wahl Durchschnitte und
+10-Tage-Hoch mit Rücksetzer-Zone, 50/100/350, E4-Linie, Hinterherlauf-Zone, Enge-Band; seit 04.12.2026 die jüngste Flagge); nach Wahl Durchschnitte und
 auf Wunsch ein eigener Anker des Profils (AVWAP seit 03.12.2026 entfernt: gemessen ohne Edge). Rechts das eine Profil der Ebene: Zeit und Volumen gespiegelt, ab Beginn des
 Impulses. Darunter das Volumen und das Feld der
 relativen Stärke gegen den S&P 500 und gestrichelt gegen den Sektor (Punkte RS-Hoch bzw. RS-Tief vor Kurs)."""
@@ -62,7 +62,7 @@ ENGE_HALB = 0.8                        # Anzeige: Enge-Band hellgrün ab 80 % �
 RUECK_KERZEN = 40                      # Layout: 10-Tage-Hoch und Rücksetzer-Zone über die letzten 40 Kerzen
 ZUSAMMEN_ATR = 1.0                     # Layout: Stellung bis 1 ATR an einer Linie der Orientierung = ein Etikett (Micky 03.12.)
 ORIENT_FARBE = {"hoch10": "#185FA5", "zone": "#B5D4F4", "e4": "#534AB7", "hinter": "#BA7517", "hinter_f": "#FAC775",
-                50: BLAU, 100: "#1D9E75", 350: "#2C2C2A", "plakette": "#D85A30",
+                50: BLAU, 100: "#1D9E75", 350: "#2C2C2A", "plakette": "#D85A30", "flagge": "#0F766E",
                 "ueber": "#A32D2D"}   # Farben der gemessenen Orientierung
 ORIENT_LINIEN = (50, 100, 350)         # auf dem Tag immer: 50er (E1/E2/E5) und die Kreuzung 100/350 (E1)
 PP_DICKE = 2.0                         # Layout: Strichstärke (Micky 25.11.2026: deutlicher, eine Linie)
@@ -302,7 +302,7 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
             steigt_ = bool(gel_.iloc[-1]) if gel_.iloc[-1] == gel_.iloc[-1] else None
             A(f'<text x="{LINKS - 6}" y="{y_g + GELAENDE_H:.1f}" fill="{GRUEN if steigt_ else ROT}" font-size="10" text-anchor="end">'   # Layout
               f'Gelände<title>Gelände {"steigt" if steigt_ else "steigt nicht"}: S&amp;P 500 über seiner 200-Tage-Linie, die höher '
-              f'steht als vor 20 Tagen – nur dann tragen E1–E5 (grün = steigt, rot = nicht)</title></text>')
+              f'steht als vor 20 Tagen – nur dann tragen E1–E6 (grün = steigt, rot = nicht)</title></text>')
         hu, ho = ne["hinter"]                                                       # Hinterherlauf-Zone
         if ho >= pmin and hu <= pmax:
             A(f'<rect x="{LINKS}" y="{Y(min(ho, pmax)):.1f}" width="{ende - LINKS}" height="{max(1, Y(max(hu, pmin)) - Y(min(ho, pmax))):.1f}" '
@@ -319,6 +319,31 @@ def bild(e, la, t=None, laufend=False, woche=None, rs=None, gd=(), linien_=(), p
               f'darüber nach mindestens {einstieg.BASE_TAGE} Tagen Base ist E4</title></line>')   # Layout
             orient_etikett(e4_, f"E4-Linie {zahl(e4_)}" + (f" · Pause {sh} T." + (" ✓" if sh >= einstieg.BASE_TAGE else "")
                                                          if sh is not None else ""), ORIENT_FARBE["e4"])
+        fl = einstieg.flagge_letzte(W_, vl["e6"]) if vl is not None else None        # die jüngste Flagge (04.12.2026)
+        if fl and fl["fuss_tag"] in d.index:
+            xf, xh = X(d.index.get_loc(fl["fuss_tag"])), X(d.index.get_loc(fl["hoch_tag"]))
+            bis_ = d.index.get_loc(fl["ausbruch_tag"]) if fl["ausbruch_tag"] is not None and fl["ausbruch_tag"] in d.index else N - 1
+            xa = X(bis_)
+            f_ = ORIENT_FARBE["flagge"]
+            A(f'<g><title>Stange +{zahl(fl["stange"] * 100, 0)} % vom {fl["fuss_tag"]:%d.%m.} bis zum Flaggenhoch am '
+              f'{fl["hoch_tag"]:%d.%m.} (E6 verlangt ≥ {zahl(einstieg.FLAGGE_STANGE * 100, 0)} % in ≤ '
+              f'{einstieg.FLAGGE_STANGE_TAGE} Tagen)</title><line x1="{xf:.1f}" y1="{Y(fl["fuss"]):.1f}" x2="{xh:.1f}" '
+              f'y2="{Y(fl["hoch"]):.1f}" stroke="{f_}" stroke-width="2.5" stroke-opacity="0.8"/>'                  # Layout
+              f'<text x="{(xf + xh) / 2 - 4:.1f}" y="{(Y(fl["fuss"]) + Y(fl["hoch"])) / 2:.1f}" fill="{f_}" '   # Layout: links neben der Stange
+              f'font-size="11" font-weight="700" text-anchor="end">Stange +{zahl(fl["stange"] * 100, 0)} %</text></g>')        # Layout
+            rueck_ = (1 - fl["tief"] / fl["hoch"]) * 100
+            A(f'<rect x="{xh:.1f}" y="{Y(fl["hoch"]):.1f}" width="{max(2, xa - xh):.1f}" '
+              f'height="{max(2, Y(fl["tief"]) - Y(fl["hoch"])):.1f}" fill="{f_}" fill-opacity="0.08" stroke="{f_}" '
+              f'stroke-width="1.5"><title>Flagge {fl["tage"]} Tage, Rückgang {zahl(rueck_, 1)} % (E6: '
+              f'{einstieg.FLAGGE_TAGE[0]}–{einstieg.FLAGGE_TAGE[1]} Tage, ≤ {zahl(einstieg.FLAGGE_TIEFE * 100, 0)} % und '
+              f'≤ ½ Stange)</title></rect>')                                                                      # Layout
+            if fl["ausbruch_tag"] is None:                                          # bildet sich: Auslöser am Flaggenhoch
+                A(f'<line x1="{xh:.1f}" x2="{ende}" y1="{Y(fl["hoch"]):.1f}" y2="{Y(fl["hoch"]):.1f}" stroke="{f_}" '
+                  f'stroke-width="1.5" stroke-dasharray="6 4"><title>Flaggenhoch: der erste Schluss darüber (ab Tag '
+                  f'{einstieg.FLAGGE_TAGE[0]}, bis Tag {einstieg.FLAGGE_TAGE[1]}, über der 50er, Volumen über dem Schnitt) '
+                  f'ist E6</title></line>')                                                                    # Layout
+                orient_etikett(fl["hoch"], f"Flaggenhoch {zahl(fl['hoch'])} · Tag {fl['tage']}"
+                               + (" ✓" if fl["tage"] >= einstieg.FLAGGE_TAGE[0] else f" (ab {einstieg.FLAGGE_TAGE[0]})"), f_)
         for g_ in ORIENT_LINIEN:                                                    # 50er, 100er, 350er
             r_ = reihe_(W_["m50"] if g_ == einstieg.LINIE else W_["m1"] if g_ == einstieg.KREUZ_SCHNELL else W_["m2"])
             kurve(r_, ORIENT_FARBE[g_], 1.4)                                        # Layout
@@ -688,7 +713,9 @@ def legende():
               "auf seiner Seite (Sharp: Dochte machen ein Niveau stärker)"),
              (EINSTIEG_FARBE, "Tag: Kauf am Schluss und Stopp 3 ATR, dazwischen rot das Risiko (kein Ziel – die nächste "
               "Stellung ist kein gemessenes Ziel)"),
-             (ORIENT_FARBE["plakette"], "Tag · E1–E5 als Plakette unter der Kerze: dort hat ein Einstieg gefeuert (Maus darauf: welcher)"),
+             (ORIENT_FARBE["plakette"], "Tag · E1–E6 als Plakette unter der Kerze: dort hat ein Einstieg gefeuert (Maus darauf: welcher)"),
+             (ORIENT_FARBE["flagge"], "Tag · die jüngste Flagge: Stange als Strich mit %, Flagge als Rahmen bis zum Ausbruch; "
+                                      "bildet sie sich noch, das Flaggenhoch gestrichelt – der erste Schluss darüber ist E6"),
              (GRUEN, "Tag · Streifen ganz oben = Gelände: grün, wenn der S&P 500 über seiner steigenden 200-Tage-Linie steht – "
               "nur dann tragen E1–E5"),
              (ORIENT_FARBE["hoch10"], "Tag · 10-Tage-Hoch (Linie) mit der Rücksetzer-Zone 1,5–3 ATR darunter (hellblau, letzte 40 "
