@@ -218,7 +218,8 @@ def depot_zeigen():
     _, k_ = st.columns([10, 2])
     with k_:
         konto_knopf()
-    st.markdown(gestaltung.seite(depotleiste.leiste(), oben=0, unten=12), unsafe_allow_html=True)
+    st.markdown(gestaltung.seite(depotleiste.leiste() + gestaltung.karte(depotleiste.kronleuchter_erklaerung()),
+                                 oben=0, unten=12), unsafe_allow_html=True)   # Erklärung (Micky 04.12.2026)
     pos = {f'{p["ticker"]} · {p.get("teil") or 1}': (p["ticker"], p.get("teil") or 1) for p in depot.laden()["positionen"]}
     if not pos:
         return
@@ -542,6 +543,9 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oberflaeche", "systemkarte.html"),
               encoding="utf-8") as f_:
         st.markdown(f_.read().split("\n", 1)[1], unsafe_allow_html=True)   # erste Zeile = Hinweis für die Pflege
+    import depotleiste
+    st.markdown(gestaltung.seite(gestaltung.karte(depotleiste.kronleuchter_erklaerung()), oben=0, unten=12),
+                unsafe_allow_html=True)                # Kronleuchter-Exit erklärt (Micky 04.12.2026)
     verbindungen_zeigen()                      # Handy (vorher unten auf Rückenwind)
 elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026, aus der App Titel-Analyse)
     datenstand_zeigen()

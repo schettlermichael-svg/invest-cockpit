@@ -2306,3 +2306,4 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   Einzahlungen); die Hochrechnung mit dem Ø bleibt. Hinweis über dem Zielpfad: „Regeln unverändert, Gewinne laufen
   mit dem Kronleuchter“ statt „Teilgewinne sichern, Stopps eng“.
 - 04.12.2026: Name in der App jetzt „Kronleuchter-Exit“ (Micky).
+- 04.12.2026: Aufklappfeld „So funktioniert der Kronleuchter-Exit“ (depotleiste.kronleuchter_erklaerung) auf Depot- und System-Seite: Name, Regel in 5 Schritten, Skizze, Zahlenbeispiel, warum 8 ATR mit Messung.

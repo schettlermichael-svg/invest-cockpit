@@ -120,3 +120,73 @@ def _karte_position(tk, p, df):
 
 
 
+
+
+def kronleuchter_erklaerung():
+    """Aufklappfeld „So funktioniert der Kronleuchter-Exit“ (Micky 04.12.2026: auf Depot- und System-Seite) – Name,
+    Regel Schritt für Schritt, Skizze, Zahlenbeispiel, warum 8 ATR, Messung. Zahlen aus reiten / einstieg."""
+    import einstieg
+    import reiten
+    k_, a_ = reiten.KRONLEUCHTER_ATR, einstieg.KAUF_STOPP_ATR
+    kauf, atr = 100.0, 3.0                                       # Layout: Beispiel: Kauf 100 €, ATR 3 €
+    anfang = kauf - a_ * atr
+    zeilen, stopp, hoch = [], anfang, kauf
+    for kurs, wort in ((110, "steigt auf"), (125, "steigt auf"), (150, "steigt auf"), (135, "Rücksetzer auf"),   # Layout
+                       (124, "fällt auf")):                       # Layout: Beispielverlauf
+        hoch = max(hoch, kurs)
+        kand = hoch - k_ * atr
+        stopp = max(stopp, kand)
+        zeilen.append((kurs, wort, hoch, kand, stopp, kurs < stopp))
+    tab = "".join(
+        f'<tr><td>{w} {zahl(ku, 0)} €</td><td style="text-align:right">{zahl(h, 0)} €</td>'
+        f'<td style="text-align:right">{zahl(kd, 0)} €</td><td style="text-align:right"><b>{zahl(s_, 0)} €</b></td>'
+        f'<td>{"raus am Stopp: " + ("+" if s_ >= kauf else "") + zahl((s_ / kauf - 1) * 100, 0) + " %" if r_ else ("Anfangsstopp liegt höher" if kd < anfang else "drin")}</td></tr>'
+        for ku, w, h, kd, s_, r_ in zeilen)
+    # Skizze: Kurs, höchster Schluss als Decke, Stopp darunter hängend (Layout)
+    kurs_ = [100, 104, 110, 108, 116, 125, 121, 132, 141, 150, 146, 140, 135, 139, 131, 124]   # Layout
+    W_, H_, L_ = 560, 200, 40   # Layout
+    lo_, hi_ = 80, 155   # Layout
+    X = lambda i: L_ + i * (W_ - L_ - 20) / (len(kurs_) - 1)                      # noqa: E731  # Layout
+    Y = lambda v: 10 + (H_ - 30) * (1 - (v - lo_) / (hi_ - lo_))                  # noqa: E731  # Layout
+    hc, st_, s_ = [], [], anfang
+    for v in kurs_:
+        hc.append(max(hc[-1] if hc else v, v)); s_ = max(s_, hc[-1] - k_ * atr); st_.append(s_)
+    pk = lambda r: " ".join(f"{X(i):.0f},{Y(v):.0f}" for i, v in enumerate(r))   # noqa: E731
+    svg = (f'<svg width="100%" viewBox="0 0 {W_} {H_}" style="max-width:{W_}px;margin:6px 0">'
+           f'<polyline points="{pk(hc)}" fill="none" stroke="{TEXT_3}" stroke-dasharray="4 3"/>'
+           f'<polyline points="{pk(kurs_)}" fill="none" stroke="{TEXT}" stroke-width="2"/>'
+           f'<polyline points="{pk(st_)}" fill="none" stroke="{ROT}" stroke-width="2.5"/>'
+           + "".join(f'<line x1="{X(i):.0f}" y1="{Y(hc[i]):.0f}" x2="{X(i):.0f}" y2="{Y(st_[i]):.0f}" stroke="{ROT}" '
+                     f'stroke-opacity=".25"/>' for i in range(0, len(kurs_), 3))   # Layout
+           + f'<text x="{X(9) + 6:.0f}" y="{Y(150) - 4:.0f}" font-size="11" fill="{TEXT_3}">höchster Schluss (Decke)</text>'   # Layout
+           f'<text x="{X(5):.0f}" y="{Y(st_[5]) + 14:.0f}" font-size="11" fill="{ROT}">Stopp hängt {zahl(k_, 0)} ATR darunter, steigt nur</text>'   # Layout
+           f'<text x="{X(0):.0f}" y="{Y(anfang) + 14:.0f}" font-size="11" fill="{TEXT_2}">Anfangsstopp {zahl(a_, 0)} ATR</text>'   # Layout
+           f'<circle cx="{X(len(kurs_) - 1):.0f}" cy="{Y(kurs_[-1]):.0f}" r="4" fill="{ROT}"/>'
+           f'<text x="{X(len(kurs_) - 1) - 4:.0f}" y="{Y(kurs_[-1]) + 16:.0f}" font-size="11" fill="{ROT}" text-anchor="end">raus</text></svg>')   # Layout
+    th = f'style="text-align:right;color:{TEXT_2}"'
+    inhalt = (
+        f'<p>Der Name kommt vom Bild: Ein <b>Kronleuchter</b> hängt von der Decke herab. Genauso hängt der Stopp in festem '
+        f'Abstand unter dem höchsten Punkt, den der Kurs seit dem Kauf erreicht hat – steigt die Decke, steigt der Leuchter '
+        f'mit (englisch Chandelier Exit, Chuck LeBeau). Ebene: Tag.</p>'
+        f'<ol style="margin:6px 0 6px 18px;padding:0"><li><b>Beim Kauf</b> liegt der Stopp {zahl(a_, 0)} ATR unter dem Kauf '
+        f'(ATR = durchschnittliche Tagesschwankung der letzten 14 Tage).</li>'
+        f'<li><b>Danach</b> gilt: Stopp = höchster Schluss seit dem Kauf − {zahl(k_, 0)} ATR – sobald das höher liegt als der '
+        f'Anfangsstopp.</li><li><b>Er steigt nur</b>, nie zurück: neues Hoch → Stopp rückt nach; Rücksetzer → Stopp bleibt '
+        f'stehen.</li><li><b>Raus</b>, wenn der Kurs den Stopp unterschreitet – der Stopp liegt im Markt.</li>'
+        f'<li><b>Short</b> (gefallener Anführer): kein Kronleuchter-Exit – raus am Schluss von Tag 5.</li></ol>'
+        + svg +
+        f'<div style="font-weight:600;margin-top:6px">Beispiel: Kauf {zahl(kauf, 0)} €, ATR {zahl(atr, 0)} €, Anfangsstopp '
+        f'{zahl(anfang, 0)} €</div>'
+        f'<table style="border-collapse:collapse;font-size:13px;margin-top:4px;color:{TEXT}"><tr style="color:{TEXT_2}">'
+        f'<th style="text-align:left">Kurs</th><th {th}>höchster Schluss</th><th {th}>Hoch − {zahl(k_, 0)} ATR</th>'
+        f'<th {th}>gültiger Stopp</th><th style="text-align:left;padding-left:12px">Folge</th></tr>{tab}</table>'
+        f'<p style="margin-top:8px"><b>Warum {zahl(k_, 0)} ATR:</b> Der Abstand richtet sich nach der Schwankung des Titels – '
+        f'ein normaler Rücksetzer wirft dich nicht raus, große Läufe bleiben erhalten, keine starre Gewinnmitnahme. '
+        f'Gemessen (einstieg21.py, 10 Jahre, Ø R je Trade): 3 ATR +0,30 · 5 ATR +0,61 · 6 ATR +0,68 · <b>8 ATR +0,81</b> · '
+        f'10 ATR +0,92 (aber 2017–19 nur +0,05). Die vorherige Regel (Livermore-Front + Schluss unter der 20er) brachte +0,11 R '
+        f'und stieg im Median nach 4 Tagen aus.</p>'
+        f'<p>Im Bild: der Kronleuchter-Exit ist die Nachhut, die dem vorrückenden Heer in festem Abstand folgt – sie gibt '
+        f'erobertes Gelände nicht auf, rennt aber nicht so dicht hinterher, dass jeder kleine Gegenstoß sie zurückwirft.</p>')
+    return (f'<details><summary style="cursor:pointer;color:{TEXT_2};font-size:14px">So funktioniert der '
+            f'Kronleuchter-Exit</summary><div style="font-size:13px;color:{TEXT_2};line-height:1.55;margin-top:6px">'
+            f'{inhalt}</div></details>')
