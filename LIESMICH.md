@@ -2301,3 +2301,7 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   starker Freitag: Montag +0,002, Woche danach +0,07 gegen +0,10 bei allen Freitagen. These „starker Freitag = Stärke“
   nicht bestätigt. E1–E6 in der Truppe: Schluss des Signaltags ohne Unterschied (stark +0,77 · Mitte +0,73 ·
   schwach +0,79). Nichts eingebaut.
+- Performance (04.12.2026, Micky): Zeile W 0 · Start in „Woche für Woche“; Kachel „… mit der letzten Woche“ entfernt
+  (eine Erholungswoche 52-mal hochgerechnet = 78 Mio. €, sagt nichts), dafür Kachel „Seit Start“ (Index − 1, ohne
+  Einzahlungen); die Hochrechnung mit dem Ø bleibt. Hinweis über dem Zielpfad: „Regeln unverändert, Gewinne laufen
+  mit dem Kronleuchter“ statt „Teilgewinne sichern, Stopps eng“.

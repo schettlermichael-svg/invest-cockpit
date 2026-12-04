@@ -114,6 +114,10 @@ def seite_performance():
         letzte = p["wochen"][-1]
         kacheln.append(_kachel("Depotwert", f'{zahl(letzte["wert"], 0)} €',
                                f'Woche {letzte["nr"]} · Start {zahl(d["start"], 0)} €'))
+        kacheln.append(_kachel("Seit Start", _pct(p["seit_start"]),
+                               f'{zahl(d["start"], 0)} € → {zahl(letzte["wert"], 0)} € in {letzte["nr"]} '
+                               f'Woche{"" if letzte["nr"] == 1 else "n"} (ohne Einzahlungen)',
+                               GRUEN if p["seit_start"] >= 0 else ROT))     # Micky 04.12.2026: was wirklich passiert ist
         kacheln.append(_kachel("Ø Wochenrendite (real)", _pct(p["schnitt"]),
                                f'letzte Woche {_pct(p["letzte"])}', GRUEN if p["schnitt"] >= 0 else ROT))
         n_ = len(p["wochen"])                    # worauf die Hochrechnung steht (Micky 16.11.2026: „aus N Wochen“)
@@ -121,9 +125,6 @@ def seite_performance():
         kacheln.append(_kachel("Hochgerechnet auf ein Jahr", _pct(p["jahr_schnitt"], 0),
                                f'mit Ø {aus_}: {zahl(p["wert_jahr_schnitt"], 0)} € nach 52 Wochen',
                                GRUEN if p["jahr_schnitt"] >= 0 else ROT))
-        if n_ > 1:                               # mit einer Woche zeigt sie dasselbe wie der Ø
-            kacheln.append(_kachel("… mit der letzten Woche", _pct(p["jahr_letzte"], 0),
-                                   f'{zahl(p["wert_jahr_letzte"], 0)} € nach 52 Wochen'))
     if p.get("ziel_jahr") is not None:
         kacheln.append(_kachel("Ziel", f'{_pct(d["ziel_woche"])} je Woche',
                                f'= {_pct(p["ziel_jahr"], 0)} im Jahr · {zahl(p["ziel_wert_jahr"], 0)} €'))

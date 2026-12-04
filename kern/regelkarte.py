@@ -290,7 +290,7 @@ BEREICHE = [
          luecke="kein Prüfer – die Regeln sind fest, gemessen wird am eigenen Depot"),
     dict(name="Performance", quelle="Micky 16.11.2026 (Excel-Liste „Trading Performance Tracker“), Minervini (Verlustbremse)",
          regel="Wochenrendite = (Depotwert − Vorwoche − Einzahlung) / Vorwoche; Ø Wochenrendite geometrisch aus den echten "
-               "Wochen; Hochrechnung auf ein Jahr (52 Wochen) mit der Ø und mit der letzten Woche; Zielpfad Start × (1 + "
+               "Wochen; Hochrechnung auf ein Jahr (52 Wochen) mit der Ø (seit 04.12.2026 ohne die Hochrechnung mit nur der letzten Woche), Stand seit Start; Zielpfad Start × (1 + "
                "Wochenziel)^Woche; Unterwasser = Abstand zum bisherigen Hoch, ab 10 % rot wie die Verlustbremse.",
          messung=["performance.rechnen"], pruefer=[],
          luecke="kein Prüfer – gerechnet wird am eigenen Konto"),

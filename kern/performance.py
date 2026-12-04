@@ -9,7 +9,9 @@ Rechnung:
                   Rendite (in der Excel-Liste fehlten sie)
   Ø Wochenrendite geometrisch über alle eingetragenen Wochen (aus den echten Wochen, nicht von Hand)
   Hochrechnung    ein Jahr (52 Wochen) mit der Ø Wochenrendite: (1 + Ø)^52 − 1, und der Depotwert nach 52 Wochen ab
-                  dem Start; dasselbe mit der Rendite der letzten Woche
+                  dem Start (die Hochrechnung mit nur der letzten Woche fiel am 04.12.2026 weg, Micky: eine
+                  Erholungswoche 52-mal hochgerechnet sagt nichts)
+  Seit Start      Depotwert ÷ Start, ohne Einzahlungen (als Index) − 1
   Zielpfad        Start × (1 + Ziel)^Woche
   Unterwasser     Abstand des Depotwerts (ohne Einzahlungen, als Index) zu seinem bisherigen Hoch; ab 10 % rot wie die
                   Verlustbremse (depot.VERLUSTBREMSE, Minervini)
@@ -55,7 +57,7 @@ def woche_loeschen(datum):
 
 def rechnen(d=None):
     """→ {wochen: [{nr, datum, wert, einzahlung, rendite, index, unterwasser, ziel}], schnitt, letzte, jahr_schnitt,
-    jahr_letzte, wert_jahr_schnitt, wert_jahr_letzte, ziel_jahr, unterwasser, tiefster} oder None."""
+    wert_jahr_schnitt, seit_start, ziel_jahr, unterwasser, tiefster} oder None."""
     d = d or laden()
     if not d.get("start"):
         return None
@@ -75,10 +77,10 @@ def rechnen(d=None):
         aus["letzte"] = zeilen[-1]["rendite"]
         aus["unterwasser"] = zeilen[-1]["unterwasser"]
         aus["tiefster"] = max(z["unterwasser"] for z in zeilen)
-        for name, r in (("schnitt", aus["schnitt"]), ("letzte", aus["letzte"])):
-            aus[f"jahr_{name}"] = (1 + r) ** WOCHEN_JAHR - 1
-            rest = max(0, WOCHEN_JAHR - len(zeilen))
-            aus[f"wert_jahr_{name}"] = zeilen[-1]["wert"] * (1 + r) ** rest   # nach 52 Wochen ab dem Start
+        aus["seit_start"] = index - 1
+        aus["jahr_schnitt"] = (1 + aus["schnitt"]) ** WOCHEN_JAHR - 1
+        rest = max(0, WOCHEN_JAHR - len(zeilen))
+        aus["wert_jahr_schnitt"] = zeilen[-1]["wert"] * (1 + aus["schnitt"]) ** rest   # nach 52 Wochen ab dem Start
     if d.get("ziel_woche") is not None:
         aus["ziel_jahr"] = (1 + d["ziel_woche"]) ** WOCHEN_JAHR - 1
         aus["ziel_wert_jahr"] = float(d["start"]) * (1 + d["ziel_woche"]) ** WOCHEN_JAHR
