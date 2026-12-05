@@ -1,6 +1,6 @@
 #!/bin/bash
 # Einmalig: Der Server legt alle 10 Minuten die Listen der App (einstellungen/watchlists.json) auf den Zweig „daten“
-# des GitHub-Speichers und übernimmt vorher Änderungen aus TradingView (von_tv.json). Die Claude-Aufgabe (stündlich
+# des GitHub-Speichers und übernimmt vorher Änderungen aus TradingView (von_tv.json). Die Claude-Aufgabe (täglich 5:37 Uhr; vorher stündlich
 # 8–23 Uhr) gleicht in beide Richtungen ab (seit 23.11.2026). Voraussetzung: Deploy key des Servers MIT Schreibrecht.
 # Das Skript selbst (watchlist_ablegen.sh) hält aktualisieren.sh danach von allein auf dem Stand des Speichers.
 # Aufruf auf dem Mac im Ordner InvestCockpit:  ssh root@2.31.188.241 'bash -s' < werkzeuge/server/watchlist_ablegen_einrichten.sh

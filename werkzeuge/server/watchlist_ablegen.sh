@@ -1,6 +1,6 @@
 #!/bin/bash
 # Alle 10 Minuten (invest-watchlist.timer, als root): erst Änderungen aus TradingView übernehmen (von_tv.json auf dem
-# Zweig „daten“, abgelegt von der stündlichen Claude-Aufgabe), dann die Listen der App (einstellungen/watchlists.json)
+# Zweig „daten“, abgelegt von der täglichen Claude-Aufgabe um 5:37 Uhr), dann die Listen der App (einstellungen/watchlists.json)
 # auf den Zweig „daten“ legen. Wird von aktualisieren.sh nach /usr/local/bin/invest-watchlist-ablegen übernommen.
 D=/opt/invest-daten
 APP=/opt/invest-cockpit

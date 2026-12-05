@@ -391,6 +391,16 @@ BEREICHE = [
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
          messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite.kreuz_kacheln", "rueckenwind_seite._kontext",
                   "rueckenwind_seite._zeile"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+    dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
+         "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
+         "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",
+         regel="Reiter Watchlist nach Kreuzungen: je Liste (Watchlist ◆, Trade 🎯) eine Tabelle mit denselben Zeichen wie die "
+               "Seite Truppen und der Klasse, in derselben Reihenfolge; Titel ohne Rechnung grau mit Grund. Einfügen (auch "
+               "ganze Listen) und mit Häkchen herausnehmen. Auf den Seiten Truppen und Kreuzungen Häkchen je Zeile, dann "
+               "„Auf Watchlist ◆“ oder „Auf Trade 🎯“. Abgleich mit TradingView in beide Richtungen täglich um 5:37 Uhr "
+               "(geplante Aufgabe, Hinzufügen gewinnt); der Server übernimmt die Änderungen alle 10 Minuten.",
+         messung=["rueckenwind_seite.watchlist_liste", "rueckenwind_seite.ticker_aus_link", "rueckenwind_seite.abgleich_zeile",
+                  "watchlists.setzen", "watchlists.einfuegen", "watchlists.anwenden"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Anführer · Markt-Ampel", quelle="Martin Luk (Video Tradermacher 03.12.2026); Micky 05.12.2026: ersetzt die "
          "alte Markt-Ampel (Spitze und Heer im Notizbuch, gemessen ohne Vorteil, einstieg27)",
          regel="Ebene Tag. Liste: die 100 Titel des Reviers mit der höchsten Rendite über 22 Tage, gebildet vor 10 Handelstagen "

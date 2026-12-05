@@ -3,7 +3,7 @@ Ticker in Yahoo-Schreibweise (HWM, BRK-B, RHM.DE), jeder einmal je Liste. Seit 0
 23.11.2026 daneben die Liste „Trade“ (die Titel, die Micky handeln will), wie in TradingView. Ein Titel, der auf keiner
 Liste mehr steht, gilt als gelöscht (tpo_daten.vergessen): ohne Revier fällt er aus dem Abendlauf.
 Abgleich mit TradingView in beide Richtungen (23.11.2026): Der Server legt die Datei alle 10 Minuten auf den Zweig
-„daten“; die stündliche Claude-Aufgabe vergleicht App, TradingView und den letzten gemeinsamen Stand, trägt Änderungen
+„daten“; die tägliche Claude-Aufgabe (geplante Aufgabe, 5:37 Uhr) vergleicht App, TradingView und den letzten gemeinsamen Stand, trägt Änderungen
 der App in TradingView ein und legt Änderungen aus TradingView als von_tv.json ab, die der Server mit anwenden() übernimmt.
 """
 import json

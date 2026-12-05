@@ -768,3 +768,42 @@ def kreuzungen_liste(erg):
         spalten = [c for c in KREUZ_SPALTEN if c != "Kreuzung in" or feld_.startswith("naht")]
         aus.append((name, ebene, erkl, pd.DataFrame(zeilen, columns=spalten)))
     return aus
+
+
+WATCH_SPALTEN = ("Titel", "Klasse") + SPALTEN[1:]
+ABGLEICH_STAND = os.path.join(HIER, "..", "daten", "nachtlauf", "von_tv_stand.txt")
+
+
+def ticker_aus_link(link):
+    """Ticker aus dem Verweis der Titel-Spalte („?seite=Titelseite&t=HWM&z=…“) oder None."""
+    import re
+    m = re.search(r"[?&]t=([^&]+)", str(link or ""))
+    return m.group(1) if m else None
+
+
+def watchlist_liste(erg, name):
+    """Seite Watchlist (Micky 05.12.2026): die Titel einer Liste mit denselben Zeichen wie die Seite Truppen und der
+    Klasse, in derselben Reihenfolge; Titel ohne Rechnung (zu jung, ohne Kurse) grau mit Grund."""
+    import watchlists
+    kx = _kontext(erg)
+    drin = set(watchlists.liste(name))
+    zeilen = []
+    for tk, x in sorted(((t_, x) for t_, x in erg["titel"].items() if t_ in drin), key=kx["ordnung"]):
+        k = klasse(x)
+        z_ = _zeile(tk, x, kx)
+        z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""
+        zeilen.append(z_)
+    gruende = {o["tk"]: o["grund"] for o in erg.get("ohne_daten") or []}
+    for tk in sorted(drin - set(erg["titel"])):
+        zeilen.append({"Titel": _link(tk, tk + _marke(tk, kx["wl"])),
+                       "Einstieg": gruende.get(tk, "noch nicht gerechnet – kommt mit dem nächsten Nachtlauf")})
+    return pd.DataFrame(zeilen, columns=WATCH_SPALTEN).fillna({c: "" for c in WATCH_SPALTEN if c != "Rang"})
+
+
+def abgleich_zeile():
+    """Stand des Abgleichs mit TradingView: täglich 5:37 Uhr (geplante Aufgabe), zuletzt übernommene Änderungen."""
+    zuletzt = open(ABGLEICH_STAND, encoding="utf-8").read().strip() if os.path.exists(ABGLEICH_STAND) else ""
+    return seite(f'<p style="color:{TEXT_2};font-size:14px;margin:8px 0 4px">⇄ Abgleich mit TradingView in beide '
+                 f'Richtungen, täglich um 5:37 Uhr (Listen „Watchlist“ und „Trade“). Hinzufügen gewinnt, wenn eine Seite '
+                 f'hinzufügt und die andere entfernt.' + (f' Zuletzt Änderungen aus TradingView übernommen: {t(zuletzt)}.'
+                                                          if zuletzt else '') + '</p>', oben=0, unten=0)   # Layout

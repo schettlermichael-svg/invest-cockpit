@@ -59,7 +59,7 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Lage", "Einstiege", "Truppen", "Kreuzungen", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
+ansicht_liste = ["Lage", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
 # Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
 # jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
@@ -164,10 +164,40 @@ def position_knopf(tk, teil=1):
                     st.rerun()
 
 
+def _tabelle(df, spalten, schluessel, hoehe, weg_von=None):
+    """Tabelle mit Häkchen je Zeile (Micky 05.12.2026: „titel aus truppen übertragen können, auch aus kreuzungen“):
+    angekreuzte Titel mit einem Klick auf Watchlist ◆ oder Trade 🎯 – oder, mit weg_von, von dieser Liste nehmen."""
+    import rueckenwind_seite as rw
+    ereignis = st.dataframe(df, hide_index=True, use_container_width=True, height=hoehe, column_config=spalten,
+                            on_select="rerun", selection_mode="multi-row", key=schluessel)
+    zeilen = list(getattr(getattr(ereignis, "selection", None), "rows", []) or [])
+    tks = [tk for tk in (rw.ticker_aus_link(df.iloc[i]["Titel"]) for i in zeilen) if tk]
+    if not tks:
+        return
+    if weg_von:
+        if st.button(f"Von {weg_von} nehmen ({len(tks)})", key=f"{schluessel}_weg"):
+            for tk in tks:
+                watchlists.setzen(tk, False, weg_von)
+            st.toast(f"{len(tks)} Titel von {weg_von} genommen")
+            st.rerun()
+        return
+    a_, b_ = st.columns(2)
+    for spalte, name in ((a_, watchlists.STANDARD), (b_, watchlists.TRADE)):
+        with spalte:
+            if st.button(f"Auf {name} {watchlists.ZEICHEN[name]} ({len(tks)})", key=f"{schluessel}_{name}",
+                         use_container_width=True):
+                neu = [tk for tk in tks if not watchlists.drin(tk, name)]
+                for tk in neu:
+                    watchlists.setzen(tk, True, name)
+                st.toast(f"{len(neu)} Titel neu auf {name}" + (f", {len(tks) - len(neu)} standen schon darauf"
+                                                                if len(neu) < len(tks) else ""))
+                st.rerun()
+
+
 def watchlists_verwalten():
-    """Übersicht: die beiden Listen pflegen (Watchlist ◆ und Trade 🎯, wie in TradingView) – Ticker einfügen (auch ganze
-    Listen), Titel herausnehmen. Einzelne Titel auch über die Knöpfe der Titelseite. Ein Titel auf keiner Liste mehr gilt
-    als gelöscht (ohne Revier fällt er aus dem Abendlauf). Änderungen gehen stündlich nach TradingView und zurück."""
+    """Seite Watchlist: Ticker einfügen (auch ganze Listen) je Liste (Watchlist ◆ und Trade 🎯, wie in TradingView).
+    Herausnehmen über die Häkchen der Tabelle. Ein Titel auf keiner Liste mehr gilt als gelöscht (ohne Revier fällt er aus
+    dem Abendlauf). Änderungen gehen täglich um 5:37 Uhr nach TradingView und zurück (geplante Aufgabe)."""
     w = watchlists.laden()
     for name in watchlists.LISTEN:
         drin, z = w[name], watchlists.ZEICHEN[name]
@@ -179,14 +209,6 @@ def watchlists_verwalten():
                 if st.form_submit_button("Hinzufügen", use_container_width=True):
                     st.toast(f"{watchlists.einfuegen(text, name)} Titel neu auf {name}")
                     st.rerun()
-            if drin:
-                with st.form(f"wl_verw_weg_{name}"):
-                    weg = st.multiselect("Titel herausnehmen", drin)
-                    if st.form_submit_button("Herausnehmen", use_container_width=True) and weg:
-                        for tk in weg:
-                            watchlists.setzen(tk, False, name)
-                        st.toast(f"{len(weg)} Titel von {name} genommen")
-                        st.rerun()
 
 
 sys.path.insert(0, os.path.join(HIER, "werkzeuge"))
@@ -436,7 +458,7 @@ def truppen_zeigen():
         with w2_:                                   # Titel neu rechnen (Micky 22.11.2026): ohne neuen Download
             if st.button("↻ Titel neu rechnen", use_container_width=True,
                          help="Rechnet den Rückenwind aller Titel neu – mit den Kursen und Zahlen des letzten Nachtlaufs, "
-                              "ohne neuen Download (etwa 1 Minute)."):
+                              "ohne neuen Download (einige Minuten)."):
                 with st.spinner("Rechne den Rückenwind aller Titel neu …"):
                     rw_kern.rechnen(netz=False)
                 st.rerun()
@@ -450,9 +472,8 @@ def truppen_zeigen():
         spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.BREITE["Titel"])
         for name, df in teile.items():   # je Klasse ein Abschnitt (Micky 23.11.2026), Garde und Angriff offen
             with st.expander(f"{name} ({len(df)})", expanded=name in rw.ANGRIFF_OFFEN):
-                st.dataframe(df, hide_index=True, use_container_width=True,
-                             height=min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
-                             column_config=spalten)
+                _tabelle(df, spalten, f"trp_{name}_{wl_}",
+                         min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
 
 
 def kreuzungen_zeigen():
@@ -477,11 +498,38 @@ def kreuzungen_zeigen():
         with st.expander(f"{name} ({len(df)}) · {ebene}", expanded=bool(len(df))):
             st.caption(erkl)
             if len(df):
-                st.dataframe(df, hide_index=True, use_container_width=True,
-                             height=min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
-                             column_config={k: v for k, v in spalten.items() if k in df.columns})
+                _tabelle(df, {k: v for k, v in spalten.items() if k in df.columns}, f"krz_{name}",
+                         min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
             else:
                 st.caption("heute keiner")
+
+
+def watchlist_zeigen():
+    """Seite „Watchlist“ (Micky 05.12.2026): die beiden Listen Watchlist ◆ und Trade 🎯 mit denselben Zeichen wie die
+    Seite Truppen, dazu die Klasse; einfügen, mit Häkchen herausnehmen; Abgleich mit TradingView täglich 5:37 Uhr."""
+    import rueckenwind_seite as rw
+    erg = _rueckenwind_stand()
+    if not erg:
+        return
+    _seitenkopf("Watchlist", "Was beobachte ich?", erg)
+    st.markdown(rw.abgleich_zeile(), unsafe_allow_html=True)
+    spalten = {n: st.column_config.TextColumn(n, width=rw.KREUZ_BREITE[n], help=rw.SPALTEN_HILFE.get(n))
+               for n in rw.WATCH_SPALTEN}
+    spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.KREUZ_BREITE["Titel"])
+    spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.KREUZ_BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
+                                                    format="%d")
+    with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
+        st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)
+    for name in watchlists.LISTEN:
+        df = rw.watchlist_liste(erg, name)
+        with st.expander(f"{watchlists.ZEICHEN[name]} {name} ({len(df)})", expanded=True):
+            if len(df):
+                st.caption("Häkchen links setzen, dann unten „Von … nehmen“.")
+                _tabelle(df, spalten, f"wlz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
+                         weg_von=name)
+            else:
+                st.caption("noch leer – Titel auf den Seiten Truppen und Kreuzungen ankreuzen oder unten einfügen")
+    watchlists_verwalten()
 
 
 def stroemung_zeigen():
@@ -559,16 +607,13 @@ def datenstand_zeigen():
 
 if ansicht == "Lage":                          # vier Seiten statt Rückenwind (Micky 03.12.2026)
     zeigen("uebersicht")
-elif ansicht in ("Einstiege", "Truppen", "Kreuzungen", "Strömung"):
+elif ansicht in ("Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung"):
     try:
         {"Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Kreuzungen": kreuzungen_zeigen,
+         "Watchlist": watchlist_zeigen,
          "Strömung": stroemung_zeigen}[ansicht]()
     except Exception as e:  # noqa: BLE001
         _fehler(e)
-    if ansicht == "Truppen":                   # Werkzeug unten: Watchlists verwalten · Layout
-        _, w_ = st.columns([10, 2])
-        with w_:
-            watchlists_verwalten()
 elif ansicht == "Depot":                       # Depot (16.11.2026): Konto, Positionen, Chart der Position
     try:
         depot_zeigen()

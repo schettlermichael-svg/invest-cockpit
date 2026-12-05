@@ -1,7 +1,7 @@
 """Änderungen aus TradingView in die Listen der App übernehmen (Abgleich in beide Richtungen, 23.11.2026).
 Aufruf auf dem Server (invest-watchlist-ablegen, alle 10 Minuten) als Benutzer cockpit:
     .venv/bin/python werkzeuge/von_tv_anwenden.py /opt/invest-daten/von_tv.json
-Die Datei legt die stündliche Claude-Aufgabe auf den Zweig „daten“: {"stand": "<Zeit>", "listen": {"Watchlist":
+Die Datei legt die tägliche Claude-Aufgabe (5:37 Uhr) auf den Zweig „daten“: {"stand": "<Zeit>", "listen": {"Watchlist":
 {"neu": [...], "weg": [...]}, "Trade": {...}}}. Derselbe Stand wird nur einmal angewandt (daten/nachtlauf/von_tv_stand.txt),
 falls der Server ihn nach einem gescheiterten Push noch einmal sieht."""
 import json
