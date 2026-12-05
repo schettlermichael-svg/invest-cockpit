@@ -1,0 +1,53 @@
+Wie lange trägt ein Kauf nach der Kreuzung? (einstieg46.py, 06.12.2026, Micky: „nach einer kreuzung läuft der kurs ja
+
+
+
+--- alle Titel ---
+                                  Kauf      n  Ø R Kronleuchter                  je Abschnitt  vorn (von 4) Urteil
+                        beliebiger Tag 611279              0.42 +0.09 / +0.68 / +0.26 / +0.55             0       
+      50/200 · Tag 0 nach der Kreuzung   9396              0.61 +0.18 / +1.54 / +0.16 / +0.69             3  trägt
+    50/200 · Tag 1–5 nach der Kreuzung  46600              0.60 +0.17 / +1.50 / +0.17 / +0.66             3  trägt
+   50/200 · Tag 6–10 nach der Kreuzung  45879              0.60 +0.21 / +1.51 / +0.15 / +0.62             3  trägt
+  50/200 · Tag 11–20 nach der Kreuzung  89199              0.61 +0.13 / +1.47 / +0.19 / +0.67             3  trägt
+  50/200 · Tag 21–40 nach der Kreuzung 167507              0.57 +0.05 / +1.26 / +0.18 / +0.70             2       
+  50/200 · Tag 41–60 nach der Kreuzung 150869              0.57 +0.19 / +1.09 / +0.27 / +0.64             4  trägt
+ 50/200 · Tag 61–120 nach der Kreuzung 372473              0.57 +0.14 / +0.94 / +0.46 / +0.62             4  trägt
+     100/350 · Tag 0 nach der Kreuzung   5263              0.70 +0.17 / +1.27 / +0.41 / +0.77             4  trägt
+   100/350 · Tag 1–5 nach der Kreuzung  26129              0.68 +0.15 / +1.20 / +0.43 / +0.77             4  trägt
+  100/350 · Tag 6–10 nach der Kreuzung  25778              0.67 +0.14 / +1.17 / +0.47 / +0.73             4  trägt
+ 100/350 · Tag 11–20 nach der Kreuzung  62506              0.59 +0.14 / +1.18 / +0.48 / +0.71             4  trägt
+ 100/350 · Tag 21–40 nach der Kreuzung 119449              0.49 -0.05 / +1.04 / +0.47 / +0.67             3       
+ 100/350 · Tag 41–60 nach der Kreuzung 112628              0.44 -0.03 / +0.73 / +0.50 / +0.65             3       
+100/350 · Tag 61–120 nach der Kreuzung 303685              0.29 -0.30 / +0.45 / +0.50 / +0.57             2       
+     10/40 W · Tag 0 nach der Kreuzung  10182              0.59 +0.16 / +1.47 / +0.15 / +0.71             3  trägt
+   10/40 W · Tag 1–5 nach der Kreuzung  50743              0.59 +0.18 / +1.49 / +0.16 / +0.67             3  trägt
+  10/40 W · Tag 6–10 nach der Kreuzung  49454              0.59 +0.18 / +1.50 / +0.14 / +0.65             3  trägt
+ 10/40 W · Tag 11–20 nach der Kreuzung  96070              0.60 +0.13 / +1.45 / +0.22 / +0.64             3  trägt
+ 10/40 W · Tag 21–40 nach der Kreuzung 179319              0.56 +0.05 / +1.24 / +0.20 / +0.69             2       
+ 10/40 W · Tag 41–60 nach der Kreuzung 160353              0.56 +0.16 / +1.08 / +0.28 / +0.63             4  trägt
+10/40 W · Tag 61–120 nach der Kreuzung 390945              0.56 +0.13 / +0.93 / +0.46 / +0.60             4  trägt
+
+--- Truppe (Kraft · Gelände steigt · Rang ≥ 70) ---
+                                  Kauf     n  Ø R Kronleuchter                  je Abschnitt  vorn (von 4) Urteil
+                        beliebiger Tag 92989              0.49 -0.02 / +0.70 / +0.47 / +0.62             0       
+      50/200 · Tag 0 nach der Kreuzung  1562              1.25 +0.41 / +2.21 / +0.29 / +1.64             3  trägt
+    50/200 · Tag 1–5 nach der Kreuzung  8353              1.21 +0.41 / +2.02 / +0.44 / +1.54             3  trägt
+   50/200 · Tag 6–10 nach der Kreuzung  8839              1.15 +0.27 / +2.05 / +0.19 / +1.49             3  trägt
+  50/200 · Tag 11–20 nach der Kreuzung 18263              1.07 +0.18 / +2.09 / +0.18 / +1.29             3  trägt
+  50/200 · Tag 21–40 nach der Kreuzung 33725              1.00 +0.11 / +1.81 / +0.21 / +1.20             3  trägt
+  50/200 · Tag 41–60 nach der Kreuzung 29171              0.95 +0.27 / +1.65 / +0.33 / +1.00             3  trägt
+ 50/200 · Tag 61–120 nach der Kreuzung 79379              0.69 -0.01 / +1.16 / +0.52 / +0.79             4  trägt
+     100/350 · Tag 0 nach der Kreuzung  1237              1.14 +0.11 / +2.32 / +0.54 / +1.13             4  trägt
+   100/350 · Tag 1–5 nach der Kreuzung  6357              1.05 -0.06 / +2.12 / +0.45 / +1.12             2       
+  100/350 · Tag 6–10 nach der Kreuzung  6287              0.97 -0.00 / +1.87 / +0.45 / +1.03             3  trägt
+ 100/350 · Tag 11–20 nach der Kreuzung 16547              0.75 +0.15 / +1.77 / +0.39 / +0.94             3  trägt
+ 100/350 · Tag 21–40 nach der Kreuzung 29200              0.57 -0.15 / +1.53 / +0.35 / +0.83             2       
+ 100/350 · Tag 41–60 nach der Kreuzung 25369              0.54 -0.10 / +1.24 / +0.48 / +0.75             3       
+100/350 · Tag 61–120 nach der Kreuzung 64367              0.41 -0.30 / +0.79 / +0.53 / +0.59             2       
+     10/40 W · Tag 0 nach der Kreuzung  1619              1.11 +0.32 / +1.92 / +0.31 / +1.55             3  trägt
+   10/40 W · Tag 1–5 nach der Kreuzung  8769              1.19 +0.46 / +1.99 / +0.43 / +1.50             3  trägt
+  10/40 W · Tag 6–10 nach der Kreuzung  9243              1.14 +0.35 / +2.03 / +0.31 / +1.42             3  trägt
+ 10/40 W · Tag 11–20 nach der Kreuzung 19303              1.05 +0.21 / +2.06 / +0.18 / +1.27             3  trägt
+ 10/40 W · Tag 21–40 nach der Kreuzung 36402              0.97 +0.13 / +1.78 / +0.29 / +1.14             3  trägt
+ 10/40 W · Tag 41–60 nach der Kreuzung 31372              0.94 +0.26 / +1.65 / +0.35 / +1.00             3  trägt
+10/40 W · Tag 61–120 nach der Kreuzung 82946              0.69 -0.02 / +1.20 / +0.51 / +0.77             4  trägt
