@@ -37,6 +37,51 @@ def _kachel(label, ampel, wert, pfeil, zeile, mehr="", zeile_html=""):
                f'<div style="margin-top:8px">{mehr}</div></details>' if mehr else "") + '</div>')
 
 
+ANF_ZEIGEN = 12                       # Anführer-Karte: höchstens 12 kranke Titel mit Namen
+
+
+def datum_kurz(iso):
+    """„2026-12-04“ → „04.12.“"""
+    import datetime
+    return f"{datetime.date.fromisoformat(iso):%d.%m.}"
+
+
+def _anfuehrer_karte():
+    """Die Liste der Anführer als Markt-Ampel (anfuehrer.py, einstieg38.py; Micky 05.12.2026: ersetzt die alte Markt-Ampel)
+    – Anteil der Anführer von vor 10 Tagen, die heute unter dem EMA 20 schließen, dazu das eigene Feedback. Ebene Tag."""
+    import anfuehrer
+    import rueckenwind
+    a = ((rueckenwind.laden() or {}).get("anfuehrer") or {})
+    li, fb = a.get("liste"), a.get("feedback")
+    if not li:
+        grund = a.get("fehler") or "noch kein Nachtlauf mit der Liste"
+        return (f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:16px 24px;margin-bottom:16px;'
+                f'color:{TEXT_2}">Anführer · Markt-Ampel: {t(grund)}</div>')
+    farbe = {"grün": GRUEN, "gelb": GELB, "rot": ROT}[li["ampel"]]
+    wort = {"grün": "Anführer gesund – Einstiege tragen", "gelb": "Anführer wanken – Einstiege ohne gemessenen Vorteil",
+            "rot": "Anführer fallen – Einstiege ohne gemessenen Vorteil"}[li["ampel"]]
+    pz = zahl(li["krank"] * 100, 0)
+    fb_satz = ""
+    if fb and fb.get("anteil") is not None:
+        fb_satz = (f' · Feedback: {fb["ausgestoppt"]} von {fb["n"]} Einstiegen der Truppe (20 Tage) ausgestoppt'
+                   + (" – ⚠️ Warnung (ab 40 %: −0,19 R, 0 von 4)" if fb["warnung"] else ""))
+    elif fb:
+        fb_satz = f' · Feedback: erst {fb.get("n", 0)} Einstiege der Truppe im Fenster (zählt ab {anfuehrer.FEEDBACK_MIN})'
+    unter = ", ".join(li["unter"][:ANF_ZEIGEN]) + (" …" if len(li["unter"]) > ANF_ZEIGEN else "")
+    return (f'<div style="background:{KARTE};border:2px solid {farbe};border-radius:12px;padding:20px 24px;margin-bottom:16px">'
+            f'<div style="font-size:13px;color:{TEXT_3};letter-spacing:0.06em;text-transform:uppercase">Anführer · Markt-Ampel · '
+            f'gemessen</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px">'
+            f'<span style="width:28px;height:28px;border-radius:50%;background:{farbe};flex-shrink:0"></span>'
+            f'<span style="font-size:28px;font-weight:600">{wort}</span></div>'
+            f'<div style="font-size:15px;color:{TEXT_2};margin-top:8px;line-height:1.5">{li["krank"] * li["n"]:.0f} von {li["n"]} '
+            f'Anführern ({pz} %) schließen unter dem EMA 20 · 🟢 unter 30 % · 🟡 30–50 % · 🔴 darüber{t(fb_satz)} · '
+            f'Ebene Tag, Schluss {datum_kurz(li["tag"])}</div>'
+            f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Liste nach Martin Luk: die 100 stärksten Titel über '
+            f'22 Tage von vor 10 Tagen ({"Luks Scanner: ADR ≥ 5 %, Umsatz ≥ 50 Mio $" if li["fassung"] == "Luk" else "weite Fassung: ADR ≥ 4 %, Umsatz ≥ 10 Mio $"}). '
+            f'Gemessen (einstieg38, 10 Jahre): unter 30 % krank bringen die Einstiege der Truppe +1,00 gegen +0,75 R, in 4 von 4 '
+            f'Abschnitten vorn; bei 30–50 % nur +0,45 R. Unter dem EMA 20: {t(unter) or "–"}</div></div>')   # Layout
+
+
 def _markt_spalten(mm):
     """Markt-Kachel (Micky 26.11.2026: Lagebild in drei Schichten): oben Spitze und Heer, die die Ampel bestimmen, darunter
     S&P 500 und Nasdaq nebeneinander – je Index Livermores Spalte mit ✓/✗ (bestätigt die Lage oder nicht), der Zirkel
@@ -212,8 +257,9 @@ def seite_uebersicht():
                     f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
                     f'tragen E1–E6 (Kronleuchter-Exit, Truppe: +0,75 R; steigt das Gelände nicht: −0,06 R). Alles darunter ist '
                     f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
+    gelaende += _anfuehrer_karte()                # die zweite gemessene Ampel (einstieg38, Micky 05.12.2026)
     kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)
-        _kachel("Markt · Beschreibung", "grau", mm["wort"], "", "", markt_mehr,
+        _kachel("Markt (Notizbuch) · Lesekarte, gemessen ohne Vorteil", "grau", mm["wort"], "", "", markt_mehr,
                 (f'<div style="font-size:14px;color:{TEXT};line-height:1.5">{t(blut(m))}</div>' if blut(m) else "")
                 + f'<div style="font-size:12px;color:{TEXT_3}">Spitze und Heer im Notizbuch – gemessen ohne Beitrag zum '
                   f'Gelände (einstieg27: Einstiege bei „Vormarsch“ +0,77 R, alle +0,75 R)</div>'

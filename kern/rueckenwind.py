@@ -469,7 +469,12 @@ def rechnen(netz=False):
     lb = zirkel.lagebild_vorab(zirkel.liste(tpo_daten.lauf_liste()), rw=titel)     # (Audit 26.11.2026)
     _gruppen_zirkel(gruppen, B, lb["ampel"])
     stand = f"{C.index[-1]:%Y-%m-%d}"
-    erg = {"stand": stand, "gruppen": gruppen, "titel": titel, "ohne_daten": ohne_daten}
+    try:                                         # Liste der Anführer als Markt-Ampel (einstieg38.py, Micky 05.12.2026)
+        import anfuehrer
+        anf = {"liste": anfuehrer.zustand(B, list(rv.index)), "feedback": anfuehrer.feedback(B)}
+    except Exception as ex:  # noqa: BLE001 – ohne Liste steht die Kachel grau mit Grund
+        anf = {"fehler": repr(ex)}
+    erg = {"stand": stand, "gruppen": gruppen, "titel": titel, "ohne_daten": ohne_daten, "anfuehrer": anf}
     json_schreiben(_pfad("stand.json"), erg, ensure_ascii=False)
     return erg
 

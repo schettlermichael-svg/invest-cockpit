@@ -345,6 +345,18 @@ BEREICHE = [
                "03.12.2026): alle Titel +1,12 R gegen +0,36, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Anführer · Markt-Ampel", quelle="Martin Luk (Video Tradermacher 03.12.2026); Micky 05.12.2026: ersetzt die "
+         "alte Markt-Ampel (Spitze und Heer im Notizbuch, gemessen ohne Vorteil, einstieg27)",
+         regel="Ebene Tag. Liste: die 100 Titel des Reviers mit der höchsten Rendite über 22 Tage, gebildet vor 10 Handelstagen "
+               "(Luks Scanner ADR ≥ 5 %, Dollar-Umsatz ≥ 50 Mio $; unter 50 Titeln die weite Fassung ADR ≥ 4 %, ≥ 10 Mio $). "
+               "Krank = Schluss unter dem EMA 20. 🟢 unter 30 % krank · 🟡 30–50 % · 🔴 darüber. Gemessen (einstieg38, 10 Jahre, "
+               "Kronleuchter-Exit): Einstiege der Truppe bei 🟢 +1,00 gegen +0,75 R, 4 von 4 (Luks Fassung +1,09 R); bei 30–50 % "
+               "+0,45 R, 0 von 4. Feedback: Anteil der Einstiege mit voller Stufe der letzten 20 Handelstage (Vorwärts-Protokoll), "
+               "die am Anfangsstopp ausgestoppt sind – ab 40 % Warnung (−0,19 R, 0 von 4; selten), ab 10 Einstiegen. Short nach "
+               "Luks Umschalten trägt mit Kauf am Schluss nicht (schwache Erholung −0,40 R). Die alte Ampel steht als Lesekarte "
+               "und bestimmt nur noch das Fenster der Korrektur.",
+         messung=["anfuehrer.zustand", "anfuehrer.feedback", "uebersicht._anfuehrer_karte"], pruefer=[],
+         luecke="kein Prüfer"),
     dict(name="Pendel der Übersicht", quelle="Marks (Pendel)",
          regel="Kreditrisiko: Rang ab 60 von 100 grün, ab 30 gelb (der Angstindex steht seit 01.12.2026 als 🩸 da). Marktbreite: ab 60 % über "
                "GD200 grün, ab 40 % gelb. Die Levy-Zeile (S&P 500 zum 26-Wochen-Schnitt) ist seit 03.12.2026 entfernt: "
