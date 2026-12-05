@@ -301,7 +301,8 @@ BEREICHE = [
                "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 robust 1,39 · 1,24 · 1,22 · 1,19 · 1,15. Das Volumen "
                "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse seit 05.12.2026 (Micky): Einstieg heute (nach "
                "Stufe), dann ▲▲▲, dann Rang (vorher 🚀 mit Rang ≥ 70, vorne, 💰, Rang).",
-         messung=["rueckenwind.rechnen", "rs.hoch", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
+         messung=["rueckenwind.rechnen", "rueckenwind.kreuzungen", "rueckenwind.kreuzung_reihen",
+                  "rueckenwind.kreuzungen_heute", "rueckenwind.woche_reihen", "rs.hoch", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten"], pruefer=[],
          luecke="kein Prüfer sieht die Rückenwind-Seite (der Gruppen-Prüfer sieht nur Geldfluss und Feld der Gruppen)"),
     dict(name="Termine der Zahlen 📅", quelle="Micky (Zahlen nicht im Trade überraschen lassen); gemessen einstieg22/29 (04.12.2026)",
@@ -328,7 +329,9 @@ BEREICHE = [
                "Watchlist, Trade; die ▲▲▲-Tabelle, der Überdehnungs-Block (5 Tabellen) und die Kacheln Überdehnt und An der "
                "50er raus (↘ an der 50er bleibt auf der Seite Einstiege, an50_block). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
                "(einzige Zahl) · Einstieg (🟢/🟡/⚪ E1–E6, 🚩, 🐻) · 🌡️ (⚠️ überdehnt · ⏳ wirkt nach · ↗ · ✓ · ↘ · 🤝) · RS "
-               "(🦈 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ⤵ ✚ 10/40 W ◆ Enge W) · ⚠️ Warnung (🔝 📉 🕳️ ⛈️; Vorhut ist "
+               "(🦈 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ↗ 50/200 ✚ 100/350 ↗ 100/350 ⤵ ✚ 10/40 W ↗ 10/40 W ◆ Enge W; "
+               "Kreuzungen und Anflug seit 05.12.2026 abends nach einstieg42 – die Kreuzungen nach unten tragen nicht und "
+               "fehlen, Micky: „was nicht trägt kommt nicht rein“) · ⚠️ Warnung (🔝 📉 🕳️ ⛈️; Vorhut ist "
                "der Abschnitt) · 📅 mit Datum, ⚠️ bis 7 Tage. Leer = nichts, kein „–“. ⚔️ Kraft raus (folgt aus der Klasse). "
                "Zeichenerklärung zum Aufklappen aus ERKLAERUNG – dieselbe Quelle für den Hinweis an der Spalte und Abschnitt 5 "
                "der Systemkarte. Vorher seit 05.12.2026 morgens: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪) · RS (🦈 🥷 Pfeil) · "
@@ -361,7 +364,8 @@ BEREICHE = [
          "hier möchte ich auch eine zange bilden können“ (Balkennummer per Maus über der Kerze)",
          regel="Tag: ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone 1,5–3 ATR "
                "unter dem 10-Tage-Hoch, immer gezeigt: grün, wo E5 gilt (Schluss über der 200er), grau, wo nicht. Warnzone "
-               "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E6, ✚ Kreuzung 50/200, Kauf und Stopp "
+               "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E6, ✚ Kreuzung 50/200 und 100/350 am Tag, ↗ am ersten Tag des "
+               "Anflugs (≤ 10 Tage), 100er dünn violett (einstieg42), Kauf und Stopp "
                "bzw. die gehaltene Position. Eigene Anker (Micky 05.12.2026) je Titel und Ebene per Balkennummer (Hinweis über der "
                "Kerze, 1 = letzte): AVWAP 1 und AVWAP 2 (avwap.linie, Zange = Fläche dazwischen) und Profil ab dem Anker "
                "(Wertzone 70 %, POC, tiefe.profil); ohne Anker kein Profil (das Jahresprofil war ungemessen). Sein "
@@ -669,6 +673,7 @@ GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FEST
             "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen",
             "freitag", "FREITAG_SCHLUSS_PCT", "bahn",
             "_volumen_zeichen", "_absorption", "elite", "RANG_ELITE", "einigkeit", "profil_anker_laden", "profil_anker_setzen",
+            "kreuzung_reihe", "kreuzung_50_200",
             "dreifach_block", "ueberdehnung_block", "UEBER_GRUPPEN", "_ordnung", "AMPEL_ORDNUNG",
             "STELLUNGEN_JE_SEITE")   # 🎖️ Elite 05.12.2026 raus (einstieg24: Rang 90+ nicht stärker)   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
 GEFALLEN_MODULE = ("chart", "leiter", "tore", "zonenchart", "tageschart")   # alte Charts – der eine Chart ist kanalchart (05.12.2026)

@@ -506,15 +506,19 @@ def _relativ(k, wort):
 
 
 def _lage_zeichen(x, f, wort=False):
-    """Lage als Zeichen (Micky 05.12.2026, nur Gemessenes; Bedeutung und Messung in ERKLAERUNG): 📈 ✚ 50/200 ⤵ (Tag),
-    ✚ 10/40 W ◆ Enge W (letzte abgeschlossene Woche). wort=True hängt den Namen an (Skizze im Chart)."""
+    """Lage als Zeichen (Micky 05.12.2026, nur Gemessenes; Bedeutung und Messung in ERKLAERUNG): 📈 ✚ 50/200 ↗ 50/200
+    ✚ 100/350 ↗ 100/350 ⤵ (Tag), ✚ 10/40 W ↗ 10/40 W ◆ Enge W (letzte abgeschlossene Woche). wort=True hängt den Namen an (Skizze im Chart)."""
     ab = x.get("abstand_hoch")
     return " ".join(z_ + (f" {w_}" if wort and w_ else "")
                     for z_, w_, ja in (("📈", "Aufwärtstrend", f.get("lv_spalte") == "AT"),
                                        ("✚ 50/200", "", x.get("kreuz_50_200")),
+                                       ("↗ 50/200", "naht", x.get("naht_50_200")),
+                                       ("✚ 100/350", "", x.get("kreuz_100_350")),
+                                       ("↗ 100/350", "naht", x.get("naht_100_350")),
                                        ("⤵", f">{zahl(WEIT_UNTER_HOCH, 0)} % unter dem Hoch",
                                         ab is not None and ab > WEIT_UNTER_HOCH),
-                                       ("✚ 10/40 W", "", x.get("kreuz_10_40")), ("◆ Enge W", "", x.get("enge_woche")))
+                                       ("✚ 10/40 W", "", x.get("kreuz_10_40")), ("↗ 10/40 W", "naht", x.get("naht_10_40")),
+                                       ("◆ Enge W", "", x.get("enge_woche")))
                     if ja)
 
 
@@ -560,7 +564,7 @@ TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
 BREITE = {"Titel": 130, "Rang": 55, "Einstieg": 90, "🌡️ Überdehnung": 110, "RS": 90, "🚀 Momentum": 95,
-          "💰 Nachschub": 100, "Lage": 190, "⚠️ Warnung": 140, "📅 Zahlen": 105}   # Layout: px
+          "💰 Nachschub": 100, "Lage": 260, "⚠️ Warnung": 140, "📅 Zahlen": 105}   # Layout: px
 SPALTEN = tuple(BREITE)
 # Micky 05.12.2026: Seite Truppen nur noch Kacheln und Schlachtordnung; jede Spalte ein fester Satz Zeichen, leer =
 # nichts (kein „–“), Zahlen nur im Rang (und das Datum bei 📅); ⚔️ Kraft raus (folgt aus der Klasse), ▲▲▲-Tabelle und
@@ -611,11 +615,19 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                              "erstarkend), keiner schwächelnd", "+0,50 gegen +0,39 R, 3 von 4"),
                      ("🟡", "eine Stimme vorne", ""), ("🔴", "keine vorne", "")]),
     ("Lage", [("📈", "Livermores Notizbuch steht heute in der Spalte Aufwärtstrend", "+0,92 gegen +0,75 R, 4 von 4"),
-              ("✚ 50/200", "die 50er kreuzt heute die 200er nach oben", "+0,63 gegen +0,43 R, 3 von 4"),
+              ("✚ 50/200", "die 50er kreuzt heute die 200er nach oben", "+0,61 gegen +0,42 R, Truppe +1,25 gegen +0,49, 3 von 4"),
+              ("↗ 50/200", "die Kreuzung 50/200 naht: die 50er läuft auf die 200er zu, bei gleichem Tempo der letzten 5 Tage "
+                           "kreuzt sie in höchstens 10 Tagen", "+0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4"),
+              ("✚ 100/350", "die 100er kreuzt heute die 350er nach oben – damit beginnt das Fenster von E1",
+               "+0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4"),
+              ("↗ 100/350", "die Kreuzung 100/350 naht (in höchstens 10 Tagen bei gleichem Tempo)",
+               "+0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4"),
               ("⤵", "mehr als 25 % unter dem 52-Wochen-Schlusshoch – Luft nach oben, kein Zeichen der Schwäche",
                "+0,63 gegen +0,36 R, 4 von 4"),
               ("✚ 10/40 W", "Woche: die 10er kreuzte in den letzten 4 Wochen die 40er nach oben",
                "Truppe +1,18 gegen +0,73 R, 3 von 4"),
+              ("↗ 10/40 W", "Woche: die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen bei gleichem Tempo",
+               "+0,61 gegen +0,42 R, Truppe +1,36 gegen +0,49, 3 von 4"),
               ("◆ Enge W", "Woche: die letzte Woche ruhig – Schwankung 5 Wochen unter 60 % der 50 Wochen",
                "alle Titel +0,71 gegen +0,42 R, 3 von 4")]),
     ("⚠️ Warnung", [("🔝", "am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen",

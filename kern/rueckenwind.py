@@ -125,6 +125,9 @@ MOMENTUM_FENSTER = {"1M": 22, "3M": 67, "6M": 126}   # Kullamägi: Scanner über
 MOMENTUM_SPITZE = 0.98         # Kullamägi: die besten 1–2 % des Reviers in einem Fenster = 🚀
 KREUZ_KURZ, KREUZ_LANG, KREUZ_PAUSE = 50, 200, 10   # ✚ Kreuzung 50/200: heute 50er über der 200er, die 10 Tage davor
                                # nicht (einstieg31.py: +0,63 gegen +0,43 R, 3 von 4; Micky 05.12.2026: in Liste und Chart)
+ANFLUG_TAGE, ANFLUG_TEMPO = 10, 5   # ↗ Kreuzung naht: Linien laufen zusammen, bei gleichem Tempo der letzten 5 Tage Kreuzung
+                               # in ≤ 10 Tagen (einstieg42.py, Micky 05.12.2026: „wenn die kreuzung sich nähert“)
+WOCHE_ANFLUG, WOCHE_ANFLUG_TEMPO = 4, 2   # ↗ 10/40 W naht: bei gleichem Tempo der letzten 2 Wochen in ≤ 4 Wochen
 RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
                                # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B robust von E70 1,19 auf 1,33)
 KLASSEN = ("Garde", "Angriff", "Einzelkämpfer", "Vorhut", "Rückzug")   # Schlachtordnung (Micky 21.11., neu 30.11.2026)
@@ -166,16 +169,34 @@ def klasse(x):
     return 2 if g == "grün" else 4                        # Technik: Klassennummern (Angriff, Vorhut)
 
 
-def kreuzung_reihe(c):
-    """✚ Kreuzung 50/200 je Tag (einstieg31.py): die 50er steht über der 200er, die 10 Tage davor nicht → bool-Array."""
-    ue = (c.rolling(KREUZ_KURZ).mean() > c.rolling(KREUZ_LANG).mean()).to_numpy()
-    vorher = pd.Series(ue).shift(1).rolling(KREUZ_PAUSE, min_periods=KREUZ_PAUSE).max().to_numpy()
-    return ue & (vorher == 0)
+def kreuzungen(kurz, lang, pause=KREUZ_PAUSE, anflug=ANFLUG_TAGE, tempo=ANFLUG_TEMPO):
+    """Kreuzung nach oben und Anflug (einstieg42.py) → (hoch, naht) als bool-Arrays: hoch = die kurze Linie schließt über
+    der langen, die pause Kerzen davor nicht; naht = die kurze liegt noch darunter, der Abstand schrumpft, und bei
+    gleichem Tempo der letzten tempo Kerzen kreuzen sie in höchstens anflug Kerzen. Die Kreuzung nach unten ist gemessen
+    ohne Vorteil (einstieg42) und darum nicht dabei."""
+    ue = (kurz > lang).to_numpy()
+    gueltig = (kurz.notna() & lang.notna()).to_numpy()
+    vorher = pd.Series(ue & gueltig).shift(1).rolling(pause, min_periods=pause).max().to_numpy()
+    hoch = ue & gueltig & (vorher == 0)
+    abst = (lang - kurz).to_numpy()
+    zu = (abst - (lang - kurz).shift(tempo).to_numpy()) / tempo           # Änderung des Abstands je Kerze (< 0: zusammen)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        naht = gueltig & ~ue & (zu < 0) & (abst / -zu <= anflug)
+    return hoch, np.nan_to_num(naht).astype(bool)
 
 
-def kreuzung_50_200(c):
-    """✚ Kreuzung 50/200 am letzten Schluss → bool."""
-    return bool(len(c) > KREUZ_LANG + KREUZ_PAUSE and kreuzung_reihe(c)[-1])
+def kreuzung_reihen(c):
+    """Die vier gemessenen Kreuzungs-Zeichen des Tages je Kerze (einstieg31/42, Micky 05.12.2026: „immer im chart und
+    in der liste“) → {"kreuz_50_200", "naht_50_200", "kreuz_100_350", "naht_100_350"}: bool-Arrays."""
+    import einstieg
+    k5, n5 = kreuzungen(c.rolling(KREUZ_KURZ).mean(), c.rolling(KREUZ_LANG).mean())
+    k1, n1 = kreuzungen(c.rolling(einstieg.KREUZ_SCHNELL).mean(), c.rolling(einstieg.KREUZ_LANGSAM).mean())
+    return {"kreuz_50_200": k5, "naht_50_200": n5, "kreuz_100_350": k1, "naht_100_350": n1}
+
+
+def kreuzungen_heute(c):
+    """Die vier Kreuzungs-Zeichen am letzten Schluss → {Name: bool}."""
+    return {k: bool(len(v) and v[-1]) for k, v in kreuzung_reihen(c).items()}
 
 
 def _trocken(vol):
@@ -345,9 +366,10 @@ WOCHE_KURZ, WOCHE_LANG, WOCHE_KREUZ_WOCHEN = 10, 40, 4   # ✚ 10/40: Kreuzung i
 
 def woche_reihen(w):
     """Die zwei gemessenen Zeichen der Woche je Wochenkerze (einstieg40.py, Micky 05.12.2026: in Chart und Liste) →
-    (kreuz, kreuz_4, enge) als bool-Arrays: kreuz = die 10er kreuzt die 40er in dieser Woche, kreuz_4 = in den letzten
+    (kreuz, kreuz_4, enge, naht) als bool-Arrays: kreuz = die 10er kreuzt die 40er in dieser Woche, kreuz_4 = in den letzten
     4 Wochen (Truppe +1,18 gegen +0,73 R, 3 von 4), enge = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel
-    +0,71 gegen +0,42 R, 3 von 4)."""
+    +0,71 gegen +0,42 R, 3 von 4), naht = die 10er läuft auf die 40er zu, Kreuzung in ≤ 4 Wochen (einstieg42: Truppe
+    +1,36 gegen +0,49 R, 3 von 4)."""
     import einstieg
     c = w["Close"]
     m_k, m_l = c.rolling(WOCHE_KURZ).mean(), c.rolling(WOCHE_LANG).mean()
@@ -357,22 +379,23 @@ def woche_reihen(w):
     ww = einstieg._werte(w)
     with np.errstate(invalid="ignore", divide="ignore"):
         enge = ww["a_k"] / ww["a_l"] < einstieg.ENGE_ANTEIL
-    return kreuz, kreuz_4, enge
+    _, naht = kreuzungen(m_k, m_l, 1, WOCHE_ANFLUG, WOCHE_ANFLUG_TEMPO)          # ↗ 10/40 W naht (einstieg42)
+    return kreuz, kreuz_4, enge, naht
 
 
 def _woche(tk, B):
-    """✚ 10/40 und ◆ Enge der letzten abgeschlossenen Woche (wie gemessen: ohne die laufende Woche) → {kreuz, enge}."""
+    """✚ 10/40, ↗ 10/40 naht und ◆ Enge der letzten abgeschlossenen Woche (wie gemessen: ohne die laufende Woche)."""
     import tiefe
     if tk not in B["Close"].columns:
-        return {"kreuz_10_40": False, "enge_woche": False}
+        return {"kreuz_10_40": False, "enge_woche": False, "naht_10_40": False}
     df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
     w = tiefe.woche(df)
     if len(w) and df.index[-1] < w.index[-1]:                                     # laufende Woche nicht mitzählen
         w = w.iloc[:-1]
     if len(w) < WOCHE_LANG + 2:
-        return {"kreuz_10_40": False, "enge_woche": False}
-    _, k4, en = woche_reihen(w)
-    return {"kreuz_10_40": bool(k4[-1]), "enge_woche": bool(en[-1])}
+        return {"kreuz_10_40": False, "enge_woche": False, "naht_10_40": False}
+    _, k4, en, na = woche_reihen(w)
+    return {"kreuz_10_40": bool(k4[-1]), "enge_woche": bool(en[-1]), "naht_10_40": bool(na[-1])}
 
 
 def _ueberdehnung(tk, B):
@@ -469,7 +492,7 @@ def rechnen(netz=False):
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
              "rs_hoch_vor_kurs": rs_hoch and not kurs_hoch, "rs_tief": bool(rh and rh["am_tief"]),
-             "abstand_hoch": round(abstand, 1), "kreuz_50_200": kreuzung_50_200(c),
+             "abstand_hoch": round(abstand, 1), **kreuzungen_heute(c),
              "momentum": {k: [round(float(mom[k][tk]) * 100, 1), bool(mom[k][tk] >= spitze[k])]
                           for k in MOMENTUM_FENSTER if tk in mom[k] and mom[k][tk] == mom[k][tk]},
              "rs_tempo": round(rs_tempo, 1) if rs_tempo is not None else None,

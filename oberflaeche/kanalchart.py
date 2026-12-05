@@ -7,6 +7,9 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             über der 200er), grau, wo nicht; auf den anderen Ebenen grau.
   Warnung   (Tag, Woche) am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als
             rote Fläche; die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
+  Kreuzung  (Tag) ✚ 50/200 und ✚ 100/350 am Tag der Kreuzung, ↗ am ersten Tag des Anflugs (Kreuzung in ≤ 10 Tagen bei
+            gleichem Tempo); 100er dünn violett. (Woche) ✚ 10/40 und ↗ 10/40 (≤ 4 Wochen). Die Kreuzung nach unten ist
+            gemessen ohne Vorteil und fehlt darum (einstieg42; Micky: „was nicht trägt kommt nicht rein“).
   350er     (Tag) die 350er dünn und die Linie „überdehnt ab“ = 350er + 10 ATR 20 (einstieg.ueber_linie) rot gestrichelt –
             Micky 05.12.2026 nach einstieg41: die 350er trennt als einzige Linie (Kauf ab 10 ATR +0,16 statt +0,42 R).
   Marken    (Tag) ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
@@ -40,11 +43,15 @@ EBENE = {   # Kerzen im Bild, kurze/lange Linie, Volumen-Schnitt, Kerzen je Jahr
 TAG_GD = (10, 20)                         # nach Wahl (Micky 05.12.2026), in Kerzen der Ebene
 HOCH_EBENEN = ("Tag", "Woche")            # 52-Wochen-Hoch: Warnzone und −25 % (dieselbe Größe auf Tag und Woche)
 GD_FARBE = {10: "#F0883E", 20: "#DB2777"}
-LINIE_50, LINIE_200, LINIE_350 = "#185FA5", "#8A8780", "#5F5E5A"
+LINIE_50, LINIE_200, LINIE_350, LINIE_100 = "#185FA5", "#8A8780", "#5F5E5A", "#534AB7"
 GOLD, TEXT = "#B08D57", "#1F2A30"
 KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt bzw. auf ungemessenen Ebenen
 PROFIL_STUFEN = 48                         # Layout: Balken des Profils
 ANKER_NAMEN = ("AVWAP 1", "AVWAP 2", "Profil")
+KREUZ_MESSUNG = {"50/200": "einstieg31/42: +0,61 gegen +0,42 R, Truppe +1,25 gegen +0,49, 3 von 4",
+                 "100/350": "einstieg42: +0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4",
+                 "↗ 50/200": "einstieg42: +0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4",
+                 "↗ 100/350": "einstieg42: +0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4"}
 AVWAP_FARBE = ("#0E7490", "#9A3412")
 
 
@@ -111,11 +118,13 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     zo, zu = w["h10"][s0:] - einstieg.RUECK_VON * a, w["h10"][s0:] - einstieg.RUECK_BIS * a
     jahr = eb["jahr"]
     hoch = cs.rolling(jahr, min_periods=jahr // 2).max().to_numpy()[s0:] if ebene in HOCH_EBENEN else None
-    kreuz = rueckenwind.kreuzung_reihe(cs)[s0:] if ist_tag else np.zeros(N, bool)
-    kreuz_w = enge_w = np.zeros(N, bool)
-    if ebene == "Woche":                                                             # einstieg40: tragen auf der Woche
-        k_, _, en_ = rueckenwind.woche_reihen(df)
-        kreuz_w, enge_w = k_[s0:], en_[s0:]
+    leer = np.zeros(N, bool)
+    kr_ = {k: v[s0:] for k, v in rueckenwind.kreuzung_reihen(cs).items()} if ist_tag else {}
+    kreuz_w = enge_w = naht_w = leer
+    if ebene == "Woche":                                                             # einstieg40/42: tragen auf der Woche
+        k_, _, en_, na_ = rueckenwind.woche_reihen(df)
+        kreuz_w, enge_w, naht_w = k_[s0:], en_[s0:], na_[s0:]
+    m100 = cs.rolling(einstieg.KREUZ_SCHNELL).mean().to_numpy()[s0:] if ist_tag else None
     gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}
     hai = ninja = rs_l = None
     if rs and rs.get("index") is not None:
@@ -229,11 +238,14 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         kurve(m350, LINIE_350, 1.2, "1 3", "350er – Maß der Überdehnung")  # Layout
         kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: +0,16 "  # Layout
               "statt +0,42 R); erst an der 50er wieder normal")
+    if m100 is not None:                                                             # 100er: Kreuzung 100/350 (E1, einstieg42)
+        kurve(m100, LINIE_100, 1.3, titel="100er – Kreuzung 100/350 (E1)")  # Layout
     kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200" if ist_tag else ln)  # Layout
     kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200" if ist_tag else kn)  # Layout
     etiketten = []
     if ist_tag:
-        for y_, text, farbe in ((w["m2"][-1], f"350er {_de(w['m2'][-1])}", LINIE_350),
+        for y_, text, farbe in ((m100[-1], f"100er {_de(m100[-1])}", LINIE_100),
+                                (w["m2"][-1], f"350er {_de(w['m2'][-1])}", LINIE_350),
                                 (w["ueber_linie"][-1], f"überdehnt ab {_de(w['ueber_linie'][-1])}", ROT)):
             if y_ == y_ and pmin <= y_ <= pmax:
                 etiketten.append((Y(y_), text, farbe))
@@ -272,10 +284,23 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
               f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter 60 % der 50 Wochen '
               f'(einstieg40: alle Titel +0,71 gegen +0,42 R, 3 von 4)</title></text>')
-        if kreuz[i] and m200[i] == m200[i]:
-            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
-              f'text-anchor="middle">✚ 50/200<title>{d.index[i]:%d.%m.%Y}: die 50er kreuzt die 200er (einstieg31: '
-              f'+0,63 gegen +0,43 R)</title></text>')
+        if naht_w[i] and not (i and naht_w[i - 1]) and m200[i] == m200[i]:          # ↗ erste Woche des Anflugs
+            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" '  # Layout
+              f'text-anchor="middle">↗ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er läuft auf die 40er zu – Kreuzung in '
+              f'höchstens 4 Wochen bei gleichem Tempo (einstieg42: Truppe +1,36 gegen +0,49 R, 3 von 4)</title></text>')
+        for name_, kurz_, lang_, wert, tiefer in (("50/200", "50er", "200er", m200[i], 0),                # Layout
+                                                 ("100/350", "100er", "350er", w["m2"][s0 + i], 14)):   # Layout
+            k_ = name_.replace("/", "_")
+            if not kr_ or wert != wert:
+                continue
+            if kr_[f"kreuz_{k_}"][i]:
+                A(f'<text x="{X(i):.1f}" y="{Y(wert) + 16 + tiefer:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
+                  f'text-anchor="middle">✚ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} kreuzt die {lang_} nach oben '
+                  f'({KREUZ_MESSUNG[name_]})</title></text>')
+            elif kr_[f"naht_{k_}"][i] and not (i and kr_[f"naht_{k_}"][i - 1]):     # ↗ erster Tag des Anflugs
+                A(f'<text x="{X(i):.1f}" y="{Y(wert) - 8 - tiefer:.1f}" fill="{TEXT_2}" font-size="10" '  # Layout
+                  f'text-anchor="middle">↗ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} läuft auf die {lang_} zu – '
+                  f'Kreuzung in höchstens 10 Tagen bei gleichem Tempo ({KREUZ_MESSUNG["↗ " + name_]})</title></text>')
     for wert, farbe, strich, name in (((t or {}).get("einstieg"), TEXT, "6 4", "Kauf"),          # der Trade
                                       ((t or {}).get("stopp"), ROT, "", "Stopp 3 ATR"),
                                       ((position or {}).get("einstieg"), BLAU, "6 4", "Einstieg"),
@@ -343,7 +368,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             A(f'<text x="{X(i):.1f}" y="{y_datum}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
             letzt_x = X(i)
     sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6,   # Layout: Skizze unter dem Chart
-                    (w["m2"][-1], w["ueber_linie"][-1], w["ueber_abst"][-1]) if ist_tag else None)
+                    {"m350": w["m2"][-1], "ab": w["ueber_linie"][-1], "atr": w["ueber_abst"][-1], "m100": m100[-1]} if ist_tag else None)
     A(sk)
     A("</svg>")
     s[0] = s[0].replace(f'viewBox="0 0 {B} {H}"', f'viewBox="0 0 {B} {H + 6 + h_sk + 4}"')   # Layout
@@ -371,18 +396,20 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
     zeilen = [("LINIEN UND KANAL", None, None),
               (f"50er {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
+              *(((f"100er {_de(ue['m100'])} · Kreuzung 100/350 (E1)", "linie", LINIE_100),) if ue and ue["m100"] == ue["m100"] else ()),
               (f"Kanal {_de(zu[-1])}–{_de(zo[-1])}" + ("" if gilt[-1] else " · E5 gilt erst über der 200er"),
                "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
-              *(((f"350er {_de(ue[0])} · Kurs {_de(ue[2], 1)} ATR darüber", "strich", LINIE_350),
-                 (f"überdehnt ab {_de(ue[1])} (350er + 10 ATR)", "strich", ROT))
-                if ue and all(v_ == v_ for v_ in ue) else ()),
+              *(((f"350er {_de(ue['m350'])} · Kurs {_de(ue['atr'], 1)} ATR darüber", "strich", LINIE_350),
+                 (f"überdehnt ab {_de(ue['ab'])} (350er + 10 ATR)", "strich", ROT))
+                if ue and all(ue[k_] == ue[k_] for k_ in ("m350", "ab", "atr")) else ()),
               (f"Warnung am Hoch: bis −3 % ({_de(hh)})", "flaeche", ROT),
               (f"−25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),
               ("HEUTE", None, None),
               (f"{_de((1 - k / hh) * 100, 1)} % unter dem Hoch", None, TEXT),
               (f"Lage: {lage}", None, TEXT), (f"Warnung: {warn}", None, ROT if warn != "–" else TEXT),
               ("ZEICHEN", None, None),
-              ("▲ Einstieg E1–E6 · ✚ Kreuzung 50/200", None, GRUEN),
+              ("▲ Einstieg E1–E6 · ✚ Kreuzung 50/200, 100/350", None, GRUEN),
+              ("↗ Kreuzung naht (in ≤ 10 Tagen)", None, TEXT),
               ("● RS-Hoch vor dem Kurs (🦈)", None, LILA), ("■ RS steigt, während der Kurs fällt (🥷)", None, TEXT)]
     return _zeilen_svg(x0, y0, zeilen)
 
