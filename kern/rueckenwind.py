@@ -500,7 +500,8 @@ def rechnen(netz=False):
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
              "rs_hoch_vor_kurs": rs_hoch and not kurs_hoch, "rs_tief": bool(rh and rh["am_tief"]),
-             "abstand_hoch": round(abstand, 1), **kreuzungen_heute(c),
+             "abstand_hoch": round(abstand, 1),
+             **kreuzungen_heute(B["Close"][tk].dropna() if tk in B["Close"].columns else c),   # 2 Jahre: die 350er braucht mehr als die 320 Tage von C
              "momentum": {k: [round(float(mom[k][tk]) * 100, 1), bool(mom[k][tk] >= spitze[k])]
                           for k in MOMENTUM_FENSTER if tk in mom[k] and mom[k][tk] == mom[k][tk]},
              "rs_tempo": round(rs_tempo, 1) if rs_tempo is not None else None,
