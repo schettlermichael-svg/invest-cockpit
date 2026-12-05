@@ -1,0 +1,109 @@
+Der Zirkel im heutigen Maß (einstieg39.py, 05.12.2026, Micky: „wir müssen uns endlich um den zirkel kümmern … er ist
+
+
+
+Verteilung der Jahreszeiten (Stichtage alle Titel): {'2 Aufwärts': 0.48, '3 Verteilung': 0.22, '4 Abwärts': 0.21, '1 Basis': 0.09}
+
+Index-Jahreszeiten (Anteil der Tage): {'2 Aufwärts': 0.69, '3 Verteilung': 0.23, '4 Abwärts': 0.06, '1 Basis': 0.02}
+
+
+
+--- Truppe E1–E5 (vorn = über allen Truppe-Einstiegen) ---
+                            Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                              alle 31621      0.51              0.75 +0.18 / +1.10 / +0.50 / +0.87             0
+               Jahreszeit: 1 Basis  1680      0.92              1.36 +0.02 / +2.57 / +0.02 / +1.54             2
+            Jahreszeit: 2 Aufwärts 26312      0.47              0.65 +0.21 / +0.78 / +0.56 / +0.78             2
+          Jahreszeit: 3 Verteilung  2526      0.66              1.07 +0.20 / +2.21 / +0.44 / +1.26             3
+             Jahreszeit: 4 Abwärts  1103      0.65              1.52 -0.38 / +2.53 / +0.07 / +1.67             2
+                          Halt: ⛈️ 12860      0.42              0.58 +0.15 / +0.76 / +0.44 / +0.70             0
+                           Halt: 🌊  6284      0.58              0.75 +0.17 / +1.14 / +0.76 / +0.76             2
+                           Halt: 🌱  2057      0.75              1.47 -0.07 / +2.67 / -0.11 / +1.56             2
+                           Halt: 🏰 10420      0.54              0.81 +0.26 / +1.00 / +0.54 / +1.05             3
+      Jahreszeit + Halt: 1 Basis 🌊   320      1.09              1.02 -0.01 / +1.56 / -0.07 / +1.52             2
+      Jahreszeit + Halt: 1 Basis 🌱  1256      0.84              1.44 -0.00 / +2.75 / +0.11 / +1.53             2
+  Jahreszeit + Halt: 2 Aufwärts ⛈️ 11556      0.40              0.54 +0.15 / +0.65 / +0.44 / +0.65             0
+   Jahreszeit + Halt: 2 Aufwärts 🌊  5359      0.54              0.70 +0.17 / +0.93 / +0.96 / +0.71             1
+   Jahreszeit + Halt: 2 Aufwärts 🏰  9397      0.52              0.75 +0.29 / +0.87 / +0.50 / +0.97             3
+Jahreszeit + Halt: 3 Verteilung ⛈️  1304      0.63              1.00 +0.20 / +2.03 / +0.47 / +1.14             3
+ Jahreszeit + Halt: 3 Verteilung 🌊   423      0.71              1.02 +0.53 / +2.78 / -0.09 / +0.79             2
+ Jahreszeit + Halt: 3 Verteilung 🏰   799      0.66              1.21 +0.06 / +2.15 / +0.67 / +1.68             3
+    Jahreszeit + Halt: 4 Abwärts 🌱   801      0.61              1.51 -0.25 / +2.57 / -0.42 / +1.61             2
+           S&P-Jahreszeit: 1 Basis   260      0.68              1.23   +nan / +1.19 / +1.28 / +nan             2
+        S&P-Jahreszeit: 2 Aufwärts 24443      0.42              0.53 -0.15 / +0.48 / +0.55 / +0.72             1
+      S&P-Jahreszeit: 3 Verteilung  6918      0.83              1.50 +0.62 / +2.56 / +0.23 / +2.31             3
+                      S&P-Halt: ⛈️ 17207      0.60              0.85 +0.65 / +1.41 / +0.40 / +0.73             2
+                       S&P-Halt: 🌊  3457      0.44              0.39 +0.13 / -0.40 / +1.17 / +0.62             1
+                       S&P-Halt: 🌱   216      0.77              1.30   +nan / +1.19 / +1.58 / +nan             2
+                       S&P-Halt: 🏰 10741      0.38              0.69 -0.38 / +0.91 / +0.33 / +1.17             1
+
+--- Truppe, jeder 40. Handelstag ---
+                            Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                              alle 11758      0.29              0.46 +0.20 / +0.45 / +0.83 / +0.52           0.0
+               Jahreszeit: 1 Basis   401      0.61              1.12 +0.01 / +2.70 / +0.81 / +1.23           2.0
+            Jahreszeit: 2 Aufwärts 10424      0.26              0.38 +0.20 / +0.21 / +0.84 / +0.46           2.0
+          Jahreszeit: 3 Verteilung   680      0.56              0.97 +0.40 / +1.81 / +1.11 / +0.95           4.0
+             Jahreszeit: 4 Abwärts   253      0.70              1.54 -0.40 / +3.71 / -0.45 / +1.22           2.0
+                          Halt: ⛈️  4819      0.26              0.38 +0.15 / +0.24 / +0.70 / +0.53           1.0
+                           Halt: 🌊  2993      0.35              0.49 +0.28 / +0.58 / +0.91 / +0.44           3.0
+                           Halt: 🌱   512      0.63              1.22 -0.09 / +2.88 / +0.26 / +1.40           2.0
+                           Halt: 🏰  3434      0.24              0.44 +0.27 / +0.25 / +1.05 / +0.47           2.0
+      Jahreszeit + Halt: 1 Basis 🌱   320      0.60              1.13 -0.03 / +2.90 / +0.67 / +1.35           2.0
+  Jahreszeit + Halt: 2 Aufwärts ⛈️  4461      0.26              0.36 +0.14 / +0.15 / +0.66 / +0.53           1.0
+   Jahreszeit + Halt: 2 Aufwärts 🌊  2759      0.31              0.42 +0.28 / +0.37 / +0.96 / +0.39           2.0
+   Jahreszeit + Halt: 2 Aufwärts 🏰  3204      0.20              0.38 +0.24 / +0.12 / +0.98 / +0.43           2.0
+Jahreszeit + Halt: 3 Verteilung ⛈️   358      0.38              0.73 +0.23 / +1.67 / +1.00 / +0.52           3.0
+           S&P-Jahreszeit: 1 Basis    11       NaN               NaN                                         NaN
+        S&P-Jahreszeit: 2 Aufwärts 10046      0.24              0.35 +0.02 / +0.02 / +0.91 / +0.51           1.0
+      S&P-Jahreszeit: 3 Verteilung  1701      0.60              1.12 +0.51 / +2.82 / +0.46 / +1.40           3.0
+                      S&P-Halt: ⛈️  4767      0.50              0.54 +0.46 / +1.26 / +0.91 / +0.24           3.0
+                       S&P-Halt: 🌊  2595      0.31              0.58 -0.11 / -0.71 / +1.79 / +1.20           2.0
+                       S&P-Halt: 🌱     8       NaN               NaN                                         NaN
+                       S&P-Halt: 🏰  4388      0.06              0.31 -0.50 / +0.44 / +0.06 / +0.42           0.0
+
+--- alle Titel, jeder 40. Handelstag ---
+                            Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                              alle 77551      0.21              0.40 +0.33 / +0.55 / +0.28 / +0.43             0
+               Jahreszeit: 1 Basis  7158      0.29              0.55 +0.44 / +1.67 / +0.22 / +0.44             3
+            Jahreszeit: 2 Aufwärts 37140      0.16              0.27 +0.25 / +0.16 / +0.38 / +0.32             1
+          Jahreszeit: 3 Verteilung 16929      0.17              0.38 +0.49 / +0.40 / +0.30 / +0.38             2
+             Jahreszeit: 4 Abwärts 16324      0.31              0.64 +0.26 / +1.90 / +0.19 / +0.80             2
+                          Halt: ⛈️ 32640      0.16              0.29 +0.33 / +0.20 / +0.31 / +0.33             1
+                           Halt: 🌊 18233      0.25              0.45 +0.36 / +0.74 / +0.30 / +0.43             4
+                           Halt: 🌱 11165      0.29              0.57 +0.35 / +1.91 / +0.21 / +0.61             3
+                           Halt: 🏰 15513      0.20              0.44 +0.29 / +0.60 / +0.29 / +0.53             3
+      Jahreszeit + Halt: 1 Basis 🌊  2013      0.35              0.55 +0.44 / +1.65 / +0.25 / +0.38             2
+      Jahreszeit + Halt: 1 Basis 🌱  3819      0.28              0.55 +0.40 / +1.82 / +0.27 / +0.40             2
+      Jahreszeit + Halt: 1 Basis 🏰  1326      0.28              0.56 +0.56 / +1.27 / +0.01 / +0.65             3
+  Jahreszeit + Halt: 2 Aufwärts ⛈️ 21311      0.16              0.26 +0.25 / +0.15 / +0.34 / +0.31             1
+   Jahreszeit + Halt: 2 Aufwärts 🌊  8008      0.20              0.32 +0.36 / +0.18 / +0.48 / +0.34             2
+   Jahreszeit + Halt: 2 Aufwärts 🏰  7821      0.14              0.27 +0.14 / +0.15 / +0.38 / +0.34             1
+Jahreszeit + Halt: 3 Verteilung ⛈️ 11329      0.17              0.36 +0.45 / +0.35 / +0.28 / +0.38             1
+ Jahreszeit + Halt: 3 Verteilung 🌊  3169      0.19              0.38 +0.65 / +0.52 / +0.31 / +0.28             2
+ Jahreszeit + Halt: 3 Verteilung 🏰  2431      0.15              0.44 +0.51 / +0.52 / +0.35 / +0.48             3
+    Jahreszeit + Halt: 4 Abwärts 🌊  5043      0.32              0.64 +0.19 / +1.87 / +0.15 / +0.75             2
+    Jahreszeit + Halt: 4 Abwärts 🌱  7346      0.30              0.58 +0.30 / +1.95 / +0.20 / +0.73             2
+    Jahreszeit + Halt: 4 Abwärts 🏰  3935      0.33              0.74 +0.29 / +1.85 / +0.22 / +0.97             2
+           S&P-Jahreszeit: 1 Basis   294      0.10              0.26   +nan / +1.39 / +0.20 / +nan             1
+        S&P-Jahreszeit: 2 Aufwärts 56469      0.14              0.24 +0.06 / +0.04 / +0.57 / +0.31             1
+      S&P-Jahreszeit: 3 Verteilung 16201      0.43              0.97 +0.80 / +2.86 / -0.12 / +2.38             3
+         S&P-Jahreszeit: 4 Abwärts  4587      0.29              0.34    +nan / +nan / +0.34 / +nan             1
+                      S&P-Halt: ⛈️ 32986      0.32              0.46 +0.62 / +1.33 / +0.00 / +0.25             2
+                       S&P-Halt: 🌊 14579      0.21              0.36 -0.06 / -0.50 / +1.35 / +0.57             2
+                       S&P-Halt: 🌱  4459      0.27              0.33   +nan / +1.39 / +0.32 / +nan             2
+                       S&P-Halt: 🏰 25527      0.06              0.35 -0.45 / +0.46 / -0.10 / +0.58             1
+
+--- Short am 40. Handelstag, alle Titel (vorn = über allen Short-Tagen) ---
+                              Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                        alle · Short 77551     -0.26             -0.37 -0.46 / -0.32 / -0.35 / -0.38             0
+         Jahreszeit: 1 Basis · Short  7158     -0.43             -0.54 -0.53 / -1.25 / -0.38 / -0.37             1
+      Jahreszeit: 2 Aufwärts · Short 37140     -0.24             -0.34 -0.45 / -0.21 / -0.33 / -0.39             3
+    Jahreszeit: 3 Verteilung · Short 16929     -0.20             -0.33 -0.47 / -0.11 / -0.34 / -0.32             3
+       Jahreszeit: 4 Abwärts · Short 16324     -0.30             -0.42 -0.41 / -0.61 / -0.37 / -0.41             1
+                    Halt: ⛈️ · Short 32640     -0.22             -0.34 -0.45 / -0.18 / -0.36 / -0.37             3
+                     Halt: 🌊 · Short 18233     -0.28             -0.39 -0.48 / -0.39 / -0.35 / -0.37             1
+                     Halt: 🌱 · Short 11165     -0.34             -0.47 -0.44 / -1.11 / -0.36 / -0.36             2
+                     Halt: 🏰 · Short 15513     -0.26             -0.36 -0.45 / -0.22 / -0.32 / -0.41             3
+     S&P-Jahreszeit: 1 Basis · Short   294     -0.19             -0.29   +nan / -0.56 / -0.27 / +nan             1
+  S&P-Jahreszeit: 2 Aufwärts · Short 56469     -0.22             -0.33 -0.39 / -0.19 / -0.38 / -0.36             3
+S&P-Jahreszeit: 3 Verteilung · Short 16201     -0.41             -0.51 -0.57 / -0.90 / -0.25 / -0.66             1
+   S&P-Jahreszeit: 4 Abwärts · Short  4587     -0.28             -0.45    +nan / +nan / -0.45 / +nan             0
