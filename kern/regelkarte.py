@@ -347,19 +347,25 @@ BEREICHE = [
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Kanalchart aller Ebenen (Entwurf 5)", quelle="Micky 05.12.2026: „eigentlich kann man alles anhand eines Kanals und mit "
          "gleitenden Durchschnitten darstellen“ – Entwurf 5 freigegeben, „zeige bitte trotzdem immer einen Kanal an“; Option 1: "
-         "Woche, 4 Stunden und Stunde genauso",
+         "Woche, 4 Stunden und Stunde genauso; „ich möchte das volumenprofil selbst verankern können. ebenso den avwap. "
+         "hier möchte ich auch eine zange bilden können“ (Balkennummer per Maus über der Kerze)",
          regel="Tag: ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone 1,5–3 ATR "
                "unter dem 10-Tage-Hoch, immer gezeigt: grün, wo E5 gilt (Schluss über der 200er), grau, wo nicht. Warnzone "
                "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E6, ✚ Kreuzung 50/200, Kauf und Stopp "
-               "bzw. die gehaltene Position. Profil nach Wahl (an): 1 Jahr, Wertzone 70 %, POC (tiefe.profil). Unten Volumen "
+               "bzw. die gehaltene Position. Eigene Anker (Micky 05.12.2026) je Titel und Ebene per Balkennummer (Hinweis über der "
+               "Kerze, 1 = letzte): AVWAP 1 und AVWAP 2 (avwap.linie, Zange = Fläche dazwischen) und Profil ab dem Anker "
+               "(Wertzone 70 %, POC, tiefe.profil); ohne Anker kein Profil (das Jahresprofil war ungemessen). Sein "
+               "Werkzeug, Lesekarte – kein Zeichen (AVWAP ohne Edge einstieg23, Profil-Regeln höchstens Karte einstieg32). Unten Volumen "
                "und RS-Linie mit ● 🦈 und ■ 🥷. Skizze rechts unten: Zahlen von heute, Lage und Warnung der Liste. Raus aus "
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
                "E4-Linie, Überdehnungslinie, Flagge. Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
                "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne 🦈/🥷; die Skizze "
                "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde ungemessen – nur 2 Jahre Kurse). "
-               "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten, Zeichenleiste und eigenem "
-               "Anker des Profils ist seit 05.12.2026 entfernt.",
-         messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._skizze_ebene"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+               "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten und Zeichenleiste ist seit "
+               "05.12.2026 entfernt.",
+         messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._skizze_ebene", "kanalchart.kerzen",
+                  "kanalchart.nummer", "kanalchart.zeitpunkt", "kanalchart._pos", "avwap.linie", "zonenseite.anker_laden",
+                  "zonenseite.anker_setzen"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Anführer · Markt-Ampel", quelle="Martin Luk (Video Tradermacher 03.12.2026); Micky 05.12.2026: ersetzt die "
          "alte Markt-Ampel (Spitze und Heer im Notizbuch, gemessen ohne Vorteil, einstieg27)",
          regel="Ebene Tag. Liste: die 100 Titel des Reviers mit der höchsten Rendite über 22 Tage, gebildet vor 10 Handelstagen "
@@ -398,8 +404,8 @@ BEREICHE = [
     dict(name="Tiefenanalyse: Stärke in der Schwäche, CMF, Sektor-Rang", quelle="O'Neil, Chaikin, Titel-Analyse",
          regel="Stärke in der Schwäche: besser als der S&P 500 an seinen Distributionstagen der "
                "letzten 25 Sitzungen, an der Mehrheit 🦈. CMF 20 Tage, über +0,05 Zufluss, unter −0,05 Abfluss. Sektor-Rang "
-               "der 11 Sektor-ETFs über 1M/3M/6M, im Mittel bis 3,5 🌞, ab 8 ❄️. AVWAP und Zange seit 03.12.2026 entfernt "
-               "(einstieg23.py, ohne Edge).",
+               "der 11 Sektor-ETFs über 1M/3M/6M, im Mittel bis 3,5 🌞, ab 8 ❄️. AVWAP und Zange als Zeichen seit 03.12.2026 "
+               "entfernt (einstieg23.py, ohne Edge); im Chart seit 05.12.2026 nur ab Mickys eigenen Ankern.",
          messung=["tiefe.cmf", "tiefe.sektor_rang", "tiefe.leistung", "analyse_seite.rs_zeilen", "analyse_seite.geld_zeilen",
                   "analyse_seite.seite_analyse"], pruefer=[],
          luecke="kein Prüfer – neu aus der Titel-Analyse"),

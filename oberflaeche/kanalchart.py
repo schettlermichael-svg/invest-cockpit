@@ -8,7 +8,12 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
   Warnung   (Tag, Woche) am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als
             rote Fläche; die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
   Marken    (Tag) ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
-  Profil    nach Wahl (an): Volumen je Preis über das gezeigte Fenster, Wertzone 70 % (VAH, VAL) und POC (tiefe.profil).
+  Anker     Mickys eigene Anker (05.12.2026: „ich möchte das volumenprofil selbst verankern können. ebenso den avwap.
+            hier möchte ich auch eine zange bilden können“), je Titel und Ebene per Balkennummer (Maus über der Kerze,
+            1 = letzte Kerze): AVWAP 1 und AVWAP 2 (avwap.linie), beide zusammen die Zange (Fläche dazwischen); Profil
+            ab dem Anker bis heute, Wertzone 70 % (VAH, VAL) und POC (tiefe.profil). Ohne Anker kein Profil (das
+            Profil über das Fenster war ungemessen). Sein Werkzeug, Lesekarte: AVWAP gemessen ohne Edge (einstieg23),
+            Profil-Regeln höchstens Karte (einstieg32) – die App leitet daraus kein Zeichen ab.
   Unten     Volumen mit Schnitt; RS-Linie zum S&P 500, am Tag mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
             während der Kurs nachgibt (🥷, zeichen.rs_steigt_reihe).
   Skizze    rechts unten: Linien und Kanal mit den Zahlen von heute; am Tag Lage und Warnungen der Liste in Worten, auf den
@@ -25,11 +30,11 @@ from gestaltung import BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc,
 B = 1200                                   # Layout: Breite
 LINKS, SKIZZE_W, PROFIL_B = 56, 300, 150    # Layout: Preisachse, Skizze rechts, Profil rechts vom Kursfeld
 OBEN, KURSFELD_H, VOLFELD_H, RSFELD_H, LUECKE = 34, 400, 70, 140, 16   # Layout
-EBENE = {   # Kerzen im Bild, kurze/lange Linie, Volumen-Schnitt, Kerzen je Jahr (RS-Hoch), Name des Fensters, Datum
-    "Tag": dict(zeigen=252, kurz=50, lang=200, vol=50, jahr=252, fenster="1 Jahr", datum="%m.%y"),
-    "Woche": dict(zeigen=104, kurz=10, lang=40, vol=10, jahr=52, fenster="2 Jahre", datum="%m.%y"),
-    "4 Stunden": dict(zeigen=120, kurz=50, lang=200, vol=50, jahr=504, fenster="60 Handelstage", datum="%d.%m."),
-    "Stunde": dict(zeigen=140, kurz=50, lang=200, vol=50, jahr=1764, fenster="20 Handelstage", datum="%d.%m.")}
+EBENE = {   # Kerzen im Bild, kurze/lange Linie, Volumen-Schnitt, Kerzen je Jahr (RS-Hoch), Datum
+    "Tag": dict(zeigen=252, kurz=50, lang=200, vol=50, jahr=252, datum="%m.%y"),
+    "Woche": dict(zeigen=104, kurz=10, lang=40, vol=10, jahr=52, datum="%m.%y"),
+    "4 Stunden": dict(zeigen=120, kurz=50, lang=200, vol=50, jahr=504, datum="%d.%m."),
+    "Stunde": dict(zeigen=140, kurz=50, lang=200, vol=50, jahr=1764, datum="%d.%m.")}
 TAG_GD = (10, 20)                         # nach Wahl (Micky 05.12.2026), in Kerzen der Ebene
 HOCH_EBENEN = ("Tag", "Woche")            # 52-Wochen-Hoch: Warnzone und −25 % (dieselbe Größe auf Tag und Woche)
 GD_FARBE = {10: "#F0883E", 20: "#DB2777"}
@@ -37,15 +42,49 @@ LINIE_50, LINIE_200 = "#185FA5", "#8A8780"
 GOLD, TEXT = "#B08D57", "#1F2A30"
 KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt bzw. auf ungemessenen Ebenen
 PROFIL_STUFEN = 48                         # Layout: Balken des Profils
+ANKER_NAMEN = ("AVWAP 1", "AVWAP 2", "Profil")
+AVWAP_FARBE = ("#0E7490", "#9A3412")
 
 
 def _de(x, n=2):
     return zahl(x, n)
 
 
-def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, laufend=False, ebene="Tag"):
+def kerzen(e):
+    """Die Kerzen der Ebene, wie der Chart sie zählt."""
+    return e["df"].dropna(subset=["High", "Low", "Close"])
+
+
+def _pos(df, tag):
+    """Index der Kerze zum Zeitpunkt tag (gespeichert ohne Zeitzone) oder None."""
+    if tag is None:
+        return None
+    ts = pd.Timestamp(tag)
+    if df.index.tz is not None and ts.tzinfo is None:
+        ts = ts.tz_localize(df.index.tz)
+    i = int(df.index.searchsorted(ts))
+    return i if i < len(df) else None
+
+
+def nummer(df, tag):
+    """Balkennummer von rechts (1 = letzte Kerze) zu einem Zeitpunkt, 0 ohne Anker."""
+    i = _pos(df, tag)
+    return 0 if i is None else len(df) - i
+
+
+def zeitpunkt(df, nr):
+    """Zeitpunkt der Kerze mit Balkennummer nr (von rechts) ohne Zeitzone, oder None außerhalb."""
+    if not 1 <= int(nr) <= len(df):
+        return None
+    ts = df.index[len(df) - int(nr)]
+    return ts.tz_localize(None) if ts.tzinfo is not None else ts
+
+
+def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=False, ebene="Tag"):
     """SVG des Kanalcharts einer Ebene. e = tiefe.ebene(...), t = zonen.trade (nur Tag), rs = {"index": Kurse}, gd =
-    Auswahl aus TAG_GD, position = gehaltene Position (depotleiste.positionsmarken, nur Tag)."""
+    Auswahl aus TAG_GD, anker = Zeitpunkte (AVWAP 1, AVWAP 2, Profil) oder None, position = gehaltene Position
+    (depotleiste.positionsmarken, nur Tag)."""
+    import avwap
     import einstieg
     import rs as rs_mod
     import rueckenwind
@@ -57,7 +96,7 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
     if not e or e.get("df") is None or len(e["df"]) < einstieg.ENGE_LANG + 2:
         return f'<p style="color:{TEXT_2}">ungemessen – zu wenige Kerzen</p>'
     ist_tag, eb = ebene == "Tag", EBENE[ebene]
-    df = e["df"].dropna(subset=["High", "Low", "Close"])
+    df = kerzen(e)
     w, vl = einstieg._werte(df), einstieg.verlauf(df)
     n_all = len(df)
     s0 = max(0, n_all - eb["zeigen"])
@@ -89,6 +128,9 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
     if not ist_tag:
         t = position = None
     kn, ln = f'{eb["kurz"]}er', f'{eb["lang"]}er'
+    a_i = [_pos(df, x) for x in (list(anker or ()) + [None] * len(ANKER_NAMEN))[:len(ANKER_NAMEN)]]
+    vw = [avwap.linie(df, i).to_numpy(float)[s0:] if i is not None else None for i in a_i[:2]]
+    profil_an = a_i[2] is not None
 
     werte = [np.nanmax(h), np.nanmin(l)]
     for x in ((t or {}).get("einstieg"), (t or {}).get("stopp"), *((position or {}).get(k) for k in ("einstieg", "anfang", "stopp"))):
@@ -135,9 +177,16 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
             i = j + 1
 
     def kurve(r_, farbe, dicke, strich="", titel=""):
-        pkt = " ".join(f"{X(i):.1f},{Y(x):.1f}" for i, x in enumerate(r_) if x == x and pmin <= x <= pmax)
-        if pkt:
-            A(f'<polyline points="{pkt}" fill="none" stroke="{farbe}" stroke-width="{dicke}"'
+        """Linie in Stücken: eine Lücke (NaN oder außerhalb des Bildes) unterbricht sie, statt sie quer zu verbinden."""
+        stuecke, jetzt = [], []
+        for i, x in enumerate(r_):
+            if x == x and pmin <= x <= pmax:
+                jetzt.append(f"{X(i):.1f},{Y(x):.1f}")
+            elif jetzt:
+                stuecke.append(jetzt)
+                jetzt = []
+        for pkt in stuecke + ([jetzt] if jetzt else []):
+            A(f'<polyline points="{" ".join(pkt)}" fill="none" stroke="{farbe}" stroke-width="{dicke}"'
               + (f' stroke-dasharray="{strich}"' if strich else "") + f'><title>{t_esc(titel)}</title></polyline>')
 
     gilt = (c > m200) if ist_tag else np.zeros(N, bool)
@@ -152,9 +201,12 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
         flaeche(hoch, hoch * am_hoch, np.ones(N, bool), ROT, 0.07,  # Layout
                 "Warnung am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R)")
         kurve(hoch * weit_unter, GOLD, 1.1, "2 3", "−25 % unter dem 52-Wochen-Schlusshoch: darunter trägt ein Kauf (+0,63 gegen +0,36 R)")  # Layout
+    if vw[0] is not None and vw[1] is not None:                                      # Zange: Raum zwischen AVWAP 1 und 2
+        flaeche(np.fmax(vw[0], vw[1]), np.fmin(vw[0], vw[1]), np.ones(N, bool), AVWAP_FARBE[0], 0.07,  # Layout
+                "Zange: der Raum zwischen AVWAP 1 und AVWAP 2 (deine Anker)")
     det = None
-    if profil_an:                                                                    # Profil über das gezeigte Jahr
-        pr = tiefe.profil(h, l, v, tiefe.stufe(float(c[-1])))
+    if profil_an:                                                                    # Profil ab dem eigenen Anker
+        pr = tiefe.profil(w["h"][a_i[2]:], w["l"][a_i[2]:], w["v"][a_i[2]:], tiefe.stufe(float(c[-1])))
         det = {"vah": pr["vah"], "val": pr["val"], "poc": pr["poc"]}
         for wert, farbe in ((det["vah"], LINIE_50), (det["val"], LINIE_50), (det["poc"], GOLD)):
             if pmin <= wert <= pmax:
@@ -165,7 +217,7 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
         f = "#3C7A5E" if c[i] >= o[i] else "#B5524A"
         y1, y2 = sorted([Y(o[i]), Y(c[i])])
         hohl = laufend and i == N - 1
-        A(f'<g><title>{d.index[i]:%d.%m.%Y{" %H:%M" if eb["datum"] == "%d.%m." else ""}} · E {zahl(o[i])} · H {zahl(h[i])} · T {zahl(l[i])} · S {zahl(c[i])}</title>'
+        A(f'<g><title>Balken {N - i} · {d.index[i]:%d.%m.%Y{" %H:%M" if eb["datum"] == "%d.%m." else ""}} · E {zahl(o[i])} · H {zahl(h[i])} · T {zahl(l[i])} · S {zahl(c[i])}</title>'
           f'<line x1="{X(i):.1f}" x2="{X(i):.1f}" y1="{Y(h[i]):.1f}" y2="{Y(l[i]):.1f}" stroke="{f}"/>'
           f'<rect x="{X(i) - bw / 2:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{max(1, y2 - y1):.1f}" '
           + (f'fill="none" stroke="{f}"/></g>' if hohl else f'fill="{f}"/></g>'))
@@ -174,6 +226,19 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
     kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200" if ist_tag else ln)  # Layout
     kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200" if ist_tag else kn)  # Layout
     etiketten = []
+    for k, r_ in enumerate(vw):                                                      # AVWAP ab deinen Ankern
+        if r_ is None:
+            continue
+        kurve(r_, AVWAP_FARBE[k], 2.0, titel=f"{ANKER_NAMEN[k]} ab {df.index[a_i[k]]:%d.%m.%Y} (dein Anker)")  # Layout
+        if r_[-1] == r_[-1] and pmin <= r_[-1] <= pmax:
+            etiketten.append((Y(r_[-1]), f"{ANKER_NAMEN[k]} {_de(r_[-1])}", AVWAP_FARBE[k]))
+    for k, i0 in enumerate(a_i):                                                     # Marke an der Ankerkerze
+        i_ = None if i0 is None else i0 - s0
+        if i_ is not None and 0 <= i_ < N:
+            farbe = AVWAP_FARBE[k] if k < 2 else GOLD
+            A(f'<text x="{X(i_):.1f}" y="{Y(h[i_]) - 8 - 11 * k:.1f}" fill="{farbe}" font-size="10" font-weight="700" '  # Layout
+              f'text-anchor="middle">⚓{k + 1 if k < 2 else "P"}<title>{ANKER_NAMEN[k]}: Anker auf Balken {N - i_} '
+              f'({d.index[i_]:%d.%m.%Y})</title></text>')
     for y_, text, farbe in ((m50[-1], f"{kn} {_de(m50[-1])}", LINIE_50), (m200[-1], f"{ln} {_de(m200[-1])}", LINIE_200),
                             *((r_[-1], f"{g}er {_de(r_[-1])}", GD_FARBE[g]) for g, r_ in gd_r.items())):
         if y_ == y_ and pmin <= y_ <= pmax:
@@ -236,7 +301,7 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
             if pmin <= wert <= pmax:
                 A(f'<text x="{B - 6}" y="{Y(wert) - 3:.1f}" fill="{farbe}" font-size="11" font-weight="700" '  # Layout
                   f'text-anchor="end">{name} {_de(wert)}</text>')
-        A(f'<text x="{B - 4}" y="{OBEN - 8}" fill="{TEXT_3}" font-size="11" text-anchor="end">Profil {eb["fenster"]} · Wertzone 70 %</text>')  # Layout
+        A(f'<text x="{B - 4}" y="{OBEN - 8}" fill="{TEXT_3}" font-size="11" text-anchor="end">Profil ab {df.index[a_i[2]]:%d.%m.%Y} · Wertzone 70 %</text>')  # Layout
     # Volumen
     vmax = np.nanmax(v) or 1
     v50 = pd.Series(w["v"]).rolling(eb["vol"]).mean().to_numpy()[s0:]

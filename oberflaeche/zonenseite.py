@@ -458,16 +458,42 @@ def abgelegt(tk):
         return None
 
 
-def chart(r, ebene, gd=(), linien_=(), position=None):
+def chart(r, ebene, gd=(), position=None):
     """Kanalchart einer Ebene aus der Rechnung von seite_zonen (seit 05.12.2026 alle Ebenen, Entwurf 5: Kanal und
-    Durchschnitte; kanalchart); linien_ enthält "profil" für das Profil. position = die gehaltene Position (Depot-Seite)
+    Durchschnitte; kanalchart) mit Mickys eigenen Ankern (anker_laden). position = die gehaltene Position (Depot-Seite)
     – dann zeichnet der Tag ihre Linien statt des Plans eines neuen Einstiegs. Der alte Zonenchart (Spanne, Front,
-    Pivotal Points, Zeichenleiste) und der eigene Anker des Profils sind entfallen."""
+    Pivotal Points, Zeichenleiste) ist entfallen."""
     import kanalchart
     tag = ebene == "Tag"
     return kanalchart.bild(r["ebenen"][ebene], r["fuehrte"]["trade"] if tag and not position else None, r["rs"][ebene], gd,
-                           "profil" in linien_, position if tag else None, r["tk"], r["laufend"] and ebene != "Woche",
-                           ebene)
+                           anker_laden(r["tk"], ebene), position if tag else None, r["tk"],
+                           r["laufend"] and ebene != "Woche", ebene)
+
+
+# ── Eigene Anker (Micky 05.12.2026): AVWAP 1, AVWAP 2 (die Zange) und Profil je Titel und Ebene, als Zeitpunkt ──
+ANKER_DATEI = "anker.json"     # in daten/ (nicht in GitHub)
+
+
+def _anker_pfad():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "daten", ANKER_DATEI)
+
+
+def anker_laden(tk, ebene):
+    """[AVWAP 1, AVWAP 2, Profil] als Zeitpunkte oder None."""
+    from dateien import json_lesen
+    import kanalchart
+    w = ((json_lesen(_anker_pfad(), {}) or {}).get(tk.upper()) or {}).get(ebene) or []
+    return [pd.Timestamp(x) if x else None for x in (list(w) + [None] * len(kanalchart.ANKER_NAMEN))[:len(kanalchart.ANKER_NAMEN)]]
+
+
+def anker_setzen(tk, ebene, platz, tag):
+    """Anker Nr. platz (0 = AVWAP 1, 1 = AVWAP 2, 2 = Profil) auf den Zeitpunkt tag setzen; None löscht ihn."""
+    from dateien import json_lesen, json_schreiben
+    w = [f"{x:%Y-%m-%d %H:%M}" if x is not None else None for x in anker_laden(tk, ebene)]
+    w[platz] = f"{pd.Timestamp(tag):%Y-%m-%d %H:%M}" if tag is not None else None
+    alle = json_lesen(_anker_pfad(), {}) or {}
+    alle.setdefault(tk.upper(), {})[ebene] = w
+    json_schreiben(_anker_pfad(), alle)
 
 
 # ── Livermores Notizbuch auf der Titelseite (Micky 25.11.2026): Spalte im Kopf, Tabelle unter dem Chart ──

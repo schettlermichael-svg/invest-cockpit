@@ -114,6 +114,14 @@ def _aktualisieren(tk):
     st.session_state.laufend = (tk, time.time())
 
 
+def _anker_neu(tk, ebene, platz, schluessel, kerzen_):
+    """Eigener Anker (Micky 05.12.2026): die eingegebene Balkennummer als Zeitpunkt der Kerze speichern, 0 löscht."""
+    import kanalchart
+    import zonenseite
+    nr = int(st.session_state.get(schluessel) or 0)
+    zonenseite.anker_setzen(tk, ebene, platz, kanalchart.zeitpunkt(kerzen_, nr) if nr else None)
+
+
 def _fenster(titel_):
     return (st.popover(titel_, use_container_width=True) if hasattr(st, "popover")   # ab Streamlit 1.31
             else st.expander(titel_))
@@ -245,7 +253,7 @@ def depot_zeigen():
                                                   # den Linien der Position (Micky 26.11.2026)
         teile = zonenseite.abgelegt(tk) or _gebaut("zonen", _codestand(), tk)
         marken = depotleiste.positionsmarken(p, teile["r"]["df"])
-        svg = zonenseite.chart(teile["r"], "Tag", (10, 20), {"profil"}, position=marken.get("position"))
+        svg = zonenseite.chart(teile["r"], "Tag", (10, 20), position=marken.get("position"))
         kopf_ = zonenseite.lagebericht(teile["r"])
     except Exception as e:  # noqa: BLE001 – ohne Chart bleibt die Karte der Position
         svg, kopf_ = f'<p style="color:{TEXT_2}">Chart nicht gerechnet: {e}</p>', ""
@@ -584,14 +592,23 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
         with k4:
             watchlist_knopf(ticker, watchlists.TRADE)
         import kanalchart
-        g0, g3 = st.columns([1, 1])
+        g0, *g_anker = st.columns([2, 1, 1, 1])
         with g0:                                 # 10er und 20er nach Wahl (Micky 05.12.2026), in Kerzen der Ebene
             gd = st.pills("Durchschnitte", list(kanalchart.TAG_GD), selection_mode="multi", default=[],
                           format_func=lambda g: f"{g}er", key="zonen_gd_tag") or []
-        with g3:                                 # Profil nach Wahl, an (Micky 05.12.2026)
-            poc_wahl = st.pills("Einblenden", ["profil"], selection_mode="multi", default=["profil"],
-                                format_func=lambda _: "Profil (VAH, VAL, POC)", key="zonen_poc_tag") or []
-        bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd), set(poc_wahl))
+        kerzen_ = kanalchart.kerzen(teile["r"]["ebenen"][ebene])   # eigene Anker (Micky 05.12.2026), je Titel und Ebene
+        for platz, (spalte, ab) in enumerate(zip(g_anker, zonenseite.anker_laden(ticker, ebene))):
+            nr_jetzt = kanalchart.nummer(kerzen_, ab)
+            schluessel = f"anker_{ticker}_{ebene}_{platz}_{nr_jetzt}"  # Technik: neue Kerze → neues Feld, Anker bleibt
+            with spalte:
+                st.number_input(f"{kanalchart.ANKER_NAMEN[platz]} · Balken", min_value=0, max_value=len(kerzen_),
+                                step=1, value=nr_jetzt, key=schluessel, on_change=_anker_neu,
+                                args=(ticker, ebene, platz, schluessel, kerzen_),
+                                help="Fahre mit der Maus über die Kerze: der Hinweis zeigt die Balkennummer (1 = letzte "
+                                     "Kerze). 0 = kein Anker. AVWAP 1 und 2 zusammen bilden die Zange; das Profil gilt "
+                                     "ab dem Anker bis heute. Dein Werkzeug, Lesekarte: die App leitet daraus kein "
+                                     "Zeichen ab (AVWAP gemessen ohne Edge, einstieg23).")
+        bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd))
         st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_),
                                      oben=0, unten=12), unsafe_allow_html=True)
         nb_tab = zonenseite.notizbuch_tabelle(teile["r"])  # Livermores Notizbuch (Micky 25.11.2026)

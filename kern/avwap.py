@@ -2,7 +2,9 @@
 Rückgangs, Beginn der Balance – und der Zahlentag. Grundsatz (Micky 13.11.2026: „Die Verankerung ist extrem wichtig“).
 Die AVWAP-Linien selbst sind seit 03.12.2026 entfernt (Micky: „ganz entfernen“): gemessen ohne Edge (einstieg23.py –
 als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung
-ohne Vorteil). Der Name der Datei bleibt, weil Profil und Zeichen die Anker von hier lesen.
+ohne Vorteil). Der Name der Datei bleibt, weil Profil und Zeichen die Anker von hier lesen. Seit 05.12.2026 zeichnet
+der Chart wieder AVWAP – nur ab Ankern, die Micky selbst setzt (linie; Micky: „ich möchte das volumenprofil selbst
+verankern können. ebenso den avwap. hier möchte ich auch eine zange bilden können“) – sein Werkzeug, kein Zeichen.
 
   hoch      letztes Hoch: das jüngste Hoch, das der Kurs seitdem nicht überschritten hat und das bestätigt ist – durch
             einen Rückgang von mindestens 8 % danach (Micky 14.11.2026) oder als Schwunghoch der Wochenkerzen (n = 2).
@@ -218,3 +220,12 @@ def profil_anker(df, zone_start=None):
         grau = (a.get("tief", a["hoch"]), "Tief" if "tief" in a else "Hoch")
     return {"grau": grau, "mauer": a.get("gipfel", a["hoch"]), "stuetze": a.get("tief"),
             "hoch": a["hoch"], "tief": a.get("tief")}
+
+
+def linie(df, i0):
+    """AVWAP ab der Kerze i0 (Shannon): Summe aus typischem Preis (Hoch + Tief + Schluss) / 3 mal Volumen, geteilt
+    durch die Summe des Volumens, von der Ankerkerze an → Reihe wie df (vor dem Anker NaN)."""
+    typ = (df["High"] + df["Low"] + df["Close"]) / 3
+    vol = df["Volume"].fillna(0).where(np.arange(len(df)) >= i0, 0.0)
+    summe_v = vol.cumsum()
+    return ((typ * vol).cumsum() / summe_v.where(summe_v > 0)).where(np.arange(len(df)) >= i0)
