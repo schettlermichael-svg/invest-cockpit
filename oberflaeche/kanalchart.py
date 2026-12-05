@@ -342,8 +342,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         if getattr(d.index[i], schritt) != getattr(d.index[i - 1], schritt) and X(i) - letzt_x > 40:  # Layout
             A(f'<text x="{X(i):.1f}" y="{y_datum}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
             letzt_x = X(i)
-    sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6,
-                    (w["m2"][-1], w["ueber_linie"][-1], w["ueber_abst"][-1]) if ist_tag else None)     # Layout: Skizze unter dem Chart, ganze Breite
+    sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6,   # Layout: Skizze unter dem Chart
+                    (w["m2"][-1], w["ueber_linie"][-1], w["ueber_abst"][-1]) if ist_tag else None)
     A(sk)
     A("</svg>")
     s[0] = s[0].replace(f'viewBox="0 0 {B} {H}"', f'viewBox="0 0 {B} {H + 6 + h_sk + 4}"')   # Layout
