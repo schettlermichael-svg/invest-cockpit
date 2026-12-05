@@ -106,7 +106,7 @@ def _setup_html(r):
         if s_:
             farbe = {"voll": GRUEN, "schwach": GELB, "ohne": TEXT_3}[s_[0]]
             gem = " · ".join(f'{einstieg.EINSTIEGE[a_][0]} +{zahl(einstieg.EINSTIEGE[a_][2], 2)} R' for a_ in tr.get("arten") or [tr["art"]])
-            z.append(f'<span style="color:{farbe}" title="Gemessen (Elite, Truppe Kraft, Gelände steigt; 70 Tage, Stopp '
+            z.append(f'<span style="color:{farbe}" title="Gemessen (Truppe der damaligen Messung: Kraft, Gelände steigt, Rang ≥ 90; 70 Tage, Stopp '
                      f'3 ATR, Gewinne bei 10 R gekappt): {t(gem)} – beliebiger Tag derselben Gruppe +0,38 R">'
                      f'<b>{einstieg.STUFE[s_[0]]} {t(tr["name"])}</b> – {t(s_[1])}</span>')
         z.append(f'<span title="Kauf am Schluss des Signaltags, Stopp 3 ATR darunter (gemessen 2–3 ATR am besten, Micky '

@@ -16,7 +16,7 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             Profil-Regeln höchstens Karte (einstieg32) – die App leitet daraus kein Zeichen ab.
   Unten     Volumen mit Schnitt; RS-Linie zum S&P 500, am Tag mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
             während der Kurs nachgibt (🥷, zeichen.rs_steigt_reihe).
-  Skizze    rechts unten: Linien und Kanal mit den Zahlen von heute; am Tag Lage und Warnungen der Liste in Worten, auf den
+  Skizze    unter dem Chart über die ganze Breite (seit 05.12.2026; Kurs, Volumen und RS stehen genau untereinander): Linien und Kanal mit den Zahlen von heute; am Tag Lage und Warnungen der Liste in Worten, auf den
             anderen Ebenen, was dort gemessen ist (MESSUNG).
 Gemessen ist der Tag (einstieg1–39) und die Woche (einstieg40: ✚ Kreuzung 10/40 in 4 Wochen und ◆ Enge der Woche tragen,
 Stufe 2 und über der 40er wirken verkehrt, Einstiege auf Wochenkerzen ohne Vorteil); 4 Stunden und Stunde sind
@@ -28,7 +28,7 @@ import pandas as pd
 from gestaltung import BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc, zahl
 
 B = 1200                                   # Layout: Breite
-LINKS, SKIZZE_W, PROFIL_B = 56, 300, 150    # Layout: Preisachse, Skizze rechts, Profil rechts vom Kursfeld
+LINKS, PROFIL_B, ZEILE_H = 56, 150, 14     # Layout: Preisachse, Profil rechts vom Kursfeld, Zeile der Skizze
 OBEN, KURSFELD_H, VOLFELD_H, RSFELD_H, LUECKE = 34, 400, 70, 140, 16   # Layout
 EBENE = {   # Kerzen im Bild, kurze/lange Linie, Volumen-Schnitt, Kerzen je Jahr (RS-Hoch), Datum
     "Tag": dict(zeigen=252, kurz=50, lang=200, vol=50, jahr=252, datum="%m.%y"),
@@ -145,9 +145,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     halb = (ende - LINKS) / N / 2
     y_vol = OBEN + KURSFELD_H + LUECKE
     y_rs = y_vol + VOLFELD_H + LUECKE
-    unten_ende = B - SKIZZE_W - 10                                                 # Layout: Volumen/RS links der Skizze
-    Xu = lambda i: LINKS + (unten_ende - LINKS) * (i + 0.5) / N                    # noqa: E731  Layout
-    H = y_rs + RSFELD_H + 26  # Layout
+    y_datum = y_rs + RSFELD_H + 16                                                 # Layout: Monate unter dem RS-Feld
+    H = y_datum + 10  # Layout: wächst um die Skizze darunter (Micky 05.12.2026: Kurs, Volumen und RS genau untereinander)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="100%" role="img" aria-label="Kanalchart {ebene}" '
          f'style="display:block;font-family:DM Sans,sans-serif">'
          '<style>text{paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round}</style>']
@@ -307,43 +306,45 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     v50 = pd.Series(w["v"]).rolling(eb["vol"]).mean().to_numpy()[s0:]
     for i in range(N):
         hh_ = VOLFELD_H * v[i] / vmax if v[i] == v[i] else 0
-        A(f'<rect x="{Xu(i) - bw / 2:.1f}" y="{y_vol + VOLFELD_H - hh_:.1f}" width="{bw:.1f}" height="{hh_:.1f}" '
+        A(f'<rect x="{X(i) - bw / 2:.1f}" y="{y_vol + VOLFELD_H - hh_:.1f}" width="{bw:.1f}" height="{hh_:.1f}" '
           f'fill="{"#3C7A5E" if c[i] >= o[i] else "#B5524A"}" fill-opacity="0.5"/>')
-    A('<polyline points="' + " ".join(f"{Xu(i):.1f},{y_vol + VOLFELD_H - VOLFELD_H * x / vmax:.1f}" for i, x in enumerate(v50) if x == x)
+    A('<polyline points="' + " ".join(f"{X(i):.1f},{y_vol + VOLFELD_H - VOLFELD_H * x / vmax:.1f}" for i, x in enumerate(v50) if x == x)
       + f'" fill="none" stroke="{TEXT_2}" stroke-width="1"/>'
       f'<text x="{LINKS - 6}" y="{y_vol + 12}" fill="{TEXT_3}" font-size="11" text-anchor="end">Vol.</text>')  # Layout
     # RS
     if rs_l is not None and np.isfinite(rs_l).any():
         r0, r1 = np.nanmin(rs_l), np.nanmax(rs_l)
         Yr = lambda x: y_rs + RSFELD_H * (1 - (x - r0) / ((r1 - r0) or 1))             # noqa: E731
-        A('<polyline points="' + " ".join(f"{Xu(i):.1f},{Yr(x):.1f}" for i, x in enumerate(rs_l) if x == x)
+        A('<polyline points="' + " ".join(f"{X(i):.1f},{Yr(x):.1f}" for i, x in enumerate(rs_l) if x == x)
           + f'" fill="none" stroke="{LILA}" stroke-width="1.6"/>')
         for i in np.nonzero(hai)[0]:
-            A(f'<circle cx="{Xu(i):.1f}" cy="{Yr(rs_l[i]):.1f}" r="3" fill="{LILA}"><title>{d.index[i]:%d.%m.%Y}: RS-Hoch vor '
+            A(f'<circle cx="{X(i):.1f}" cy="{Yr(rs_l[i]):.1f}" r="3" fill="{LILA}"><title>{d.index[i]:%d.%m.%Y}: RS-Hoch vor '
               f'dem Kurs 🦈</title></circle>')
         for i in np.nonzero(ninja)[0]:
-            A(f'<rect x="{Xu(i) - 2.5:.1f}" y="{Yr(rs_l[i]) - 2.5:.1f}" width="5" height="5" fill="{TEXT}"><title>'  # Layout
+            A(f'<rect x="{X(i) - 2.5:.1f}" y="{Yr(rs_l[i]) - 2.5:.1f}" width="5" height="5" fill="{TEXT}"><title>'  # Layout
               f'{d.index[i]:%d.%m.%Y}: RS steigt, während der Kurs nachgibt 🥷</title></rect>')
         A(f'<text x="{LINKS - 6}" y="{y_rs + 12}" fill="{TEXT_3}" font-size="11" text-anchor="end">RS</text>')  # Layout
     schritt = "month" if eb["datum"] == "%m.%y" else "day"
     letzt_x = -99  # Layout
     for i in range(1, N):                                                             # Monate bzw. Tage
-        if getattr(d.index[i], schritt) != getattr(d.index[i - 1], schritt) and Xu(i) - letzt_x > 40:  # Layout
-            A(f'<text x="{Xu(i):.1f}" y="{H - 6}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
-            letzt_x = Xu(i)
-    A(_skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene))
+        if getattr(d.index[i], schritt) != getattr(d.index[i - 1], schritt) and X(i) - letzt_x > 40:  # Layout
+            A(f'<text x="{X(i):.1f}" y="{y_datum}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
+            letzt_x = X(i)
+    sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6)     # Layout: Skizze unter dem Chart, ganze Breite
+    A(sk)
     A("</svg>")
+    s[0] = s[0].replace(f'viewBox="0 0 {B} {H}"', f'viewBox="0 0 {B} {H + 6 + h_sk + 4}"')   # Layout
     return "".join(s)
 
 
-def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene="Tag"):
-    """Die Skizze rechts unten: Linien und Kanal mit den Zahlen von heute, Lage und Warnungen (dieselben Zeichen wie die
+def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0):
+    """Die Skizze unter dem Chart (seit 05.12.2026, vorher rechts unten neben Volumen und RS) → (SVG, Höhe): Linien und Kanal mit den Zahlen von heute, Lage und Warnungen (dieselben Zeichen wie die
     Liste, rueckenwind_seite) in Worten."""
     import rueckenwind
     import rueckenwind_seite as rw
     import zeichen
     import zirkel
-    x0, y0 = B - SKIZZE_W + 6, OBEN + KURSFELD_H + LUECKE   # Layout
+    x0 = LINKS
     eb = EBENE[ebene]
     k = float(c[-1])
     if ebene != "Tag":
@@ -371,24 +372,33 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene="Tag"):
 
 
 def _zeilen_svg(x0, y0, zeilen):
-    """Die Zeilen der Skizze als SVG (Überschrift: Farbe None; Muster linie, flaeche, strich oder keins)."""
-    s, y = [f'<rect x="{x0 - 6}" y="{y0}" width="{SKIZZE_W}" height="{VOLFELD_H + RSFELD_H + LUECKE}" fill="#FFFFFF" '   # Layout
-            f'stroke="{RAND}" rx="8"/>'], y0 + 18   # Layout
-    for text, art, farbe in zeilen:
-        if farbe is None:
-            s.append(f'<text x="{x0 + 6}" y="{y}" fill="{TEXT_3}" font-size="10" font-weight="700" letter-spacing="0.06em">{text}</text>')   # Layout
-            y += 14   # Layout
-            continue
-        xt = x0 + 6   # Layout
-        if art == "linie":
-            s.append(f'<line x1="{x0 + 6}" x2="{x0 + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-width="3"/>'); xt = x0 + 30   # Layout
-        elif art == "flaeche":
-            s.append(f'<rect x="{x0 + 6}" y="{y - 10}" width="18" height="9" fill="{farbe}" fill-opacity="0.3"/>'); xt = x0 + 30   # Layout
-        elif art == "strich":
-            s.append(f'<line x1="{x0 + 6}" x2="{x0 + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-dasharray="2 3"/>'); xt = x0 + 30   # Layout
-        s.append(f'<text x="{xt}" y="{y}" fill="{farbe}" font-size="11">{t_esc(text)}</text>')
-        y += 14   # Layout
-    return "".join(s)
+    """Die Zeilen der Skizze als SVG über die ganze Breite, je Überschrift (Farbe None) eine Spalte; Muster linie,
+    flaeche, strich oder keins → (SVG, Höhe)."""
+    bloecke = []
+    for z_ in zeilen:
+        if z_[2] is None or not bloecke:
+            bloecke.append([])
+        bloecke[-1].append(z_)
+    breite = (B - 8 - x0) / len(bloecke)   # Layout
+    hoehe = max(len(b_) for b_ in bloecke) * ZEILE_H + 14   # Layout
+    s = [f'<rect x="{x0 - 6}" y="{y0}" width="{B - x0}" height="{hoehe}" fill="#FFFFFF" stroke="{RAND}" rx="8"/>']   # Layout
+    for n_, block in enumerate(bloecke):
+        xs, y = x0 + n_ * breite, y0 + 18   # Layout
+        for text, art, farbe in block:
+            if farbe is None:
+                s.append(f'<text x="{xs + 6}" y="{y}" fill="{TEXT_3}" font-size="10" font-weight="700" letter-spacing="0.06em">{text}</text>')   # Layout
+                y += ZEILE_H
+                continue
+            xt = xs + 6   # Layout
+            if art == "linie":
+                s.append(f'<line x1="{xs + 6}" x2="{xs + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-width="3"/>'); xt = xs + 30   # Layout
+            elif art == "flaeche":
+                s.append(f'<rect x="{xs + 6}" y="{y - 10}" width="18" height="9" fill="{farbe}" fill-opacity="0.3"/>'); xt = xs + 30   # Layout
+            elif art == "strich":
+                s.append(f'<line x1="{xs + 6}" x2="{xs + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-dasharray="2 3"/>'); xt = xs + 30   # Layout
+            s.append(f'<text x="{xt}" y="{y}" fill="{farbe}" font-size="11">{t_esc(text)}</text>')
+            y += ZEILE_H
+    return "".join(s), hoehe
 
 
 def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene):
