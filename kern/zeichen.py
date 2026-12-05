@@ -521,6 +521,14 @@ def divergenz_short(df, idx):
                      f"darunter; seitdem {_z(t_, '+.1f')} %, der S&P 500 {_z(i_, '+.1f')} %", 2, t2) | {"auch_struktur": True}]
 
 
+def rs_steigt_reihe(c, rs):
+    """🥷 je Kerze (Chart): RS-Linie in 20 Tagen um ≥ 2 % höher, während der Kurs nicht gestiegen ist – dieselbe Regel wie
+    rs_linie am letzten Schluss (einstieg35: +0,74 gegen +0,44 R, 4 von 4) → bool-Serie."""
+    c = c.reindex(rs.index)
+    n = STEIGUNG_TAGE - 1
+    return ((rs / rs.shift(n) - 1) * 100 >= RS_SCHRITT) & (c / c.shift(n) - 1 <= 0)
+
+
 def rs_linie(df, idx):
     """RS-Linie in der Base: steigt in 20 Tagen um mindestens 2 %, während der Kurs nachgibt; höheres Tief der RS-Linie
     bei tieferem Kurstief (60 Tage, Schwungpunkte n = 3). Gespiegelt für die Schwäche."""

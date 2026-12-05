@@ -1,0 +1,281 @@
+"""Der Tageschart (Entwurf 5, Micky 05.12.2026 freigegeben: „eigentlich kann man alles anhand eines Kanals und mit
+gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kanal an“). Nur Gemessenes, Ebene Tag, ein Jahr:
+
+  Linien    50er dick blau (E1, E2, E6; Kreuzung 50/200), 200er grau (E5 gilt über ihr; Kreuzung 50/200); 10er und 20er
+            nach Wahl.
+  Kanal     die Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch (dort feuern E1 und E5) – immer gezeigt: grün, wo E5
+            gilt (Schluss über der 200er), grau, wo nicht.
+  Warnung   am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als rote Fläche;
+            die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
+  Marken    ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
+  Profil    nach Wahl (an): Volumen je Preis über das gezeigte Jahr, Wertzone 70 % (VAH, VAL) und POC (tiefe.profil).
+  Unten     Volumen mit 50-Tage-Schnitt; RS-Linie zum S&P 500 mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
+            während der Kurs nachgibt (🥷, zeichen.rs_steigt_reihe).
+  Skizze    rechts unten: Linien und Kanal mit den Zahlen von heute, die Lage und die Warnungen der Liste in Worten.
+Woche, 4 Stunden und Stunde zeichnet weiter zonenchart.bild.
+"""
+import numpy as np
+import pandas as pd
+
+from gestaltung import BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc, zahl
+
+B = 1200                                   # Layout: Breite
+LINKS, SKIZZE_W, PROFIL_B = 56, 300, 150    # Layout: Preisachse, Skizze rechts, Profil rechts vom Kursfeld
+OBEN, KURSFELD_H, VOLFELD_H, RSFELD_H, LUECKE = 34, 400, 70, 140, 16   # Layout
+ZEIGEN = 252                               # ein Jahr Tageskerzen
+TAG_GD = (10, 20)                         # nach Wahl (Micky 05.12.2026)
+GD_FARBE = {10: "#F0883E", 20: "#DB2777"}
+LINIE_50, LINIE_200 = "#185FA5", "#8A8780"
+GOLD, TEXT = "#B08D57", "#1F2A30"
+KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt
+PROFIL_STUFEN = 48                         # Layout: Balken des Profils
+
+
+def _de(x, n=2):
+    return zahl(x, n)
+
+
+def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, laufend=False):
+    """SVG des Tagescharts (Entwurf 5). e = tiefe.ebene("Tag"), t = zonen.trade, rs = {"index": Kurse}, gd = Auswahl
+    aus TAG_GD, position = gehaltene Position (depotleiste.positionsmarken)."""
+    import einstieg
+    import rs as rs_mod
+    import rueckenwind
+    import tiefe
+    import zeichen
+    from masse import JAHR_TAGE
+    from rueckenwind_seite import AM_HOCH, WEIT_UNTER_HOCH
+    am_hoch, weit_unter = 1 - AM_HOCH / 100, 1 - WEIT_UNTER_HOCH / 100
+    if not e or e.get("df") is None or len(e["df"]) < einstieg.ENGE_LANG + 2:
+        return f'<p style="color:{TEXT_2}">ungemessen – zu wenige Kerzen</p>'
+    df = e["df"].dropna(subset=["High", "Low", "Close"])
+    w, vl = einstieg._werte(df), einstieg.verlauf(df)
+    n_all = len(df)
+    s0 = max(0, n_all - ZEIGEN)
+    d = df.iloc[s0:]
+    N = len(d)
+    o, h, l, c, v = (w[k][s0:] for k in ("o", "h", "l", "c", "v"))
+    m50, m200, a = w["m50"][s0:], w["m200"][s0:], w["a"][s0:]
+    zo, zu = w["h10"][s0:] - einstieg.RUECK_VON * a, w["h10"][s0:] - einstieg.RUECK_BIS * a
+    cs = df["Close"]
+    hoch = cs.rolling(JAHR_TAGE, min_periods=JAHR_TAGE // 2).max().to_numpy()[s0:]
+    kreuz = rueckenwind.kreuzung_reihe(cs)[s0:]
+    gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}
+    hai = ninja = rs_l = None
+    if rs and rs.get("index") is not None:
+        rl = rs_mod.linie(cs, rs["index"])
+        hai_s, _ = rs_mod.marken(rl, cs.reindex(rl.index), JAHR_TAGE)
+        rs_l = rl.reindex(d.index).to_numpy(float)
+        hai = hai_s.reindex(d.index).fillna(False).to_numpy(bool)
+        ninja = zeichen.rs_steigt_reihe(cs, rl).reindex(d.index).fillna(False).to_numpy(bool)
+
+    werte = [np.nanmax(h), np.nanmin(l)]
+    for x in ((t or {}).get("einstieg"), (t or {}).get("stopp"), *((position or {}).get(k) for k in ("einstieg", "anfang", "stopp"))):
+        if x:
+            werte.append(float(x))
+    pmin, pmax = min(werte), max(werte)
+    rand = (pmax - pmin) * 0.05 or 1  # Layout
+    pmin, pmax = pmin - rand, pmax + rand
+    ende = B - (PROFIL_B if profil_an else 0) - 92                                 # Layout: Platz für Etiketten
+    X = lambda i: LINKS + (ende - LINKS) * (i + 0.5) / N                           # noqa: E731  Layout
+    Y = lambda y: OBEN + KURSFELD_H * (1 - (y - pmin) / (pmax - pmin))                 # noqa: E731
+    halb = (ende - LINKS) / N / 2
+    y_vol = OBEN + KURSFELD_H + LUECKE
+    y_rs = y_vol + VOLFELD_H + LUECKE
+    unten_ende = B - SKIZZE_W - 10                                                 # Layout: Volumen/RS links der Skizze
+    Xu = lambda i: LINKS + (unten_ende - LINKS) * (i + 0.5) / N                    # noqa: E731  Layout
+    H = y_rs + RSFELD_H + 26  # Layout
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="100%" role="img" aria-label="Tageschart" '
+         f'style="display:block;font-family:DM Sans,sans-serif">'
+         '<style>text{paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round}</style>']
+    A = s.append
+    for k in range(6):                                                              # Layout: Preislinien
+        y_ = pmin + (pmax - pmin) * k / 5  # Layout
+        A(f'<line x1="{LINKS}" x2="{ende}" y1="{Y(y_):.1f}" y2="{Y(y_):.1f}" stroke="{RAND}"/>'
+          f'<text x="{LINKS - 6}" y="{Y(y_) + 4:.1f}" fill="{TEXT_3}" font-size="11" text-anchor="end">{y_:.0f}</text>')  # Layout
+
+    def flaeche(oben, unten, maske, farbe, deck, titel):
+        """Fläche zwischen zwei Reihen, in Stücken, wo maske gilt."""
+        i = 0
+        while i < N:
+            if not (maske[i] and oben[i] == oben[i] and unten[i] == unten[i]):
+                i += 1
+                continue
+            j = i
+            while j + 1 < N and maske[j + 1] and oben[j + 1] == oben[j + 1] and unten[j + 1] == unten[j + 1]:
+                j += 1
+            pk = [(X(k), Y(min(max(oben[k], pmin), pmax))) for k in range(i, j + 1)]
+            pu = [(X(k), Y(min(max(unten[k], pmin), pmax))) for k in range(j, i - 1, -1)]
+            if len(pk) == 1:
+                pk = [(pk[0][0] - halb, pk[0][1]), (pk[0][0] + halb, pk[0][1])]
+                pu = [(pu[0][0] + halb, pu[0][1]), (pu[0][0] - halb, pu[0][1])]
+            A('<polygon points="' + " ".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in pk + pu)
+              + f'" fill="{farbe}" fill-opacity="{deck}"><title>{t_esc(titel)}</title></polygon>')
+            i = j + 1
+
+    def kurve(r_, farbe, dicke, strich="", titel=""):
+        pkt = " ".join(f"{X(i):.1f},{Y(x):.1f}" for i, x in enumerate(r_) if x == x and pmin <= x <= pmax)
+        if pkt:
+            A(f'<polyline points="{pkt}" fill="none" stroke="{farbe}" stroke-width="{dicke}"'
+              + (f' stroke-dasharray="{strich}"' if strich else "") + f'><title>{t_esc(titel)}</title></polyline>')
+
+    gilt = c > m200
+    flaeche(zo, zu, gilt, GRUEN, 0.13, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch – E5 gilt (über der 200er)")  # Layout
+    flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, "Kanal: Rücksetzer-Zone – hier gilt E5 nicht (Schluss unter der 200er)")  # Layout
+    kurve(np.where(gilt, zo, np.nan), GRUEN, 0.8)  # Layout
+    kurve(np.where(gilt, zu, np.nan), GRUEN, 0.8)  # Layout
+    flaeche(hoch, hoch * am_hoch, np.ones(N, bool), ROT, 0.07,  # Layout
+            "Warnung am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R)")
+    kurve(hoch * weit_unter, GOLD, 1.1, "2 3", "−25 % unter dem 52-Wochen-Schlusshoch: darunter trägt ein Kauf (+0,63 gegen +0,36 R)")  # Layout
+    det = None
+    if profil_an:                                                                    # Profil über das gezeigte Jahr
+        pr = tiefe.profil(h, l, v, tiefe.stufe(float(c[-1])))
+        det = {"vah": pr["vah"], "val": pr["val"], "poc": pr["poc"]}
+        for wert, farbe in ((det["vah"], LINIE_50), (det["val"], LINIE_50), (det["poc"], GOLD)):
+            if pmin <= wert <= pmax:
+                A(f'<line x1="{LINKS}" x2="{ende}" y1="{Y(wert):.1f}" y2="{Y(wert):.1f}" stroke="{farbe}" '
+                  f'stroke-opacity="0.45" stroke-dasharray="6 4"/>')
+    bw = max(1.0, (ende - LINKS) / N * 0.62)                                        # Layout: Kerzenbreite
+    for i in range(N):
+        f = "#3C7A5E" if c[i] >= o[i] else "#B5524A"
+        y1, y2 = sorted([Y(o[i]), Y(c[i])])
+        hohl = laufend and i == N - 1
+        A(f'<g><title>{d.index[i]:%d.%m.%Y} · E {zahl(o[i])} · H {zahl(h[i])} · T {zahl(l[i])} · S {zahl(c[i])}</title>'
+          f'<line x1="{X(i):.1f}" x2="{X(i):.1f}" y1="{Y(h[i]):.1f}" y2="{Y(l[i]):.1f}" stroke="{f}"/>'
+          f'<rect x="{X(i) - bw / 2:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{max(1, y2 - y1):.1f}" '
+          + (f'fill="none" stroke="{f}"/></g>' if hohl else f'fill="{f}"/></g>'))
+    for g, r_ in gd_r.items():
+        kurve(r_, GD_FARBE[g], 1.3, titel=f"{g}er")  # Layout
+    kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200")  # Layout
+    kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200")  # Layout
+    etiketten = []
+    for y_, text, farbe in ((m50[-1], f"50er {_de(m50[-1])}", LINIE_50), (m200[-1], f"200er {_de(m200[-1])}", LINIE_200),
+                            *((r_[-1], f"{g}er {_de(r_[-1])}", GD_FARBE[g]) for g, r_ in gd_r.items())):
+        if y_ == y_ and pmin <= y_ <= pmax:
+            etiketten.append((Y(y_), text, farbe))
+    g_e = pd.Index(w["d"].index).get_indexer(d.index)
+    for i in range(N):                                                               # ▲ Einstiege
+        arten = [k for k in einstieg.EINSTIEGE if vl[k][g_e[i]]] if g_e[i] >= 0 else []
+        if arten:
+            text = "·".join(einstieg.EINSTIEGE[k][0] for k in arten)
+            y_ = Y(l[i]) + 4  # Layout
+            A(f'<g><title>{d.index[i]:%d.%m.%Y}: ' + t_esc(" + ".join(f"{einstieg.EINSTIEGE[k][0]} {einstieg.EINSTIEGE[k][1]}"
+                                                                    for k in arten))
+              + f'</title><path d="M{X(i):.1f},{y_:.1f} l4,7 l-8,0 z" fill="{GRUEN}"/>'
+              f'<text x="{X(i):.1f}" y="{y_ + 18:.1f}" fill="{GRUEN}" font-size="10" font-weight="700" text-anchor="middle">{text}</text></g>')  # Layout
+        if kreuz[i] and m200[i] == m200[i]:
+            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
+              f'text-anchor="middle">✚ 50/200<title>{d.index[i]:%d.%m.%Y}: die 50er kreuzt die 200er (einstieg31: '
+              f'+0,63 gegen +0,43 R)</title></text>')
+    for wert, farbe, strich, name in (((t or {}).get("einstieg"), TEXT, "6 4", "Kauf"),          # der Trade
+                                      ((t or {}).get("stopp"), ROT, "", "Stopp 3 ATR"),
+                                      ((position or {}).get("einstieg"), BLAU, "6 4", "Einstieg"),
+                                      ((position or {}).get("anfang"), TEXT_3, "4 4", "Anfangsstopp"),
+                                      ((position or {}).get("stopp"), ROT, "", "Stopp jetzt (Kronleuchter)")):
+        if wert and pmin <= wert <= pmax:
+            A(f'<line x1="{X(max(0, N - 30)):.1f}" x2="{ende}" y1="{Y(wert):.1f}" y2="{Y(wert):.1f}" stroke="{farbe}" '  # Layout
+              f'stroke-width="1.8"' + (f' stroke-dasharray="{strich}"' if strich else "") + "/>")
+            etiketten.append((Y(wert), f"{name} {_de(wert)}", farbe))
+    etiketten.sort()                                                                  # Etiketten rechts, ohne Überlappung
+    y_letzt = -99  # Layout
+    for y_, text, farbe in etiketten:
+        y_ = max(y_, y_letzt + 13)  # Layout
+        A(f'<text x="{ende + 6}" y="{y_ + 4:.1f}" fill="{farbe}" font-size="11" font-weight="600">{t_esc(text)}</text>')  # Layout
+        y_letzt = y_
+    if profil_an:                                                                    # Profil rechts
+        p_ = np.asarray(pr["volumen"], float)
+        kanten = np.asarray(pr["grenzen"], float)
+        stufen = np.linspace(pmin, pmax, PROFIL_STUFEN + 1)
+        mitte = (kanten[:-1] + kanten[1:]) / 2
+        bal = np.array([p_[(mitte >= stufen[k]) & (mitte < stufen[k + 1])].sum() for k in range(PROFIL_STUFEN)])
+        top = bal.max() or 1
+        x0 = B - PROFIL_B + 4  # Layout
+        for k in range(PROFIL_STUFEN):
+            if bal[k] <= 0:
+                continue
+            m_ = (stufen[k] + stufen[k + 1]) / 2
+            innen = det["val"] <= m_ <= det["vah"]
+            poc_ = stufen[k] <= det["poc"] < stufen[k + 1]
+            A(f'<rect x="{x0}" y="{Y(stufen[k + 1]) + 0.5:.1f}" width="{(PROFIL_B - 10) * bal[k] / top:.1f}" '  # Layout
+              f'height="{max(1, Y(stufen[k]) - Y(stufen[k + 1]) - 1):.1f}" fill="{GOLD if poc_ else LINIE_50 if innen else "#C9D3DC"}" '
+              f'fill-opacity="0.8"/>')
+        for wert, name, farbe in ((det["vah"], "VAH", LINIE_50), (det["val"], "VAL", LINIE_50), (det["poc"], "POC", GOLD)):
+            if pmin <= wert <= pmax:
+                A(f'<text x="{B - 6}" y="{Y(wert) - 3:.1f}" fill="{farbe}" font-size="11" font-weight="700" '  # Layout
+                  f'text-anchor="end">{name} {_de(wert)}</text>')
+        A(f'<text x="{B - 4}" y="{OBEN - 8}" fill="{TEXT_3}" font-size="11" text-anchor="end">Profil 1 Jahr · Wertzone 70 %</text>')  # Layout
+    # Volumen
+    vmax = np.nanmax(v) or 1
+    v50 = pd.Series(w["v"]).rolling(50).mean().to_numpy()[s0:]
+    for i in range(N):
+        hh_ = VOLFELD_H * v[i] / vmax if v[i] == v[i] else 0
+        A(f'<rect x="{Xu(i) - bw / 2:.1f}" y="{y_vol + VOLFELD_H - hh_:.1f}" width="{bw:.1f}" height="{hh_:.1f}" '
+          f'fill="{"#3C7A5E" if c[i] >= o[i] else "#B5524A"}" fill-opacity="0.5"/>')
+    A('<polyline points="' + " ".join(f"{Xu(i):.1f},{y_vol + VOLFELD_H - VOLFELD_H * x / vmax:.1f}" for i, x in enumerate(v50) if x == x)
+      + f'" fill="none" stroke="{TEXT_2}" stroke-width="1"/>'
+      f'<text x="{LINKS - 6}" y="{y_vol + 12}" fill="{TEXT_3}" font-size="11" text-anchor="end">Vol.</text>')  # Layout
+    # RS
+    if rs_l is not None and np.isfinite(rs_l).any():
+        r0, r1 = np.nanmin(rs_l), np.nanmax(rs_l)
+        Yr = lambda x: y_rs + RSFELD_H * (1 - (x - r0) / ((r1 - r0) or 1))             # noqa: E731
+        A('<polyline points="' + " ".join(f"{Xu(i):.1f},{Yr(x):.1f}" for i, x in enumerate(rs_l) if x == x)
+          + f'" fill="none" stroke="{LILA}" stroke-width="1.6"/>')
+        for i in np.nonzero(hai)[0]:
+            A(f'<circle cx="{Xu(i):.1f}" cy="{Yr(rs_l[i]):.1f}" r="3" fill="{LILA}"><title>{d.index[i]:%d.%m.%Y}: RS-Hoch vor '
+              f'dem Kurs 🦈</title></circle>')
+        for i in np.nonzero(ninja)[0]:
+            A(f'<rect x="{Xu(i) - 2.5:.1f}" y="{Yr(rs_l[i]) - 2.5:.1f}" width="5" height="5" fill="{TEXT}"><title>'  # Layout
+              f'{d.index[i]:%d.%m.%Y}: RS steigt, während der Kurs nachgibt 🥷</title></rect>')
+        A(f'<text x="{LINKS - 6}" y="{y_rs + 12}" fill="{TEXT_3}" font-size="11" text-anchor="end">RS</text>')  # Layout
+    for i in range(1, N):                                                             # Monate
+        if d.index[i].month != d.index[i - 1].month:
+            A(f'<text x="{Xu(i):.1f}" y="{H - 6}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:%m.%y}</text>')  # Layout
+    A(_skizze(tk, c, m50, m200, zo, zu, hoch, gilt))
+    A("</svg>")
+    return "".join(s)
+
+
+def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt):
+    """Die Skizze rechts unten: Linien und Kanal mit den Zahlen von heute, Lage und Warnungen (dieselben Zeichen wie die
+    Liste, rueckenwind_seite) in Worten."""
+    import rueckenwind
+    import rueckenwind_seite as rw
+    import zeichen
+    import zirkel
+    x0, y0 = B - SKIZZE_W + 6, OBEN + KURSFELD_H + LUECKE   # Layout
+    k, hh = float(c[-1]), float(np.nanmax(hoch[-1:]))
+    x = ((rueckenwind.laden() or {}).get("titel") or {}).get(tk) or {}
+    kreis = zeichen.laden()
+    kr = rw._kreis(tk, kreis)
+    lage = rw._lage_zeichen(x, zirkel.feld(tk)) if x else "–"
+    warn = rw._warnung(x, kr) if x else "–"
+    zeilen = [("LINIEN UND KANAL", None, None),
+              (f"50er {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
+              (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
+              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])}" + ("" if gilt[-1] else " · E5 gilt erst über der 200er"),
+               "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
+              (f"Warnung am Hoch: bis −3 % ({_de(hh)})", "flaeche", ROT),
+              (f"−25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),
+              ("HEUTE", None, None),
+              (f"{_de((1 - k / hh) * 100, 1)} % unter dem Hoch", None, TEXT),
+              (f"Lage: {lage}", None, TEXT), (f"Warnung: {warn}", None, ROT if warn != "–" else TEXT),
+              ("ZEICHEN", None, None),
+              ("▲ Einstieg E1–E6 · ✚ Kreuzung 50/200", None, GRUEN),
+              ("● RS-Hoch vor dem Kurs (🦈)", None, LILA), ("■ RS steigt, während der Kurs fällt (🥷)", None, TEXT)]
+    s, y = [f'<rect x="{x0 - 6}" y="{y0}" width="{SKIZZE_W}" height="{VOLFELD_H + RSFELD_H + LUECKE}" fill="#FFFFFF" '   # Layout
+            f'stroke="{RAND}" rx="8"/>'], y0 + 18   # Layout
+    for text, art, farbe in zeilen:
+        if farbe is None:
+            s.append(f'<text x="{x0 + 6}" y="{y}" fill="{TEXT_3}" font-size="10" font-weight="700" letter-spacing="0.06em">{text}</text>')   # Layout
+            y += 14   # Layout
+            continue
+        xt = x0 + 6   # Layout
+        if art == "linie":
+            s.append(f'<line x1="{x0 + 6}" x2="{x0 + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-width="3"/>'); xt = x0 + 30   # Layout
+        elif art == "flaeche":
+            s.append(f'<rect x="{x0 + 6}" y="{y - 10}" width="18" height="9" fill="{farbe}" fill-opacity="0.3"/>'); xt = x0 + 30   # Layout
+        elif art == "strich":
+            s.append(f'<line x1="{x0 + 6}" x2="{x0 + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-dasharray="2 3"/>'); xt = x0 + 30   # Layout
+        s.append(f'<text x="{xt}" y="{y}" fill="{farbe}" font-size="11">{t_esc(text)}</text>')
+        y += 14   # Layout
+    return "".join(s)

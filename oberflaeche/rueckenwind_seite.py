@@ -257,7 +257,7 @@ def dreifach_block(erg):
         t_ = (feld.get(tk) or {}).get("trade")
         k = klasse(x)
         ein = zirkel.einstieg_wort(tk, t_, rw, steigt) if t_ else ""
-        rang = f"🎖️ Elite · Rang {x['rang']}" if einstieg.elite(x) else f"Rang {x.get('rang', '–')}"
+        rang = f"Rang {x.get('rang', '–')}"
         zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
                       f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(rang)}</td><td>{t(ein)}</td>'
                       f'<td>{t(einstieg.ueberdehnung_wort(x.get("ueberdehnung")))}</td></tr>')
@@ -475,7 +475,6 @@ def titel_karten(tk):
     if not x:
         return []
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
-    import einstieg
     import rueckenwind
     front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse")
              + {"Garde": " (Karte: +0,49 gegen +0,42 R, 3 von 4)", "Vorhut": " – Warnung: +0,34 gegen +0,45 R"}.get(
@@ -484,8 +483,7 @@ def titel_karten(tk):
              f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
              + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers (Karte, kein Befehl: +0,57 gegen +0,49 R, 3 von 4)"
                 if x.get("rs_tempo_spitze") else ""),
-             f'Rang {x["rang_vor4"]} → {x["rang"]}' + (f" · 🎖️ Elite (Rang ab {einstieg.RANG_ELITE}, Zeichen)"
-                                                       if einstieg.elite(x) else ""),
+             f'Rang {x["rang_vor4"]} → {x["rang"]}',
              *(["führt aus der Korrektur: seit dem Markttief klar vor dem Index, nahe am Hoch"
                 + (" · ▲▲▲" if rueckenwind.dreifach(x) else "")] if x.get("fuehrt") else []),
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
@@ -628,8 +626,8 @@ SPALTEN_HILFE = {
                       "🤝 Übernahme?: Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und ≤ ⅓ der üblichen) – Überdehnung und "
                       "Enge sagen dann nichts",
     "⚔️ Kraft": "🟢 Truppe Kraft (Garde oder Angriff) – Grundlage der Stufe · ⚪ Einzelkämpfer, Vorhut, Rückzug (einstieg33: "
-                "Einzelkämpfer +0,39, Rückzug +0,44 R – kein Unterschied; Vorhut +0,34 gegen +0,45 R steht als Warnung) · 🎖️ Elite "
-                "= RS-Rang ab 90 (Zeichen; mit dem Kronleuchter-Exit nicht stärker als Rang 70–89, einstieg24)",
+                "Einzelkämpfer +0,39, Rückzug +0,44 R – kein Unterschied; Vorhut +0,34 gegen +0,45 R steht als Warnung). 🎖️ Elite "
+                "(Rang ab 90) ist seit 05.12.2026 raus: nicht stärker als Rang 70–89 (einstieg24)",
     "RS": "🦈 RS-Hoch vor Kurs (einstieg33: +0,50 gegen +0,43 R, 4 von 4) · 🥷 verdeckte Stärke: RS-Linie steigt in 20 "
           "Tagen, während der Kurs nachgibt (einstieg35: +0,74 gegen +0,44 R, 4 von 4) · Pfeil = Richtung der RS-Linie "
           "(entscheidet die Klasse) · Steigung in 4 Wochen. ⚡ RS-Tempo steht auf der Titelseite (Karte, 3 von 4)",
@@ -672,7 +670,7 @@ def liste(erg, nur=None):
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
             "Einstieg": trades.get(tk, "").replace(" · ▲▲▲", ""),
             "🌡️ Überdehnung": ("🤝 Übernahme? · " if x.get("uebernahme") else "") + einstieg.ueberdehnung_wort(x.get("ueberdehnung")),
-            "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x, _kreis(tk, kreis)),
+            "⚔️ Kraft": PUNKT[kraft_ampel(x)], "RS": _rs(x, _kreis(tk, kreis)),
             "Momentum": _momentum_zeichen(x), "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Lage": _lage_zeichen(x, feld.get(tk) or {}), "⚠️ Warnung": _warnung(x, _kreis(tk, kreis)),
             "📅 Zahlen": (f'📅 {termin.split(" (")[0]}' + (" ⚠️" if "Lückenrisiko" in termin else "") if warn else "")})

@@ -143,10 +143,10 @@ def _urteil(r, be):
     rang = x.get("rang")
     voll = rang is not None and rang >= einstieg.RANG_VOLL
     m_k = _marke((f"{kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
-                 + (f" · Rang {rang}" if rang is not None else "") + (" · 🎖️ Elite" if einstieg.elite(x) else ""),
+                 + (f" · Rang {rang}" if rang is not None else ""),
                  GRUEN if kraft and voll else GELB if kraft else TEXT_2,
                  f"Truppe Kraft = Klasse 1 Garde oder 2 Angriff; volle Stufe ab Rang {einstieg.RANG_VOLL}, darunter schwächer "
-                 f"(einstieg24); 🎖️ Elite = Rang ab {einstieg.RANG_ELITE} (Zeichen)")
+                 f"(einstieg24)")
     if tr and tr["art"] == "anfuehrer":
         m_e = _marke(f'{tr["zeichen"]} {tr["name"]} short', ROT, "gefallener Anführer: Stufe 4, Erholung scheitert an der fallenden Linie")
     elif tr:
@@ -183,8 +183,7 @@ def einstieg_karten(r):
           f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
           + (" ✓" if kl in rueckenwind.ANGRIFF_KLASSEN else f' <span style="color:{TEXT_3}">(Kraft = 1–2)</span>'),
           (f'Rang <b>{x["rang"]}</b>' + (" ✓" if x["rang"] >= einstieg.RANG_VOLL else "")
-           + f' <span style="color:{TEXT_3}">(volle Stufe ab {einstieg.RANG_VOLL})</span>'
-           + (" · 🎖️ Elite" if einstieg.elite(x) else ""))
+           + f' <span style="color:{TEXT_3}">(volle Stufe ab {einstieg.RANG_VOLL})</span>')
           if x.get("rang") is not None else "Rang –",
           f'Lage {ampel} {t(wort)}']
     if livermore.rueckeroberung(df):                                       # 🚩 Rückeroberung (einstieg28, 04.12.2026)
@@ -464,10 +463,15 @@ def abgelegt(tk):
 
 def chart(r, ebene, gd=(), linien_=(), profil_ab=None, position=None):
     """Zonenchart einer Ebene aus der Rechnung von seite_zonen; position = die gehaltene Position (Depot-Seite) – dann
-    zeichnet der Chart ihre Linien statt des Schlachtplans eines neuen Setups."""
+    zeichnet der Chart ihre Linien statt des Schlachtplans eines neuen Setups. Der Tag seit 05.12.2026 als Entwurf 5
+    (tageschart: nur Gemessenes, Kanal und Durchschnitte); linien_ enthält dort "profil" für das Profil."""
     import zonen
     import zonenchart
     f = r["fuehrte"]
+    if ebene == "Tag":
+        import tageschart
+        return tageschart.bild(r["ebenen"]["Tag"], None if position else f["trade"], r["rs"]["Tag"], gd,
+                               "profil" in linien_, position, r["tk"], r["laufend"])
     rahmen = None                                                     # in der Stunde die Base des Tages als Rahmen
     la_tag = f["lage"]["Tag"]
     import tiefe

@@ -42,7 +42,6 @@ import atr as atr_modul
 from masse import JAHR_TAGE, VOL_TAGE
 
 KAUF_STOPP_ATR = 3.0       # Stopp 3 ATR unter dem Kauf (gemessen 2–3 ATR am besten, Micky 02.12.2026)
-RANG_ELITE = 90            # 🎖️ Elite: RS-Rang ab 90 (Zeichen; die Stufe hängt seit 04.12.2026 nicht mehr daran)
 RANG_VOLL = 70             # volle Stufe ab Rang 70 (einstieg24.py, Kronleuchter-Exit: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R)
 FOLGE_ENGE = (0.5, 0.8)    # Reihenfolge: Enge 0,5–0,8 nach ▲▲▲ (einstieg24.py: +1,07 / +0,85 R, 3 von 4)
 FLAGGE_STANGE, FLAGGE_STANGE_TAGE = 0.25, 20          # E6 Flagge: Stange ≥ +25 % in höchstens 20 Tagen
@@ -430,11 +429,6 @@ def gelaende_reihe(idx):
     c = idx["Close"].dropna()
     m = c.rolling(GELAENDE_LINIE).mean()
     return (c > m) & (m > m.shift(GELAENDE_VERGLEICH))
-
-
-def elite(x):
-    """🎖️ Elite: RS-Rang ab 90 (x = Titel des Rückenwinds)."""
-    return (x or {}).get("rang") is not None and x["rang"] >= RANG_ELITE
 
 
 def stufe(t, x, steigt):

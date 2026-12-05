@@ -166,12 +166,16 @@ def klasse(x):
     return 2 if g == "grün" else 4                        # Technik: Klassennummern (Angriff, Vorhut)
 
 
-def kreuzung_50_200(c):
-    """✚ Kreuzung 50/200 am letzten Schluss (einstieg31.py, erster Tag nach mindestens 10 Tagen ohne) → bool."""
-    if len(c) < KREUZ_LANG + KREUZ_PAUSE + 1:
-        return False
+def kreuzung_reihe(c):
+    """✚ Kreuzung 50/200 je Tag (einstieg31.py): die 50er steht über der 200er, die 10 Tage davor nicht → bool-Array."""
     ue = (c.rolling(KREUZ_KURZ).mean() > c.rolling(KREUZ_LANG).mean()).to_numpy()
-    return bool(ue[-1] and not ue[-1 - KREUZ_PAUSE:-1].any())
+    vorher = pd.Series(ue).shift(1).rolling(KREUZ_PAUSE, min_periods=KREUZ_PAUSE).max().to_numpy()
+    return ue & (vorher == 0)
+
+
+def kreuzung_50_200(c):
+    """✚ Kreuzung 50/200 am letzten Schluss → bool."""
+    return bool(len(c) > KREUZ_LANG + KREUZ_PAUSE and kreuzung_reihe(c)[-1])
 
 
 def _trocken(vol):

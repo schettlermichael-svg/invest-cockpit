@@ -245,7 +245,7 @@ def depot_zeigen():
                                                   # den Linien der Position (Micky 26.11.2026)
         teile = zonenseite.abgelegt(tk) or _gebaut("zonen", _codestand(), tk)
         marken = depotleiste.positionsmarken(p, teile["r"]["df"])
-        svg = zonenseite.chart(teile["r"], "Tag", (10, 20), {"livermore"}, position=marken.get("position"))
+        svg = zonenseite.chart(teile["r"], "Tag", (10, 20), {"profil"}, position=marken.get("position"))
         kopf_ = zonenseite.lagebericht(teile["r"])
     except Exception as e:  # noqa: BLE001 – ohne Chart bleibt die Karte der Position
         svg, kopf_ = f'<p style="color:{TEXT_2}">Chart nicht gerechnet: {e}</p>', ""
@@ -587,26 +587,30 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
         e_ = teile["r"]["ebenen"][ebene]
         g0, g3 = st.columns([1, 1])
         g1, _ = st.columns([2, 8])
+        import tageschart
+        tag_ = ebene == "Tag"                    # Tag: Entwurf 5 (05.12.2026) – 10er/20er und Profil nach Wahl
         with g0:                                 # Durchschnitte nach Wahl (Micky 21.11.2026), in Kerzen der Ebene
-            gd = st.pills("Durchschnitte", list(zonenchart.GD_WAHL), selection_mode="multi", default=[],
-                          format_func=lambda g: f"GD{g}", key="zonen_gd") or []
+            gd = st.pills("Durchschnitte", list(tageschart.TAG_GD if tag_ else zonenchart.GD_WAHL), selection_mode="multi",
+                          default=[], format_func=lambda g: f"{g}er", key="zonen_gd_tag" if tag_ else "zonen_gd") or []
         with g3:                                 # Profil-Details nach Wahl (Micky 21.11.2026; POC-Linien raus 22.11.)
-            poc_wahl = st.pills("Einblenden", list(zonenchart.LINIEN_WAHL), selection_mode="multi",
-                                default=zonenchart.LINIEN_START,
-                                format_func=zonenchart.LINIEN_WAHL.get, key="zonen_poc") or []
+            wahl_ = {"profil": "Profil (VAH, VAL, POC)"} if tag_ else zonenchart.LINIEN_WAHL
+            poc_wahl = st.pills("Einblenden", list(wahl_), selection_mode="multi",
+                                default=["profil"] if tag_ else zonenchart.LINIEN_START,
+                                format_func=wahl_.get, key="zonen_poc_tag" if tag_ else "zonen_poc") or []
         profil_ab = zonenseite.profil_anker_laden(ticker, ebene)
-        with g1:                                 # eigener Anker des Profils: Balkennummer von rechts, gespeichert als Zeit
-            nr_jetzt = zonenchart.nummer(e_["df"], profil_ab) if e_ is not None and profil_ab is not None else 0
-            nr = st.number_input("Profil · Balken-Nr.", min_value=0, step=1, value=int(nr_jetzt),
-                                 key=f"zonen_anker_{ticker}_{ebene}_{zonenseite.PROFIL_PLATZ}",
-                                 help="Nummer aus dem Hinweis über der Kerze (1 = letzte Kerze): Zeit- und Volumenprofil "
-                                      "ab dieser Kerze. 0 = automatisch ab Beginn der Spanne (ohne Spanne ab dem letzten "
-                                      "Pivotal Point unten).")
-            if e_ is not None and int(nr) != int(nr_jetzt):
-                zonenseite.profil_anker_setzen(ticker, ebene, zonenchart.zeitpunkt(e_["df"], nr) if nr else None)
-                profil_ab = zonenseite.profil_anker_laden(ticker, ebene)
+        if not tag_:                             # eigener Anker des Profils (nicht im Tageschart: Profil = 1 Jahr)
+            with g1:
+                nr_jetzt = zonenchart.nummer(e_["df"], profil_ab) if e_ is not None and profil_ab is not None else 0
+                nr = st.number_input("Profil · Balken-Nr.", min_value=0, step=1, value=int(nr_jetzt),
+                                     key=f"zonen_anker_{ticker}_{ebene}_{zonenseite.PROFIL_PLATZ}",
+                                     help="Nummer aus dem Hinweis über der Kerze (1 = letzte Kerze): Zeit- und Volumenprofil "
+                                          "ab dieser Kerze. 0 = automatisch ab Beginn der Spanne (ohne Spanne ab dem letzten "
+                                          "Pivotal Point unten).")
+                if e_ is not None and int(nr) != int(nr_jetzt):
+                    zonenseite.profil_anker_setzen(ticker, ebene, zonenchart.zeitpunkt(e_["df"], nr) if nr else None)
+                    profil_ab = zonenseite.profil_anker_laden(ticker, ebene)
         bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd), set(poc_wahl), profil_ab)
-        st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_ + teile["legende"]),
+        st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_ + ("" if tag_ else teile["legende"])),
                                      oben=0, unten=12), unsafe_allow_html=True)
         nb_tab = zonenseite.notizbuch_tabelle(teile["r"])  # Livermores Notizbuch (Micky 25.11.2026)
         if nb_tab is not None:

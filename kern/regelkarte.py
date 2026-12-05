@@ -323,7 +323,7 @@ BEREICHE = [
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
          "machen, einheitlich; neu 05.12.2026 nach dem heutigen Maß (Entscheidung im Konzept-Doc)",
-         regel="Seit 05.12.2026: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪; 🎖️ Elite) · RS (🦈 🥷 Pfeil) · "
+         regel="Seit 05.12.2026: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪) · RS (🦈 🥷 Pfeil) · "
                "Momentum (🚀) · 💰 Nachschub · Lage (📈 Livermores Spalte Aufwärtstrend · ✚ Kreuzung 50/200 heute · ⤵ mehr als 25 % "
                "unter dem 52-Wochen-Schlusshoch) · ⚠️ Warnung (🔝 am Hoch ≤ 3 % · 📉 Schwäche in der Stärke · 🕳️ RS-Linie am "
                "52-Wochen-Tief · Vorhut · ⛈️ Sturm) · 📅 Zahlen. Maßstab: in Liste und Chart, wer in 4 von 4 Abschnitten vorn liegt "
@@ -345,6 +345,16 @@ BEREICHE = [
                "03.12.2026): alle Titel +1,12 R gegen +0,36, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="Tageschart (Entwurf 5)", quelle="Micky 05.12.2026: „eigentlich kann man alles anhand eines Kanals und mit "
+         "gleitenden Durchschnitten darstellen“ – Entwurf 5 freigegeben, „zeige bitte trotzdem immer einen Kanal an“",
+         regel="Ebene Tag, ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone 1,5–3 ATR "
+               "unter dem 10-Tage-Hoch, immer gezeigt: grün, wo E5 gilt (Schluss über der 200er), grau, wo nicht. Warnzone "
+               "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E6, ✚ Kreuzung 50/200, Kauf und Stopp "
+               "bzw. die gehaltene Position. Profil nach Wahl (an): 1 Jahr, Wertzone 70 %, POC (tiefe.profil). Unten Volumen "
+               "und RS-Linie mit ● 🦈 und ■ 🥷. Skizze rechts unten: Zahlen von heute, Lage und Warnung der Liste. Raus aus "
+               "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
+               "E4-Linie, Überdehnungslinie, Flagge – Woche, 4 Stunden und Stunde zeichnet weiter zonenchart.bild.",
+         messung=["tageschart.bild", "tageschart._skizze"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Anführer · Markt-Ampel", quelle="Martin Luk (Video Tradermacher 03.12.2026); Micky 05.12.2026: ersetzt die "
          "alte Markt-Ampel (Spitze und Heer im Notizbuch, gemessen ohne Vorteil, einstieg27)",
          regel="Ebene Tag. Liste: die 100 Titel des Reviers mit der höchsten Rendite über 22 Tage, gebildet vor 10 Handelstagen "
@@ -575,6 +585,7 @@ BEREICHE = [
 # ist ein blinder Fleck (🚨). Technik (Layout, Kosten, Datenpflege) steht mit Grund auf der Ausnahmeliste.
 TECHNIK = {
     **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")}, "zonenchart.GD_WAHL": "Anzeige (Auswahl der Durchschnitte)",
+    "tageschart.TAG_GD": "Anzeige (Auswahl der Durchschnitte)",
     "zonenseite.ANKER_PLAETZE": "Speicher der eigenen Anker", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
     "zonenseite.PROFIL_PLATZ": "Speicher der eigenen Anker", 
     "quellen.GUELTIG_STUNDEN": "Datenpflege",
@@ -639,7 +650,7 @@ WOERTERBUCH = (
 GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken",
             "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen",
             "freitag", "FREITAG_SCHLUSS_PCT", "bahn",
-            "_volumen_zeichen", "_absorption")   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
+            "_volumen_zeichen", "_absorption", "elite", "RANG_ELITE")   # 🎖️ Elite 05.12.2026 raus (einstieg24: Rang 90+ nicht stärker)   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
 GEFALLEN_MODULE = ("chart", "leiter", "tore")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
 
 
