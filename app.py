@@ -571,7 +571,6 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
             _QUELLE["text"] = "frisch gerechnet" if time.time() - t0 > 0.5 else "aus dem Zwischenspeicher"
         st.markdown(teile["kopf"], unsafe_allow_html=True)
         import zonen
-        import zonenchart
         import zonenseite
         k0, k1, k2, k3, k4 = st.columns([4, 2, 2, 2, 2])
         with k0:
@@ -584,33 +583,16 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
             watchlist_knopf(ticker)
         with k4:
             watchlist_knopf(ticker, watchlists.TRADE)
-        e_ = teile["r"]["ebenen"][ebene]
+        import kanalchart
         g0, g3 = st.columns([1, 1])
-        g1, _ = st.columns([2, 8])
-        import tageschart
-        tag_ = ebene == "Tag"                    # Tag: Entwurf 5 (05.12.2026) – 10er/20er und Profil nach Wahl
-        with g0:                                 # Durchschnitte nach Wahl (Micky 21.11.2026), in Kerzen der Ebene
-            gd = st.pills("Durchschnitte", list(tageschart.TAG_GD if tag_ else zonenchart.GD_WAHL), selection_mode="multi",
-                          default=[], format_func=lambda g: f"{g}er", key="zonen_gd_tag" if tag_ else "zonen_gd") or []
-        with g3:                                 # Profil-Details nach Wahl (Micky 21.11.2026; POC-Linien raus 22.11.)
-            wahl_ = {"profil": "Profil (VAH, VAL, POC)"} if tag_ else zonenchart.LINIEN_WAHL
-            poc_wahl = st.pills("Einblenden", list(wahl_), selection_mode="multi",
-                                default=["profil"] if tag_ else zonenchart.LINIEN_START,
-                                format_func=wahl_.get, key="zonen_poc_tag" if tag_ else "zonen_poc") or []
-        profil_ab = zonenseite.profil_anker_laden(ticker, ebene)
-        if not tag_:                             # eigener Anker des Profils (nicht im Tageschart: Profil = 1 Jahr)
-            with g1:
-                nr_jetzt = zonenchart.nummer(e_["df"], profil_ab) if e_ is not None and profil_ab is not None else 0
-                nr = st.number_input("Profil · Balken-Nr.", min_value=0, step=1, value=int(nr_jetzt),
-                                     key=f"zonen_anker_{ticker}_{ebene}_{zonenseite.PROFIL_PLATZ}",
-                                     help="Nummer aus dem Hinweis über der Kerze (1 = letzte Kerze): Zeit- und Volumenprofil "
-                                          "ab dieser Kerze. 0 = automatisch ab Beginn der Spanne (ohne Spanne ab dem letzten "
-                                          "Pivotal Point unten).")
-                if e_ is not None and int(nr) != int(nr_jetzt):
-                    zonenseite.profil_anker_setzen(ticker, ebene, zonenchart.zeitpunkt(e_["df"], nr) if nr else None)
-                    profil_ab = zonenseite.profil_anker_laden(ticker, ebene)
-        bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd), set(poc_wahl), profil_ab)
-        st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_ + ("" if tag_ else teile["legende"])),
+        with g0:                                 # 10er und 20er nach Wahl (Micky 05.12.2026), in Kerzen der Ebene
+            gd = st.pills("Durchschnitte", list(kanalchart.TAG_GD), selection_mode="multi", default=[],
+                          format_func=lambda g: f"{g}er", key="zonen_gd_tag") or []
+        with g3:                                 # Profil nach Wahl, an (Micky 05.12.2026)
+            poc_wahl = st.pills("Einblenden", ["profil"], selection_mode="multi", default=["profil"],
+                                format_func=lambda _: "Profil (VAH, VAL, POC)", key="zonen_poc_tag") or []
+        bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd), set(poc_wahl))
+        st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_),
                                      oben=0, unten=12), unsafe_allow_html=True)
         nb_tab = zonenseite.notizbuch_tabelle(teile["r"])  # Livermores Notizbuch (Micky 25.11.2026)
         if nb_tab is not None:

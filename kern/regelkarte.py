@@ -113,7 +113,7 @@ WERKZEUGE = {
                                             "💥 Wucht (26.11.2026): Masse = Volumen am Ausbruchstag gegen den Schnitt, "
                                             "Geschwindigkeit = Tage bis 📒 – Ablesung ohne Schwelle. Im Chart die "
                                             "Kipp-Zone: je 1 ATR über (📒) und unter (🦊) der Front.",
-             messung=["vcp_zone.ausbruch", "vcp_zone.wucht", "zonenchart.bild"], stand="gemessen", pruefer=["abgelehnt/angenommen"]),
+             messung=["vcp_zone.ausbruch", "vcp_zone.wucht"], stand="gemessen", pruefer=["abgelehnt/angenommen"]),
         dict(name="Gegenseite", regel="Mauer (Knoten über dem Kurs) und Stütze (Knoten darunter) aus dem Volumenprofil: "
                                       "jeder Gipfel ab 30 % des größten und 10 % über dem höheren Tal daneben.",
              messung=["volumenprofil.knoten"], stand="gemessen", pruefer=["Gegenseite (Mauer/Stütze)"]),
@@ -345,16 +345,21 @@ BEREICHE = [
                "03.12.2026): alle Titel +1,12 R gegen +0,36, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
-    dict(name="Tageschart (Entwurf 5)", quelle="Micky 05.12.2026: „eigentlich kann man alles anhand eines Kanals und mit "
-         "gleitenden Durchschnitten darstellen“ – Entwurf 5 freigegeben, „zeige bitte trotzdem immer einen Kanal an“",
-         regel="Ebene Tag, ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone 1,5–3 ATR "
+    dict(name="Kanalchart aller Ebenen (Entwurf 5)", quelle="Micky 05.12.2026: „eigentlich kann man alles anhand eines Kanals und mit "
+         "gleitenden Durchschnitten darstellen“ – Entwurf 5 freigegeben, „zeige bitte trotzdem immer einen Kanal an“; Option 1: "
+         "Woche, 4 Stunden und Stunde genauso",
+         regel="Tag: ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone 1,5–3 ATR "
                "unter dem 10-Tage-Hoch, immer gezeigt: grün, wo E5 gilt (Schluss über der 200er), grau, wo nicht. Warnzone "
                "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E6, ✚ Kreuzung 50/200, Kauf und Stopp "
                "bzw. die gehaltene Position. Profil nach Wahl (an): 1 Jahr, Wertzone 70 %, POC (tiefe.profil). Unten Volumen "
                "und RS-Linie mit ● 🦈 und ■ 🥷. Skizze rechts unten: Zahlen von heute, Lage und Warnung der Liste. Raus aus "
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
-               "E4-Linie, Überdehnungslinie, Flagge – Woche, 4 Stunden und Stunde zeichnet weiter zonenchart.bild.",
-         messung=["tageschart.bild", "tageschart._skizze"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+               "E4-Linie, Überdehnungslinie, Flagge. Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
+               "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne 🦈/🥷; die Skizze "
+               "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde ungemessen – nur 2 Jahre Kurse). "
+               "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten, Zeichenleiste und eigenem "
+               "Anker des Profils ist seit 05.12.2026 entfernt.",
+         messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._skizze_ebene"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Anführer · Markt-Ampel", quelle="Martin Luk (Video Tradermacher 03.12.2026); Micky 05.12.2026: ersetzt die "
          "alte Markt-Ampel (Spitze und Heer im Notizbuch, gemessen ohne Vorteil, einstieg27)",
          regel="Ebene Tag. Liste: die 100 Titel des Reviers mit der höchsten Rendite über 22 Tage, gebildet vor 10 Handelstagen "
@@ -405,15 +410,14 @@ BEREICHE = [
                "Spanne, aus der er kam – ist ihre Front gefallen, als alte Spanne mit alter Front. Front und Unterkante "
                "stehen, bis ein Schluss 1 ATR jenseits liegt (Regel 1, livermore.steht – dieselben wie im Lagebericht, "
                "27.11.2026); an der Front = in der Kipp-Zone. Alle vier Ebenen: Livermores Notizbuch auf ihren eigenen "
-               "Kerzen ab NOTIZBUCH_MIN Kerzen, darunter zu wenig Kerzen (kein zweites Messgerät). Einigkeit der Ebenen "
-               "(zonen.einigkeit): Vormarsch bzw. Rückzug auf allen vier Ebenen = ⬆/⬇ im Urteil. Die Spanne beschreibt nur noch (02.12.2026): "
+               "Kerzen ab NOTIZBUCH_MIN Kerzen, darunter zu wenig Kerzen (kein zweites Messgerät). Die Einigkeit der "
+               "Ebenen ist entfallen (04.12.2026, Funktion 05.12.2026 entfernt). Die Spanne beschreibt nur noch (02.12.2026): "
                "der Trade kommt aus den Einstiegen E1–E5 bzw. dem gefallenen Anführer (zonen.trade, eigene Einträge) – Ausbruch, "
                "Rücktest und Bruch der Unterkante lösen nichts mehr aus (gemessen ohne Vorteil); Risiko-Ampel bis 8 %. Ein Profil je "
                "Ebene ab Beginn der Spanne; ohne Spanne ab dem letzten Pivotal Point unten (26.11.2026, vorher Dalton-Balance); "
                "die eigene Balken-Nr. geht vor. Im Chart nur das Volumen, die Zeit (Market Profile) per Schalter. "
                "PbD-Kette nach Vorwald am 22.11.2026 entfernt.",
-         messung=["zonen.basis", "zonen.lage", "zonen.trade", "zonen.fuehrte", "zonen.einigkeit", "zonen.profil_details",
-                  "zonenchart.bild"], pruefer=[],
+         messung=["zonen.basis", "zonen.lage", "zonen.trade", "zonen.fuehrte", "zonen.profil_details"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="Zirkel: Stärke, Schwäche, Momentum, Balance und Disbalance", quelle="Weinstein, Wyckoff, Dalton, Kullamägi, Micky 22.11.2026",
          regel="Vier Phasen je Woche (Basis, Aufwärts, Verteilung, Abwärts); jede trägt den Keim des Gegenteils: in Basis "
@@ -430,7 +434,7 @@ BEREICHE = [
                "(Gewicht = so viele Pivotal Points). Je Richtung die 2 nächsten geben das Ziel des Schlachtplans (short: "
                "der nächste Boden). Im Chart steht jeder als Linie bis zum rechten Rand, kräftig Front, Unterkante und je "
                "die nächste Decke und der nächste Boden, die übrigen blass.",
-         messung=["livermore.offene", "livermore.front", "livermore.stellungen", "zonen.stellungen"], pruefer=[],
+         messung=["livermore.offene", "livermore.front", "livermore.stellungen"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="Kerzenfarben", quelle="Micky 04.12.2026 („die letzte Kerze auf Wochenebene war grün“)",
          regel="Im Lagebericht je Ebene die letzte abgeschlossene Kerze mit Datum (grün, rot, Doji); in der Woche dazu "
@@ -584,10 +588,8 @@ BEREICHE = [
 # Karte, wenn eine Messfunktion der Karte sie benutzt – direkt oder über Funktionen, die sie aufruft. Was keiner gehört,
 # ist ein blinder Fleck (🚨). Technik (Layout, Kosten, Datenpflege) steht mit Grund auf der Ausnahmeliste.
 TECHNIK = {
-    **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")}, "zonenchart.GD_WAHL": "Anzeige (Auswahl der Durchschnitte)",
-    "tageschart.TAG_GD": "Anzeige (Auswahl der Durchschnitte)",
-    "zonenseite.ANKER_PLAETZE": "Speicher der eigenen Anker", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
-    "zonenseite.PROFIL_PLATZ": "Speicher der eigenen Anker", 
+    **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")},
+    "kanalchart.TAG_GD": "Anzeige (Auswahl der Durchschnitte)", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
     "quellen.GUELTIG_STUNDEN": "Datenpflege",
     "revier_pflege.HOECHSTENS": "Datenpflege", "revier_pflege.REVIER_WERT": "Datenpflege (Grenze des Reviers)",
     "revier_pflege.SMALL_WERT": "Datenpflege (Grenze des Reviers, Small Caps)",
@@ -650,8 +652,9 @@ WOERTERBUCH = (
 GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken",
             "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen",
             "freitag", "FREITAG_SCHLUSS_PCT", "bahn",
-            "_volumen_zeichen", "_absorption", "elite", "RANG_ELITE")   # 🎖️ Elite 05.12.2026 raus (einstieg24: Rang 90+ nicht stärker)   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
-GEFALLEN_MODULE = ("chart", "leiter", "tore")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
+            "_volumen_zeichen", "_absorption", "elite", "RANG_ELITE", "einigkeit", "profil_anker_laden", "profil_anker_setzen",
+            "STELLUNGEN_JE_SEITE")   # 🎖️ Elite 05.12.2026 raus (einstieg24: Rang 90+ nicht stärker)   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
+GEFALLEN_MODULE = ("chart", "leiter", "tore", "zonenchart", "tageschart")   # alte Charts – der eine Chart ist kanalchart (05.12.2026)
 
 
 def einheit():

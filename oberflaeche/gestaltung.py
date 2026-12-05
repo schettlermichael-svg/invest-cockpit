@@ -125,10 +125,14 @@ ZEICHEN_LISTE = (("🦬", "Käufer haben die Kontrolle (long)"), ("🐻", "Verk�
                  ("🔥", "Beschleunigung (Gewinn, Umsatz, Volumen ab 1,5-fach)"), ("🦊", "Falle"),
                  ("🌞", "Rückenwind, Geldzufluss"), ("❄️", "Gegenwind, Geldabfluss"), ("🪝", "Widerstand oder Unterstützung"),
                  ("🟢", "Stärke"), ("🟡", "gemischt"), ("🔴", "Schwäche"), ("⚪", "ungemessen"),
-                 ("⚡", "RS-Tempo – die RS-Linie steigt in 4 Wochen unter den besten 10 % des Reviers"),
-                 ("🧲", "Absorption – nach einem Fall schlucken die Käufer das Angebot (Wyckoff)"),
-                 ("🐺", "Einzelkämpfer – stark, aber die Branche liegt hinten"),
-                 ("🏜️", "Volumen trocknet aus – kaum noch Verkäufer (Minervini)")
+                 ("🥷", "RS steigt, während der Kurs nachgibt – verdeckte Stärke"),
+                 ("📈", "Livermores Spalte Aufwärtstrend"), ("✚", "Kreuzung 50/200"),
+                 ("⤵", "mehr als 25 % unter dem 52-Wochen-Hoch"), ("🔝", "am Hoch – nicht hinterherlaufen"),
+                 ("📉", "Schwäche in der Stärke"), ("🕳️", "RS-Linie am 52-Wochen-Tief"), ("⛈️", "Sturm im Zirkel – Warnung"),
+                 ("⚡", "RS-Tempo – die RS-Linie steigt in 4 Wochen unter den besten 10 % des Reviers (Karte)"),
+                 ("🧲", "Absorption – nach einem Fall schlucken die Käufer das Angebot (Wyckoff; Karte)"),
+                 ("🐺", "Einzelkämpfer – stark, aber die Branche liegt hinten (gemessen ohne Vorteil)"),
+                 ("🏜️", "Volumen trocknet aus – kaum noch Verkäufer (Minervini; gemessen ohne Vorteil)")
                  )
 ZEICHEN = tuple(z for z, _ in ZEICHEN_LISTE)
 

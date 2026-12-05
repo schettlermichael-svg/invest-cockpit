@@ -1,0 +1,99 @@
+Die Woche im heutigen Maß (einstieg40.py, 05.12.2026, Micky: „okay. dann let´s go“ – Option 1: Woche messen, dann alle
+
+
+
+--- Teil 1 · Truppe E1–E6 je Wochenzustand (vorn = über allen Truppe-Einstiegen) ---
+                       Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                         alle 36883      0.52              0.73 +0.17 / +1.10 / +0.54 / +0.84             0
+            über 10er W · mit 31478      0.51              0.75 +0.17 / +1.10 / +0.50 / +0.87             1
+           über 10er W · ohne  5405      0.59              0.65 +0.22 / +1.10 / +0.69 / +0.62             3
+           unter 10er W · mit  5405      0.59              0.65 +0.22 / +1.10 / +0.69 / +0.62             3
+          unter 10er W · ohne 31478      0.51              0.75 +0.17 / +1.10 / +0.50 / +0.87             1
+            über 40er W · mit 36622      0.52              0.73 +0.18 / +1.10 / +0.53 / +0.84             2
+           über 40er W · ohne   261      0.74              0.82 -0.45 / +1.10 / +1.00 / +0.92             2
+           unter 40er W · mit   261      0.74              0.82 -0.45 / +1.10 / +1.00 / +0.92             2
+          unter 40er W · ohne 36622      0.52              0.73 +0.18 / +1.10 / +0.53 / +0.84             2
+          10er W steigt · mit 34249      0.52              0.75 +0.20 / +1.13 / +0.51 / +0.85             3
+         10er W steigt · ohne  2634      0.61              0.53 -0.13 / +0.56 / +0.83 / +0.68             1
+          40er W steigt · mit 35286      0.51              0.70 +0.18 / +0.99 / +0.54 / +0.82             2
+         40er W steigt · ohne  1597      0.77              1.45 -0.02 / +2.84 / +0.45 / +1.28             2
+           40er W fällt · mit  1597      0.77              1.45 -0.02 / +2.84 / +0.45 / +1.28             2
+          40er W fällt · ohne 35286      0.51              0.70 +0.18 / +0.99 / +0.54 / +0.82             2
+    Stufe 2 (Weinstein) · mit 33533      0.48              0.65 +0.15 / +0.95 / +0.55 / +0.73             1
+   Stufe 2 (Weinstein) · ohne  3350      0.94              1.59 +0.45 / +2.49 / +0.42 / +1.93             3
+ Kreuzung 10/40 (≤ 4 W) · mit  3458      0.68              1.18 +0.53 / +2.12 / +0.30 / +1.30             3
+Kreuzung 10/40 (≤ 4 W) · ohne 33425      0.51              0.69 +0.13 / +1.00 / +0.56 / +0.79             1
+        im Wochen-Kanal · mit  6215      0.55              0.64 +0.18 / +1.25 / +0.44 / +0.57             2
+       im Wochen-Kanal · ohne 30668      0.52              0.75 +0.17 / +1.07 / +0.56 / +0.89             2
+         Enge der Woche · mit   229      0.82              1.37 +1.31 / +1.58 / +1.90 / +0.64             3
+        Enge der Woche · ohne 36654      0.52              0.73 +0.16 / +1.10 / +0.53 / +0.84             1
+  > 25 % unter Hoch (W) · mit  1806      0.86              1.29 +0.90 / +1.80 / +0.71 / +1.19             4
+ > 25 % unter Hoch (W) · ohne 35077      0.51              0.71 +0.16 / +1.05 / +0.53 / +0.81             0
+
+--- Teil 1 · Truppe beliebiger Tag je Wochenzustand ---
+                       Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                         alle 92989      0.33              0.49 -0.02 / +0.70 / +0.47 / +0.62             0
+            über 10er W · mit 82191      0.32              0.49 -0.02 / +0.70 / +0.43 / +0.62             2
+           über 10er W · ohne 10798      0.41              0.49 -0.02 / +0.66 / +0.66 / +0.57             2
+           unter 10er W · mit 10798      0.41              0.49 -0.02 / +0.66 / +0.66 / +0.57             2
+          unter 10er W · ohne 82191      0.32              0.49 -0.02 / +0.70 / +0.43 / +0.62             2
+            über 40er W · mit 91916      0.33              0.49 -0.02 / +0.69 / +0.47 / +0.61             2
+           über 40er W · ohne  1073      0.37              0.89 -0.36 / +1.10 / +0.44 / +1.51             2
+           unter 40er W · mit  1073      0.37              0.89 -0.36 / +1.10 / +0.44 / +1.51             2
+          unter 40er W · ohne 91916      0.33              0.49 -0.02 / +0.69 / +0.47 / +0.61             2
+          10er W steigt · mit 86619      0.33              0.49 -0.02 / +0.72 / +0.45 / +0.61             2
+         10er W steigt · ohne  6370      0.43              0.45 -0.02 / +0.36 / +0.57 / +0.65             2
+          40er W steigt · mit 89034      0.32              0.45 -0.01 / +0.58 / +0.48 / +0.59             2
+         40er W steigt · ohne  3955      0.66              1.31 -0.21 / +2.81 / +0.28 / +1.38             2
+           40er W fällt · mit  3955      0.66              1.31 -0.21 / +2.81 / +0.28 / +1.38             2
+          40er W fällt · ohne 89034      0.32              0.45 -0.01 / +0.58 / +0.48 / +0.59             2
+    Stufe 2 (Weinstein) · mit 85358      0.31              0.42 -0.04 / +0.55 / +0.48 / +0.54             1
+   Stufe 2 (Weinstein) · ohne  7631      0.63              1.28 +0.21 / +2.24 / +0.35 / +1.74             3
+ Kreuzung 10/40 (≤ 4 W) · mit  7251      0.58              1.12 +0.36 / +2.11 / +0.27 / +1.37             3
+Kreuzung 10/40 (≤ 4 W) · ohne 85738      0.31              0.44 -0.06 / +0.59 / +0.49 / +0.56             1
+        im Wochen-Kanal · mit 11919      0.42              0.51 -0.02 / +0.64 / +0.59 / +0.60             2
+       im Wochen-Kanal · ohne 81070      0.32              0.49 -0.02 / +0.71 / +0.45 / +0.62             2
+         Enge der Woche · mit   434      0.25              0.59 +0.09 / +0.80 / +0.43 / +0.86             3
+        Enge der Woche · ohne 92555      0.33              0.49 -0.02 / +0.70 / +0.47 / +0.62             1
+  > 25 % unter Hoch (W) · mit  3207      0.63              1.17 +0.14 / +1.65 / +0.52 / +1.24             4
+ > 25 % unter Hoch (W) · ohne 89782      0.32              0.47 -0.02 / +0.66 / +0.46 / +0.59             0
+
+--- Teil 1 · alle Titel beliebiger Tag je Wochenzustand ---
+                       Gruppe      n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                         alle 611279      0.26              0.42 +0.09 / +0.68 / +0.26 / +0.55             0
+            über 10er W · mit 346541      0.23              0.41 +0.05 / +0.70 / +0.20 / +0.55             1
+           über 10er W · ohne 264738      0.29              0.43 +0.15 / +0.64 / +0.32 / +0.56             3
+           unter 10er W · mit 264732      0.29              0.43 +0.15 / +0.64 / +0.32 / +0.56             3
+          unter 10er W · ohne 346547      0.23              0.41 +0.05 / +0.70 / +0.20 / +0.55             1
+            über 40er W · mit 370290      0.25              0.38 +0.04 / +0.57 / +0.27 / +0.49             1
+           über 40er W · ohne 240989      0.26              0.47 +0.17 / +0.98 / +0.24 / +0.67             3
+           unter 40er W · mit 240988      0.26              0.47 +0.17 / +0.98 / +0.24 / +0.67             3
+          unter 40er W · ohne 370291      0.25              0.38 +0.04 / +0.57 / +0.27 / +0.49             1
+          10er W steigt · mit 358080      0.24              0.42 +0.05 / +0.77 / +0.19 / +0.51             1
+         10er W steigt · ohne 253199      0.28              0.41 +0.15 / +0.48 / +0.32 / +0.61             3
+          40er W steigt · mit 379148      0.25              0.34 +0.08 / +0.36 / +0.28 / +0.49             1
+         40er W steigt · ohne 232131      0.26              0.54 +0.12 / +1.55 / +0.23 / +0.68             3
+           40er W fällt · mit 232114      0.26              0.54 +0.12 / +1.55 / +0.23 / +0.68             3
+          40er W fällt · ohne 379165      0.25              0.34 +0.08 / +0.36 / +0.28 / +0.49             1
+    Stufe 2 (Weinstein) · mit 295921      0.24              0.33 -0.01 / +0.39 / +0.32 / +0.44             1
+   Stufe 2 (Weinstein) · ohne 315358      0.27              0.50 +0.18 / +1.15 / +0.23 / +0.68             3
+ Kreuzung 10/40 (≤ 4 W) · mit  38900      0.31              0.61 +0.16 / +1.55 / +0.21 / +0.64             3
+Kreuzung 10/40 (≤ 4 W) · ohne 572379      0.25              0.41 +0.09 / +0.62 / +0.26 / +0.55             1
+        im Wochen-Kanal · mit 188150      0.29              0.44 +0.13 / +0.71 / +0.28 / +0.57             4
+       im Wochen-Kanal · ohne 423129      0.24              0.41 +0.08 / +0.67 / +0.25 / +0.55             0
+         Enge der Woche · mit  22178      0.37              0.71 -0.19 / +1.34 / +0.29 / +1.07             3
+        Enge der Woche · ohne 589101      0.25              0.41 +0.10 / +0.64 / +0.26 / +0.54             1
+  > 25 % unter Hoch (W) · mit 148794      0.34              0.63 +0.12 / +1.46 / +0.26 / +0.87             4
+ > 25 % unter Hoch (W) · ohne 462485      0.23              0.35 +0.09 / +0.50 / +0.26 / +0.46             0
+
+--- Teil 2 · Einstiege auf Wochenkerzen, alle Titel (vorn = über dem beliebigen Freitag) ---
+                                              Gruppe      n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                                  beliebiger Freitag 635531      0.24              0.41 +0.08 / +0.64 / +0.26 / +0.56             0
+                              E1–E6 auf Wochenkerzen  18194      0.25              0.40 -0.24 / +0.60 / +0.19 / +0.43             0
+E1–E6 auf Tageskerzen (zum Vergleich, gleiche Sicht) 156217      0.33              0.54 +0.15 / +0.79 / +0.31 / +0.69             4
+
+--- Teil 2 · Einstiege auf Wochenkerzen, Truppe ---
+                                              Gruppe     n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                                  beliebiger Freitag 95728      0.32              0.46 -0.07 / +0.64 / +0.52 / +0.60             0
+                              E1–E6 auf Wochenkerzen  2526      0.40              0.51 +0.04 / +0.66 / +0.63 / +0.50             3
+E1–E6 auf Tageskerzen (zum Vergleich, gleiche Sicht) 36883      0.52              0.73 +0.17 / +1.10 / +0.54 / +0.84             4

@@ -1,18 +1,21 @@
-"""Der Tageschart (Entwurf 5, Micky 05.12.2026 freigegeben: „eigentlich kann man alles anhand eines Kanals und mit
-gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kanal an“). Nur Gemessenes, Ebene Tag, ein Jahr:
+"""Der Kanalchart je Ebene (Entwurf 5, Micky 05.12.2026 freigegeben: „eigentlich kann man alles anhand eines Kanals und mit
+gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kanal an“; Option 1: alle Ebenen gleich).
 
-  Linien    50er dick blau (E1, E2, E6; Kreuzung 50/200), 200er grau (E5 gilt über ihr; Kreuzung 50/200); 10er und 20er
-            nach Wahl.
-  Kanal     die Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch (dort feuern E1 und E5) – immer gezeigt: grün, wo E5
-            gilt (Schluss über der 200er), grau, wo nicht.
-  Warnung   am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als rote Fläche;
-            die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
-  Marken    ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
-  Profil    nach Wahl (an): Volumen je Preis über das gezeigte Jahr, Wertzone 70 % (VAH, VAL) und POC (tiefe.profil).
-  Unten     Volumen mit 50-Tage-Schnitt; RS-Linie zum S&P 500 mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
+  Linien    kurze und lange Linie der Ebene (Tag 50er/200er, Woche 10er/40er, 4 Stunden und Stunde 50/200 Kerzen),
+            10er und 20er nach Wahl.
+  Kanal     die Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – immer gezeigt. Am Tag grün, wo E5 gilt (Schluss
+            über der 200er), grau, wo nicht; auf den anderen Ebenen grau.
+  Warnung   (Tag, Woche) am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als
+            rote Fläche; die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
+  Marken    (Tag) ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
+  Profil    nach Wahl (an): Volumen je Preis über das gezeigte Fenster, Wertzone 70 % (VAH, VAL) und POC (tiefe.profil).
+  Unten     Volumen mit Schnitt; RS-Linie zum S&P 500, am Tag mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
             während der Kurs nachgibt (🥷, zeichen.rs_steigt_reihe).
-  Skizze    rechts unten: Linien und Kanal mit den Zahlen von heute, die Lage und die Warnungen der Liste in Worten.
-Woche, 4 Stunden und Stunde zeichnet weiter zonenchart.bild.
+  Skizze    rechts unten: Linien und Kanal mit den Zahlen von heute; am Tag Lage und Warnungen der Liste in Worten, auf den
+            anderen Ebenen, was dort gemessen ist (MESSUNG).
+Gemessen ist der Tag (einstieg1–39) und die Woche (einstieg40: ✚ Kreuzung 10/40 in 4 Wochen und ◆ Enge der Woche tragen,
+Stufe 2 und über der 40er wirken verkehrt, Einstiege auf Wochenkerzen ohne Vorteil); 4 Stunden und Stunde sind
+ungemessen (nur 2 Jahre Kurse).
 """
 import numpy as np
 import pandas as pd
@@ -22,12 +25,17 @@ from gestaltung import BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc,
 B = 1200                                   # Layout: Breite
 LINKS, SKIZZE_W, PROFIL_B = 56, 300, 150    # Layout: Preisachse, Skizze rechts, Profil rechts vom Kursfeld
 OBEN, KURSFELD_H, VOLFELD_H, RSFELD_H, LUECKE = 34, 400, 70, 140, 16   # Layout
-ZEIGEN = 252                               # ein Jahr Tageskerzen
-TAG_GD = (10, 20)                         # nach Wahl (Micky 05.12.2026)
+EBENE = {   # Kerzen im Bild, kurze/lange Linie, Volumen-Schnitt, Kerzen je Jahr (RS-Hoch), Name des Fensters, Datum
+    "Tag": dict(zeigen=252, kurz=50, lang=200, vol=50, jahr=252, fenster="1 Jahr", datum="%m.%y"),
+    "Woche": dict(zeigen=104, kurz=10, lang=40, vol=10, jahr=52, fenster="2 Jahre", datum="%m.%y"),
+    "4 Stunden": dict(zeigen=120, kurz=50, lang=200, vol=50, jahr=504, fenster="60 Handelstage", datum="%d.%m."),
+    "Stunde": dict(zeigen=140, kurz=50, lang=200, vol=50, jahr=1764, fenster="20 Handelstage", datum="%d.%m.")}
+TAG_GD = (10, 20)                         # nach Wahl (Micky 05.12.2026), in Kerzen der Ebene
+HOCH_EBENEN = ("Tag", "Woche")            # 52-Wochen-Hoch: Warnzone und −25 % (dieselbe Größe auf Tag und Woche)
 GD_FARBE = {10: "#F0883E", 20: "#DB2777"}
 LINIE_50, LINIE_200 = "#185FA5", "#8A8780"
 GOLD, TEXT = "#B08D57", "#1F2A30"
-KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt
+KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt bzw. auf ungemessenen Ebenen
 PROFIL_STUFEN = 48                         # Layout: Balken des Profils
 
 
@@ -35,9 +43,9 @@ def _de(x, n=2):
     return zahl(x, n)
 
 
-def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, laufend=False):
-    """SVG des Tagescharts (Entwurf 5). e = tiefe.ebene("Tag"), t = zonen.trade, rs = {"index": Kurse}, gd = Auswahl
-    aus TAG_GD, position = gehaltene Position (depotleiste.positionsmarken)."""
+def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, laufend=False, ebene="Tag"):
+    """SVG des Kanalcharts einer Ebene. e = tiefe.ebene(...), t = zonen.trade (nur Tag), rs = {"index": Kurse}, gd =
+    Auswahl aus TAG_GD, position = gehaltene Position (depotleiste.positionsmarken, nur Tag)."""
     import einstieg
     import rs as rs_mod
     import rueckenwind
@@ -48,26 +56,41 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
     am_hoch, weit_unter = 1 - AM_HOCH / 100, 1 - WEIT_UNTER_HOCH / 100
     if not e or e.get("df") is None or len(e["df"]) < einstieg.ENGE_LANG + 2:
         return f'<p style="color:{TEXT_2}">ungemessen – zu wenige Kerzen</p>'
+    ist_tag, eb = ebene == "Tag", EBENE[ebene]
     df = e["df"].dropna(subset=["High", "Low", "Close"])
     w, vl = einstieg._werte(df), einstieg.verlauf(df)
     n_all = len(df)
-    s0 = max(0, n_all - ZEIGEN)
+    s0 = max(0, n_all - eb["zeigen"])
     d = df.iloc[s0:]
     N = len(d)
     o, h, l, c, v = (w[k][s0:] for k in ("o", "h", "l", "c", "v"))
-    m50, m200, a = w["m50"][s0:], w["m200"][s0:], w["a"][s0:]
-    zo, zu = w["h10"][s0:] - einstieg.RUECK_VON * a, w["h10"][s0:] - einstieg.RUECK_BIS * a
     cs = df["Close"]
-    hoch = cs.rolling(JAHR_TAGE, min_periods=JAHR_TAGE // 2).max().to_numpy()[s0:]
-    kreuz = rueckenwind.kreuzung_reihe(cs)[s0:]
+    m50, m200 = (cs.rolling(eb[k]).mean().to_numpy()[s0:] for k in ("kurz", "lang"))
+    a = w["a"][s0:]
+    zo, zu = w["h10"][s0:] - einstieg.RUECK_VON * a, w["h10"][s0:] - einstieg.RUECK_BIS * a
+    jahr = eb["jahr"]
+    hoch = cs.rolling(jahr, min_periods=jahr // 2).max().to_numpy()[s0:] if ebene in HOCH_EBENEN else None
+    kreuz = rueckenwind.kreuzung_reihe(cs)[s0:] if ist_tag else np.zeros(N, bool)
+    kreuz_w = enge_w = np.zeros(N, bool)
+    if ebene == "Woche":                                                             # einstieg40: tragen auf der Woche
+        ue_ = m50 > m200
+        kreuz_w = ue_ & ~np.r_[False, ue_[:-1]] & ~np.isnan(np.r_[np.nan, m200[:-1]])
+        with np.errstate(invalid="ignore"):
+            enge_w = (w["a_k"] / w["a_l"])[s0:] < einstieg.ENGE_ANTEIL
     gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}
     hai = ninja = rs_l = None
     if rs and rs.get("index") is not None:
         rl = rs_mod.linie(cs, rs["index"])
-        hai_s, _ = rs_mod.marken(rl, cs.reindex(rl.index), JAHR_TAGE)
         rs_l = rl.reindex(d.index).to_numpy(float)
-        hai = hai_s.reindex(d.index).fillna(False).to_numpy(bool)
-        ninja = zeichen.rs_steigt_reihe(cs, rl).reindex(d.index).fillna(False).to_numpy(bool)
+        if ist_tag:                                                                  # 🦈 und 🥷 sind am Tag gemessen
+            hai_s, _ = rs_mod.marken(rl, cs.reindex(rl.index), JAHR_TAGE)
+            hai = hai_s.reindex(d.index).fillna(False).to_numpy(bool)
+            ninja = zeichen.rs_steigt_reihe(cs, rl).reindex(d.index).fillna(False).to_numpy(bool)
+        else:
+            hai = ninja = np.zeros(N, bool)
+    if not ist_tag:
+        t = position = None
+    kn, ln = f'{eb["kurz"]}er', f'{eb["lang"]}er'
 
     werte = [np.nanmax(h), np.nanmin(l)]
     for x in ((t or {}).get("einstieg"), (t or {}).get("stopp"), *((position or {}).get(k) for k in ("einstieg", "anfang", "stopp"))):
@@ -85,7 +108,7 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
     unten_ende = B - SKIZZE_W - 10                                                 # Layout: Volumen/RS links der Skizze
     Xu = lambda i: LINKS + (unten_ende - LINKS) * (i + 0.5) / N                    # noqa: E731  Layout
     H = y_rs + RSFELD_H + 26  # Layout
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="100%" role="img" aria-label="Tageschart" '
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="100%" role="img" aria-label="Kanalchart {ebene}" '
          f'style="display:block;font-family:DM Sans,sans-serif">'
          '<style>text{paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round}</style>']
     A = s.append
@@ -119,14 +142,18 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
             A(f'<polyline points="{pkt}" fill="none" stroke="{farbe}" stroke-width="{dicke}"'
               + (f' stroke-dasharray="{strich}"' if strich else "") + f'><title>{t_esc(titel)}</title></polyline>')
 
-    gilt = c > m200
+    gilt = (c > m200) if ist_tag else np.zeros(N, bool)
     flaeche(zo, zu, gilt, GRUEN, 0.13, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch – E5 gilt (über der 200er)")  # Layout
-    flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, "Kanal: Rücksetzer-Zone – hier gilt E5 nicht (Schluss unter der 200er)")  # Layout
+    flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – "  # Layout
+            + ("hier gilt E5 nicht (Schluss unter der 200er)" if ist_tag else "auf dieser Ebene ungemessen"))
     kurve(np.where(gilt, zo, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, zu, np.nan), GRUEN, 0.8)  # Layout
-    flaeche(hoch, hoch * am_hoch, np.ones(N, bool), ROT, 0.07,  # Layout
-            "Warnung am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R)")
-    kurve(hoch * weit_unter, GOLD, 1.1, "2 3", "−25 % unter dem 52-Wochen-Schlusshoch: darunter trägt ein Kauf (+0,63 gegen +0,36 R)")  # Layout
+    kurve(np.where(gilt, np.nan, zo), KANAL_AUS, 0.8)  # Layout
+    kurve(np.where(gilt, np.nan, zu), KANAL_AUS, 0.8)  # Layout
+    if hoch is not None:
+        flaeche(hoch, hoch * am_hoch, np.ones(N, bool), ROT, 0.07,  # Layout
+                "Warnung am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R)")
+        kurve(hoch * weit_unter, GOLD, 1.1, "2 3", "−25 % unter dem 52-Wochen-Schlusshoch: darunter trägt ein Kauf (+0,63 gegen +0,36 R)")  # Layout
     det = None
     if profil_an:                                                                    # Profil über das gezeigte Jahr
         pr = tiefe.profil(h, l, v, tiefe.stufe(float(c[-1])))
@@ -140,22 +167,22 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
         f = "#3C7A5E" if c[i] >= o[i] else "#B5524A"
         y1, y2 = sorted([Y(o[i]), Y(c[i])])
         hohl = laufend and i == N - 1
-        A(f'<g><title>{d.index[i]:%d.%m.%Y} · E {zahl(o[i])} · H {zahl(h[i])} · T {zahl(l[i])} · S {zahl(c[i])}</title>'
+        A(f'<g><title>{d.index[i]:%d.%m.%Y{" %H:%M" if eb["datum"] == "%d.%m." else ""}} · E {zahl(o[i])} · H {zahl(h[i])} · T {zahl(l[i])} · S {zahl(c[i])}</title>'
           f'<line x1="{X(i):.1f}" x2="{X(i):.1f}" y1="{Y(h[i]):.1f}" y2="{Y(l[i]):.1f}" stroke="{f}"/>'
           f'<rect x="{X(i) - bw / 2:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{max(1, y2 - y1):.1f}" '
           + (f'fill="none" stroke="{f}"/></g>' if hohl else f'fill="{f}"/></g>'))
     for g, r_ in gd_r.items():
         kurve(r_, GD_FARBE[g], 1.3, titel=f"{g}er")  # Layout
-    kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200")  # Layout
-    kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200")  # Layout
+    kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200" if ist_tag else ln)  # Layout
+    kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200" if ist_tag else kn)  # Layout
     etiketten = []
-    for y_, text, farbe in ((m50[-1], f"50er {_de(m50[-1])}", LINIE_50), (m200[-1], f"200er {_de(m200[-1])}", LINIE_200),
+    for y_, text, farbe in ((m50[-1], f"{kn} {_de(m50[-1])}", LINIE_50), (m200[-1], f"{ln} {_de(m200[-1])}", LINIE_200),
                             *((r_[-1], f"{g}er {_de(r_[-1])}", GD_FARBE[g]) for g, r_ in gd_r.items())):
         if y_ == y_ and pmin <= y_ <= pmax:
             etiketten.append((Y(y_), text, farbe))
     g_e = pd.Index(w["d"].index).get_indexer(d.index)
-    for i in range(N):                                                               # ▲ Einstiege
-        arten = [k for k in einstieg.EINSTIEGE if vl[k][g_e[i]]] if g_e[i] >= 0 else []
+    for i in range(N):                                                               # ▲ Einstiege (nur Tag gemessen)
+        arten = [k for k in einstieg.EINSTIEGE if vl[k][g_e[i]]] if g_e[i] >= 0 and ist_tag else []
         if arten:
             text = "·".join(einstieg.EINSTIEGE[k][0] for k in arten)
             y_ = Y(l[i]) + 4  # Layout
@@ -163,6 +190,14 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
                                                                     for k in arten))
               + f'</title><path d="M{X(i):.1f},{y_:.1f} l4,7 l-8,0 z" fill="{GRUEN}"/>'
               f'<text x="{X(i):.1f}" y="{y_ + 18:.1f}" fill="{GRUEN}" font-size="10" font-weight="700" text-anchor="middle">{text}</text></g>')  # Layout
+        if kreuz_w[i]:
+            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
+              f'text-anchor="middle">✚ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang '
+              f'trägt ein Einstieg am Tag (einstieg40: Truppe +1,18 gegen +0,73 R, 3 von 4)</title></text>')
+        if enge_w[i]:
+            A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
+              f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter 60 % der 50 Wochen '
+              f'(einstieg40: alle Titel +0,71 gegen +0,42 R, 3 von 4)</title></text>')
         if kreuz[i] and m200[i] == m200[i]:
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
               f'text-anchor="middle">✚ 50/200<title>{d.index[i]:%d.%m.%Y}: die 50er kreuzt die 200er (einstieg31: '
@@ -203,10 +238,10 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
             if pmin <= wert <= pmax:
                 A(f'<text x="{B - 6}" y="{Y(wert) - 3:.1f}" fill="{farbe}" font-size="11" font-weight="700" '  # Layout
                   f'text-anchor="end">{name} {_de(wert)}</text>')
-        A(f'<text x="{B - 4}" y="{OBEN - 8}" fill="{TEXT_3}" font-size="11" text-anchor="end">Profil 1 Jahr · Wertzone 70 %</text>')  # Layout
+        A(f'<text x="{B - 4}" y="{OBEN - 8}" fill="{TEXT_3}" font-size="11" text-anchor="end">Profil {eb["fenster"]} · Wertzone 70 %</text>')  # Layout
     # Volumen
     vmax = np.nanmax(v) or 1
-    v50 = pd.Series(w["v"]).rolling(50).mean().to_numpy()[s0:]
+    v50 = pd.Series(w["v"]).rolling(eb["vol"]).mean().to_numpy()[s0:]
     for i in range(N):
         hh_ = VOLFELD_H * v[i] / vmax if v[i] == v[i] else 0
         A(f'<rect x="{Xu(i) - bw / 2:.1f}" y="{y_vol + VOLFELD_H - hh_:.1f}" width="{bw:.1f}" height="{hh_:.1f}" '
@@ -227,15 +262,18 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
             A(f'<rect x="{Xu(i) - 2.5:.1f}" y="{Yr(rs_l[i]) - 2.5:.1f}" width="5" height="5" fill="{TEXT}"><title>'  # Layout
               f'{d.index[i]:%d.%m.%Y}: RS steigt, während der Kurs nachgibt 🥷</title></rect>')
         A(f'<text x="{LINKS - 6}" y="{y_rs + 12}" fill="{TEXT_3}" font-size="11" text-anchor="end">RS</text>')  # Layout
-    for i in range(1, N):                                                             # Monate
-        if d.index[i].month != d.index[i - 1].month:
-            A(f'<text x="{Xu(i):.1f}" y="{H - 6}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:%m.%y}</text>')  # Layout
-    A(_skizze(tk, c, m50, m200, zo, zu, hoch, gilt))
+    schritt = "month" if eb["datum"] == "%m.%y" else "day"
+    letzt_x = -99  # Layout
+    for i in range(1, N):                                                             # Monate bzw. Tage
+        if getattr(d.index[i], schritt) != getattr(d.index[i - 1], schritt) and Xu(i) - letzt_x > 40:  # Layout
+            A(f'<text x="{Xu(i):.1f}" y="{H - 6}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
+            letzt_x = Xu(i)
+    A(_skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene))
     A("</svg>")
     return "".join(s)
 
 
-def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt):
+def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene="Tag"):
     """Die Skizze rechts unten: Linien und Kanal mit den Zahlen von heute, Lage und Warnungen (dieselben Zeichen wie die
     Liste, rueckenwind_seite) in Worten."""
     import rueckenwind
@@ -243,7 +281,11 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt):
     import zeichen
     import zirkel
     x0, y0 = B - SKIZZE_W + 6, OBEN + KURSFELD_H + LUECKE   # Layout
-    k, hh = float(c[-1]), float(np.nanmax(hoch[-1:]))
+    eb = EBENE[ebene]
+    k = float(c[-1])
+    if ebene != "Tag":
+        return _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene)
+    hh = float(np.nanmax(hoch[-1:]))
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(tk) or {}
     kreis = zeichen.laden()
     kr = rw._kreis(tk, kreis)
@@ -262,6 +304,11 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt):
               ("ZEICHEN", None, None),
               ("▲ Einstieg E1–E6 · ✚ Kreuzung 50/200", None, GRUEN),
               ("● RS-Hoch vor dem Kurs (🦈)", None, LILA), ("■ RS steigt, während der Kurs fällt (🥷)", None, TEXT)]
+    return _zeilen_svg(x0, y0, zeilen)
+
+
+def _zeilen_svg(x0, y0, zeilen):
+    """Die Zeilen der Skizze als SVG (Überschrift: Farbe None; Muster linie, flaeche, strich oder keins)."""
     s, y = [f'<rect x="{x0 - 6}" y="{y0}" width="{SKIZZE_W}" height="{VOLFELD_H + RSFELD_H + LUECKE}" fill="#FFFFFF" '   # Layout
             f'stroke="{RAND}" rx="8"/>'], y0 + 18   # Layout
     for text, art, farbe in zeilen:
@@ -279,3 +326,30 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt):
         s.append(f'<text x="{xt}" y="{y}" fill="{farbe}" font-size="11">{t_esc(text)}</text>')
         y += 14   # Layout
     return "".join(s)
+
+
+def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene):
+    """Skizze der Woche, 4 Stunden und Stunde: Linien und Kanal mit den Zahlen von heute, darunter, was auf dieser Ebene
+    gemessen ist – sonst klar „ungemessen“."""
+    kn, ln = f'{eb["kurz"]}er', f'{eb["lang"]}er'
+    zeilen = [("LINIEN UND KANAL", None, None),
+              (f"{kn} {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
+              (f"{ln} {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
+              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} (Rücksetzer-Zone)", "flaeche", KANAL_AUS)]
+    if hoch is not None:
+        hh = float(np.nanmax(hoch[-1:]))
+        zeilen += [(f"Warnung am Hoch: bis −3 % ({_de(hh)})", "flaeche", ROT),
+                   (f"{_de((1 - k / hh) * 100, 1)} % unter dem 52-Wochen-Hoch", None, TEXT)]
+    zeilen += [("GEMESSEN AUF DIESER EBENE", None, None)]
+    zeilen += [(z_, None, TEXT) for z_ in (MESSUNG.get(ebene) or ("nichts – Karte zum Lesen, kein Befehl",))]
+    zeilen += [("Gemessen ist der Tag: Einstiege, Zeichen und", None, TEXT_3),
+               ("Warnungen stehen im Tageschart und in der Liste.", None, TEXT_3)]
+    return _zeilen_svg(x0, y0, zeilen)
+
+
+MESSUNG = {   # was auf der Ebene gemessen ist (Skizze); 4 Stunden und Stunde: nur 2 Jahre Kurse – nicht messbar
+    "Woche": ("✚ 10/40 (Kreuzung in 4 Wochen): trägt, +1,18 R", "◆ Enge der Woche: trägt, +0,71 R (alle Titel)",
+              "−25 % unter dem Hoch: trägt (+1,29 R)", "Stufe 2 / über der 40er: verkehrt, kein Filter",
+              "Einstiege auf Wochenkerzen: ohne Vorteil"),
+    "4 Stunden": ("nichts – nur 2 Jahre Kurse, zu wenig für", "unseren Maßstab (4 Abschnitte)"),
+    "Stunde": ("nichts – nur 2 Jahre Kurse, zu wenig für", "unseren Maßstab (4 Abschnitte)")}

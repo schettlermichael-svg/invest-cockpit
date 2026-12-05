@@ -279,26 +279,10 @@ def profil_details(pr):
 
 
 
-STELLUNGEN_JE_SEITE = 2    # je Richtung die 2 nächsten Stellungen (Micky 21.11.2026)
-
-
-
-
-def stellungen(e):
-    """Die Stellungen der Ebene (livermore.stellungen, dieselbe Liste wie die Frontkarte) – je Richtung die 2 nächsten
-    zum Kurs. → {"oben": [...], "unten": [...]} je {preis, grund, abstand, gewicht}."""
-    import livermore
-    if not e:
-        return {"oben": [], "unten": []}
-    df = e["df"].dropna(subset=["High", "Low", "Close"])
-    if len(df) < vcp_zone.ATR_TAGE + 2:
-        return {"oben": [], "unten": []}
-    return livermore.stellungen(df, je_seite=STELLUNGEN_JE_SEITE)
-
-
 def fuehrte(ebenen):
-    """Alles für Kopfzeile und Chart: Livermores Spanne je Ebene (sein Notizbuch auf den Kerzen jeder Ebene – eine
-    Sprache auf allen Ebenen), Lage je Ebene, Stellungen, der Trade (Tag), die Einigkeit der Ebenen."""
+    """Alles für Kopfzeile und Karten: Livermores Spanne je Ebene (sein Notizbuch auf den Kerzen jeder Ebene – eine
+    Sprache auf allen Ebenen), Lage je Ebene, der Trade (Tag). Stellungen, Basis und Einigkeit für den alten Zonenchart
+    sind seit 05.12.2026 entfallen (Kanalchart)."""
     tag = ebenen.get("Tag")
     ba_e = {}
     for n in EBENEN:
@@ -309,18 +293,4 @@ def fuehrte(ebenen):
             ba_e[n] = None
     ba = ba_e.get("Tag")
     la = {n: lage(ebenen.get(n), ba_e.get(n)) for n in EBENEN}
-    fest = {n: stellungen(ebenen.get(n)) for n in EBENEN}
-    return {"lage": la, "trade": trade(tag, la["Tag"], ba), "stellungen": fest, "basis": ba,
-            "einigkeit": einigkeit(la)}
-
-
-def einigkeit(la):
-    """Einigkeit der Ebenen (Micky 26.11.2026): Livermores Spalte auf Woche, Tag und Stunde → {ebenen: {Name: (Ampel,
-    Wort)}, alle: "auf" | "ab" | None}. Vormarsch auf allen drei = "auf", Rückzug auf allen drei = "ab"."""
-    import livermore
-    sp = {n: (la.get(n) or {}).get("spalte") for n in EBENEN}
-    if not any(sp.values()):
-        return None
-    werte = set(sp.values())
-    return {"ebenen": {n: livermore.lage(s_) for n, s_ in sp.items() if s_},
-            "alle": "auf" if werte == {"AT"} else "ab" if werte == {"AB"} else None}
+    return {"lage": la, "trade": trade(tag, la["Tag"], ba)}
