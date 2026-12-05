@@ -228,7 +228,8 @@ def einstieg_karten(r):
            + ("Pause lang genug" if sh >= einstieg.BASE_TAGE else f'Pause erst ab {einstieg.BASE_TAGE} T.'))
           if sh is not None and ne["hoch52"] == ne["hoch52"] else "kein früheres 52W-Hoch in den Kursen")
     e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem 10-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
-          f'Volumen 3 T. {zahl((ne["leise"] or 0) * 100, 0)} % (leise unter {zahl(einstieg.LEISE_ANTEIL * 100, 0)} %)')
+          f'Volumen 3 T. {zahl((ne["leise"] or 0) * 100, 0)} % (leise unter {zahl(einstieg.LEISE_ANTEIL * 100, 0)} %)'
+          + ("" if ne["kurs"] > ne["m200"] else f' (und über der 200er {z(ne["m200"])})'))
     feuert = einstieg.signale(df)
     k2 = [f'<b>{einstieg.EINSTIEGE[k_][0]}</b> {"<b>feuert heute</b> · " if k_ in feuert else ""}{t(einstieg.EINSTIEGE[k_][1])}: {w_}'
           for k_, w_ in (("e1", e1), ("e2", e2), ("e3", f'kommt nur mit einem Ereignis (Lücke ≥ '
@@ -305,7 +306,7 @@ def _zirkel_zeile(tk):
     if not z["phase"]:
         return "🔄 Zirkel: jung – noch keine Jahreszeit (unter 300 Handelstagen)", ""
     sym, wort, grund = zeichen.halt(z)
-    return (f'🔄 Zirkel (ungemessen): Jahreszeit {z["phase"]} · {zeichen.PHASE_NAME[z["phase"]]}'
+    return (f'🔄 Zirkel (gemessen: beschreibt, sagt nicht voraus – nur ⛈️ Sturm trägt als Warnung, einstieg39): Jahreszeit {z["phase"]} · {zeichen.PHASE_NAME[z["phase"]]}'
             + (f' · {z["wochen"]} Wo.' if z["wochen"] else "") + (f' · → {z["ziel"]} zeichnet sich ab' if z["ziel"] else "")
             + (f' · {sym} {wort}' + (f' – {grund}' if grund else "") if sym else ""),
             f'{z["rolle"][0]}: {"; ".join(z["traegt"]) or "–"} · {z["rolle"][1]}: {"; ".join(z["keim"]) or "–"}')
@@ -321,7 +322,7 @@ def _key_price(r):
     if not (kp and kp["nb"] and nb):
         return ""
     gleich = kp["nb"].get("trend") == nb.get("trend")
-    return (f'🔑 Key Price (ungemessen) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
+    return (f'🔑 Key Price (Karte, kein Befehl: bestätigt +0,47 gegen +0,42 R, 3 von 4) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
             + ("✓ bestätigt den Trend" if gleich else "✗ bestätigt den Trend nicht – vielleicht ein Einzelfall"))
 
 
@@ -359,15 +360,15 @@ def _block(inhalt):
 
 def lagebericht(r):
     """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM; seit 04.12.2026 verschlankt): Urteil mit dem
-    Einstieg, je Ebene eine kurze Karte (Kerze mit Datum, Lage, Kanten, nächste Stellung – ungemessen), 🔔 Beobachten
+    Einstieg, je Ebene eine kurze Karte (Kerze mit Datum, Lage, Kanten, nächste Stellung – Karte, kein Befehl), 🔔 Beobachten
     aus unserem System (Linien der Einstiege, gefallener Anführer), Story und Strömung. Dieselben Regeln auf jeder Ebene
     (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich. Die Leiter daneben ist seit 04.12.2026 entfernt
     (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“: Decke, Front, Boden, Unterkante stehen im Chart)."""
     import bericht
     be = bericht.alle(r)
     ebenen_ = "".join(_ebene_html(n, b) for n, b in be.items())
-    mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Karte zum Lesen, '
-             f'ungemessen – kein Urteil</div>'
+    mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Karte, kein '
+             f'Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil</div>'
              f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>')
     return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(r)) + _block(_story_html(r)))
 

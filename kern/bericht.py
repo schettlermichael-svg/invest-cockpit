@@ -6,8 +6,7 @@ drin und gemischt“). Je Ebene (Woche, Tag, 4 Stunden, Stunde) aus Livermores N
   Kanten    Front und Unterkante (letzter Pivotal Point oben bzw. unten, solange er steht)
   Stellung  nächste Decke über und nächster Boden unter dem Kurs (stehende Pivotal Points, livermore.gruppen)
 
-Alles beschreibend und ungemessen (einstieg27.py: Lage, Front und Livermores Einstieg tragen nicht als Befehl) – eine
-Karte zum Lesen, kein Urteil. Entfallen am 04.12.2026: Treppe, alte Plattform, Abpraller, Drittel und Chop, Gegenzeichen,
+Eine Karte, kein Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil (Korrektur 05.12.2026: hier stand „ungemessen“). Entfallen am 04.12.2026: Treppe, alte Plattform, Abpraller, Drittel und Chop, Gegenzeichen,
 Einigkeit im Urteil, Kante und Short-Kante unter „Beobachten“ (gemessen ohne Vorteil), tore.py.
 
 Beobachten  🔔 die Alarme aus unserem System: die Linien, an denen ein gemessener Einstieg (E1–E6) entstehen kann,
@@ -122,8 +121,8 @@ def alle(r):
 
 def beobachten(r, tr=None):
     """🔔 Beobachten (04.12.2026): die Linien aus unserem System, an denen TradingView Alarm geben soll → {"long": [...],
-    "short": [...]}. Long: ist heute ein Einstieg da, sein Plan; sonst die Linien, an denen E1/E5 (Rücksetzer-Zone,
-    über der 50er), E6 (Flaggenhoch einer Flagge, die sich bildet) und E4 (52-Wochen-Schlusshoch nach langer Pause)
+    "short": [...]}. Long: ist heute ein Einstieg da, sein Plan; sonst die Linien, an denen E1/E5 (Rücksetzer-Zone;
+    E1 über der 50er, E5 seit 05.12.2026 über der 200er), E6 (Flaggenhoch einer Flagge, die sich bildet) und E4 (52-Wochen-Schlusshoch nach langer Pause)
     entstehen. E2 Enge und E3 Gap haben keine Preislinie. Short: nur der gefallene Anführer. Der Alarm heißt
     „hinschauen“ – gekauft wird am Schluss, wenn der Einstieg feuert."""
     import einstieg
@@ -136,8 +135,9 @@ def beobachten(r, tr=None):
     ne = einstieg.naehe(df)
     if ne:
         kurs = ne["kurs"]
-        if kurs > ne["rueck_oben"] and kurs > ne["m50"]:
-            aus["long"].append(f'E1/E5 Rücksetzer-Zone {_zahl(ne["rueck_unten"])}–{_zahl(ne["rueck_oben"])} '
+        if kurs > ne["rueck_oben"] and kurs > ne["m200"]:
+            wer = "E1/E5" if kurs > ne["m50"] else "E5"        # E1 nur über der 50er, E5 über der 200er (einstieg30)
+            aus["long"].append(f'{wer} Rücksetzer-Zone {_zahl(ne["rueck_unten"])}–{_zahl(ne["rueck_oben"])} '
                                f'({_pz(ne["rueck_oben"], kurs)}) – 🔔 Kurs kreuzt {_zahl(ne["rueck_oben"])} abwärts.')
         w = einstieg._werte(df)
         fl = einstieg.flagge_letzte(w, einstieg.verlauf(df)["e6"]) if w else None

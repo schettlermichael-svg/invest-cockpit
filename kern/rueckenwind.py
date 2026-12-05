@@ -123,6 +123,8 @@ def richtung(jetzt, davor):
 
 MOMENTUM_FENSTER = {"1M": 22, "3M": 67, "6M": 126}   # Kullamägi: Scanner über 1, 3 und 6 Monate (Handelstage)
 MOMENTUM_SPITZE = 0.98         # Kullamägi: die besten 1–2 % des Reviers in einem Fenster = 🚀
+KREUZ_KURZ, KREUZ_LANG, KREUZ_PAUSE = 50, 200, 10   # ✚ Kreuzung 50/200: heute 50er über der 200er, die 10 Tage davor
+                               # nicht (einstieg31.py: +0,63 gegen +0,43 R, 3 von 4; Micky 05.12.2026: in Liste und Chart)
 RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
                                # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B robust von E70 1,19 auf 1,33)
 KLASSEN = ("Garde", "Angriff", "Einzelkämpfer", "Vorhut", "Rückzug")   # Schlachtordnung (Micky 21.11., neu 30.11.2026)
@@ -162,6 +164,14 @@ def klasse(x):
     if v:
         return 1 if g == "grün" else 3 if g == "rot" else 2   # Technik: Klassennummern (Garde, Einzelkämpfer, Angriff)
     return 2 if g == "grün" else 4                        # Technik: Klassennummern (Angriff, Vorhut)
+
+
+def kreuzung_50_200(c):
+    """✚ Kreuzung 50/200 am letzten Schluss (einstieg31.py, erster Tag nach mindestens 10 Tagen ohne) → bool."""
+    if len(c) < KREUZ_LANG + KREUZ_PAUSE + 1:
+        return False
+    ue = (c.rolling(KREUZ_KURZ).mean() > c.rolling(KREUZ_LANG).mean()).to_numpy()
+    return bool(ue[-1] and not ue[-1 - KREUZ_PAUSE:-1].any())
 
 
 def _trocken(vol):
@@ -420,7 +430,7 @@ def rechnen(netz=False):
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
              "rs_hoch_vor_kurs": rs_hoch and not kurs_hoch, "rs_tief": bool(rh and rh["am_tief"]),
-             "abstand_hoch": round(abstand, 1),
+             "abstand_hoch": round(abstand, 1), "kreuz_50_200": kreuzung_50_200(c),
              "momentum": {k: [round(float(mom[k][tk]) * 100, 1), bool(mom[k][tk] >= spitze[k])]
                           for k in MOMENTUM_FENSTER if tk in mom[k] and mom[k][tk] == mom[k][tk]},
              "rs_tempo": round(rs_tempo, 1) if rs_tempo is not None else None,

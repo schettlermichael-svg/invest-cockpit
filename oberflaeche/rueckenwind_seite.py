@@ -457,12 +457,11 @@ def _ordnung(x):
 
 
 def kraft_ampel(x):
-    """⚔️ Kraft: 🟢 Garde oder Angriff, 🟡 Einzelkämpfer oder Vorhut, 🔴 Rückzug, ⚪ ohne Klasse – eine Regel für Liste
-    und Titelseite."""
+    """⚔️ Kraft: 🟢 Truppe Kraft (Garde oder Angriff), sonst ⚪ – eine Regel für Liste und Titelseite. Seit 05.12.2026
+    (einstieg33, heutiges Maß): Einzelkämpfer und Rückzug ohne Unterschied, Vorhut schlechter (steht als Warnung);
+    vorher 🟡 Einzelkämpfer und Vorhut, 🔴 Rückzug."""
     import rueckenwind
-    k = klasse(x)
-    return ("grau" if not k else "grün" if k in rueckenwind.ANGRIFF_KLASSEN
-            else "gelb" if k in rueckenwind.VORNE_KLASSEN else "rot")
+    return "grün" if klasse(x) in rueckenwind.ANGRIFF_KLASSEN else "grau"
 
 
 def titel_karten(tk):
@@ -478,9 +477,13 @@ def titel_karten(tk):
     k, r, ab = klasse(x), _richtung(x), x.get("abstand_hoch")
     import einstieg
     import rueckenwind
-    front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse") + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
+    front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse")
+             + {"Garde": " (Karte: +0,49 gegen +0,42 R, 3 von 4)", "Vorhut": " – Warnung: +0,34 gegen +0,45 R"}.get(
+                 KLASSEN[k - 1] if k else "", "")
+             + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
              f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
-             + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers" if x.get("rs_tempo_spitze") else ""),
+             + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers (Karte, kein Befehl: +0,57 gegen +0,49 R, 3 von 4)"
+                if x.get("rs_tempo_spitze") else ""),
              f'Rang {x["rang_vor4"]} → {x["rang"]}' + (f" · 🎖️ Elite (Rang ab {einstieg.RANG_ELITE}, Zeichen)"
                                                        if einstieg.elite(x) else ""),
              *(["führt aus der Korrektur: seit dem Markttief klar vor dem Index, nahe am Hoch"
@@ -488,10 +491,10 @@ def titel_karten(tk):
              *(["Momentum " + _momentum(x)] if x.get("momentum") else []),
              (f"Hoch −{zahl(ab, 0)} %" if ab is not None else "Hoch –")]   # ✈️ seit 04.12.2026 raus (einstieg27)
     zb = _branche_zirkel(tk)
-    nachschub = ["Volumen " + (_zufluss(x.get("zufluss"), x.get("trocken")) or "–"),
+    nachschub = ["Volumen " + (_zufluss(x.get("zufluss"), x.get("trocken")) or "–") + " (Lesekarte: gemessen ohne Vorteil)",
                  f'Sektor {x["sektor"]} ({_fn(x["sektor_feld"]) or "–"}{", stabil" if x.get("sektor_stabil") else ""})',
                  f'Branche {x["branche"]} ({_fn(x["branche_feld"]) or "–"}{", stabil" if x.get("branche_stabil") else ""})'
-                 + (f" · Zirkel {zirkel_wort(zb)}" if zb else ""),
+                 + (f" · Zirkel {zirkel_wort(zb)} (beschreibt, sagt nicht voraus)" if zb else ""),
                  *([f'Thema {(x["thema"] or "").split(" · ")[0][:THEMA_ZEICHEN]}'] if x.get("thema") else []),
                  *(["🐺 Einzelkämpfer – stark, aber die Branche liegt hinten"] if x.get("einzelkaempfer") else [])]
     return [("⚔️ Kraft · Wie stark ist der Kurs?", kraft_ampel(x), front),
@@ -532,13 +535,60 @@ def _marke(tk, w, vorn=""):
     return (m + vorn) if vorn and m else (" " + m if m else "")
 
 
-def _rs(x):
-    """RS als Zeichen: 🦈 RS-Hoch vor Kurs, ⚡ RS-Tempo (beste 10 %), Pfeil der Richtung, Steigung in 4 Wochen –
-    „🦈 ⚡ ⏫ +6,2 %“."""
+def _kreis(tk, kreis):
+    """Der gespeicherte Kreislauf eines Titels (zeichen.laden) oder {}."""
+    return (kreis.get("titel") or {}).get(tk) or {}
+
+
+def _rs(x, k=None):
+    """RS als Zeichen: 🦈 RS-Hoch vor Kurs, 🥷 verdeckte Stärke (RS-Linie steigt in 20 Tagen, während der Kurs nachgibt –
+    zeichen.rs_linie im Kreislauf), Pfeil der Richtung, Steigung in 4 Wochen – „🦈 🥷 ⏫ +6,2 %“. ⚡ RS-Tempo steht seit
+    05.12.2026 nur noch auf der Titelseite (einstieg36: +0,57 gegen +0,49 R, 3 von 4 – Karte)."""
     r, a = _richtung(x), x.get("rs_tempo")
-    return " ".join(s_ for s_ in ("🦈" if x.get("rs_hoch_vor_kurs") else "", "⚡" if x.get("rs_tempo_spitze") else "",
+    return " ".join(s_ for s_ in ("🦈" if x.get("rs_hoch_vor_kurs") else "", "🥷" if _verdeckt(k) else "",
                                   PFEIL.get(r, ""),
                                   f'{"+" if a >= 0 else "−"}{zahl(abs(a), 1)} %' if a is not None else "") if s_) or "–"
+
+
+def _verdeckt(k):
+    """🥷 verdeckte Stärke: RS-Linie steigt in 20 Tagen um ≥ 2 %, während der Kurs nachgibt (einstieg35: +0,74 gegen
+    +0,44 R, 4 von 4)."""
+    return any(str(z_.get("text", "")).startswith("RS-Linie steigt") for z_ in (k or {}).get("zeichen") or []
+               if isinstance(z_, dict))
+
+
+def _relativ(k, wort):
+    """True, wenn ein Text der Schwäche im Kreislauf (zeichen.relativ) das Wort enthält."""
+    return any(wort in t_ for t_ in ((k or {}).get("relativ") or {}).get("schwaeche") or [])
+
+
+def _lage_zeichen(x, f):
+    """Lage als Zeichen (Micky 05.12.2026, nur Gemessenes, Tag): 📈 Livermores Spalte heute Aufwärtstrend (einstieg27:
+    +0,92 gegen +0,75 R, 4 von 4) · ✚ Kreuzung 50/200 heute (einstieg31: +0,63 gegen +0,43 R, 3 von 4) · ⤵ mehr als
+    25 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,63 gegen +0,36 R, 4 von 4)."""
+    ab = x.get("abstand_hoch")
+    return " ".join(z_ for z_, ja in (("📈", f.get("lv_spalte") == "AT"), ("✚ 50/200", x.get("kreuz_50_200")),
+                                      ("⤵ >25 %", ab is not None and ab > WEIT_UNTER_HOCH)) if ja) or "–"
+
+
+def _warnung(x, k=None):
+    """Warnungen (Micky 05.12.2026, gemessen hinten): 🔝 am Hoch, höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht
+    hinterherlaufen (einstieg33: +0,28 gegen +0,47 R) · 📉 Schwäche in der Stärke (einstieg35: +0,30 gegen +0,49 R,
+    4 von 4 hinten) · 🕳️ RS-Linie am 52-Wochen-Tief (+0,31 gegen +0,47 R, 4 von 4) · Vorhut (einstieg33: +0,34 gegen
+    +0,45 R, 4 von 4) · ⛈️ Sturm im Zirkel (einstieg39: Einstiege der Truppe +0,58 gegen +0,75 R, 4 von 4)."""
+    import rueckenwind
+    import zeichen
+    ab = x.get("abstand_hoch")
+    sturm = zeichen.halt(zeichen.zirkel(k))[0] == zeichen.HALT["sturm"] if k else False
+    return " ".join(z_ for z_, ja in (("🔝 am Hoch", ab is not None and ab <= AM_HOCH),
+                                      ("📉 Schwäche i. d. Stärke", _relativ(k, "Schwäche in der Stärke")),
+                                      ("🕳️ RS-Tief", _relativ(k, "52-Wochen-Tief")),
+                                      ("Vorhut", klasse(x) == rueckenwind.KLASSEN.index("Vorhut") + 1),
+                                      ("⛈️", sturm)) if ja) or "–"
+
+
+AM_HOCH = 3.0              # 🔝 am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33)
+WEIT_UNTER_HOCH = 25.0     # ⤵ mehr als 25 % unter dem 52-Wochen-Schlusshoch (einstieg33)
 
 
 def _momentum_zeichen(x):
@@ -548,27 +598,17 @@ def _momentum_zeichen(x):
     return "🚀" if any(top for _, top in (x.get("momentum") or {}).values()) else "–"
 
 
-def _absorption(tk, kreis):
-    """True, wenn der gespeicherte Kreislauf des Titels 🧲 Absorption trägt (zeichen.absorption: die letzten 10 Tage,
-    nach einem Fall an der Stütze; Ebene Tag)."""
-    k = (kreis.get("titel") or {}).get(tk) or {}
-    return any(str(z_.get("text", "")).startswith("🧲") for z_ in k.get("zeichen") or [] if isinstance(z_, dict))
-
-
-def _volumen_zeichen(x, absorption=False):
-    """Volumen als Zeichen (01.12.2026, nur Gemessenes): 🏜️ trocken (leisester Tag seit 50 in den letzten 10, nahe am
-    Hoch; an Setups E70 1,50 gegen 1,23) und 🧲 Absorption (letzte 10 Tage an der Stütze; E20 1,38 gegen 1,19), sonst
-    „–“. Die Zufluss-Ampel ist raus: gemessen verkehrt (Abfluss 1,31, Zufluss 1,22)."""
-    return " ".join(z for z, ja in (("🏜️", x.get("trocken")), ("🧲", absorption)) if ja) or "–"
-
-
 TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
 BREITE = {"Titel": 120, "Einstieg": 270, "🌡️ Überdehnung": 180, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
-          "Volumen": 65, "📅 Zahlen": 95}   # Layout: px
-SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Volumen", "📅 Zahlen")
+          "Lage": 110, "⚠️ Warnung": 170, "📅 Zahlen": 95}   # Layout: px
+SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Lage", "⚠️ Warnung",
+           "📅 Zahlen")
+# Micky 05.12.2026 (Maßstab: in Liste und Chart 4 von 4 Abschnitten vorn oder 3 von 4 mit ≥ +0,10 R; Warnungen
+# spiegelbildlich): neu Lage (📈 ✚ ⤵) und Warnung (🔝 📉 🕳️ Vorhut ⛈️), 🥷 in RS. Raus: Volumen (🏜️ trocken gemessen ohne
+# Vorteil, 🧲 Absorption nur Karte), ⚡ aus der RS-Spalte (Karte auf der Titelseite).
 # Micky 01.12.2026: in den Spalten nur Zeichen, die gemessen tragen und einen Unterschied machen (Long-Setups, Tag, 10
 # Jahre, robust). Raus: Lage, Jahreszeit, Halt, Fundament-Ampel (je ohne Unterschied), Zufluss-Ampel (verkehrt), Hoch,
 # Bahn ✈️, 🐺 (doppelt), Momentum-Pfeile, Tore R, O und A (A: ausloeser_r.py, ✓-Tag mit Stopp +0,24 R gegen
@@ -587,15 +627,21 @@ SPALTEN_HILFE = {
                       "höchstens 1 ATR über der 50er – Kauf wieder normal (+0,46 R) · ✓ heute normalisiert: 50er heute berührt · "
                       "🤝 Übernahme?: Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und ≤ ⅓ der üblichen) – Überdehnung und "
                       "Enge sagen dann nichts",
-    "⚔️ Kraft": "Klasse: 🟢 Garde oder Angriff · 🟡 Einzelkämpfer oder Vorhut · 🔴 Rückzug – Setups E70 Garde 1,39 · "
-                "Angriff 1,24 · Einzelkämpfer 1,22 · Vorhut 1,19 · Rückzug 1,15 · 🎖️ Elite = RS-Rang ab 90 (Zeichen; mit "
-                "dem Kronleuchter-Exit nicht stärker als Rang 70–89, einstieg24)",
-    "RS": "🦈 RS-Hoch vor Kurs (1,43 gegen 1,23) · ⚡ RS-Tempo: die RS-Linie steigt in 4 Wochen so schnell wie bei den "
-          "besten 10 % des Reviers (beim Einstieg E1 und E3 hilfreich, bei der Enge nicht) · Pfeil = Richtung der RS-Linie (entscheidet die Klasse) · Steigung in 4 Wochen",
-    "Momentum": "🚀 unter den besten 2 % des Reviers über 1, 3 oder 6 Monate (Kullamägi; 1,52 gegen 1,22)",
-    "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (1,30 gegen 1,20)",
-    "Volumen": "🏜️ trocken: kaum noch Verkäufer vor dem Ausbruch (Minervini; an Setups 1,50 gegen 1,23) · 🧲 Absorption in "
-               "den letzten 10 Tagen an der Stütze (Wyckoff; nur kurzfristig: E20 1,38 gegen 1,19)",
+    "⚔️ Kraft": "🟢 Truppe Kraft (Garde oder Angriff) – Grundlage der Stufe · ⚪ Einzelkämpfer, Vorhut, Rückzug (einstieg33: "
+                "Einzelkämpfer +0,39, Rückzug +0,44 R – kein Unterschied; Vorhut +0,34 gegen +0,45 R steht als Warnung) · 🎖️ Elite "
+                "= RS-Rang ab 90 (Zeichen; mit dem Kronleuchter-Exit nicht stärker als Rang 70–89, einstieg24)",
+    "RS": "🦈 RS-Hoch vor Kurs (einstieg33: +0,50 gegen +0,43 R, 4 von 4) · 🥷 verdeckte Stärke: RS-Linie steigt in 20 "
+          "Tagen, während der Kurs nachgibt (einstieg35: +0,74 gegen +0,44 R, 4 von 4) · Pfeil = Richtung der RS-Linie "
+          "(entscheidet die Klasse) · Steigung in 4 Wochen. ⚡ RS-Tempo steht auf der Titelseite (Karte, 3 von 4)",
+    "Momentum": "🚀 unter den besten 2 % des Reviers über 1, 3 oder 6 Monate (Kullamägi; einstieg33: +0,62 gegen +0,43 R, 3 von 4)",
+    "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (einstieg33: +0,50 gegen +0,39 R, 3 von 4)",
+    "Lage": "📈 Livermores Spalte heute Aufwärtstrend (einstieg27: +0,92 gegen +0,75 R, 4 von 4) · ✚ 50/200: die 50er kreuzt "
+            "heute die 200er (einstieg31: +0,63 gegen +0,43 R, 3 von 4) · ⤵ >25 %: mehr als 25 % unter dem 52-Wochen-"
+            "Schlusshoch (einstieg33: +0,63 gegen +0,36 R, 4 von 4)",
+    "⚠️ Warnung": "🔝 am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R) · "
+                  "📉 Schwäche in der Stärke (+0,30 gegen +0,49 R, 4 von 4 hinten) · 🕳️ RS-Linie am 52-Wochen-Tief (+0,31 "
+                  "gegen +0,47 R, 4 von 4) · Vorhut (+0,34 gegen +0,45 R, 4 von 4) · ⛈️ Sturm im Zirkel (Einstiege der "
+                  "Truppe +0,58 gegen +0,75 R, 4 von 4)",
     "📅 Zahlen": "Zahlentermin in den nächsten 14 Tagen. ⚠️ = in höchstens 7 Tagen: Lückenrisiko (einstieg29) – im Schnitt "
                  "kein Schaden, aber am Reaktionstag Lücke durch den Stopp in etwa 1 von 40 Fällen (Truppe; alle 1 von 20), "
                  "Verlust ≤ −2 R 2,6-mal so oft; Knock-out: Abstand ≥ 5 ATR oder Aktie statt Knock-out"}
@@ -609,8 +655,10 @@ def liste(erg, nur=None):
     import einstieg
     import watchlists
     import zeichen
+    import zirkel
     wl = watchlists.laden()
     kreis = zeichen.laden()
+    feld = zirkel.feld()
     trades, drei_ = setups(), {t_ for t_, _ in dreifach_liste(erg)}
     abschnitte = {f"{i} · {n}": [] for i, n in enumerate(KLASSEN, 1)}
     abschnitte["ohne Klasse"], abschnitte["ohne Daten"] = [], []
@@ -624,9 +672,9 @@ def liste(erg, nur=None):
             "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
             "Einstieg": trades.get(tk, "").replace(" · ▲▲▲", ""),
             "🌡️ Überdehnung": ("🤝 Übernahme? · " if x.get("uebernahme") else "") + einstieg.ueberdehnung_wort(x.get("ueberdehnung")),
-            "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x), "Momentum": _momentum_zeichen(x),
-            "💰 Nachschub": PUNKT[x["geld_ampel"]],
-            "Volumen": _volumen_zeichen(x, _absorption(tk, kreis)),
+            "⚔️ Kraft": PUNKT[kraft_ampel(x)] + (" 🎖️" if einstieg.elite(x) else ""), "RS": _rs(x, _kreis(tk, kreis)),
+            "Momentum": _momentum_zeichen(x), "💰 Nachschub": PUNKT[x["geld_ampel"]],
+            "Lage": _lage_zeichen(x, feld.get(tk) or {}), "⚠️ Warnung": _warnung(x, _kreis(tk, kreis)),
             "📅 Zahlen": (f'📅 {termin.split(" (")[0]}' + (" ⚠️" if "Lückenrisiko" in termin else "") if warn else "")})
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
         if nur and o["tk"] not in wl[nur]:

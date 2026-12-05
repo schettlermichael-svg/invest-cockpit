@@ -322,9 +322,17 @@ BEREICHE = [
          messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_block",
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
-         "machen, einheitlich",
-         regel="Titel · Einstieg mit Stufe · ⚔️ Kraft (Klasse, 🎖️ Elite) · RS (🦈 ⚡ Pfeil) · Momentum "
-               "(🚀) · 💰 Nachschub · Volumen (🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
+         "machen, einheitlich; neu 05.12.2026 nach dem heutigen Maß (Entscheidung im Konzept-Doc)",
+         regel="Seit 05.12.2026: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪; 🎖️ Elite) · RS (🦈 🥷 Pfeil) · "
+               "Momentum (🚀) · 💰 Nachschub · Lage (📈 Livermores Spalte Aufwärtstrend · ✚ Kreuzung 50/200 heute · ⤵ mehr als 25 % "
+               "unter dem 52-Wochen-Schlusshoch) · ⚠️ Warnung (🔝 am Hoch ≤ 3 % · 📉 Schwäche in der Stärke · 🕳️ RS-Linie am "
+               "52-Wochen-Tief · Vorhut · ⛈️ Sturm) · 📅 Zahlen. Maßstab: in Liste und Chart, wer in 4 von 4 Abschnitten vorn liegt "
+               "oder in 3 von 4 mit mindestens +0,10 R; Karte bei 3 von 4 mit kleinerem Abstand; Warnungen spiegelbildlich "
+               "(einstieg27–39). Raus 05.12.2026: Volumen-Spalte (🏜️ trocken ohne Vorteil, 🧲 Absorption nur Karte), ⚡ RS-Tempo "
+               "aus der RS-Spalte (+0,57 gegen +0,49 R, 3 von 4 – Karte auf der Titelseite), 🟡 Einzelkämpfer/Vorhut und 🔴 Rückzug "
+               "in der Kraft-Spalte (einstieg33: Einzelkämpfer +0,39, Rückzug +0,44 R ohne Unterschied, Vorhut +0,34 gegen +0,45 als "
+               "Warnung). Bis 05.12.2026: Titel · Einstieg · ⚔️ Kraft · RS (🦈 ⚡ Pfeil) · Momentum (🚀) · 💰 Nachschub · Volumen "
+               "(🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
                "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt, beim Titel und bei der Gruppe (Branche/Sektor: Zufluss 1,21/1,19, Abfluss 1,32/1,42 – darum auch aus Branchen-Tabelle und Zirkel-Übersicht raus, 01.12.2026) · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
@@ -413,16 +421,15 @@ BEREICHE = [
          regel="Woche, Tag, 4 Stunden (wie TradingView: 9:30–13:30 und 13:30–16:00 New York, aus 30 Minuten) und Stunde "
                "je eine kurze Karte aus Livermores Notizbuch auf den Kerzen der Ebene: Kerze mit Datum, Lage (🟢 Vormarsch · "
                "🟡 Gefechtspause · 🔴 Rückzug), Front und Unterkante, nächste Decke und nächster Boden. Gekennzeichnet als "
-               "„Karte zum Lesen, ungemessen – kein Urteil“ (einstieg27: Lage, Front und Livermores Einstieg tragen als Befehl "
-               "nicht). Entfallen 04.12.2026: Leiter, Treppe, alte Plattform, Abpraller, Drittel und Chop, Abstand zum "
+               "„Karte, kein Befehl“ – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil (05.12.2026; vorher stand hier fälschlich „ungemessen“). Entfallen 04.12.2026: Leiter, Treppe, alte Plattform, Abpraller, Drittel und Chop, Abstand zum "
                "52-Wochen-Hoch in der Woche (eine Zahl: „Hoch“ in der Strömung, Schlusskurs), Gegenzeichen, Einigkeit im "
                "Urteil, Kante und Short-Kante unter „Beobachten“.",
          messung=["bericht.alle", "bericht.ebene", "bericht.saetze", "bericht.kurzurteil", "tiefe.vier_stunden",
-                  "zonenseite.lagebericht"], pruefer=[], luecke="kein Prüfer – ungemessen, Karte"),
+                  "zonenseite.lagebericht"], pruefer=[], luecke="kein Prüfer – Karte (einstieg27/28 gemessen)"),
     dict(name="Alarm für TradingView 🔔", quelle="Micky 27.11.2026; neu 04.12.2026 aus unserem System",
          regel="Unter „🔔 Beobachten“ stehen die Linien, an denen Micky selbst bei TradingView Alarm setzt – dann "
                "hinschauen, gekauft wird am Schluss, wenn der Einstieg feuert. Long: ist heute ein Einstieg da, sein Plan; "
-               "sonst E1/E5 Rücksetzer-Zone (oberer Rand, abwärts; nur über der 50er), E6 Flaggenhoch einer Flagge, die "
+               "sonst E1/E5 Rücksetzer-Zone (oberer Rand, abwärts; E1 nur über der 50er, E5 über der 200er – seit 05.12.2026), E6 Flaggenhoch einer Flagge, die "
                "sich bildet (aufwärts), E4 52-Wochen-Schlusshoch mit der Pause in Tagen (aufwärts). E2 und E3 haben keine "
                "Preislinie. Short: nur der gefallene Anführer. Vorher (bis 04.12.2026) stand hier die Kante (Front bzw. "
                "Unterkante) – Livermores Einstieg, gemessen ohne Vorteil (einstieg27: +0,34 R gegen +0,42 am beliebigen "
@@ -446,7 +453,8 @@ BEREICHE = [
                "der Kreuzung 100/350 (innerhalb 60 Tagen der erste Tag 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er) · "
                "E2 Enge (ATR 5 Tage unter 60 % der ATR 50 Tage, über der 50er) · E3 EP-Gap (Eröffnung ≥ 10 % über dem "
                "Vortag, Volumen ≥ 3×) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
-               "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
+               "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er – seit 05.12.2026, vorher über der 50er; einstieg30: unter der "
+               "50er über der 200er in der Truppe +0,66 gegen +0,49 R, 4 von 4 –, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
                "(04.12.2026: erster Schluss über dem Flaggenhoch, Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang "
                "≤ 25 % und ≤ ½ Stange, über der 50er, Volumen über dem 50-Tage-Schnitt; Truppe +0,45 R nach 70 T, mit "
                "Kronleuchter-Exit +0,77). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
@@ -618,7 +626,8 @@ WOERTERBUCH = (
 # Gefallene Doppelrechnungen: diese Namen dürfen nicht wiederkommen (eine Sache, eine Rechnung)
 GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FESTUNGEN_JE_SEITE", "tagesmarken",
             "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen",
-            "freitag", "FREITAG_SCHLUSS_PCT", "bahn")   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
+            "freitag", "FREITAG_SCHLUSS_PCT", "bahn",
+            "_volumen_zeichen", "_absorption")   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
 GEFALLEN_MODULE = ("chart", "leiter", "tore")          # der alte Chart (Dow-Punkte) – der eine Chart ist zonenchart
 
 

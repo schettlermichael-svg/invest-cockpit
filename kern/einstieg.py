@@ -16,8 +16,9 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
   E4 Neues Hoch nach langer Pause (52W-Schlusshoch nach ≥ 120 Tagen ohne)  +0,28 / +0,66   (einstieg12.py; O'Neil)
      erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her.
   E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
-     1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er, Volumen der letzten 3 Tage unter 70 % des 50-Tage-Schnitts;
-     die Nähe zur 50er macht keinen Unterschied.
+     1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er (seit 05.12.2026; vorher über der 50er), Volumen der letzten
+     3 Tage unter 70 % des 50-Tage-Schnitts. einstieg30.py: unter der 50er, aber über der 200er trägt er in der Truppe
+     +0,66 gegen +0,49 R (4 von 4), über der 50er +0,65 gegen +0,49 R; unter der 200er nicht (+0,11 R).
   E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Truppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
      Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
      Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
@@ -49,7 +50,8 @@ FLAGGE_TAGE = (5, 20)                                 # … Flagge 5–20 Tage s
 FLAGGE_TIEFE, FLAGGE_ANTEIL = 0.25, 0.5               # … Rückgang ≤ 25 % und ≤ 50 % der Stange
 ENGE_KURZ, ENGE_LANG, ENGE_ANTEIL = 5, 50, 0.6        # Enge: ATR 5 Tage unter 60 % der ATR 50 Tage
 RUECK_HOCH, RUECK_VON, RUECK_BIS = 10, 1.5, 3.0      # Rücksetzer: 1,5–3 ATR unter dem 10-Tage-Hoch
-LINIE = 50                                            # … über der 50-Tage-Linie
+LINIE = 50                                            # … über der 50-Tage-Linie (E1, E2, E6)
+E5_LINIE = 200                                        # E5 über der 200er (einstieg30.py, Micky 05.12.2026)
 LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage unter 70 % des 50-Tage-Schnitts
 GAP, GAP_VOLUMEN = 1.10, 3.0                          # EP-Gap: Eröffnung ≥ 10 % darüber, Volumen ≥ 3×
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
@@ -82,7 +84,7 @@ def _werte(df):
          "a": pd.Series(tr).rolling(atr_modul.TAGE).mean().to_numpy(),
          "a_k": pd.Series(tr).rolling(ENGE_KURZ).mean().to_numpy(),
          "a_l": pd.Series(tr).rolling(ENGE_LANG).mean().to_numpy(),
-         "m50": cs.rolling(LINIE).mean().to_numpy(),
+         "m50": cs.rolling(LINIE).mean().to_numpy(), "m200": cs.rolling(E5_LINIE).mean().to_numpy(),
          "m1": cs.rolling(KREUZ_SCHNELL).mean().to_numpy(), "m2": cs.rolling(KREUZ_LANGSAM).mean().to_numpy(),
          "v50": pd.Series(v).shift(1).rolling(VOL_TAGE).mean().to_numpy(),
          "v_leise": pd.Series(v).rolling(LEISE_TAGE, min_periods=1).mean().to_numpy(),
@@ -91,6 +93,7 @@ def _werte(df):
          "a20": pd.Series(tr).ewm(alpha=1 / UEBER_ATR_TAGE, adjust=False, min_periods=UEBER_ATR_TAGE).mean().to_numpy()}
     with np.errstate(invalid="ignore"):
         w["rueck"] = (((w["h10"] - c) >= RUECK_VON * w["a"]) & ((w["h10"] - c) <= RUECK_BIS * w["a"]) & (c > w["m50"]))
+        w["rueck5"] = (((w["h10"] - c) >= RUECK_VON * w["a"]) & ((w["h10"] - c) <= RUECK_BIS * w["a"]) & (c > w["m200"]))
         w["ue"] = w["m1"] > w["m2"]
         w["neu"] = (c > w["hoch"]) & (np.arange(len(c)) > JAHR_TAGE)
         w["ueber_linie"] = w["m2"] + UEBER_ATR * w["a20"]                  # Überdehnung: Abstand zur 350er in ATR 20
@@ -123,7 +126,7 @@ def verlauf(df):
     with np.errstate(invalid="ignore"):
         aus["e2"] = (w["a_k"] < ENGE_ANTEIL * w["a_l"]) & (c > w["m50"])
         aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:])
-        aus["e5"] = w["rueck"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
+        aus["e5"] = w["rueck5"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
         aus["e2"] &= ~w["uebern"]                                 # 🤝 festgenagelt ist keine Enge (04.12.2026)
         aus["e5"] &= ~w["uebern"]
     aus["e6"] = _flagge(w)
@@ -335,6 +338,7 @@ def naehe(df):
     return {"w": w, "kurs": w["c"][i], "atr": a,
             "ueber": bool(w["ue"][i]), "kreuz_tag": w["d"].index[k] if k is not None else None,
             "seit_kreuz": i - k if k is not None else None, "m100": w["m1"][i], "m350": w["m2"][i], "m50": w["m50"][i],
+            "m200": w["m200"][i],
             "enge": w["a_k"][i] / w["a_l"][i] if w["a_l"][i] else None,
             "h10": w["h10"][i], "rueck_unten": w["h10"][i] - RUECK_BIS * a, "rueck_oben": w["h10"][i] - RUECK_VON * a,
             "unter_h10": (w["h10"][i] - w["c"][i]) / a if a else None,

@@ -35,7 +35,8 @@ def _p(x):
 # ── Struktur nach Livermore (26.11.2026) ─────────────────────────────────────────────────────────────────────────
 def livermore_zeilen(rz, fallen):
     """Struktur nach Livermore aus der Fährte der Titelseite (rz = zonenseite.rechnen): Lage und Frontkarte der
-    Tagesebene, Fallen als Zeichen – Karte, ungemessen (seit 04.12.2026 ohne Spanne/Ausbruch, Einstieg, Einigkeit)."""
+    Tagesebene, Fallen als Zeichen – Karte, kein Befehl (einstieg27/28 gemessen; seit 04.12.2026 ohne Spanne/Ausbruch,
+    Einstieg, Einigkeit)."""
     import livermore
     df = rz["df"].dropna(subset=["High", "Low", "Close"])
     nb = livermore.notizbuch(df)
@@ -285,7 +286,7 @@ def seite_analyse(tk):
                    + gestaltung.zeichen_legende(), f"{r['tk']} · Tiefenanalyse")]
     import zonenseite
     teile.append(karte(zonenseite.lagebericht(r["rz"])
-                       + zeilen(livermore_zeilen(r["rz"], r["fallen"])), "Struktur nach Livermore · Frontkarte (Karte, ungemessen)"))
+                       + zeilen(livermore_zeilen(r["rz"], r["fallen"])), "Struktur nach Livermore · Frontkarte (Karte, kein Befehl – 📈 und 🚩 gemessen tragend, Front ohne Vorteil)"))
     pr, quelle = _profil_tag(r)
     if et:
         teile.append(karte(zeilen(gelaende_zeilen(pr, et["alt"], kurs, quelle)), "Gelände nach Dalton · Profil der Spanne (ungemessen)"))
