@@ -302,7 +302,7 @@ BEREICHE = [
                "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse seit 05.12.2026 (Micky): Einstieg heute (nach "
                "Stufe), dann ▲▲▲, dann Rang (vorher 🚀 mit Rang ≥ 70, vorne, 💰, Rang).",
          messung=["rueckenwind.rechnen", "rueckenwind.kreuzungen", "rueckenwind.kreuzung_reihen",
-                  "rueckenwind.kreuzungen_heute", "rueckenwind.woche_reihen", "rs.hoch", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
+                  "rueckenwind.anflug_heute", "rueckenwind.kreuz_lage", "rueckenwind_seite._alter", "rueckenwind.woche_reihen", "rs.hoch", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
                   "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten"], pruefer=[],
          luecke="kein Prüfer sieht die Rückenwind-Seite (der Gruppen-Prüfer sieht nur Geldfluss und Feld der Gruppen)"),
     dict(name="Termine der Zahlen 📅", quelle="Micky (Zahlen nicht im Trade überraschen lassen); gemessen einstieg22/29 (04.12.2026)",
@@ -383,7 +383,9 @@ BEREICHE = [
     dict(name="Seite Kreuzungen", quelle="Micky 05.12.2026: „dann möchte ich in unserer app eine eigene seite nur mit den "
          "kreuzungen haben … es sollen auch die titel aufgelistet sein, wo sich die linien zum kreuzen nähern“; „was nicht "
          "trägt kommt nicht rein“",
-         regel="Ebene Tag und Woche. Je Kreuzung ein Abschnitt: ✚ 50/200 heute · ✚ 100/350 heute · ✚ 10/40 W (≤ 4 Wochen) · "
+         regel="Ebene Tag und Woche. Je Kreuzung ein Abschnitt: ✚ 50/200 · ✚ 100/350 · ✚ 10/40 W, je 20 Handelstage nach "
+               "der Kreuzung mit Alter („heute“, „vor 7 T“), frischeste oben (einstieg46, Micky 06.12.2026: Kauf an den Tagen "
+               "1–20 trägt in der Truppe +0,75 bis +1,21 R; vorher nur am Tag selbst bzw. 4 Wochen) · "
                "↗ 50/200 · ↗ 100/350 (Kreuzung bei gleichem Tempo der letzten 5 Tage in ≤ 10 Tagen) · ↗ 10/40 W (≤ 4 Wochen); "
                "bei ↗ die Spalte „Kreuzung“ (in ≈ n Tagen bzw. Wochen); dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
                "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, wartet auf den Rücksetzer). Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
@@ -391,7 +393,7 @@ BEREICHE = [
                "Long: die Kreuzungen nach unten tragen weder als Warnung (einstieg42: +0,37 gegen +0,42 R) noch als Short "
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
          messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite.kreuz_kacheln", "rueckenwind_seite._kontext",
-                  "rueckenwind_seite._zeile", "rueckenwind.e1_fenster"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+                  "rueckenwind_seite._zeile"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
          "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
          "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",

@@ -122,7 +122,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     kr_ = {k: v[s0:] for k, v in rueckenwind.kreuzung_reihen(cs).items()} if ist_tag else {}
     kreuz_w = enge_w = naht_w = leer
     if ebene == "Woche":                                                             # einstieg40/42: tragen auf der Woche
-        k_, _, en_, na_, _ = rueckenwind.woche_reihen(df)
+        k_, en_, na_, _ = rueckenwind.woche_reihen(df)
         kreuz_w, enge_w, naht_w = k_[s0:], en_[s0:], na_[s0:]
     m100 = cs.rolling(einstieg.KREUZ_SCHNELL).mean().to_numpy()[s0:] if ist_tag else None
     gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}

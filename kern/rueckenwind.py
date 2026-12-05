@@ -198,25 +198,37 @@ def kreuzung_reihen(c):
             "bis_100_350": b1}
 
 
-def kreuzungen_heute(c):
-    """Die Kreuzungs-Zeichen am letzten Schluss → {kreuz_…: bool, naht_…: Tage bis zur Kreuzung oder None}."""
+def anflug_heute(c):
+    """Der Anflug am letzten Schluss → {naht_…: Tage bis zur Kreuzung oder None} (die Kreuzung selbst: kreuz_lage)."""
     r = kreuzung_reihen(c)
     if not len(c):
         return {}
-    return {**{k: bool(r[k][-1]) for k in ("kreuz_50_200", "kreuz_100_350")},
-            **{f"naht_{k}": (int(r[f"bis_{k}"][-1]) if r[f"naht_{k}"][-1] else None) for k in ("50_200", "100_350")}}
+    return {f"naht_{k}": (int(r[f"bis_{k}"][-1]) if r[f"naht_{k}"][-1] else None) for k in ("50_200", "100_350")}
 
 
-def e1_fenster(df):
-    """Fenster von E1 am letzten Schluss (Micky 05.12.2026: Rücksetzer auf der Seite Kreuzungen) → {name, seit} der
-    jüngsten Kreuzung (50/200, 100/350, 10/40 W), deren 60 Tage noch laufen und deren kurze Linie oben steht, sonst None."""
+KREUZ_ANZEIGE_TAGE = 20       # ✚ steht 20 Handelstage nach der Kreuzung (einstieg46.py, Micky 06.12.2026: „20 Tage, mit Alter“)
+
+
+def kreuz_lage(df):
+    """Die Kreuzungen am letzten Schluss aus den Tageskerzen (einstieg.kreuz_reihen) → {"kreuz_50_200", "kreuz_100_350",
+    "kreuz_10_40": Handelstage seit der Kreuzung, wenn sie höchstens 20 Tage her ist und die kurze Linie oben steht, sonst
+    None; "e1_fenster": {name, seit} der jüngsten Kreuzung, deren 60 Tage für E1 noch laufen, sonst None}."""
     import einstieg
+    leer = {"kreuz_50_200": None, "kreuz_100_350": None, "kreuz_10_40": None, "e1_fenster": None}
     if df is None or len(df) < einstieg.ENGE_LANG + 2:
-        return None
+        return leer
     n = len(df.dropna(subset=["High", "Low", "Close"]))
-    offen = [(n - 1 - int(p_["kreuz"][-1]), p_["name"]) for p_ in einstieg.kreuz_reihen(df)
-             if len(p_["kreuz"]) and p_["ue"][-1] and n - 1 - int(p_["kreuz"][-1]) <= einstieg.KREUZ_FENSTER]
-    return {"seit": min(offen)[0], "name": min(offen)[1]} if offen else None
+    aus, offen = dict(leer), []
+    for p_ in einstieg.kreuz_reihen(df):
+        if not len(p_["kreuz"]) or not p_["ue"][-1]:
+            continue
+        alter = n - 1 - int(p_["kreuz"][-1])
+        if alter <= KREUZ_ANZEIGE_TAGE:
+            aus["kreuz_" + p_["name"].replace(" W", "").replace("/", "_")] = alter
+        if alter <= einstieg.KREUZ_FENSTER:
+            offen.append((alter, p_["name"]))
+    aus["e1_fenster"] = {"seit": min(offen)[0], "name": min(offen)[1]} if offen else None
+    return aus
 
 
 def _trocken(vol):
@@ -381,13 +393,13 @@ def _uebernahme(tk, B):
         return False
 
 
-WOCHE_KURZ, WOCHE_LANG, WOCHE_KREUZ_WOCHEN = 10, 40, 4   # ✚ 10/40: Kreuzung in den letzten 4 Wochen (einstieg40.py)
+WOCHE_KURZ, WOCHE_LANG = 10, 40   # ✚ 10/40 der Woche (einstieg40.py); wie lange ✚ steht: KREUZ_ANZEIGE_TAGE
 
 
 def woche_reihen(w):
     """Die zwei gemessenen Zeichen der Woche je Wochenkerze (einstieg40.py, Micky 05.12.2026: in Chart und Liste) →
-    (kreuz, kreuz_4, enge, naht, bis) – bis = in wie vielen Wochen die Kreuzung kommt; sonst bool-Arrays: kreuz = die 10er kreuzt die 40er in dieser Woche, kreuz_4 = in den letzten
-    4 Wochen (Truppe +1,18 gegen +0,73 R, 3 von 4), enge = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel
+    (kreuz, enge, naht, bis) – bis = in wie vielen Wochen die Kreuzung kommt; sonst bool-Arrays: kreuz = die 10er kreuzt die 40er in dieser Woche
+    (Truppe +1,18 gegen +0,73 R, 3 von 4), enge = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel
     +0,71 gegen +0,42 R, 3 von 4), naht = die 10er läuft auf die 40er zu, Kreuzung in ≤ 4 Wochen (einstieg42: Truppe
     +1,36 gegen +0,49 R, 3 von 4)."""
     import einstieg
@@ -395,27 +407,26 @@ def woche_reihen(w):
     m_k, m_l = c.rolling(WOCHE_KURZ).mean(), c.rolling(WOCHE_LANG).mean()
     ue = (m_k > m_l).to_numpy()
     kreuz = ue & ~np.r_[False, ue[:-1]] & ~np.isnan(np.r_[np.nan, m_l.to_numpy()[:-1]])
-    kreuz_4 = pd.Series(kreuz).rolling(WOCHE_KREUZ_WOCHEN, min_periods=1).max().to_numpy().astype(bool)
     ww = einstieg._werte(w)
     with np.errstate(invalid="ignore", divide="ignore"):
         enge = ww["a_k"] / ww["a_l"] < einstieg.ENGE_ANTEIL
     _, naht, bis = kreuzungen(m_k, m_l, 1, WOCHE_ANFLUG, WOCHE_ANFLUG_TEMPO)     # ↗ 10/40 W naht (einstieg42)
-    return kreuz, kreuz_4, enge, naht, bis
+    return kreuz, enge, naht, bis
 
 
 def _woche(tk, B):
     """✚ 10/40, ↗ 10/40 naht und ◆ Enge der letzten abgeschlossenen Woche (wie gemessen: ohne die laufende Woche)."""
     import tiefe
     if tk not in B["Close"].columns:
-        return {"kreuz_10_40": False, "enge_woche": False, "naht_10_40": None}
+        return {"enge_woche": False, "naht_10_40": None}
     df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
     w = tiefe.woche(df)
     if len(w) and df.index[-1] < w.index[-1]:                                     # laufende Woche nicht mitzählen
         w = w.iloc[:-1]
     if len(w) < WOCHE_LANG + 2:
-        return {"kreuz_10_40": False, "enge_woche": False, "naht_10_40": None}
-    _, k4, en, na, bis = woche_reihen(w)
-    return {"kreuz_10_40": bool(k4[-1]), "enge_woche": bool(en[-1]), "naht_10_40": int(bis[-1]) if na[-1] else None}
+        return {"enge_woche": False, "naht_10_40": None}
+    _, en, na, bis = woche_reihen(w)
+    return {"enge_woche": bool(en[-1]), "naht_10_40": int(bis[-1]) if na[-1] else None}
 
 
 def _ueberdehnung(tk, B):
@@ -513,7 +524,7 @@ def rechnen(netz=False):
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
              "rs_hoch_vor_kurs": rs_hoch and not kurs_hoch, "rs_tief": bool(rh and rh["am_tief"]),
              "abstand_hoch": round(abstand, 1),
-             **kreuzungen_heute(B["Close"][tk].dropna() if tk in B["Close"].columns else c),   # 2 Jahre: die 350er braucht mehr als die 320 Tage von C
+             **anflug_heute(B["Close"][tk].dropna() if tk in B["Close"].columns else c),   # 2 Jahre: die 350er braucht mehr als die 320 Tage von C
              "momentum": {k: [round(float(mom[k][tk]) * 100, 1), bool(mom[k][tk] >= spitze[k])]
                           for k in MOMENTUM_FENSTER if tk in mom[k] and mom[k][tk] == mom[k][tk]},
              "rs_tempo": round(rs_tempo, 1) if rs_tempo is not None else None,
@@ -531,8 +542,8 @@ def rechnen(netz=False):
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
         x["ueberdehnung"] = _ueberdehnung(tk, B)
         x.update(_woche(tk, B))                  # ✚ 10/40 und ◆ Enge der Woche (einstieg40, Micky 05.12.2026)
-        x["e1_fenster"] = e1_fenster(pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")})
-                                     .dropna(subset=["Close"]) if tk in B["Close"].columns else None)
+        x.update(kreuz_lage(pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")})   # ✚ mit
+                            .dropna(subset=["Close"]) if tk in B["Close"].columns else None))          # Alter, E1-Fenster
         x["uebernahme"] = _uebernahme(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]

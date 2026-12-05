@@ -505,21 +505,35 @@ def _relativ(k, wort):
     return any(wort in t_ for t_ in ((k or {}).get("relativ") or {}).get("schwaeche") or [])
 
 
+def _alter(v):
+    """Alter einer Kreuzung für die Anzeige: 0 → „heute“, n → „n T“, alte Läufe (True) → ""; None → None."""
+    if v is None or v is False:
+        return None
+    if v is True:
+        return ""
+    return "heute" if int(v) == 0 else f"{int(v)} T"
+
+
 def _lage_zeichen(x, f, wort=False):
     """Lage als Zeichen (Micky 05.12.2026, nur Gemessenes; Bedeutung und Messung in ERKLAERUNG): 📈 ✚ 50/200 ↗ 50/200
-    ✚ 100/350 ↗ 100/350 ⤵ (Tag), ✚ 10/40 W ↗ 10/40 W ◆ Enge W (letzte abgeschlossene Woche). wort=True hängt den Namen an (Skizze im Chart)."""
+    ✚ 100/350 ↗ 100/350 ⤵ (Tag), ✚ 10/40 W ↗ 10/40 W ◆ Enge W (letzte abgeschlossene Woche). ✚ steht 20 Handelstage
+    nach der Kreuzung mit ihrem Alter, z. B. „✚ 50/200 · 7 T“ (einstieg46, Micky 06.12.2026). wort=True hängt den Namen
+    an (Skizze im Chart)."""
     ab = x.get("abstand_hoch")
-    return " ".join(z_ + (f" {w_}" if wort and w_ else "")
-                    for z_, w_, ja in (("📈", "Aufwärtstrend", f.get("lv_spalte") == "AT"),
-                                       ("✚ 50/200", "", x.get("kreuz_50_200")),
-                                       ("↗ 50/200", "naht", x.get("naht_50_200")),
-                                       ("✚ 100/350", "", x.get("kreuz_100_350")),
-                                       ("↗ 100/350", "naht", x.get("naht_100_350")),
-                                       ("⤵", f">{zahl(WEIT_UNTER_HOCH, 0)} % unter dem Hoch",
-                                        ab is not None and ab > WEIT_UNTER_HOCH),
-                                       ("✚ 10/40 W", "", x.get("kreuz_10_40")), ("↗ 10/40 W", "naht", x.get("naht_10_40")),
-                                       ("◆ Enge W", "", x.get("enge_woche")))
-                    if ja)
+    teile = []
+    for z_, w_, ja in (("📈", "Aufwärtstrend", f.get("lv_spalte") == "AT"),
+                       ("✚ 50/200", "", None), ("↗ 50/200", "naht", x.get("naht_50_200")),
+                       ("✚ 100/350", "", None), ("↗ 100/350", "naht", x.get("naht_100_350")),
+                       ("⤵", f">{zahl(WEIT_UNTER_HOCH, 0)} % unter dem Hoch", ab is not None and ab > WEIT_UNTER_HOCH),
+                       ("✚ 10/40 W", "", None), ("↗ 10/40 W", "naht", x.get("naht_10_40")),
+                       ("◆ Enge W", "", x.get("enge_woche"))):
+        if z_.startswith("✚"):
+            alt = _alter(x.get("kreuz_" + z_[2:].replace(" W", "").replace("/", "_")))
+            if alt is not None:
+                teile.append(z_ + (f" · {alt}" if alt else ""))
+        elif ja:
+            teile.append(z_ + (f" {w_}" if wort and w_ else ""))
+    return " ".join(teile)
 
 
 def _warnung(x, k=None, wort=False, vorhut=True):
@@ -618,17 +632,18 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                              "erstarkend), keiner schwächelnd", "+0,50 gegen +0,39 R, 3 von 4"),
                      ("🟡", "eine Stimme vorne", ""), ("🔴", "keine vorne", "")]),
     ("Lage", [("📈", "Livermores Notizbuch steht heute in der Spalte Aufwärtstrend", "+0,92 gegen +0,75 R, 4 von 4"),
-              ("✚ 50/200", "die 50er kreuzt heute die 200er nach oben", "+0,61 gegen +0,42 R, Truppe +1,25 gegen +0,49, 3 von 4"),
+              ("✚ 50/200 · n T", "die 50er kreuzte vor n Handelstagen die 200er nach oben (steht 20 Tage, „heute“ am Tag "
+                                 "selbst)", "am Tag +0,61 gegen +0,42 R; Truppe am Tag +1,25, Tage 1–20 +1,07 bis +1,21 gegen +0,49"),
               ("↗ 50/200", "die Kreuzung 50/200 naht: die 50er läuft auf die 200er zu, bei gleichem Tempo der letzten 5 Tage "
                            "kreuzt sie in höchstens 10 Tagen", "+0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4"),
-              ("✚ 100/350", "die 100er kreuzt heute die 350er nach oben – damit beginnt das Fenster von E1",
-               "+0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4"),
+              ("✚ 100/350 · n T", "die 100er kreuzte vor n Handelstagen die 350er nach oben (steht 20 Tage)",
+               "am Tag +0,70 gegen +0,42 R, Truppe +1,14 (4 von 4); Tage 1–20 Truppe +0,75 bis +1,05"),
               ("↗ 100/350", "die Kreuzung 100/350 naht (in höchstens 10 Tagen bei gleichem Tempo)",
                "+0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4"),
               ("⤵", "mehr als 25 % unter dem 52-Wochen-Schlusshoch – Luft nach oben, kein Zeichen der Schwäche",
                "+0,63 gegen +0,36 R, 4 von 4"),
-              ("✚ 10/40 W", "Woche: die 10er kreuzte in den letzten 4 Wochen die 40er nach oben",
-               "Truppe +1,18 gegen +0,73 R, 3 von 4"),
+              ("✚ 10/40 W · n T", "Woche: die 10er kreuzte die 40er nach oben, vor n Handelstagen (Ende der "
+                                   "Kreuzungswoche; steht 20 Tage)", "+0,59 gegen +0,42 R; Truppe +1,05 bis +1,19 bis Tag 20"),
               ("↗ 10/40 W", "Woche: die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen bei gleichem Tempo",
                "+0,61 gegen +0,42 R, Truppe +1,36 gegen +0,49, 3 von 4"),
               ("◆ Enge W", "Woche: die letzte Woche ruhig – Schwankung 5 Wochen unter 60 % der 50 Wochen",
@@ -719,12 +734,13 @@ def liste(erg, nur=None):
 
 
 KREUZ_ABSCHNITTE = (   # Seite Kreuzungen (Micky 05.12.2026): Feld in rueckenwind, Name, Ebene, Erklärung mit Messung
-    ("kreuz_50_200", "✚ 50/200 – heute gekreuzt", "Tag", "die 50er schließt heute über der 200er (+0,61 gegen +0,42 R, "
-     "Truppe +1,25 gegen +0,49, 3 von 4)"),
-    ("kreuz_100_350", "✚ 100/350 – heute gekreuzt", "Tag", "die 100er schließt heute über der 350er – das Fenster von E1 "
-     "beginnt (+0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4)"),
-    ("kreuz_10_40", "✚ 10/40 W – in den letzten 4 Wochen gekreuzt", "Woche", "die 10-Wochen-Linie kreuzte die 40-Wochen-"
-     "Linie (+0,59 gegen +0,42 R, Truppe +1,12 gegen +0,49, 3 von 4)"),
+    ("kreuz_50_200", "✚ 50/200 – gekreuzt in den letzten 20 Tagen", "Tag", "die 50er kreuzte die 200er nach oben und "
+     "steht noch darüber; Kauf am Tag der Kreuzung Truppe +1,25 R, an den Tagen 1–20 danach +1,07 bis +1,21 gegen +0,49 "
+     "(einstieg46, je 3 von 4)"),
+    ("kreuz_100_350", "✚ 100/350 – gekreuzt in den letzten 20 Tagen", "Tag", "die 100er kreuzte die 350er nach oben – "
+     "am Tag selbst Truppe +1,14 R (4 von 4), Tage 1–20 +0,75 bis +1,05; danach übernimmt E1 (einstieg46)"),
+    ("kreuz_10_40", "✚ 10/40 W – gekreuzt in den letzten 20 Tagen", "Woche", "die 10-Wochen-Linie kreuzte die 40-Wochen-"
+     "Linie (Ende der Kreuzungswoche); Truppe +1,05 bis +1,19 R bis Tag 20 (einstieg46, 3 von 4)"),
     ("e1_heute", "↩ E1 · Rücksetzer nach Kreuzung – heute", "Tag", "der erste Rücksetzer (1,5–3 ATR unter dem 10-Tage-Hoch, "
      "über der 50er) in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W – E1 feuert heute (einstieg45: "
      "Truppe +1,07 gegen +0,49 R; 91–93 % aller Kreuzungen setzen so zurück, einstieg44)"),
@@ -769,27 +785,37 @@ def kreuzungen_liste(erg):
             return tk in e1_heute
         if feld_ == "e1_fenster":                                  # wartet noch: offen, E1 feuert heute nicht
             return x.get("e1_fenster") if tk not in e1_heute else None
+        if feld_.startswith("kreuz"):                              # Alter 0 heißt heute – nicht „leer“
+            return _alter(x.get(feld_)) is not None
         return x.get(feld_)
 
-    def kreuzung(v, feld_, ebene):
+    def kreuzung(tk, x, feld_, ebene):
+        v = x.get(feld_)
         if feld_.startswith("naht"):
             return f'in ≈ {v} {"W" if ebene == "Woche" else "T"}'
         if feld_ == "e1_fenster":
             return f'{v["name"]} vor {v["seit"]} T'
+        if feld_.startswith("kreuz"):
+            alt = _alter(v)
+            return "heute" if alt == "heute" else (f"vor {alt}" if alt else "")
         return ""
     aus = []
     for feld_, name, ebene, erkl in KREUZ_ABSCHNITTE:
         zeilen = []
-        for tk, x in sorted(erg["titel"].items(), key=kx["ordnung"]):
-            v = wert(tk, x, feld_)
-            if not v:
+        def folge(p):                                              # ✚: Truppe zuerst, darin die frischeste Kreuzung oben
+            v = p[1].get(feld_)
+            frisch = int(v) if feld_.startswith("kreuz") and isinstance(v, int) and not isinstance(v, bool) else 0
+            o_ = kx["ordnung"](p)
+            return (o_[0], frisch) + tuple(o_[1:])
+        for tk, x in sorted(erg["titel"].items(), key=folge):
+            if not wert(tk, x, feld_):
                 continue
             k = klasse(x)
             z_ = _zeile(tk, x, kx)
             z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""
-            z_["Kreuzung"] = kreuzung(v, feld_, ebene)
+            z_["Kreuzung"] = kreuzung(tk, x, feld_, ebene)
             zeilen.append(z_)
-        mit = feld_.startswith("naht") or feld_ == "e1_fenster"
+        mit = feld_.startswith(("naht", "kreuz")) or feld_ == "e1_fenster"
         spalten = [c for c in KREUZ_SPALTEN if c != "Kreuzung" or mit]
         aus.append((name, ebene, erkl, pd.DataFrame(zeilen, columns=spalten)))
     return aus
