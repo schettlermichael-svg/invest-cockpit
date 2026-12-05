@@ -7,6 +7,8 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             über der 200er), grau, wo nicht; auf den anderen Ebenen grau.
   Warnung   (Tag, Woche) am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als
             rote Fläche; die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
+  350er     (Tag) die 350er dünn und die Linie „überdehnt ab“ = 350er + 10 ATR 20 (einstieg.ueber_linie) rot gestrichelt –
+            Micky 05.12.2026 nach einstieg41: die 350er trennt als einzige Linie (Kauf ab 10 ATR +0,16 statt +0,42 R).
   Marken    (Tag) ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
   Anker     Mickys eigene Anker (05.12.2026: „ich möchte das volumenprofil selbst verankern können. ebenso den avwap.
             hier möchte ich auch eine zange bilden können“), je Titel und Ebene per Balkennummer (Maus über der Kerze,
@@ -38,7 +40,7 @@ EBENE = {   # Kerzen im Bild, kurze/lange Linie, Volumen-Schnitt, Kerzen je Jahr
 TAG_GD = (10, 20)                         # nach Wahl (Micky 05.12.2026), in Kerzen der Ebene
 HOCH_EBENEN = ("Tag", "Woche")            # 52-Wochen-Hoch: Warnzone und −25 % (dieselbe Größe auf Tag und Woche)
 GD_FARBE = {10: "#F0883E", 20: "#DB2777"}
-LINIE_50, LINIE_200 = "#185FA5", "#8A8780"
+LINIE_50, LINIE_200, LINIE_350 = "#185FA5", "#8A8780", "#5F5E5A"
 GOLD, TEXT = "#B08D57", "#1F2A30"
 KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt bzw. auf ungemessenen Ebenen
 PROFIL_STUFEN = 48                         # Layout: Balken des Profils
@@ -222,9 +224,19 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
           + (f'fill="none" stroke="{f}"/></g>' if hohl else f'fill="{f}"/></g>'))
     for g, r_ in gd_r.items():
         kurve(r_, GD_FARBE[g], 1.3, titel=f"{g}er")  # Layout
+    if ist_tag:                                                                      # 350er und „überdehnt ab“ (einstieg41)
+        m350, ue_l = w["m2"][s0:], w["ueber_linie"][s0:]
+        kurve(m350, LINIE_350, 1.2, "1 3", "350er – Maß der Überdehnung")  # Layout
+        kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: +0,16 "  # Layout
+              "statt +0,42 R); erst an der 50er wieder normal")
     kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200" if ist_tag else ln)  # Layout
     kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200" if ist_tag else kn)  # Layout
     etiketten = []
+    if ist_tag:
+        for y_, text, farbe in ((w["m2"][-1], f"350er {_de(w['m2'][-1])}", LINIE_350),
+                                (w["ueber_linie"][-1], f"überdehnt ab {_de(w['ueber_linie'][-1])}", ROT)):
+            if y_ == y_ and pmin <= y_ <= pmax:
+                etiketten.append((Y(y_), text, farbe))
     for k, r_ in enumerate(vw):                                                      # AVWAP ab deinen Ankern
         if r_ is None:
             continue
@@ -330,14 +342,15 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         if getattr(d.index[i], schritt) != getattr(d.index[i - 1], schritt) and X(i) - letzt_x > 40:  # Layout
             A(f'<text x="{X(i):.1f}" y="{y_datum}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
             letzt_x = X(i)
-    sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6)     # Layout: Skizze unter dem Chart, ganze Breite
+    sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6,
+                    (w["m2"][-1], w["ueber_linie"][-1], w["ueber_abst"][-1]) if ist_tag else None)     # Layout: Skizze unter dem Chart, ganze Breite
     A(sk)
     A("</svg>")
     s[0] = s[0].replace(f'viewBox="0 0 {B} {H}"', f'viewBox="0 0 {B} {H + 6 + h_sk + 4}"')   # Layout
     return "".join(s)
 
 
-def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0):
+def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
     """Die Skizze unter dem Chart (seit 05.12.2026, vorher rechts unten neben Volumen und RS) → (SVG, Höhe): Linien und Kanal mit den Zahlen von heute, Lage und Warnungen (dieselben Zeichen wie die
     Liste, rueckenwind_seite) in Worten."""
     import rueckenwind
@@ -360,6 +373,9 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0):
               (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
               (f"Kanal {_de(zu[-1])}–{_de(zo[-1])}" + ("" if gilt[-1] else " · E5 gilt erst über der 200er"),
                "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
+              *(((f"350er {_de(ue[0])} · Kurs {_de(ue[2], 1)} ATR darüber", "strich", LINIE_350),
+                 (f"überdehnt ab {_de(ue[1])} (350er + 10 ATR)", "strich", ROT))
+                if ue and all(v_ == v_ for v_ in ue) else ()),
               (f"Warnung am Hoch: bis −3 % ({_de(hh)})", "flaeche", ROT),
               (f"−25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),
               ("HEUTE", None, None),
