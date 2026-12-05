@@ -514,17 +514,20 @@ BEREICHE = [
                "Kürzel mit Firmenname (daten.kurzname), Stufe und Einstieg, Klasse, ▲▲▲, Plan (Kauf am "
                "Schluss, Stopp 3 ATR, Risiko-Ampel); ohne Einstieg sagt die Meldung das.",
          messung=["zirkel.heisse", "zirkel.einstieg_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – nichts gefiltert"),
-    dict(name="Einstiege E1–E6 mit Stufe", quelle="Messungen 01./02.12.2026 und 04.12.2026 (werkzeuge/messung/einstieg*.py, "
-         "kreuz_*.py, ausloeser_r.py), Micky 02.12.2026 („so machen wir es“, 3 ATR); Minervini, Crabel, Kullamägi, O'Neil",
+    dict(name="Einstiege E1–E7 mit Stufe", quelle="Messungen 01./02.12.2026, 04.12.2026 und 05.12.2026 (werkzeuge/messung/einstieg*.py, "
+         "kreuz_*.py, ausloeser_r.py), Micky 02.12.2026 („so machen wir es“, 3 ATR), 05.12.2026 („Ja, als E7 Kreuzung“, „E1 auf alle drei erweitern“); Minervini, Crabel, Kullamägi, O'Neil",
          regel="Ebene Tag, Kauf am Schluss des Signaltags, Stopp 3 ATR (ATR 14 Tage) darunter. E1 erster Rücksetzer nach "
-               "der Kreuzung 100/350 (innerhalb 60 Tagen der erste Tag 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er) · "
+               "einer Kreuzung 50/200, 100/350 oder 10/40 W (seit 05.12.2026 alle drei, einstieg45: +0,92 R alt, Kronleuchter "
+               "Truppe +1,07; vorher nur 100/350) (innerhalb 60 Tagen der erste Tag 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er) · "
                "E2 Enge (ATR 5 Tage unter 60 % der ATR 50 Tage, über der 50er) · E3 EP-Gap (Eröffnung ≥ 10 % über dem "
                "Vortag, Volumen ≥ 3×) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
                "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er – seit 05.12.2026, vorher über der 50er; einstieg30: unter der "
                "50er über der 200er in der Truppe +0,66 gegen +0,49 R, 4 von 4 –, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
                "(04.12.2026: erster Schluss über dem Flaggenhoch, Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang "
                "≤ 25 % und ≤ ½ Stange, über der 50er, Volumen über dem 50-Tage-Schnitt; Truppe +0,45 R nach 70 T, mit "
-               "Kronleuchter-Exit +0,77). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
+               "Kronleuchter-Exit +0,77) · E7 Kreuzung (05.12.2026: Kauf am Tag der Kreuzung 50/200 oder 100/350 bzw. am Ende "
+               "der Kreuzungswoche 10/40, Regel wie ✚; einstieg45: +0,86 R alt, Kronleuchter Truppe +1,16, alle +0,61 gegen +0,42; "
+               "91–93 % setzen danach zurück, der Rücksetzer – E1 – ist nicht stärker, einstieg44). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
                "(04.12.2026, einstieg24 mit Kronleuchter-Exit): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
                "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
                "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
@@ -539,7 +542,7 @@ BEREICHE = [
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
          messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
                   "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
-                  "einstieg.verlauf", "einstieg.folge_gruppe", "einstieg.flagge_letzte", "livermore.rueckeroberung", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
+                  "einstieg.verlauf", "einstieg.kreuz_reihen", "einstieg.folge_gruppe", "einstieg.flagge_letzte", "livermore.rueckeroberung", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🤝 Übernahme? (Kurs festgenagelt)", quelle="Micky 03.12.2026 (SLN und SGRY als E2 Enge und überdehnt: Fehlsignal)",
          regel="Schwankung der letzten 5 Tage höchstens 1 % des Kurses und höchstens ein Drittel der üblichen (Median des "
                "Jahres davor ohne die letzten 20 Tage), Spanne der Schlusskurse 5 Tage höchstens 3 % → 🤝 Übernahme? am "

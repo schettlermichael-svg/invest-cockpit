@@ -250,7 +250,7 @@ def _nach_dem_kauf(p, df):
             aus.append(("grün", f"Position 2 eigenständig eröffnen: heute {t2.get('name', 'ein Einstieg')} – Position 1 "
                                 f"im Gewinn (gemessen: zweite im Gewinn +0,72 R, erste +0,75 R)"))
         else:
-            aus.append(("grau", "Position 2 beim nächsten Einstieg E1–E6 des Titels, solange Position 1 im Gewinn ist"))
+            aus.append(("grau", "Position 2 beim nächsten Einstieg E1–E7 des Titels, solange Position 1 im Gewinn ist"))
     import einstieg
     import rueckenwind
     zt = einstieg.zahlen_luecke(((rueckenwind.laden() or {}).get("titel") or {}).get(p.get("ticker", "")))

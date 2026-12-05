@@ -135,7 +135,7 @@ def _urteil(r, be):
     tr = r["fuehrte"]["trade"]
     steigt = einstieg.gelaende()
     m_g = _marke("Gelände steigt" if steigt else "Gelände steigt nicht", GRUEN if steigt else ROT,
-                 "S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen (Tag). Nur dann tragen E1–E6.")
+                 "S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen (Tag). Nur dann tragen E1–E7.")
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
     kl = x.get("klasse")
     kraft = kl in rueckenwind.ANGRIFF_KLASSEN
@@ -153,7 +153,7 @@ def _urteil(r, be):
         m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
                      {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
-        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E6 feuern nur an einzelnen Tagen")
+        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E7 feuern nur an einzelnen Tagen")
     return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>')
 
@@ -210,15 +210,16 @@ def einstieg_karten(r):
             k1.append(f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])} <span style="color:{TEXT_3}">(überdehnt ab 10 = '
                       f'{zahl(u["linie"])})</span>')
     z, p = (lambda v_: zahl(v_)), (lambda v_: f'{"+" if v_ >= 0 else "−"}{zahl(abs(v_), 1)} %')
-    if ne["seit_kreuz"] is not None and ne["ueber"] and ne["seit_kreuz"] <= einstieg.KREUZ_FENSTER:
-        e1 = (f'Kreuzung 100/350 vor {ne["seit_kreuz"]} T. – Fenster offen bis Tag {einstieg.KREUZ_FENSTER}, wartet auf den '
-              f'ersten Rücksetzer')
-    elif ne["ueber"]:
-        e1 = "100er schon länger über der 350er – Fenster zu" + (f' (Kreuzung {ne["kreuz_tag"]:%m.%Y})' if ne["kreuz_tag"] is not None else "")
-    elif ne["m350"] == ne["m350"]:
-        e1 = f'100er {z(ne["m100"])} unter der 350er {z(ne["m350"])} ({p((ne["m350"] / ne["m100"] - 1) * 100)}) – erst nach der Kreuzung'
-    else:
-        e1 = "zu wenige Kurse für die 350er"
+    offen = [k_ for k_ in ne["kreuz"] if k_["ueber"] and k_["seit"] is not None and k_["seit"] <= einstieg.KREUZ_FENSTER]
+    e1 = (" · ".join(f'Kreuzung {k_["name"]} vor {k_["seit"]} T. – Fenster offen bis Tag {einstieg.KREUZ_FENSTER}'
+                     for k_ in offen) + ", wartet auf den ersten Rücksetzer" if offen else
+          "kein Fenster offen – keine Kreuzung 50/200, 100/350 oder 10/40 W in den letzten "
+          f"{einstieg.KREUZ_FENSTER} Tagen")
+    naht = [k_ for k_ in ne["kreuz"] if k_["bis"]]
+    e7 = (" · ".join(f'↗ {k_["name"]} naht – Kreuzung bei gleichem Tempo in ≈ {k_["bis"]} '
+                     f'{"Wochen" if k_["ebene"] == "Woche" else "Tagen"}' for k_ in naht) if naht else
+          "keine Kreuzung in Sicht (" + " · ".join(f'{k_["name"]} {"oben" if k_["ueber"] else "unten"}'
+                                                    for k_ in ne["kreuz"]) + ")")
     e2 = (f'Schwankung {zahl((ne["enge"] or 0) * 100, 0)} % der 50 Tage – feuert unter {zahl(einstieg.ENGE_ANTEIL * 100, 0)} %'
           + ("" if ne["kurs"] > ne["m50"] else " (und über der 50er)"))
     sh = ne["seit_hoch"]
@@ -235,7 +236,7 @@ def einstieg_karten(r):
                          ("e4", e4), ("e5", e5),
                          ("e6", f'kommt mit dem ersten Schluss über dem Flaggenhoch (Stange ≥ {zahl(einstieg.FLAGGE_STANGE * 100, 0)} % '
                                 f'in ≤ {einstieg.FLAGGE_STANGE_TAGE} T., Flagge {einstieg.FLAGGE_TAGE[0]}–{einstieg.FLAGGE_TAGE[1]} T., '
-                                f'Rückgang ≤ {zahl(einstieg.FLAGGE_TIEFE * 100, 0)} %)'))]
+                                f'Rückgang ≤ {zahl(einstieg.FLAGGE_TIEFE * 100, 0)} %)'), ("e7", e7))]
     if u and u["stand"] in ("über", "wirkt") and not u["an50"]:
         k2.insert(0, f'<b style="color:{ROT}">⚠️ Überdehnt: Einstiege tragen erst wieder an der 50er</b> '
                      f'<span style="color:{TEXT_3}">(E5 danach gemessen schwächer)</span>')
@@ -283,7 +284,7 @@ def _ebene_html(n, b):
 
 
 def _beobachten_html(r):
-    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E6, Short der gefallene Anführer."""
+    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E7, Short der gefallene Anführer."""
     import bericht
     bo = bericht.beobachten(r, r["fuehrte"]["trade"])
     spalten = (("🔔 Long beobachten · Linien der Einstiege", GRUEN, bo["long"]),

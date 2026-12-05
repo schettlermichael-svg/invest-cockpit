@@ -9,7 +9,7 @@ drin und gemischt“). Je Ebene (Woche, Tag, 4 Stunden, Stunde) aus Livermores N
 Eine Karte, kein Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil (Korrektur 05.12.2026: hier stand „ungemessen“). Entfallen am 04.12.2026: Treppe, alte Plattform, Abpraller, Drittel und Chop, Gegenzeichen,
 Einigkeit im Urteil, Kante und Short-Kante unter „Beobachten“ (gemessen ohne Vorteil), tore.py.
 
-Beobachten  🔔 die Alarme aus unserem System: die Linien, an denen ein gemessener Einstieg (E1–E6) entstehen kann,
+Beobachten  🔔 die Alarme aus unserem System: die Linien, an denen ein gemessener Einstieg (E1–E7) entstehen kann,
             short nur der gefallene Anführer.
 """
 import livermore
@@ -150,7 +150,7 @@ def beobachten(r, tr=None):
                                + ("– lang genug" if sh >= einstieg.BASE_TAGE else f'(zählt ab {einstieg.BASE_TAGE} T.)')
                                + f' – 🔔 Kurs kreuzt {_zahl(ne["hoch52"])} aufwärts.')
     if not aus["long"]:
-        aus["long"].append("Keine Preislinie für E1–E6 in Reichweite (E2 Enge und E3 Gap haben keine Linie).")
+        aus["long"].append("Keine Preislinie für E1–E7 in Reichweite (E2 Enge und E3 Gap haben keine Linie).")
     if tr and tr.get("art") == "anfuehrer":
         aus["short"].append(f'Gefallener Anführer: {zonen.plan_kurz(tr, _zahl)}.')
     else:

@@ -263,7 +263,7 @@ STOPP_ERKLAERUNG = ("Abstand zum Stopp (3 ATR unter dem Kauf): 🟢 bis 8 % · �
 
 
 def einstiege_block(erg):
-    """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E6 am letzten Schluss über alle
+    """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E7 am letzten Schluss über alle
     Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py,
     04.12.2026; dieselbe Folge wie die Morgenmeldung); je Titel Klasse, Einstieg mit Überdehnung, Plan mit erklärter Stopp-Ampel. Dann Short: gefallene
     Anführer. Nichts gefiltert. Ebene Tag."""
@@ -578,17 +578,20 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
                        "99 % aller Titel", "ab 70 volle Stufe: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R (einstieg24)")]),
-    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E6 in der Truppe +0,75 R"),
+    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E7 in der Truppe +0,75 R"),
                   ("🟡", "schwächere Stufe: Truppe Kraft, Gelände steigt, Rang unter 70", ""),
                   ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder Gelände steigt nicht",
                    "steigt das Gelände nicht −0,06 R"),
-                  ("E1", "Rücksetzer nach der Kreuzung 100/350, über der 50er", "+0,86 R nach 70 T"),
+                  ("E1", "erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W, über der 50er",
+                   "+0,92 R nach 70 T; Kronleuchter Truppe +1,07 R"),
                   ("E2", "Enge: Schwankung 5 Tage unter 60 % der 50 Tage, über der 50er", "+0,83 R"),
                   ("E3", "EP-Gap: Eröffnung ≥ 10 % darüber, Volumen ≥ 3-fach", "+0,71 R"),
                   ("E4", "neues 52-Wochen-Schlusshoch nach ≥ 120 Tagen ohne", "+0,66 R"),
                   ("E5", "leiser Rücksetzer: 1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er, Volumen leise", "+0,54 R"),
                   ("E6", "Flagge: Stange ≥ 25 % in ≤ 20 Tagen, erster Schluss über dem Flaggenhoch",
                    "+0,45 R, mit Kronleuchter-Exit +0,77 R"),
+                  ("E7", "Kreuzung: Kauf am Tag der Kreuzung 50/200 oder 100/350, bzw. am Ende der Kreuzungswoche 10/40",
+                   "+0,86 R nach 70 T; Kronleuchter Truppe +1,16 R (einstieg45)"),
                   ("🚩", "Rückeroberung: die Front ist gefallen, eine ältere Stellung darüber wird zurückerobert",
                    "+1,28 gegen +0,69 R (E2, E5, E6)"),
                   ("🐻", "Short: gefallener Anführer, raus am Schluss von Tag 5",

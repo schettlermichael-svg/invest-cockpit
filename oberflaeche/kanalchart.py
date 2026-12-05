@@ -12,7 +12,7 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             gemessen ohne Vorteil und fehlt darum (einstieg42; Micky: „was nicht trägt kommt nicht rein“).
   350er     (Tag) die 350er dünn und die Linie „überdehnt ab“ = 350er + 10 ATR 20 (einstieg.ueber_linie) rot gestrichelt –
             Micky 05.12.2026 nach einstieg41: die 350er trennt als einzige Linie (Kauf ab 10 ATR +0,16 statt +0,42 R).
-  Marken    (Tag) ▲ E1–E6 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
+  Marken    (Tag) ▲ E1–E7 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
   Anker     Mickys eigene Anker (05.12.2026: „ich möchte das volumenprofil selbst verankern können. ebenso den avwap.
             hier möchte ich auch eine zange bilden können“), je Titel und Ebene per Balkennummer (Maus über der Kerze,
             1 = letzte Kerze): AVWAP 1 und AVWAP 2 (avwap.linie), beide zusammen die Zange (Fläche dazwischen); Profil
@@ -239,7 +239,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: +0,16 "  # Layout
               "statt +0,42 R); erst an der 50er wieder normal")
     if m100 is not None:                                                             # 100er: Kreuzung 100/350 (E1, einstieg42)
-        kurve(m100, LINIE_100, 1.3, titel="100er – Kreuzung 100/350 (E1)")  # Layout
+        kurve(m100, LINIE_100, 1.3, titel="100er – Kreuzung 100/350 (E7, danach E1)")  # Layout
     kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200" if ist_tag else ln)  # Layout
     kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200" if ist_tag else kn)  # Layout
     etiketten = []
@@ -396,7 +396,7 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
     zeilen = [("LINIEN UND KANAL", None, None),
               (f"50er {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
-              *(((f"100er {_de(ue['m100'])} · Kreuzung 100/350 (E1)", "linie", LINIE_100),) if ue and ue["m100"] == ue["m100"] else ()),
+              *(((f"100er {_de(ue['m100'])} · Kreuzung 100/350 (E7, danach E1)", "linie", LINIE_100),) if ue and ue["m100"] == ue["m100"] else ()),
               (f"Kanal {_de(zu[-1])}–{_de(zo[-1])}" + ("" if gilt[-1] else " · E5 gilt erst über der 200er"),
                "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
               *(((f"350er {_de(ue['m350'])} · Kurs {_de(ue['atr'], 1)} ATR darüber", "strich", LINIE_350),
@@ -408,7 +408,7 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
               (f"{_de((1 - k / hh) * 100, 1)} % unter dem Hoch", None, TEXT),
               (f"Lage: {lage}", None, TEXT), (f"Warnung: {warn}", None, ROT if warn != "–" else TEXT),
               ("ZEICHEN", None, None),
-              ("▲ Einstieg E1–E6 · ✚ Kreuzung 50/200, 100/350", None, GRUEN),
+              ("▲ Einstieg E1–E7 · ✚ Kreuzung 50/200, 100/350", None, GRUEN),
               ("↗ Kreuzung naht (in ≤ 10 Tagen)", None, TEXT),
               ("● RS-Hoch vor dem Kurs (🦈)", None, LILA), ("■ RS steigt, während der Kurs fällt (🥷)", None, TEXT)]
     return _zeilen_svg(x0, y0, zeilen)

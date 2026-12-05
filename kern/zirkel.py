@@ -369,7 +369,7 @@ def short_gelaende(idx=None):
 
 
 def heisse():
-    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E6 am letzten
+    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E7 am letzten
     Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach
     Klasse (einstieg24.py, 04.12.2026); Short =
     gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
@@ -409,7 +409,7 @@ def heisse():
                   key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
     gel = "Gelände steigt" if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
     zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
-             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E6 in voller oder schwächerer Stufe"]) + \
+             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])
     zeilen += ueberdehnung_meldung(rw)

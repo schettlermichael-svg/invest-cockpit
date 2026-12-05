@@ -1,0 +1,24 @@
+E7 Kreuzung und E1 nach allen drei Kreuzungen (einstieg45.py, 05.12.2026, Micky: „Ja, als E7 Kreuzung“ und „E1 auf
+
+
+
+--- alt: Kraft · Gelände steigt · Rang ≥ 90 · Ø R fest 70 T ---
+                                   Kauf     n  Ø R                  je Abschnitt  vorn (von 4)
+                         beliebiger Tag 29550 0.36 +0.17 / +0.40 / +0.14 / +0.51             0
+ E7 Kreuzung (50/200, 100/350, 10/40 W)   854 0.86 +0.01 / +0.99 / +0.34 / +1.46             3
+E1 neu (Rücksetzer nach einer der drei)   823 0.92 +0.57 / +1.15 / +0.01 / +1.33             3
+       E1 alt (Rücksetzer nach 100/350)   426 0.81 +0.72 / +1.20 / -0.36 / +1.14             3
+
+--- heute: Truppe Rang ≥ 70 · Kronleuchter ---
+                                   Kauf     n  Ø R                  je Abschnitt  vorn (von 4)
+                         beliebiger Tag 92989 0.49 -0.02 / +0.70 / +0.47 / +0.62             0
+ E7 Kreuzung (50/200, 100/350, 10/40 W)  4145 1.16 +0.29 / +2.13 / +0.41 / +1.44             3
+E1 neu (Rücksetzer nach einer der drei)  3449 1.07 +0.19 / +2.01 / +0.34 / +1.29             3
+       E1 alt (Rücksetzer nach 100/350)  1441 0.95 -0.03 / +2.02 / +0.57 / +1.02             3
+
+--- heute: alle Titel · Kronleuchter ---
+                                   Kauf      n  Ø R                  je Abschnitt  vorn (von 4)
+                         beliebiger Tag 611279 0.42 +0.09 / +0.68 / +0.26 / +0.55             0
+ E7 Kreuzung (50/200, 100/350, 10/40 W)  23655 0.61 +0.16 / +1.43 / +0.21 / +0.71             3
+E1 neu (Rücksetzer nach einer der drei)  16948 0.62 +0.13 / +1.46 / +0.22 / +0.70             3
+       E1 alt (Rücksetzer nach 100/350)   5233 0.63 +0.02 / +1.27 / +0.43 / +0.73             3

@@ -1,4 +1,4 @@
-"""Die Einstiege E1–E6 (E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
+"""Die Einstiege E1–E7 (E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
 beliebigen Tag derselben Truppe +0,30 R).
 
@@ -6,7 +6,8 @@ Alles auf der Ebene Tag, Kauf am Schluss, Stopp 3 ATR (ATR 14 Tage) unter dem Ka
 einstieg*.py, 10 Jahre, Gewinne bei 10 R gekappt) in der Spitzengruppe (RS-Rang ≥ 90), Truppe Kraft (Klasse 1–2),
 steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R (70 Tage):
 
-  E1 Erster Rücksetzer nach der Kreuzung 100/350   +0,43 / +0,86   (einstieg9.py, einstieg10.py)
+  E1 Erster Rücksetzer nach der Kreuzung 50/200, 100/350 oder 10/40 W   +0,92 (einstieg45.py; bis 05.12.2026 nur 100/350, +0,86)
+  E7 Kreuzung 50/200, 100/350 oder 10/40 W am Kreuzungstag                +0,86 (einstieg45.py, Micky 05.12.2026)
      100-Tage-Linie kreuzt die 350er von unten; innerhalb von 60 Tagen der erste Tag 1,5–3 ATR unter dem
      10-Tage-Hoch, über der 50er. Nach 92 % der Kreuzungen kommt er; die übrigen scheitern fast alle.
   E2 Enge                                          +0,33 / +0,83   (einstieg5.py, einstieg5d.py)
@@ -54,7 +55,10 @@ E5_LINIE = 200                                        # E5 über der 200er (eins
 LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage unter 70 % des 50-Tage-Schnitts
 GAP, GAP_VOLUMEN = 1.10, 3.0                          # EP-Gap: Eröffnung ≥ 10 % darüber, Volumen ≥ 3×
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
-KREUZ_SCHNELL, KREUZ_LANGSAM, KREUZ_FENSTER = 100, 350, 60   # E1: Kreuzung 100/350, erster Rücksetzer in 60 Tagen
+KREUZ_SCHNELL, KREUZ_LANGSAM, KREUZ_FENSTER = 100, 350, 60   # E1: erster Rücksetzer in 60 Tagen nach der Kreuzung
+KREUZ_PAARE = (("50/200", 50, 200, "Tag"), ("100/350", KREUZ_SCHNELL, KREUZ_LANGSAM, "Tag"), ("10/40 W", 10, 40, "Woche"))
+# E1 und E7 an allen drei Kreuzungen nach oben (Micky 05.12.2026, einstieg44/45): E7 = Kauf am Kreuzungstag (Woche: letzter
+# Handelstag der Kreuzungswoche), E1 = erster Rücksetzer in den 60 Tagen danach, solange die kurze Linie oben steht
 GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen
 UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
 UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R) · nähert sich ab 7 ATR
@@ -65,9 +69,11 @@ AN50_ATR = 1.0                                        # „an der 50er“: Schlu
 UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⏳", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
-EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
+EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.92), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),
              "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54),
-             "e6": ("E6", "Flagge", 0.45)}   # Name, gemessen Ø R 70 T (E6: Truppe einstieg24; Kronleuchter-Exit +0,77)
+             "e6": ("E6", "Flagge", 0.45), "e7": ("E7", "Kreuzung", 0.86)}
+# Name, gemessen Ø R 70 T in der Truppe der damaligen Messung (E6: einstieg24; E1 nach allen drei Kreuzungen und E7:
+# einstieg45 – E1 vorher nur nach 100/350 +0,86); heutiges Maß (Kronleuchter, Truppe Rang ≥ 70): E7 +1,16, E1 +1,07 R
 STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
 STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
 
@@ -84,7 +90,7 @@ def _werte(df):
          "a_k": pd.Series(tr).rolling(ENGE_KURZ).mean().to_numpy(),
          "a_l": pd.Series(tr).rolling(ENGE_LANG).mean().to_numpy(),
          "m50": cs.rolling(LINIE).mean().to_numpy(), "m200": cs.rolling(E5_LINIE).mean().to_numpy(),
-         "m1": cs.rolling(KREUZ_SCHNELL).mean().to_numpy(), "m2": cs.rolling(KREUZ_LANGSAM).mean().to_numpy(),
+         "m2": cs.rolling(KREUZ_LANGSAM).mean().to_numpy(),
          "v50": pd.Series(v).shift(1).rolling(VOL_TAGE).mean().to_numpy(),
          "v_leise": pd.Series(v).rolling(LEISE_TAGE, min_periods=1).mean().to_numpy(),
          "h10": pd.Series(h).rolling(RUECK_HOCH).max().to_numpy(),
@@ -93,7 +99,6 @@ def _werte(df):
     with np.errstate(invalid="ignore"):
         w["rueck"] = (((w["h10"] - c) >= RUECK_VON * w["a"]) & ((w["h10"] - c) <= RUECK_BIS * w["a"]) & (c > w["m50"]))
         w["rueck5"] = (((w["h10"] - c) >= RUECK_VON * w["a"]) & ((w["h10"] - c) <= RUECK_BIS * w["a"]) & (c > w["m200"]))
-        w["ue"] = w["m1"] > w["m2"]
         w["neu"] = (c > w["hoch"]) & (np.arange(len(c)) > JAHR_TAGE)
         w["ueber_linie"] = w["m2"] + UEBER_ATR * w["a20"]                  # Überdehnung: Abstand zur 350er in ATR 20
         w["ueber_abst"] = (c - w["m2"]) / w["a20"]
@@ -102,9 +107,40 @@ def _werte(df):
         a5 = pd.Series(tr).rolling(UEBERNAHME_TAGE).mean().to_numpy() / c
         sp5 = ((cs.rolling(UEBERNAHME_TAGE).max() - cs.rolling(UEBERNAHME_TAGE).min()) / cs).to_numpy()
         w["uebern"] = (a5 <= UEBERNAHME_ATR) & (ueblich >= UEBERNAHME_FAKTOR * a5) & (sp5 <= UEBERNAHME_SPANNE)   # 🤝 je Tag
-    ue, m2 = w["ue"], w["m2"]
-    w["kreuz"] = np.nonzero(ue[1:] & ~ue[:-1] & ~np.isnan(m2[:-1]))[0] + 1 if len(c) > 1 else np.array([], int)
     return w
+
+
+def kreuz_reihen(df):
+    """Die drei Kreuzungen nach oben (KREUZ_PAARE, Regel wie rueckenwind.kreuzungen) auf den Tageskerzen → je Paar
+    {name, ebene, kreuz: Tages-Indizes der Kreuzung, ue: kurze über langer je Tag, bis: Anflug in Kerzen der Ebene je Tag
+    (NaN, wo sie nicht naht)}. Woche: nur abgeschlossene Wochen (die laufende zählt erst, wenn sie am Freitag schließt);
+    Kreuzungstag = letzter Handelstag der Kreuzungswoche."""
+    import rueckenwind
+    import tiefe
+    d = df.dropna(subset=["High", "Low", "Close"])
+    cs, n = d["Close"], len(d)
+    aus = []
+    for name, kurz, lang, ebene in KREUZ_PAARE:
+        if ebene == "Tag":
+            mk, ml = cs.rolling(kurz).mean(), cs.rolling(lang).mean()
+            hoch, _, bis = rueckenwind.kreuzungen(mk, ml)
+            aus.append({"name": name, "ebene": ebene, "kreuz": np.nonzero(hoch)[0], "ue": (mk > ml).to_numpy(), "bis": bis})
+            continue
+        wc = cs.resample("W-FRI").last().dropna()
+        letzt = d.index.to_series().resample("W-FRI").max().dropna()
+        wc.index = pd.DatetimeIndex(letzt.reindex(wc.index).to_numpy())
+        if len(wc) and n and d.index[-1].weekday() != tiefe.FREITAG:             # laufende Woche noch nicht abgeschlossen
+            wc = wc.iloc[:-1]
+        mk, ml = wc.rolling(kurz).mean(), wc.rolling(lang).mean()
+        hoch, _, bis_w = rueckenwind.kreuzungen(mk, ml, 1, rueckenwind.WOCHE_ANFLUG, rueckenwind.WOCHE_ANFLUG_TEMPO)
+        ii = d.index.get_indexer(wc.index[hoch]) if len(wc) else np.array([], int)
+        pos = wc.index.searchsorted(d.index, side="right") - 1
+        ok = pos >= 0
+        ue, bis = np.zeros(n, bool), np.full(n, np.nan)
+        ue[ok] = (mk > ml).to_numpy()[pos[ok]]
+        bis[ok] = np.asarray(bis_w)[pos[ok]]
+        aus.append({"name": name, "ebene": ebene, "kreuz": ii[ii >= 0], "ue": ue, "bis": bis})
+    return aus
 
 
 def verlauf(df):
@@ -115,13 +151,15 @@ def verlauf(df):
     if n < ENGE_LANG + 2:
         return aus
     gueltig = np.arange(n) >= ENGE_LANG + 1                       # wie signale: erst ab 52 Kerzen
-    kr = list(w["kreuz"])
-    for j, k in enumerate(kr):                                    # E1: erster Rücksetzer in 60 Tagen nach der Kreuzung
-        bis = min(k + KREUZ_FENSTER, (kr[j + 1] - 1) if j + 1 < len(kr) else n - 1, n - 1)
-        for i in range(k + 1, bis + 1):
-            if w["ue"][i] and w["rueck"][i]:
-                aus["e1"][i] = True
-                break
+    for p_ in kreuz_reihen(df):                                   # E7 am Kreuzungstag, E1 erster Rücksetzer danach
+        kr = list(p_["kreuz"])
+        aus["e7"][kr] = True
+        for j, k in enumerate(kr):
+            bis = min(k + KREUZ_FENSTER, (kr[j + 1] - 1) if j + 1 < len(kr) else n - 1, n - 1)
+            for i in range(k + 1, bis + 1):
+                if p_["ue"][i] and w["rueck"][i]:
+                    aus["e1"][i] = True
+                    break
     with np.errstate(invalid="ignore"):
         aus["e2"] = (w["a_k"] < ENGE_ANTEIL * w["a_l"]) & (c > w["m50"])
         aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:])
@@ -329,14 +367,17 @@ def naehe(df):
     if n < ENGE_LANG + 2:
         return None
     i = n - 1
-    kr = w["kreuz"]
-    k = int(kr[-1]) if len(kr) else None
+    kreuz = []
+    for p_ in kreuz_reihen(df):                                   # E1/E7: Lage an allen drei Kreuzungen
+        k_ = int(p_["kreuz"][-1]) if len(p_["kreuz"]) else None
+        kreuz.append({"name": p_["name"], "ebene": p_["ebene"], "ueber": bool(p_["ue"][i]),
+                      "seit": i - k_ if k_ is not None else None, "tag": w["d"].index[k_] if k_ is not None else None,
+                      "bis": None if p_["bis"][i] != p_["bis"][i] else int(p_["bis"][i])})
     hochs = np.nonzero(w["neu"][:i])[0]
     hoch_tag = int(hochs[-1]) if len(hochs) else None
     a = w["a"][i]
     return {"w": w, "kurs": w["c"][i], "atr": a,
-            "ueber": bool(w["ue"][i]), "kreuz_tag": w["d"].index[k] if k is not None else None,
-            "seit_kreuz": i - k if k is not None else None, "m100": w["m1"][i], "m350": w["m2"][i], "m50": w["m50"][i],
+            "kreuz": kreuz, "m50": w["m50"][i],
             "m200": w["m200"][i],
             "enge": w["a_k"][i] / w["a_l"][i] if w["a_l"][i] else None,
             "h10": w["h10"][i], "rueck_unten": w["h10"][i] - RUECK_BIS * a, "rueck_oben": w["h10"][i] - RUECK_VON * a,
