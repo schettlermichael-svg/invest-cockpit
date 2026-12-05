@@ -120,7 +120,7 @@ def _mitglieder(erg, art, g, setup, drei):
               '⚡ RS-Linie in 4 Wochen unter den besten 10 %</p></div>')
 
 
-KLASSEN_FARBE = (GRUEN, GRUEN, GELB, GELB, ROT)   # Garde, Angriff grün · Einzelkämpfer, Vorhut gelb · Rückzug rot
+KLASSEN_FARBE = (GRUEN, GRUEN, TEXT_2, GELB, TEXT_2)   # Garde, Angriff grün (Truppe Kraft) · Vorhut gelb (Warnung, einstieg33) · Einzelkämpfer, Rückzug ohne Unterschied (05.12.2026)
 MITGLIEDER_STIL = (
     f"<style>.mg{{margin:4px 0 12px 12px;padding:8px 12px;border-left:2px solid {RAND};font-size:13px}}"
     f".mg>div{{display:grid;grid-template-columns:110px 140px 70px 80px 1fr 90px;gap:8px;align-items:center;"
