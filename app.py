@@ -404,14 +404,14 @@ def einstiege_zeigen():
         return
     _seitenkopf("Einstiege", "Wo greife ich heute an?", erg)
     st.markdown(rw.einstiege_block(erg), unsafe_allow_html=True)
-    st.markdown(rw.ueberdehnung_block(erg, nur=("an50",)), unsafe_allow_html=True)
+    st.markdown(rw.an50_block(erg), unsafe_allow_html=True)
     with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
         st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
 
 
 def truppen_zeigen():
-    """Seite „Truppen“ (Micky 03.12.2026): wer hat Kraft und Nachschub? Kacheln, ▲▲▲, Überdehnung, Tabellen Garde bis
-    Rückzug mit allen Spalten (RS, Momentum, Nachschub, Volumen, Zahlen …)."""
+    """Seite „Truppen“ (Micky 03.12.2026, neu geordnet 05.12.2026): wer hat Kraft und Nachschub? Kacheln, dann nur die
+    Schlachtordnung (Garde bis Rückzug) mit Zeichen in jeder Spalte, ▲▲▲ als Auswahl und die Zeichenerklärung."""
     import rueckenwind as rw_kern
     import rueckenwind_seite as rw
     erg = _rueckenwind_stand()
@@ -420,21 +420,19 @@ def truppen_zeigen():
     _seitenkopf("Truppen", "Wer hat Kraft und Nachschub?", erg)
     with st.container(key="rueckenwind"):
         st.markdown(rw.kopf(erg, titel=False), unsafe_allow_html=True)
-        st.markdown(rw.dreifach_block(erg), unsafe_allow_html=True)    # eigene ▲▲▲-Liste (Micky 23.11.2026)
-        st.markdown(rw.ueberdehnung_block(erg), unsafe_allow_html=True)   # Überblick Überdehnung (03.12.2026)
         st.markdown(gestaltung.seite("<h3 style='margin:0'>Alle Titel in der Schlachtordnung</h3>"
                                      f"<p style='color:{gestaltung.TEXT_2};font-size:14px;margin:6px 0 0'>Schlachtordnung aus "
                                      "Front (Truppe vorne: 🦈, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ 70) und Nachschub (💰 Geld der Branche), "
                                      "gemessen 30.11.2026: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS-Linie "
                                      "steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne, 💰 rot · 4 Vorhut = RS-Linie steigt, 💰 gelb "
-                                     "oder rot · 5 Rückzug = Linie dreht nach unten oder fällt. In der Klasse: 🚀 mit Rang ≥ 70, "
-                                     "dann vorne, dann Geld der Branche, dann Rang. Alle Titel, nichts gefiltert. Maus auf eine Spaltenüberschrift erklärt ihre Zeichen; "
-                                     "Sektor, Branche, Thema, Rang und die Zahlen im Einzelnen stehen auf der Titelseite – "
-                                     "Titel anklicken."
+                                     "oder rot · 5 Rückzug = Linie dreht nach unten oder fällt. In der Klasse: wer heute einen "
+                                     "Einstieg hat (nach Stufe), dann ▲▲▲, dann Rang. Alle Titel, nichts gefiltert. Jede Spalte zeigt "
+                                     "nur Zeichen, leer heißt nichts – die Zeichenerklärung steht darunter; Sektor, Branche, "
+                                     "Thema und die Zahlen im Einzelnen stehen auf der Titelseite – Titel anklicken."
                                      "</p>", oben=8, unten=0), unsafe_allow_html=True)
         w1_, w2_ = st.columns([8, 2])               # Layout
         with w1_:
-            wl_ = st.radio("Titel", ["Alle", "Watchlist ◆", "Trade 🎯"], horizontal=True, key="rw_auswahl")
+            wl_ = st.radio("Titel", ["Alle", "Watchlist ◆", "Trade 🎯", "▲▲▲"], horizontal=True, key="rw_auswahl")
         with w2_:                                   # Titel neu rechnen (Micky 22.11.2026): ohne neuen Download
             if st.button("↻ Titel neu rechnen", use_container_width=True,
                          help="Rechnet den Rückenwind aller Titel neu – mit den Kursen und Zahlen des letzten Nachtlaufs, "
@@ -442,9 +440,13 @@ def truppen_zeigen():
                 with st.spinner("Rechne den Rückenwind aller Titel neu …"):
                     rw_kern.rechnen(netz=False)
                 st.rerun()
+        with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
+            st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)   # Micky 05.12.2026
         teile = rw.liste(erg, nur=None if wl_ == "Alle" else wl_.split()[0])
         spalten = {n: st.column_config.TextColumn(n, width=rw.BREITE[n], help=rw.SPALTEN_HILFE.get(n))
                    for n in rw.SPALTEN}
+        spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
+                                                        format="%d")
         spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.BREITE["Titel"])
         for name, df in teile.items():   # je Klasse ein Abschnitt (Micky 23.11.2026), Garde und Angriff offen
             with st.expander(f"{name} ({len(df)})", expanded=name in rw.ANGRIFF_OFFEN):
@@ -550,7 +552,9 @@ elif ansicht == "Performance":                 # Performance (16.11.2026): Kurve
 elif ansicht == "System":                      # die ganze Karte unseres Systems (Micky 27.11.2026)
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oberflaeche", "systemkarte.html"),
               encoding="utf-8") as f_:
-        st.markdown(f_.read().split("\n", 1)[1], unsafe_allow_html=True)   # erste Zeile = Hinweis für die Pflege
+        import rueckenwind_seite
+        st.markdown(f_.read().split("\n", 1)[1].replace("{{ZEICHEN_DER_LISTE}}", rueckenwind_seite.erklaerung_karten()),
+                    unsafe_allow_html=True)   # erste Zeile = Hinweis für die Pflege; Abschnitt 5 aus der ERKLAERUNG
     import depotleiste
     st.markdown(gestaltung.seite(gestaltung.karte(depotleiste.kronleuchter_erklaerung()), oben=0, unten=12),
                 unsafe_allow_html=True)                # Kronleuchter-Exit erklärt (Micky 04.12.2026)

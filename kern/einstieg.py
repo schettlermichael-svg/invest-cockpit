@@ -62,7 +62,7 @@ NORMAL_TAGE = 20                                      # „normalisiert“ steht
 UEBERNAHME_ATR, UEBERNAHME_FAKTOR, UEBERNAHME_SPANNE = 0.01, 3.0, 0.03   # 🤝 festgenagelt: Schwankung 5 Tage ≤ 1 % des
 UEBERNAHME_TAGE, UEBERNAHME_VOR = 5, 20               # Kurses, ≤ ⅓ der üblichen (Median des Jahres davor), Spanne 5 Tage ≤ 3 %
 AN50_ATR = 1.0                                        # „an der 50er“: Schluss höchstens 1 ATR darüber (einstieg18: +0,46 R)
-UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⚠️", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
+UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⏳", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
 EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.86), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "EP-Gap", 0.71),

@@ -352,8 +352,8 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene="Tag"):
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(tk) or {}
     kreis = zeichen.laden()
     kr = rw._kreis(tk, kreis)
-    lage = rw._lage_zeichen(x, zirkel.feld(tk)) if x else "–"
-    warn = rw._warnung(x, kr) if x else "–"
+    lage = (rw._lage_zeichen(x, zirkel.feld(tk), wort=True) if x else "") or "–"
+    warn = (rw._warnung(x, kr, wort=True) if x else "") or "–"
     zeilen = [("LINIEN UND KANAL", None, None),
               (f"50er {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),

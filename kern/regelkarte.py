@@ -299,10 +299,10 @@ BEREICHE = [
                "gemessen, Front × Nachschub): 1 Garde = vorne (🦈, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70) mit 💰 grün · 2 Angriff = "
                "vorne mit 💰 gelb oder RS-Linie steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne mit 💰 rot · 4 Vorhut = "
                "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 robust 1,39 · 1,24 · 1,22 · 1,19 · 1,15. Das Volumen "
-               "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse: 🚀 mit Rang ≥ 70, vorne, 💰, Rang.",
+               "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse seit 05.12.2026 (Micky): Einstieg heute (nach "
+               "Stufe), dann ▲▲▲, dann Rang (vorher 🚀 mit Rang ≥ 70, vorne, 💰, Rang).",
          messung=["rueckenwind.rechnen", "rs.hoch", "rueckenwind_seite.wetterkarte", "rueckenwind_seite.gruppen",
-                  "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten",
-                  "rueckenwind_seite.dreifach_block"], pruefer=[],
+                  "rueckenwind_seite._zufluss", "rueckenwind_seite.liste", "rueckenwind_seite.titel_karten"], pruefer=[],
          luecke="kein Prüfer sieht die Rückenwind-Seite (der Gruppen-Prüfer sieht nur Geldfluss und Feld der Gruppen)"),
     dict(name="Termine der Zahlen 📅", quelle="Micky (Zahlen nicht im Trade überraschen lassen); gemessen einstieg22/29 (04.12.2026)",
          regel="Kein Ertrags-Signal: Einstiege bis 5 Handelstage vor den Zahlen bringen im Schnitt nicht weniger "
@@ -319,11 +319,19 @@ BEREICHE = [
                "Zahlen grün 1,35, 🏜️ 1,27 – jeweils gegen die übrigen). Zahlen grün ist darum raus. ▲▲▲ gibt es nur, "
                "solange nach einer Korrektur des Markts das Fenster offen ist. Mit E1–E5 (einstieg22, 03.12.2026, Kronleuchter-Exit): "
                "in der Truppe ▲▲▲ +1,04 R gegen +0,67 ohne, in 4 von 4 Abschnitten vorn; alle Titel +1,05 gegen +0,53, 4 von 4.",
-         messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_block",
+         messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_liste",
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
          "machen, einheitlich; neu 05.12.2026 nach dem heutigen Maß (Entscheidung im Konzept-Doc)",
-         regel="Seit 05.12.2026: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪) · RS (🦈 🥷 Pfeil) · "
+         regel="Seite Truppen neu geordnet (Micky 05.12.2026 abends: „man kann sich hier wirklich schlecht orientieren“): "
+               "Kacheln (▲▲▲, Garde bis Rückzug, Branchen), dann nur die Schlachtordnung; ▲▲▲ als Auswahl neben Alle, "
+               "Watchlist, Trade; die ▲▲▲-Tabelle, der Überdehnungs-Block (5 Tabellen) und die Kacheln Überdehnt und An der "
+               "50er raus (↘ an der 50er bleibt auf der Seite Einstiege, an50_block). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
+               "(einzige Zahl) · Einstieg (🟢/🟡/⚪ E1–E6, 🚩, 🐻) · 🌡️ (⚠️ überdehnt · ⏳ wirkt nach · ↗ · ✓ · ↘ · 🤝) · RS "
+               "(🦈 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ⤵ ✚ 10/40 W ◆ Enge W) · ⚠️ Warnung (🔝 📉 🕳️ ⛈️; Vorhut ist "
+               "der Abschnitt) · 📅 mit Datum, ⚠️ bis 7 Tage. Leer = nichts, kein „–“. ⚔️ Kraft raus (folgt aus der Klasse). "
+               "Zeichenerklärung zum Aufklappen aus ERKLAERUNG – dieselbe Quelle für den Hinweis an der Spalte und Abschnitt 5 "
+               "der Systemkarte. Vorher seit 05.12.2026 morgens: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪) · RS (🦈 🥷 Pfeil) · "
                "Momentum (🚀) · 💰 Nachschub · Lage (📈 Livermores Spalte Aufwärtstrend · ✚ Kreuzung 50/200 heute · ⤵ mehr als 25 % "
                "unter dem 52-Wochen-Schlusshoch) · ⚠️ Warnung (🔝 am Hoch ≤ 3 % · 📉 Schwäche in der Stärke · 🕳️ RS-Linie am "
                "52-Wochen-Tief · Vorhut · ⛈️ Sturm) · 📅 Zahlen. Maßstab: in Liste und Chart, wer in 4 von 4 Abschnitten vorn liegt "
@@ -337,7 +345,9 @@ BEREICHE = [
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
                "Eigenkapitalrendite, Institutionen) · Zufluss-Ampel verkehrt, beim Titel und bei der Gruppe (Branche/Sektor: Zufluss 1,21/1,19, Abfluss 1,32/1,42 – darum auch aus Branchen-Tabelle und Zirkel-Übersicht raus, 01.12.2026) · Hoch und ✈️ ohne eigenen Beitrag · Tore R und "
                "O ohne Vorteil · Tor A (Auslöser) mit Stopp gemessen ohne Vorteil: ✓-Tag +0,24 R gegen beliebigen Tag derselben Klasse +0,30 R, in 4 von 4 Abschnitten dahinter (ausloeser_r.py, 01.12.2026); der Stand steht im Setup · 🐺 doppelt zur Klasse · Momentum-Pfeile ungemessen. Auf der Titelseite stehen sie weiter – außer der Fundament-Karte, seit 03.12.2026 entfernt (Micky).",
-         messung=["rueckenwind_seite.liste", "rueckenwind_seite.dreifach_block"], pruefer=[], luecke="kein Prüfer"),
+         messung=["rueckenwind_seite.liste", "rueckenwind_seite.einstiege_kurz", "rueckenwind_seite._ueber_zeichen",
+                  "rueckenwind_seite.erklaerung_html", "rueckenwind_seite.erklaerung_karten"], pruefer=[],
+         luecke="kein Prüfer"),
     dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",
          regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
                "nichts. Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70): VIX-Rang ab 80 1,62 · 50–80 1,25 · unter 50 1,10; "
@@ -516,14 +526,14 @@ BEREICHE = [
          "Überdehnung zubewegt … ob normalisiert“)",
          regel="Abstand des Tagesschlusses zur 350-Tage-Linie in ATR 20 (Wilder). ⚠️ überdehnt ab 10 ATR: dort zu kaufen "
                "ist der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T, 3 von 4 Abschnitten), ein Short verliert "
-               "trotzdem (−0,24 R). ⚠️ wirkt nach, bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
+               "trotzdem (−0,24 R). ⏳ wirkt nach (bis 05.12.2026 ⚠️), bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
                "normalisiert 20 Tage ab der Berührung (Kauf dort +0,45 R); ↗ nähert sich bei 7–10 ATR (nur Hinweis, "
                "+0,52 R). ↘ an der 50er: wirkt nach und heute höchstens 1 ATR über der 50er, oder heute normalisiert "
-               "(+0,46 R) – Kachel, eigene Gruppe, im Einstieg „· ↘ an der 50er“ und in der Morgenmeldung (Garde, Angriff, "
+               "(+0,46 R) – eigene Gruppe auf der Seite Einstiege, Zeichen in der Liste, im Einstieg „· ↘ an der 50er“ und in der Morgenmeldung (Garde, Angriff, "
                "Watchlist, Trade einzeln, die übrigen als Zahl); im Einstieg sonst „· ⚠️ überdehnt“. Die klassischen Zeichen (Climax-Tag, RSI 80, +25 % in 15 Tagen, 25 % über der 50er, "
                "Bollinger) tragen als Warnung nicht.",
          messung=["einstieg.ueberdehnung", "einstieg.ueberdehnung_wort", "rueckenwind._ueberdehnung",
-                  "rueckenwind_seite.ueberdehnung_block", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
+                  "rueckenwind_seite.an50_block", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Front, Boden, Unterkante behalten“)",
          regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Gelände, Truppe, Rang, Lage) · 2 Wie nah ist ein "
@@ -659,6 +669,7 @@ GEFALLEN = ("_swing_kanten", "festungen", "BAHN_JAHRE", "FESTUNG_ABSTAND", "FEST
             "leiter", "LEITER_ATR", "treppe", "TREPPE_WORT", "gegenzeichen", "zwei_kerzen",
             "freitag", "FREITAG_SCHLUSS_PCT", "bahn",
             "_volumen_zeichen", "_absorption", "elite", "RANG_ELITE", "einigkeit", "profil_anker_laden", "profil_anker_setzen",
+            "dreifach_block", "ueberdehnung_block", "UEBER_GRUPPEN", "_ordnung", "AMPEL_ORDNUNG",
             "STELLUNGEN_JE_SEITE")   # 🎖️ Elite 05.12.2026 raus (einstieg24: Rang 90+ nicht stärker)   # Volumen-Spalte 05.12.2026 raus (🏜️ ohne Vorteil, 🧲 nur Karte)   # Freitag (einstieg26) und ✈️ (einstieg27) gemessen ohne Vorteil       # Leiter: Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“, entfernt 04.12.2026
 GEFALLEN_MODULE = ("chart", "leiter", "tore", "zonenchart", "tageschart")   # alte Charts – der eine Chart ist kanalchart (05.12.2026)
 
