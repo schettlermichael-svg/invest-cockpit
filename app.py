@@ -59,7 +59,7 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Lage", "Einstiege", "Truppen", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
+ansicht_liste = ["Lage", "Einstiege", "Truppen", "Kreuzungen", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
 # Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
 # jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
@@ -455,6 +455,35 @@ def truppen_zeigen():
                              column_config=spalten)
 
 
+def kreuzungen_zeigen():
+    """Seite „Kreuzungen“ (Micky 05.12.2026): wo kreuzen die Linien nach oben, und wo nähern sie sich? Kacheln je
+    Kreuzung, dann je Kreuzung eine Tabelle mit denselben Zeichen wie auf der Seite Truppen. Nur Long, nur Gemessenes
+    (einstieg31/40/42); die Kreuzungen nach unten tragen weder als Warnung noch als Short (einstieg42/43)."""
+    import rueckenwind_seite as rw
+    erg = _rueckenwind_stand()
+    if not erg:
+        return
+    _seitenkopf("Kreuzungen", "Wo kreuzen die Linien?", erg)
+    teile = rw.kreuzungen_liste(erg)
+    st.markdown(rw.kreuz_kacheln(teile), unsafe_allow_html=True)
+    with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
+        st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)
+    spalten = {n: st.column_config.TextColumn(n, width=rw.KREUZ_BREITE[n], help=rw.SPALTEN_HILFE.get(n))
+               for n in rw.KREUZ_SPALTEN}
+    spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.KREUZ_BREITE["Titel"])
+    spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.KREUZ_BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
+                                                    format="%d")
+    for name, ebene, erkl, df in teile:
+        with st.expander(f"{name} ({len(df)}) · {ebene}", expanded=bool(len(df))):
+            st.caption(erkl)
+            if len(df):
+                st.dataframe(df, hide_index=True, use_container_width=True,
+                             height=min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
+                             column_config={k: v for k, v in spalten.items() if k in df.columns})
+            else:
+                st.caption("heute keiner")
+
+
 def stroemung_zeigen():
     """Seite „Strömung“ (Micky 03.12.2026): wohin fließt das Geld? Wetterkarte, Gruppen nach Geldfluss; der Zirkel
     (Jahreszeit) nur als Beschreibung."""
@@ -530,9 +559,10 @@ def datenstand_zeigen():
 
 if ansicht == "Lage":                          # vier Seiten statt Rückenwind (Micky 03.12.2026)
     zeigen("uebersicht")
-elif ansicht in ("Einstiege", "Truppen", "Strömung"):
+elif ansicht in ("Einstiege", "Truppen", "Kreuzungen", "Strömung"):
     try:
-        {"Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Strömung": stroemung_zeigen}[ansicht]()
+        {"Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Kreuzungen": kreuzungen_zeigen,
+         "Strömung": stroemung_zeigen}[ansicht]()
     except Exception as e:  # noqa: BLE001
         _fehler(e)
     if ansicht == "Truppen":                   # Werkzeug unten: Watchlists verwalten · Layout

@@ -664,18 +664,12 @@ def erklaerung_karten():
                    + '</ul></div>' for sp, zeilen in ERKLAERUNG)
 
 
-def liste(erg, nur=None):
-    """Alle Titel nach Schlachtordnung (Micky 23.11.2026, neu geordnet 05.12.2026): je Klasse ein Abschnitt, jede
-    Spalte ein fester Satz Zeichen (ERKLAERUNG), leer = nichts. In der Klasse: Einstieg heute (nach Stufe), dann ▲▲▲,
-    dann Rang. Nichts gefiltert; ohne Daten grau mit Grund. nur = "Watchlist", "Trade" oder "▲▲▲".
-    → {Abschnitt: DataFrame} in der Reihenfolge Garde … Rückzug, ohne Klasse, ohne Daten."""
+def _kontext(erg):
+    """Was jede Zeile der Listen braucht, einmal gelesen: Watchlists, Kreislauf, Zirkel-Feld, Einstiege, ▲▲▲, Ordnung."""
     import einstieg
     import watchlists
     import zeichen
     import zirkel
-    wl = watchlists.laden()
-    kreis = zeichen.laden()
-    feld = zirkel.feld()
     ein, drei_ = einstiege_kurz(), {t_ for t_, _ in dreifach_liste(erg)}
     folge = {**{z_: i for i, z_ in enumerate(einstieg.STUFE.values())}, "🐻": len(einstieg.STUFE)}
 
@@ -683,24 +677,94 @@ def liste(erg, nur=None):
         tk, x = p
         return (klasse(x) or len(KLASSEN) + 1, folge.get(ein.get(tk, "").split(" ")[0], len(folge)),
                 tk not in drei_, -(x.get("rang") or 0))
+    return {"wl": watchlists.laden(), "kreis": zeichen.laden(), "feld": zirkel.feld(), "ein": ein, "drei": drei_,
+            "ordnung": ordnung, "stand": erg["stand"]}
+
+
+def _zeile(tk, x, kx):
+    """Eine Zeile der Schlachtordnung: jede Spalte ein fester Satz Zeichen (ERKLAERUNG), leer = nichts."""
+    termin, warn = _termin(x, kx["stand"])
+    drei = " ▲▲▲" if tk in kx["drei"] else ""
+    k_ = _kreis(tk, kx["kreis"])
+    return {"Titel": _link(tk, tk + _marke(tk, kx["wl"]) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
+            "Rang": x.get("rang"), "Einstieg": kx["ein"].get(tk, ""), "🌡️ Überdehnung": _ueber_zeichen(x),
+            "RS": _rs(x, k_), "🚀 Momentum": _momentum_zeichen(x), "💰 Nachschub": PUNKT[x["geld_ampel"]],
+            "Lage": _lage_zeichen(x, kx["feld"].get(tk) or {}), "⚠️ Warnung": _warnung(x, k_, vorhut=False),
+            "📅 Zahlen": (f'📅 {termin.split(" ")[0]}' + (" ⚠️" if "Lückenrisiko" in termin else "") if warn else "")}
+
+
+def liste(erg, nur=None):
+    """Alle Titel nach Schlachtordnung (Micky 23.11.2026, neu geordnet 05.12.2026): je Klasse ein Abschnitt, jede
+    Spalte ein fester Satz Zeichen (ERKLAERUNG), leer = nichts. In der Klasse: Einstieg heute (nach Stufe), dann ▲▲▲,
+    dann Rang. Nichts gefiltert; ohne Daten grau mit Grund. nur = "Watchlist", "Trade" oder "▲▲▲".
+    → {Abschnitt: DataFrame} in der Reihenfolge Garde … Rückzug, ohne Klasse, ohne Daten."""
+    kx = _kontext(erg)
+    wl, drei_ = kx["wl"], kx["drei"]
     abschnitte = {f"{i} · {n}": [] for i, n in enumerate(KLASSEN, 1)}
     abschnitte["ohne Klasse"], abschnitte["ohne Daten"] = [], []
-    for tk, x in sorted(erg["titel"].items(), key=ordnung):
+    for tk, x in sorted(erg["titel"].items(), key=kx["ordnung"]):
         if (nur == "▲▲▲" and tk not in drei_) or (nur and nur != "▲▲▲" and tk not in wl[nur]):
             continue
-        termin, warn = _termin(x, erg["stand"])
         k = klasse(x)
-        drei = " ▲▲▲" if tk in drei_ else ""
-        abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append({
-            "Titel": _link(tk, tk + _marke(tk, wl) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
-            "Rang": x.get("rang"), "Einstieg": ein.get(tk, ""), "🌡️ Überdehnung": _ueber_zeichen(x),
-            "RS": _rs(x, _kreis(tk, kreis)), "🚀 Momentum": _momentum_zeichen(x),
-            "💰 Nachschub": PUNKT[x["geld_ampel"]], "Lage": _lage_zeichen(x, feld.get(tk) or {}),
-            "⚠️ Warnung": _warnung(x, _kreis(tk, kreis), vorhut=False),
-            "📅 Zahlen": (f'📅 {termin.split(" ")[0]}' + (" ⚠️" if "Lückenrisiko" in termin else "") if warn else "")})
+        abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append(_zeile(tk, x, kx))
     for o in erg.get("ohne_daten") or []:       # nicht rechenbar: grau mit Grund, damit nichts still fehlt
         if nur and (nur == "▲▲▲" or o["tk"] not in wl[nur]):
             continue
         abschnitte["ohne Daten"].append({"Titel": _link(o["tk"], o["tk"] + _marke(o["tk"], wl)), "Einstieg": o["grund"]})
     return {n: pd.DataFrame(r, columns=SPALTEN).fillna({c: "" for c in SPALTEN if c != "Rang"})
             for n, r in abschnitte.items() if r}
+
+
+KREUZ_ABSCHNITTE = (   # Seite Kreuzungen (Micky 05.12.2026): Feld in rueckenwind, Name, Ebene, Erklärung mit Messung
+    ("kreuz_50_200", "✚ 50/200 – heute gekreuzt", "Tag", "die 50er schließt heute über der 200er (+0,61 gegen +0,42 R, "
+     "Truppe +1,25 gegen +0,49, 3 von 4)"),
+    ("kreuz_100_350", "✚ 100/350 – heute gekreuzt", "Tag", "die 100er schließt heute über der 350er – das Fenster von E1 "
+     "beginnt (+0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4)"),
+    ("kreuz_10_40", "✚ 10/40 W – in den letzten 4 Wochen gekreuzt", "Woche", "die 10-Wochen-Linie kreuzte die 40-Wochen-"
+     "Linie (+0,59 gegen +0,42 R, Truppe +1,12 gegen +0,49, 3 von 4)"),
+    ("naht_50_200", "↗ 50/200 – die Kreuzung naht", "Tag", "die 50er läuft auf die 200er zu, Kreuzung bei gleichem Tempo "
+     "in höchstens 10 Tagen (+0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4)"),
+    ("naht_100_350", "↗ 100/350 – die Kreuzung naht", "Tag", "die 100er läuft auf die 350er zu, Kreuzung in höchstens "
+     "10 Tagen (+0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4)"),
+    ("naht_10_40", "↗ 10/40 W – die Kreuzung naht", "Woche", "die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen "
+     "(+0,61 gegen +0,42 R, Truppe +1,36 gegen +0,49, 3 von 4)"))
+KREUZ_SPALTEN = ("Titel", "Klasse", "Kreuzung in") + SPALTEN[1:]
+KREUZ_BREITE = {**BREITE, "Klasse": 120, "Kreuzung in": 95}   # Layout: px
+
+
+def kreuz_kacheln(teile):
+    """Kacheln der Seite Kreuzungen: je Kreuzung die Zahl der Titel heute, davon in der Truppe (Garde, Angriff)."""
+    import rueckenwind
+    kacheln = []
+    for name, ebene, _, df in teile:
+        truppe = int(df["Klasse"].isin([f"{i} · {KLASSEN[i - 1]}" for i in rueckenwind.ANGRIFF_KLASSEN]).sum()) if len(df) else 0
+        kacheln.append(f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;'
+                       f'min-width:170px"><div style="color:{TEXT_2};font-size:13px">{t(name.split(" – ")[0])} · {ebene}</div>'
+                       f'<div style="color:{GRUEN if len(df) else TEXT_3};font-size:26px;font-weight:600">{len(df)}</div>'
+                       f'<div style="color:{TEXT_3};font-size:12px">davon Truppe {truppe}</div></div>')   # Layout
+    return seite('<div style="display:flex;flex-wrap:wrap;gap:12px">' + "".join(kacheln) + '</div>'
+                 f'<p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">Nur Kreuzungen nach oben und ihr Anflug – '
+                 f'gemessen und tragend. Die Kreuzungen nach unten tragen weder als Warnung für Long (einstieg42) noch als '
+                 f'Short (einstieg43: alle −0,13 bis −0,21 R nach 20 Tagen).</p>', oben=8, unten=0)   # Layout
+
+
+def kreuzungen_liste(erg):
+    """Seite Kreuzungen (Micky 05.12.2026: „eine eigene seite nur mit den kreuzungen … auch die titel, wo sich die
+    linien zum kreuzen nähern“): je Kreuzung ein Abschnitt, alle Titel, die Truppe (Garde, Angriff) zuerst, dann wie
+    auf der Seite Truppen. Nur Long – die Kreuzungen nach unten tragen weder als Warnung (einstieg42) noch als Short
+    (einstieg43). → [(Name, Ebene, Erklärung, DataFrame)]."""
+    kx = _kontext(erg)
+    aus = []
+    for feld_, name, ebene, erkl in KREUZ_ABSCHNITTE:
+        zeilen = []
+        for tk, x in sorted(erg["titel"].items(), key=kx["ordnung"]):
+            if not x.get(feld_):
+                continue
+            k = klasse(x)
+            z_ = _zeile(tk, x, kx)
+            z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""
+            z_["Kreuzung in"] = (f'≈ {x[feld_]} {"W" if ebene == "Woche" else "T"}' if feld_.startswith("naht") else "")
+            zeilen.append(z_)
+        spalten = [c for c in KREUZ_SPALTEN if c != "Kreuzung in" or feld_.startswith("naht")]
+        aus.append((name, ebene, erkl, pd.DataFrame(zeilen, columns=spalten)))
+    return aus

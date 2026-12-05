@@ -122,7 +122,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     kr_ = {k: v[s0:] for k, v in rueckenwind.kreuzung_reihen(cs).items()} if ist_tag else {}
     kreuz_w = enge_w = naht_w = leer
     if ebene == "Woche":                                                             # einstieg40/42: tragen auf der Woche
-        k_, _, en_, na_ = rueckenwind.woche_reihen(df)
+        k_, _, en_, na_, _ = rueckenwind.woche_reihen(df)
         kreuz_w, enge_w, naht_w = k_[s0:], en_[s0:], na_[s0:]
     m100 = cs.rolling(einstieg.KREUZ_SCHNELL).mean().to_numpy()[s0:] if ist_tag else None
     gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}
@@ -300,7 +300,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             elif kr_[f"naht_{k_}"][i] and not (i and kr_[f"naht_{k_}"][i - 1]):     # ↗ erster Tag des Anflugs
                 A(f'<text x="{X(i):.1f}" y="{Y(wert) - 8 - tiefer:.1f}" fill="{TEXT_2}" font-size="10" '  # Layout
                   f'text-anchor="middle">↗ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} läuft auf die {lang_} zu – '
-                  f'Kreuzung in höchstens 10 Tagen bei gleichem Tempo ({KREUZ_MESSUNG["↗ " + name_]})</title></text>')
+                  f'Kreuzung bei gleichem Tempo in ≈ {kr_[f"bis_{k_}"][i]:.0f} Tagen ({KREUZ_MESSUNG["↗ " + name_]})</title></text>')
     for wert, farbe, strich, name in (((t or {}).get("einstieg"), TEXT, "6 4", "Kauf"),          # der Trade
                                       ((t or {}).get("stopp"), ROT, "", "Stopp 3 ATR"),
                                       ((position or {}).get("einstieg"), BLAU, "6 4", "Einstieg"),

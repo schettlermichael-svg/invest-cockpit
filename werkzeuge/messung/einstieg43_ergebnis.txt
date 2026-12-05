@@ -1,0 +1,33 @@
+Kreuzungen nach unten als Short (einstieg43.py, 05.12.2026, Micky: „Ja, erst messen“ – Kreuzungen nach unten und im
+
+
+
+--- alle Titel ---
+                     Zeichen      n  Ø R 5 T  Ø R 20 T  Ø R 70 T  Ø R Kronleuchter             20 T je Abschnitt vorn (von 4) Urteil (20 T)
+        beliebiger Tag short 646190    -0.04     -0.13     -0.28             -0.38 -0.12 / -0.19 / -0.04 / -0.15                           
+   ✖ 50/200 nach unten heute   8929    -0.04     -0.13     -0.33             -0.40 -0.13 / -0.20 / -0.06 / -0.18            0   trägt nicht
+      ↘ 50/200 naht (≤ 10 T)  93692    -0.04     -0.13     -0.33             -0.40 -0.12 / -0.19 / -0.05 / -0.18            1   trägt nicht
+  ✖ 100/350 nach unten heute   5083    -0.04     -0.20     -0.35             -0.44 -0.16 / -0.70 / -0.06 / -0.20            0   trägt nicht
+     ↘ 100/350 naht (≤ 10 T)  52559    -0.03     -0.15     -0.27             -0.36 -0.15 / -0.33 / -0.04 / -0.19            0   trägt nicht
+✖ 10/40 W nach unten (≤ 4 W) 185501    -0.04     -0.15     -0.33             -0.40 -0.11 / -0.31 / -0.07 / -0.19            1   trägt nicht
+      ↘ 10/40 W naht (≤ 4 W) 181315    -0.04     -0.12     -0.33             -0.40 -0.12 / -0.16 / -0.06 / -0.16            2   trägt nicht
+
+--- Gelände steigt nicht ---
+                     Zeichen      n  Ø R 5 T  Ø R 20 T  Ø R 70 T  Ø R Kronleuchter     20 T je Abschnitt vorn (von 4) Urteil (20 T)
+        beliebiger Tag short 127535    -0.04     -0.11     -0.35             -0.45 -0.25 / -0.04 / -0.26                           
+   ✖ 50/200 nach unten heute   2585    -0.08     -0.21     -0.47             -0.55 -0.15 / -0.13 / -0.42            1   trägt nicht
+      ↘ 50/200 naht (≤ 10 T)  24361    -0.06     -0.18     -0.41             -0.50 -0.14 / -0.12 / -0.37            1   trägt nicht
+  ✖ 100/350 nach unten heute   1725    -0.05     -0.16     -0.42             -0.50 -0.32 / -0.06 / -0.31            0   trägt nicht
+     ↘ 100/350 naht (≤ 10 T)  17453    -0.04     -0.15     -0.41             -0.49 -0.36 / -0.02 / -0.30            1   trägt nicht
+✖ 10/40 W nach unten (≤ 4 W)  51473    -0.08     -0.21     -0.45             -0.52 -0.17 / -0.13 / -0.42            1   trägt nicht
+      ↘ 10/40 W naht (≤ 4 W)  42550    -0.07     -0.17     -0.41             -0.49 -0.12 / -0.12 / -0.33            1   trägt nicht
+
+--- RS-Linie fällt (20 T) ---
+                     Zeichen      n  Ø R 5 T  Ø R 20 T  Ø R 70 T  Ø R Kronleuchter             20 T je Abschnitt vorn (von 4) Urteil (20 T)
+        beliebiger Tag short 323001    -0.04     -0.14     -0.28             -0.39 -0.15 / -0.20 / -0.04 / -0.16                           
+   ✖ 50/200 nach unten heute   6551    -0.05     -0.14     -0.32             -0.41 -0.12 / -0.22 / -0.07 / -0.19            1   trägt nicht
+      ↘ 50/200 naht (≤ 10 T)  67253    -0.04     -0.14     -0.32             -0.39 -0.15 / -0.18 / -0.06 / -0.18            2   trägt nicht
+  ✖ 100/350 nach unten heute   3269    -0.05     -0.26     -0.40             -0.49 -0.19 / -1.01 / -0.10 / -0.20            0   trägt nicht
+     ↘ 100/350 naht (≤ 10 T)  33005    -0.04     -0.19     -0.30             -0.39 -0.15 / -0.47 / -0.08 / -0.20            1   trägt nicht
+✖ 10/40 W nach unten (≤ 4 W) 114673    -0.04     -0.17     -0.34             -0.42 -0.12 / -0.40 / -0.08 / -0.20            1   trägt nicht
+      ↘ 10/40 W naht (≤ 4 W) 125248    -0.04     -0.13     -0.32             -0.39 -0.16 / -0.15 / -0.07 / -0.15            2   trägt nicht
