@@ -139,7 +139,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     pmin, pmax = min(werte), max(werte)
     rand = (pmax - pmin) * 0.05 or 1  # Layout
     pmin, pmax = pmin - rand, pmax + rand
-    ende = B - (PROFIL_B if profil_an else 0) - 92                                 # Layout: Platz für Etiketten
+    ende = B - (PROFIL_B if profil_an else 0) - 120                                # Layout: Platz für Etiketten
     X = lambda i: LINKS + (ende - LINKS) * (i + 0.5) / N                           # noqa: E731  Layout
     Y = lambda y: OBEN + KURSFELD_H * (1 - (y - pmin) / (pmax - pmin))                 # noqa: E731
     halb = (ende - LINKS) / N / 2
