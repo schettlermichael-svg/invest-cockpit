@@ -563,10 +563,13 @@ def _relativ(k, wort):
 def _lage_zeichen(x, f):
     """Lage als Zeichen (Micky 05.12.2026, nur Gemessenes, Tag): 📈 Livermores Spalte heute Aufwärtstrend (einstieg27:
     +0,92 gegen +0,75 R, 4 von 4) · ✚ Kreuzung 50/200 heute (einstieg31: +0,63 gegen +0,43 R, 3 von 4) · ⤵ mehr als
-    25 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,63 gegen +0,36 R, 4 von 4)."""
+    25 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,63 gegen +0,36 R, 4 von 4) · Woche (einstieg40, Micky 05.12.2026):
+    ✚ 10/40 W Kreuzung der 10er über die 40er in den letzten 4 Wochen (Truppe +1,18 gegen +0,73 R, 3 von 4) · ◆ Enge W
+    die letzte Woche ruhig (alle Titel +0,71 gegen +0,42 R, 3 von 4)."""
     ab = x.get("abstand_hoch")
     return " ".join(z_ for z_, ja in (("📈", f.get("lv_spalte") == "AT"), ("✚ 50/200", x.get("kreuz_50_200")),
-                                      ("⤵ >25 %", ab is not None and ab > WEIT_UNTER_HOCH)) if ja) or "–"
+                                      ("⤵ >25 %", ab is not None and ab > WEIT_UNTER_HOCH),
+                                      ("✚ 10/40 W", x.get("kreuz_10_40")), ("◆ Enge W", x.get("enge_woche"))) if ja) or "–"
 
 
 def _warnung(x, k=None):
@@ -601,7 +604,7 @@ TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
 BREITE = {"Titel": 120, "Einstieg": 270, "🌡️ Überdehnung": 180, "⚔️ Kraft": 60, "RS": 110, "Momentum": 70, "💰 Nachschub": 85,
-          "Lage": 110, "⚠️ Warnung": 170, "📅 Zahlen": 95}   # Layout: px
+          "Lage": 150, "⚠️ Warnung": 170, "📅 Zahlen": 95}   # Layout: px
 SPALTEN = ("Titel", "Einstieg", "🌡️ Überdehnung", "⚔️ Kraft", "RS", "Momentum", "💰 Nachschub", "Lage", "⚠️ Warnung",
            "📅 Zahlen")
 # Micky 05.12.2026 (Maßstab: in Liste und Chart 4 von 4 Abschnitten vorn oder 3 von 4 mit ≥ +0,10 R; Warnungen
@@ -635,7 +638,9 @@ SPALTEN_HILFE = {
     "💰 Nachschub": "Fließt Geld hinein? Sektor, Branche, Thema: 🟢 zwei vorne, keine schwächelnd (einstieg33: +0,50 gegen +0,39 R, 3 von 4)",
     "Lage": "📈 Livermores Spalte heute Aufwärtstrend (einstieg27: +0,92 gegen +0,75 R, 4 von 4) · ✚ 50/200: die 50er kreuzt "
             "heute die 200er (einstieg31: +0,63 gegen +0,43 R, 3 von 4) · ⤵ >25 %: mehr als 25 % unter dem 52-Wochen-"
-            "Schlusshoch (einstieg33: +0,63 gegen +0,36 R, 4 von 4)",
+            "Schlusshoch (einstieg33: +0,63 gegen +0,36 R, 4 von 4) · Woche (einstieg40, letzte abgeschlossene Woche): ✚ 10/40 W = "
+            "die 10-Wochen-Linie kreuzte in den letzten 4 Wochen die 40-Wochen-Linie (Truppe +1,18 gegen +0,73 R, 3 von 4) · "
+            "◆ Enge W = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel +0,71 gegen +0,42 R, 3 von 4)",
     "⚠️ Warnung": "🔝 am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R) · "
                   "📉 Schwäche in der Stärke (+0,30 gegen +0,49 R, 4 von 4 hinten) · 🕳️ RS-Linie am 52-Wochen-Tief (+0,31 "
                   "gegen +0,47 R, 4 von 4) · Vorhut (+0,34 gegen +0,45 R, 4 von 4) · ⛈️ Sturm im Zirkel (Einstiege der "

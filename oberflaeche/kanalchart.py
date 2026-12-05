@@ -73,10 +73,8 @@ def bild(e, t=None, rs=None, gd=(), profil_an=True, position=None, tk=None, lauf
     kreuz = rueckenwind.kreuzung_reihe(cs)[s0:] if ist_tag else np.zeros(N, bool)
     kreuz_w = enge_w = np.zeros(N, bool)
     if ebene == "Woche":                                                             # einstieg40: tragen auf der Woche
-        ue_ = m50 > m200
-        kreuz_w = ue_ & ~np.r_[False, ue_[:-1]] & ~np.isnan(np.r_[np.nan, m200[:-1]])
-        with np.errstate(invalid="ignore"):
-            enge_w = (w["a_k"] / w["a_l"])[s0:] < einstieg.ENGE_ANTEIL
+        k_, _, en_ = rueckenwind.woche_reihen(df)
+        kreuz_w, enge_w = k_[s0:], en_[s0:]
     gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}
     hai = ninja = rs_l = None
     if rs and rs.get("index") is not None:

@@ -340,6 +340,41 @@ def _uebernahme(tk, B):
         return False
 
 
+WOCHE_KURZ, WOCHE_LANG, WOCHE_KREUZ_WOCHEN = 10, 40, 4   # ✚ 10/40: Kreuzung in den letzten 4 Wochen (einstieg40.py)
+
+
+def woche_reihen(w):
+    """Die zwei gemessenen Zeichen der Woche je Wochenkerze (einstieg40.py, Micky 05.12.2026: in Chart und Liste) →
+    (kreuz, kreuz_4, enge) als bool-Arrays: kreuz = die 10er kreuzt die 40er in dieser Woche, kreuz_4 = in den letzten
+    4 Wochen (Truppe +1,18 gegen +0,73 R, 3 von 4), enge = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel
+    +0,71 gegen +0,42 R, 3 von 4)."""
+    import einstieg
+    c = w["Close"]
+    m_k, m_l = c.rolling(WOCHE_KURZ).mean(), c.rolling(WOCHE_LANG).mean()
+    ue = (m_k > m_l).to_numpy()
+    kreuz = ue & ~np.r_[False, ue[:-1]] & ~np.isnan(np.r_[np.nan, m_l.to_numpy()[:-1]])
+    kreuz_4 = pd.Series(kreuz).rolling(WOCHE_KREUZ_WOCHEN, min_periods=1).max().to_numpy().astype(bool)
+    ww = einstieg._werte(w)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        enge = ww["a_k"] / ww["a_l"] < einstieg.ENGE_ANTEIL
+    return kreuz, kreuz_4, enge
+
+
+def _woche(tk, B):
+    """✚ 10/40 und ◆ Enge der letzten abgeschlossenen Woche (wie gemessen: ohne die laufende Woche) → {kreuz, enge}."""
+    import tiefe
+    if tk not in B["Close"].columns:
+        return {"kreuz_10_40": False, "enge_woche": False}
+    df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+    w = tiefe.woche(df)
+    if len(w) and df.index[-1] < w.index[-1]:                                     # laufende Woche nicht mitzählen
+        w = w.iloc[:-1]
+    if len(w) < WOCHE_LANG + 2:
+        return {"kreuz_10_40": False, "enge_woche": False}
+    _, k4, en = woche_reihen(w)
+    return {"kreuz_10_40": bool(k4[-1]), "enge_woche": bool(en[-1])}
+
+
 def _ueberdehnung(tk, B):
     """Überdehnung des Titels (einstieg.ueberdehnung, Micky 03.12.2026) aus den Tageskerzen der 2 Jahre – JSON-fest."""
     import einstieg
@@ -451,6 +486,7 @@ def rechnen(netz=False):
              "fuehrt": bool(zeichen.fuehrt(c, spy.reindex(c.index).ffill(), fenster, float(c.iloc[-JAHR_TAGE:].max())))}
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
         x["ueberdehnung"] = _ueberdehnung(tk, B)
+        x.update(_woche(tk, B))                  # ✚ 10/40 und ◆ Enge der Woche (einstieg40, Micky 05.12.2026)
         x["uebernahme"] = _uebernahme(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
