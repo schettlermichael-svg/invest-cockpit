@@ -1,0 +1,45 @@
+Rückeroberung der 50er im heutigen Maß (einstieg37.py, 05.12.2026). einstieg18 maß sie nur mit festem Ausstieg (20/70 T).
+
+
+
+--- Kraft · Gelände steigt ---
+                                      Gruppe      n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                 alle Ränge · beliebiger Tag 156159      0.33              0.54 +0.01 / +0.91 / +0.38 / +0.60             0
+alle Ränge · Rückeroberung nach Einbruch (B)   5323      0.40              0.57 -0.02 / +0.94 / +0.47 / +0.65             3
+alle Ränge · jede Rückkehr über die 50er (A)  19355      0.39              0.55 -0.02 / +0.95 / +0.35 / +0.63             2
+                  Rang ≥ 70 · beliebiger Tag  92989      0.33              0.49 -0.02 / +0.70 / +0.47 / +0.62             0
+ Rang ≥ 70 · Rückeroberung nach Einbruch (B)   3795      0.40              0.48 -0.01 / +0.64 / +0.42 / +0.64             2
+ Rang ≥ 70 · jede Rückkehr über die 50er (A)   9262      0.38              0.43 -0.03 / +0.57 / +0.32 / +0.61             0
+                 Rang 70–79 · beliebiger Tag  31239      0.34              0.49 +0.04 / +0.70 / +0.42 / +0.60             0
+Rang 70–79 · Rückeroberung nach Einbruch (B)   1407      0.40              0.55 -0.03 / +0.77 / +0.29 / +0.75             2
+Rang 70–79 · jede Rückkehr über die 50er (A)   3709      0.36              0.44 +0.04 / +0.54 / +0.24 / +0.68             2
+                 Rang 80–89 · beliebiger Tag  32200      0.30              0.48 -0.05 / +0.74 / +0.38 / +0.60             0
+Rang 80–89 · Rückeroberung nach Einbruch (B)   1357      0.32              0.36 -0.24 / +0.53 / +0.43 / +0.47             1
+Rang 80–89 · jede Rückkehr über die 50er (A)   3237      0.34              0.38 -0.15 / +0.51 / +0.43 / +0.52             1
+                  Rang ≥ 90 · beliebiger Tag  29550      0.36              0.51 -0.06 / +0.65 / +0.61 / +0.65             0
+ Rang ≥ 90 · Rückeroberung nach Einbruch (B)   1031      0.49              0.56 +0.25 / +0.56 / +0.54 / +0.72             2
+ Rang ≥ 90 · jede Rückkehr über die 50er (A)   2316      0.47              0.47 -0.00 / +0.70 / +0.26 / +0.62             2
+                  Rang < 70 · beliebiger Tag  63170      0.33              0.61 +0.07 / +1.17 / +0.25 / +0.57             0
+ Rang < 70 · Rückeroberung nach Einbruch (B)   1528      0.42              0.80 -0.04 / +1.58 / +0.59 / +0.67             3
+ Rang < 70 · jede Rückkehr über die 50er (A)  10093      0.39              0.66 -0.02 / +1.29 / +0.40 / +0.65             3
+
+--- alle Titel ---
+                                      Gruppe      n  Ø R 70 T  Ø R Kronleuchter     Kronleuchter je Abschnitt  vorn (von 4)
+                 alle Ränge · beliebiger Tag 593911      0.26              0.42 +0.09 / +0.69 / +0.26 / +0.56             0
+alle Ränge · Rückeroberung nach Einbruch (B)  25861      0.25              0.42 +0.07 / +0.71 / +0.23 / +0.54             1
+alle Ränge · jede Rückkehr über die 50er (A) 108047      0.26              0.41 +0.08 / +0.69 / +0.23 / +0.56             0
+                  Rang ≥ 70 · beliebiger Tag 180237      0.26              0.40 +0.09 / +0.52 / +0.31 / +0.57             0
+ Rang ≥ 70 · Rückeroberung nach Einbruch (B)   9213      0.26              0.37 +0.11 / +0.44 / +0.28 / +0.53             1
+ Rang ≥ 70 · jede Rückkehr über die 50er (A)  26466      0.28              0.37 +0.22 / +0.38 / +0.30 / +0.52             1
+                 Rang 70–79 · beliebiger Tag  61709      0.26              0.39 +0.19 / +0.46 / +0.24 / +0.55             0
+Rang 70–79 · Rückeroberung nach Einbruch (B)   3338      0.25              0.41 +0.17 / +0.54 / +0.25 / +0.56             3
+Rang 70–79 · jede Rückkehr über die 50er (A)  10481      0.29              0.39 +0.28 / +0.34 / +0.33 / +0.54             2
+                 Rang 80–89 · beliebiger Tag  62000      0.22              0.37 +0.06 / +0.53 / +0.23 / +0.53             0
+Rang 80–89 · Rückeroberung nach Einbruch (B)   3249      0.20              0.26 -0.01 / +0.31 / +0.11 / +0.47             0
+Rang 80–89 · jede Rückkehr über die 50er (A)   9134      0.23              0.30 +0.14 / +0.28 / +0.21 / +0.49             1
+                  Rang ≥ 90 · beliebiger Tag  56528      0.31              0.46 +0.01 / +0.57 / +0.48 / +0.62             0
+ Rang ≥ 90 · Rückeroberung nach Einbruch (B)   2626      0.35              0.46 +0.17 / +0.48 / +0.53 / +0.56             2
+ Rang ≥ 90 · jede Rückkehr über die 50er (A)   6851      0.34              0.44 +0.21 / +0.57 / +0.37 / +0.55             1
+                  Rang < 70 · beliebiger Tag 413674      0.25              0.43 +0.09 / +0.76 / +0.23 / +0.56             0
+ Rang < 70 · Rückeroberung nach Einbruch (B)  16648      0.25              0.45 +0.04 / +0.82 / +0.20 / +0.55             1
+ Rang < 70 · jede Rückkehr über die 50er (A)  81581      0.25              0.43 +0.04 / +0.78 / +0.20 / +0.58             2
