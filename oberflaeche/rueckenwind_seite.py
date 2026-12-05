@@ -725,14 +725,19 @@ KREUZ_ABSCHNITTE = (   # Seite Kreuzungen (Micky 05.12.2026): Feld in rueckenwin
      "beginnt (+0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4)"),
     ("kreuz_10_40", "✚ 10/40 W – in den letzten 4 Wochen gekreuzt", "Woche", "die 10-Wochen-Linie kreuzte die 40-Wochen-"
      "Linie (+0,59 gegen +0,42 R, Truppe +1,12 gegen +0,49, 3 von 4)"),
+    ("e1_heute", "↩ E1 · Rücksetzer nach Kreuzung – heute", "Tag", "der erste Rücksetzer (1,5–3 ATR unter dem 10-Tage-Hoch, "
+     "über der 50er) in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W – E1 feuert heute (einstieg45: "
+     "Truppe +1,07 gegen +0,49 R; 91–93 % aller Kreuzungen setzen so zurück, einstieg44)"),
+    ("e1_fenster", "⏳ E1 · Fenster offen – wartet auf den Rücksetzer", "Tag", "Kreuzung in den letzten 60 Tagen, die kurze "
+     "Linie steht noch oben, der erste Rücksetzer ist noch nicht gekommen – hier entsteht E1"),
     ("naht_50_200", "↗ 50/200 – die Kreuzung naht", "Tag", "die 50er läuft auf die 200er zu, Kreuzung bei gleichem Tempo "
      "in höchstens 10 Tagen (+0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4)"),
     ("naht_100_350", "↗ 100/350 – die Kreuzung naht", "Tag", "die 100er läuft auf die 350er zu, Kreuzung in höchstens "
      "10 Tagen (+0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4)"),
     ("naht_10_40", "↗ 10/40 W – die Kreuzung naht", "Woche", "die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen "
      "(+0,61 gegen +0,42 R, Truppe +1,36 gegen +0,49, 3 von 4)"))
-KREUZ_SPALTEN = ("Titel", "Klasse", "Kreuzung in") + SPALTEN[1:]
-KREUZ_BREITE = {**BREITE, "Klasse": 120, "Kreuzung in": 95}   # Layout: px
+KREUZ_SPALTEN = ("Titel", "Klasse", "Kreuzung") + SPALTEN[1:]
+KREUZ_BREITE = {**BREITE, "Klasse": 120, "Kreuzung": 130}   # Layout: px
 
 
 def kreuz_kacheln(teile):
@@ -757,18 +762,35 @@ def kreuzungen_liste(erg):
     auf der Seite Truppen. Nur Long – die Kreuzungen nach unten tragen weder als Warnung (einstieg42) noch als Short
     (einstieg43). → [(Name, Ebene, Erklärung, DataFrame)]."""
     kx = _kontext(erg)
+    e1_heute = {tk for tk, f in kx["feld"].items() if "e1" in ((f.get("trade") or {}).get("arten") or [])}
+
+    def wert(tk, x, feld_):
+        if feld_ == "e1_heute":
+            return tk in e1_heute
+        if feld_ == "e1_fenster":                                  # wartet noch: offen, E1 feuert heute nicht
+            return x.get("e1_fenster") if tk not in e1_heute else None
+        return x.get(feld_)
+
+    def kreuzung(v, feld_, ebene):
+        if feld_.startswith("naht"):
+            return f'in ≈ {v} {"W" if ebene == "Woche" else "T"}'
+        if feld_ == "e1_fenster":
+            return f'{v["name"]} vor {v["seit"]} T'
+        return ""
     aus = []
     for feld_, name, ebene, erkl in KREUZ_ABSCHNITTE:
         zeilen = []
         for tk, x in sorted(erg["titel"].items(), key=kx["ordnung"]):
-            if not x.get(feld_):
+            v = wert(tk, x, feld_)
+            if not v:
                 continue
             k = klasse(x)
             z_ = _zeile(tk, x, kx)
             z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""
-            z_["Kreuzung in"] = (f'≈ {x[feld_]} {"W" if ebene == "Woche" else "T"}' if feld_.startswith("naht") else "")
+            z_["Kreuzung"] = kreuzung(v, feld_, ebene)
             zeilen.append(z_)
-        spalten = [c for c in KREUZ_SPALTEN if c != "Kreuzung in" or feld_.startswith("naht")]
+        mit = feld_.startswith("naht") or feld_ == "e1_fenster"
+        spalten = [c for c in KREUZ_SPALTEN if c != "Kreuzung" or mit]
         aus.append((name, ebene, erkl, pd.DataFrame(zeilen, columns=spalten)))
     return aus
 

@@ -385,12 +385,13 @@ BEREICHE = [
          "trägt kommt nicht rein“",
          regel="Ebene Tag und Woche. Je Kreuzung ein Abschnitt: ✚ 50/200 heute · ✚ 100/350 heute · ✚ 10/40 W (≤ 4 Wochen) · "
                "↗ 50/200 · ↗ 100/350 (Kreuzung bei gleichem Tempo der letzten 5 Tage in ≤ 10 Tagen) · ↗ 10/40 W (≤ 4 Wochen); "
-               "bei ↗ die Spalte „Kreuzung in“. Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
+               "bei ↗ die Spalte „Kreuzung“ (in ≈ n Tagen bzw. Wochen); dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
+               "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, wartet auf den Rücksetzer). Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
                "Gemessen einstieg42 (alle Titel +0,59 bis +0,70 R gegen +0,42; Truppe +0,98 bis +1,36 gegen +0,49). Nur "
                "Long: die Kreuzungen nach unten tragen weder als Warnung (einstieg42: +0,37 gegen +0,42 R) noch als Short "
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
          messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite.kreuz_kacheln", "rueckenwind_seite._kontext",
-                  "rueckenwind_seite._zeile"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+                  "rueckenwind_seite._zeile", "rueckenwind.e1_fenster"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
          "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
          "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",

@@ -165,33 +165,39 @@ def position_knopf(tk, teil=1):
 
 
 def _tabelle(df, spalten, schluessel, hoehe, weg_von=None):
-    """Tabelle mit Häkchen je Zeile (Micky 05.12.2026: „titel aus truppen übertragen können, auch aus kreuzungen“):
-    angekreuzte Titel mit einem Klick auf Watchlist ◆ oder Trade 🎯 – oder, mit weg_von, von dieser Liste nehmen."""
+    """Tabelle mit Häkchen je Zeile (Micky 05.12.2026: „titel aus truppen übertragen können, auch aus kreuzungen“). Die
+    Knöpfe stehen ÜBER der Tabelle (Micky: „ich kann ein häkchen setzen und dann?“): angekreuzte Titel mit einem Klick auf
+    Watchlist ◆ oder Trade 🎯 – oder, mit weg_von, von dieser Liste nehmen. Jedes Häkchen lädt die Seite kurz neu
+    (Streamlit rechnet nach jeder Auswahl neu)."""
     import rueckenwind_seite as rw
-    ereignis = st.dataframe(df, hide_index=True, use_container_width=True, height=hoehe, column_config=spalten,
-                            on_select="rerun", selection_mode="multi-row", key=schluessel)
-    zeilen = list(getattr(getattr(ereignis, "selection", None), "rows", []) or [])
+    alt = st.session_state.get(schluessel)
+    auswahl = (alt.get("selection") if hasattr(alt, "get") else getattr(alt, "selection", None)) if alt else None
+    reihen = (auswahl.get("rows") if hasattr(auswahl, "get") else getattr(auswahl, "rows", None)) if auswahl else None
+    zeilen = [i for i in (reihen or []) if i < len(df)]
     tks = [tk for tk in (rw.ticker_aus_link(df.iloc[i]["Titel"]) for i in zeilen) if tk]
     if not tks:
-        return
-    if weg_von:
-        if st.button(f"Von {weg_von} nehmen ({len(tks)})", key=f"{schluessel}_weg"):
+        st.caption("☐ Häkchen links vor die Titel setzen – dann erscheinen hier die Knöpfe "
+                   + (f"„Von {weg_von} nehmen“." if weg_von else "„Auf Watchlist ◆“ und „Auf Trade 🎯“."))
+    elif weg_von:
+        if st.button(f"Von {weg_von} nehmen: {', '.join(tks)}", key=f"{schluessel}_weg", type="primary"):
             for tk in tks:
                 watchlists.setzen(tk, False, weg_von)
             st.toast(f"{len(tks)} Titel von {weg_von} genommen")
             st.rerun()
-        return
-    a_, b_ = st.columns(2)
-    for spalte, name in ((a_, watchlists.STANDARD), (b_, watchlists.TRADE)):
-        with spalte:
-            if st.button(f"Auf {name} {watchlists.ZEICHEN[name]} ({len(tks)})", key=f"{schluessel}_{name}",
-                         use_container_width=True):
-                neu = [tk for tk in tks if not watchlists.drin(tk, name)]
-                for tk in neu:
-                    watchlists.setzen(tk, True, name)
-                st.toast(f"{len(neu)} Titel neu auf {name}" + (f", {len(tks) - len(neu)} standen schon darauf"
-                                                                if len(neu) < len(tks) else ""))
-                st.rerun()
+    else:
+        a_, b_ = st.columns(2)
+        for spalte, name in ((a_, watchlists.STANDARD), (b_, watchlists.TRADE)):
+            with spalte:
+                if st.button(f"Auf {name} {watchlists.ZEICHEN[name]}: {', '.join(tks)}", key=f"{schluessel}_{name}",
+                             use_container_width=True, type="primary"):
+                    neu = [tk for tk in tks if not watchlists.drin(tk, name)]
+                    for tk in neu:
+                        watchlists.setzen(tk, True, name)
+                    st.toast(f"{len(neu)} Titel neu auf {name}" + (f", {len(tks) - len(neu)} standen schon darauf"
+                                                                    if len(neu) < len(tks) else ""))
+                    st.rerun()
+    st.dataframe(df, hide_index=True, use_container_width=True, height=hoehe, column_config=spalten,
+                 on_select="rerun", selection_mode="multi-row", key=schluessel)
 
 
 def watchlists_verwalten():
@@ -524,7 +530,6 @@ def watchlist_zeigen():
         df = rw.watchlist_liste(erg, name)
         with st.expander(f"{watchlists.ZEICHEN[name]} {name} ({len(df)})", expanded=True):
             if len(df):
-                st.caption("Häkchen links setzen, dann unten „Von … nehmen“.")
                 _tabelle(df, spalten, f"wlz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
                          weg_von=name)
             else:

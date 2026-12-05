@@ -207,6 +207,18 @@ def kreuzungen_heute(c):
             **{f"naht_{k}": (int(r[f"bis_{k}"][-1]) if r[f"naht_{k}"][-1] else None) for k in ("50_200", "100_350")}}
 
 
+def e1_fenster(df):
+    """Fenster von E1 am letzten Schluss (Micky 05.12.2026: Rücksetzer auf der Seite Kreuzungen) → {name, seit} der
+    jüngsten Kreuzung (50/200, 100/350, 10/40 W), deren 60 Tage noch laufen und deren kurze Linie oben steht, sonst None."""
+    import einstieg
+    if df is None or len(df) < einstieg.ENGE_LANG + 2:
+        return None
+    n = len(df.dropna(subset=["High", "Low", "Close"]))
+    offen = [(n - 1 - int(p_["kreuz"][-1]), p_["name"]) for p_ in einstieg.kreuz_reihen(df)
+             if len(p_["kreuz"]) and p_["ue"][-1] and n - 1 - int(p_["kreuz"][-1]) <= einstieg.KREUZ_FENSTER]
+    return {"seit": min(offen)[0], "name": min(offen)[1]} if offen else None
+
+
 def _trocken(vol):
     """Volumen trocknet aus (Minervini, letzte Kontraktion): in den letzten TROCKEN_TAGE Tagen der leiseste Tag seit
     50 Tagen. Anders als das Zeichen auf der Titelseite (O'Neil: untere Hälfte der Spanne) ohne Lage in der Spanne –
@@ -519,6 +531,8 @@ def rechnen(netz=False):
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
         x["ueberdehnung"] = _ueberdehnung(tk, B)
         x.update(_woche(tk, B))                  # ✚ 10/40 und ◆ Enge der Woche (einstieg40, Micky 05.12.2026)
+        x["e1_fenster"] = e1_fenster(pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")})
+                                     .dropna(subset=["Close"]) if tk in B["Close"].columns else None)
         x["uebernahme"] = _uebernahme(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
