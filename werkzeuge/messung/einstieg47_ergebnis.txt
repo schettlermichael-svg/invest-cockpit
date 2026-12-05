@@ -1,0 +1,23 @@
+Gelände gegen Anführer – wer hat das Sagen? (einstieg47.py, 06.12.2026, Micky: „das müssen wir noch messen. wir haben
+
+
+
+--- Einstiege E1–E7 in der Kraft mit Rang ≥ 70 (vorn = über dem beliebigen Tag) ---
+                                                     Gruppe      n  Ø R Kronleuchter                  je Abschnitt  vorn (von 4)
+           beliebiger Tag (Kraft, Rang ≥ 70, jedes Gelände) 117411              0.43 +0.08 / +0.70 / +0.17 / +0.64             0
+                                       alle Einstiege E1–E7  52272              0.65 +0.26 / +1.23 / +0.13 / +0.91             3
+                     Gelände steigt (über steigender 200er)  42192              0.79 +0.19 / +1.23 / +0.51 / +0.90             4
+                           unter der 200er, die aber steigt   2288              0.09  +0.64 / +nan / -0.30 / +0.47             1
+                                                200er fällt   7792              0.05  +1.00 / +nan / -0.11 / +1.82             2
+                                          Anführer 🟢 < 30 %  12033              0.92 +1.67 / +1.32 / +0.16 / +1.15             3
+                                         Anführer 🟡 30–50 %  13190              0.86 +0.51 / +1.43 / -0.00 / +0.94             3
+                                          Anführer 🔴 > 50 %  16822              0.49 +0.20 / +1.27 / +0.12 / +0.63             2
+ Gelände steigt (über steigender 200er) · Anführer 🟢 < 30 %   9861              1.11 +1.05 / +1.32 / +0.77 / +1.12             4
+Gelände steigt (über steigender 200er) · Anführer 🟡 30–50 %  11258              1.02 +0.16 / +1.43 / +0.34 / +0.93             4
+ Gelände steigt (über steigender 200er) · Anführer 🔴 > 50 %  11481              0.69 +0.31 / +1.27 / +0.28 / +0.65             4
+       unter der 200er, die aber steigt · Anführer 🟢 < 30 %    119              1.01  +2.09 / +nan / -0.51 / +0.42             1
+      unter der 200er, die aber steigt · Anführer 🟡 30–50 %    401              0.26  +1.01 / +nan / -0.46 / +0.76             2
+       unter der 200er, die aber steigt · Anführer 🔴 > 50 %   1554             -0.13  -0.32 / +nan / -0.29 / +0.39             0
+                            200er fällt · Anführer 🟢 < 30 %   2053              0.02  +2.31 / +nan / -0.55 / +1.73             2
+                           200er fällt · Anführer 🟡 30–50 %   1531             -0.15  +0.09 / +nan / -0.18 / +8.92             2
+                            200er fällt · Anführer 🔴 > 50 %   3787              0.13   +0.28 / +nan / +0.12 / +nan             1
