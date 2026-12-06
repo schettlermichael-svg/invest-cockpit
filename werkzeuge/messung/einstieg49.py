@@ -68,7 +68,6 @@ def main(teil):
             e38.HH = h
             atr = vcp_zone.atr(df).to_numpy(float)
             cs = df['Close']
-            m50 = cs.rolling(50).mean().to_numpy()
             paare = []                                             # (Art, Kreuzungstag, Linie oben je Tag)
             for art, kurz, lang in (('50/200', 50, 200), ('100/350', 100, 350)):
                 mk, ml = cs.rolling(kurz).mean(), cs.rolling(lang).mean()
