@@ -205,7 +205,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             "hier kann E5 kommen, wenn das Volumen 3 Tage unter 70 % des Schnitts liegt; E1, wenn der Kurs über der 50er "
             "steht und eine Kreuzung höchstens 60 Tage zurückliegt")  # Layout
     flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – "  # Layout
-            + ("Schluss unter der 200er: hier kommt kein E5" if ist_tag else "auf dieser Ebene ungemessen"))
+            + ("Schluss unter der 200er: hier kommt kein E5 – ein leiser Rücksetzer unter der 200er trägt gemessen nicht "
+               "(Truppe +0,11 R, 0 von 4, einstieg30)" if ist_tag else "auf dieser Ebene ungemessen"))
     kurve(np.where(gilt, zo, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, zu, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, np.nan, zo), KANAL_AUS, 0.8)  # Layout
@@ -400,6 +401,19 @@ def _im_chart(ereig, tage):
     return [t_ for _, t_ in sorted(zeilen, reverse=True)] or ["keine im sichtbaren Zeitraum"]
 
 
+def _kanal_bedeutung(gruen, ueber50, ist_tag):
+    """Was der Kanal für diesen Titel heißt – unter der Kanal-Zeile der Skizze (Micky 06.12.2026: „unter dem chart in
+    der box bei linien und kanal hätte ich gerne: was der kanal bedeutet“). Zahlen: E5 +0,54 R, E1 +0,92 R (EINSTIEGE);
+    leiser Rücksetzer unter der 200er in der Truppe +0,11 R, 0 von 4 (einstieg30)."""
+    if not ist_tag:
+        return ["dort landet ein normaler Rücksetzer", "auf dieser Ebene ungemessen"]
+    if gruen:
+        return ["normaler Rücksetzer im Aufwärtstrend", "Kauf erst mit leisem Volumen (E5, +0,54 R)",
+                "oder als 1. Rücksetzer nach Kreuzung (E1, +0,92 R)", "schon drin: kein Grund zu verkaufen"]
+    return ["Rücksetzer unter der 200er: kein E5", "Kauf trägt hier gemessen nicht (+0,11 R, 0 von 4)",
+            *(["E1 nur als 1. Rücksetzer nach Kreuzung"] if ueber50 else []), "schon drin: der Stopp entscheidet"]
+
+
 def _kanal_lage(k, zu, zo):
     """Lage des Kurses zum Kanal – auf die gezeigten zwei Stellen gerundet, damit Zahl und Wort zusammenpassen."""
     k, zu, zo = round(float(k), 2), round(float(zu), 2), round(float(zo), 2)
@@ -429,8 +443,8 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None, im_chart=(
               (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
               *(((f"100er {_de(ue['m100'])} · {'über' if ue['m100'] > ue['m350'] else 'unter'} der 350er", "linie", LINIE_100),)
                 if ue and ue["m100"] == ue["m100"] and ue["m350"] == ue["m350"] else ()),
-              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}" + ("" if gilt[-1] else " · unter der 200er: kein E5"),
-               "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
+              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}", "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
+              *((z_, "einzug", TEXT_2) for z_ in _kanal_bedeutung(bool(gilt[-1]), k > m50[-1], True)),
               *(((f"350er {_de(ue['m350'])} · Kurs {_de(abs(ue['atr']), 1)} ATR {'darüber' if ue['atr'] >= 0 else 'darunter'}", "strich", LINIE_350),
                  (f"überdehnt ab {_de(ue['ab'])} (350er + 10 ATR)", "strich", ROT))
                 if ue and all(ue[k_] == ue[k_] for k_ in ("m350", "ab", "atr")) else ()),
@@ -467,6 +481,8 @@ def _zeilen_svg(x0, y0, zeilen):
                 s.append(f'<line x1="{xs + 6}" x2="{xs + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-width="3"/>'); xt = xs + 30   # Layout
             elif art == "flaeche":
                 s.append(f'<rect x="{xs + 6}" y="{y - 10}" width="18" height="9" fill="{farbe}" fill-opacity="0.3"/>'); xt = xs + 30   # Layout
+            elif art == "einzug":                                                  # Bedeutung unter einer Zeile
+                xt = xs + 30   # Layout
             elif art == "strich":
                 s.append(f'<line x1="{xs + 6}" x2="{xs + 24}" y1="{y - 4}" y2="{y - 4}" stroke="{farbe}" stroke-dasharray="2 3"/>'); xt = xs + 30   # Layout
             s.append(f'<text x="{xt}" y="{y}" fill="{farbe}" font-size="11">{t_esc(text)}</text>')
@@ -481,7 +497,8 @@ def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene, im_chart=()):
     zeilen = [("LINIEN UND KANAL", None, None),
               (f"{kn} {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"{ln} {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
-              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}", "flaeche", KANAL_AUS)]
+              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}", "flaeche", KANAL_AUS),
+              *((z_, "einzug", TEXT_2) for z_ in _kanal_bedeutung(False, False, False))]
     if hoch is not None:
         hh = float(np.nanmax(hoch[-1:]))
         from rueckenwind_seite import AM_HOCH
