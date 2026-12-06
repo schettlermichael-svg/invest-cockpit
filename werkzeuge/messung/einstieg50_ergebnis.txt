@@ -1,0 +1,53 @@
+4 Stunden und Stunde, 2 Jahre (einstieg50.py, 06.12.2026, Micky: „dann lass uns das auf 2 jahresebene durchführen.
+
+
+
+--- 1 · Timing · Truppe (Kraft · Gelände steigt · Rang ≥ 70) (Signale E1–E7 auf dem Tag: 10525) ---
+                                                        Kauf     n Anteil  Ø R  Ø R Schluss (dieselben)                  je Abschnitt  vorn gegen Schluss
+                        Kauf am Schluss des Signaltags (App) 10525   100% 1.32                     1.32 +2.07 / +2.01 / +0.62 / +0.00                   0
+                            Kauf am Schluss des Tages danach 10525   100% 1.30                     1.32 +2.07 / +2.00 / +0.57 / -0.01                   0
+   Stunde: erste Kerze über dem Hoch der Vorkerze (Folgetag)  8846    84% 1.31                     1.40 +2.10 / +2.01 / +0.58 / -0.05                   0
+4 Std.: erste Kerze über dem Hoch der Vorkerze (2 Folgetage)  7063    67% 1.33                     1.57 +2.09 / +2.01 / +0.64 / -0.06                   0
+
+--- 1 · Timing · alle Titel (Signale E1–E7 auf dem Tag: 39127) ---
+                                                        Kauf     n Anteil  Ø R  Ø R Schluss (dieselben)                  je Abschnitt  vorn gegen Schluss
+                        Kauf am Schluss des Signaltags (App) 39127   100% 0.97                     0.97 +1.54 / +1.47 / +0.71 / +0.08                   0
+                            Kauf am Schluss des Tages danach 39127   100% 0.97                     0.97 +1.56 / +1.48 / +0.69 / +0.06                   2
+   Stunde: erste Kerze über dem Hoch der Vorkerze (Folgetag) 32268    82% 0.98                     1.07 +1.56 / +1.49 / +0.72 / +0.05                   0
+4 Std.: erste Kerze über dem Hoch der Vorkerze (2 Folgetage) 25562    65% 1.01                     1.23 +1.60 / +1.53 / +0.71 / +0.05                   0
+
+--- 2 · Kanal und 3 · Kreuzung · Stunde · Truppe ---
+                                    Kauf     n  Ø R                  je Abschnitt vorn (von 4)
+                    beliebiger Zeitpunkt 21653 0.92 +1.50 / +1.85 / +0.44 / -0.16             
+beliebiger Zeitpunkt, Tag über der 200er 21508 0.91 +1.48 / +1.85 / +0.44 / -0.16             
+                              Kanal grün 66751 0.93 +1.28 / +1.84 / +0.47 / -0.14            2
+                              Kanal grau   479 1.92 +2.55 / +3.39 / +0.28 / +0.07            3
+                         Kreuzung 50/200  1236 0.91 +1.50 / +1.64 / +0.57 / -0.11            3
+(Kanal grün gegen den beliebigen Zeitpunkt über der 200er, sonst gegen jeden beliebigen Zeitpunkt)
+
+--- 2 · Kanal und 3 · Kreuzung · 4 Stunden · Truppe ---
+                                    Kauf     n  Ø R                  je Abschnitt vorn (von 4)
+                    beliebiger Zeitpunkt 21668 0.92 +1.49 / +1.85 / +0.44 / -0.16             
+beliebiger Zeitpunkt, Tag über der 200er 21523 0.91 +1.48 / +1.85 / +0.44 / -0.16             
+                              Kanal grün 23968 0.87 +1.10 / +1.76 / +0.52 / -0.15            2
+                              Kanal grau   173 1.74 +3.02 / +2.71 / +0.81 / -0.26            3
+                         Kreuzung 50/200   448 1.85 +2.90 / +1.81 / +0.86 / +0.26            3
+(Kanal grün gegen den beliebigen Zeitpunkt über der 200er, sonst gegen jeden beliebigen Zeitpunkt)
+
+--- 2 · Kanal und 3 · Kreuzung · Stunde · alle Titel ---
+                                    Kauf      n  Ø R                  je Abschnitt vorn (von 4)
+                    beliebiger Zeitpunkt 128505 0.72 +0.97 / +1.17 / +0.55 / +0.26             
+beliebiger Zeitpunkt, Tag über der 200er  76424 0.63 +0.62 / +1.30 / +0.62 / +0.05             
+                              Kanal grün 237732 0.63 +0.55 / +1.31 / +0.63 / +0.05            3
+                              Kanal grau 163771 0.87 +1.27 / +0.98 / +0.44 / +0.63            2
+                         Kreuzung 50/200  13373 0.73 +1.21 / +1.06 / +0.53 / +0.26            1
+(Kanal grün gegen den beliebigen Zeitpunkt über der 200er, sonst gegen jeden beliebigen Zeitpunkt)
+
+--- 2 · Kanal und 3 · Kreuzung · 4 Stunden · alle Titel ---
+                                    Kauf      n  Ø R                  je Abschnitt vorn (von 4)
+                    beliebiger Zeitpunkt 128565 0.72 +0.97 / +1.17 / +0.55 / +0.26             
+beliebiger Zeitpunkt, Tag über der 200er  76460 0.63 +0.62 / +1.30 / +0.62 / +0.05             
+                              Kanal grün  84743 0.60 +0.42 / +1.29 / +0.64 / +0.06            2
+                              Kanal grau  58682 0.84 +1.17 / +0.99 / +0.43 / +0.63            2
+                         Kreuzung 50/200   4249 0.78 +1.12 / +1.37 / +0.38 / +0.30            3
+(Kanal grün gegen den beliebigen Zeitpunkt über der 200er, sonst gegen jeden beliebigen Zeitpunkt)
