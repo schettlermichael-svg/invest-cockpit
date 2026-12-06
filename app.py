@@ -695,6 +695,8 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
         bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd))
         st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_),
                                      oben=0, unten=12), unsafe_allow_html=True)
+        st.caption("Kurse dividendenbereinigt (wie alle Messungen): Linien liegen bei Titeln mit Dividende etwas "
+                   "tiefer als in TradingView, das nur Splits bereinigt – beim SPY rund 0,3 % an der 200er.")
         nb_tab = zonenseite.notizbuch_tabelle(teile["r"])  # Livermores Notizbuch (Micky 25.11.2026)
         if nb_tab is not None:
             with st.expander("📒 Livermores Notizbuch (Market Key) – die letzten Einträge"):

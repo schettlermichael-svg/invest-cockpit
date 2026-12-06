@@ -534,7 +534,7 @@ BEREICHE = [
                "der Kreuzungswoche 10/40, Regel wie ✚; einstieg45: +0,86 R alt, Kronleuchter Truppe +1,16, alle +0,61 gegen +0,42; "
                "91–93 % setzen danach zurück, der Rücksetzer – E1 – ist nicht stärker, einstieg44). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
                "(04.12.2026, einstieg24 mit Kronleuchter-Exit): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
-               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
+               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen; einstieg48: unter 12 Fassungen mit die beste – Trennung +0,73 R, Puffer 1 % +0,77 nur durch −1…0 % mit 1 von 4, Nasdaq gleich, 50er und Breite trennen nicht), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
                "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
                "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4) und 🚩 Rückeroberung (einstieg28: Front gefallen, "
                "ältere Stellung darüber, +1,28 gegen +0,69 R, 4 von 4; trägt in E2, E5, E6), dann Enge 0,5–0,8 (+1,07 / +0,85, "
