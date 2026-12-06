@@ -1,0 +1,29 @@
+Verstärken sich Kreuzungen? (einstieg49.py, 06.12.2026, Micky: „macht es eigentlich bei einem Titel einen unterschied
+
+
+
+--- Truppe (Kraft · Gelände steigt · Rang ≥ 70) · Kronleuchter ---
+                 Kauf am Kreuzungstag     n  Ø R                  je Abschnitt  vorn (von 4)
+                       beliebiger Tag 92989 0.49 -0.02 / +0.70 / +0.47 / +0.62             0
+       100/350: schnell, dann langsam  1211 1.14 +0.10 / +2.32 / +0.55 / +1.09             4
+              100/350: langsam allein    26 1.22  +0.26 / +nan / +0.42 / +2.64             2
+                 50/200: Woche zuerst  1119 1.08 +0.35 / +2.20 / +0.35 / +1.37             3
+50/200: Tag zuerst (Woche noch nicht)   443 1.67 +0.66 / +2.24 / +0.10 / +2.21             3
+              10/40 W: Tag war zuerst   733 1.26 +0.43 / +1.98 / -0.03 / +1.80             3
+        10/40 W: Woche ohne Tag davor   886 0.98 +0.25 / +1.86 / +0.57 / +1.32             4
+                        100/350: alle  1237 1.14 +0.11 / +2.32 / +0.54 / +1.13             4
+                         50/200: alle  1562 1.25 +0.41 / +2.21 / +0.29 / +1.64             3
+                        10/40 W: alle  1619 1.11 +0.32 / +1.92 / +0.31 / +1.55             3
+
+--- alle Titel · Kronleuchter ---
+                 Kauf am Kreuzungstag      n  Ø R                  je Abschnitt  vorn (von 4)
+                       beliebiger Tag 611279 0.42 +0.09 / +0.68 / +0.26 / +0.55             0
+       100/350: schnell, dann langsam   5038 0.70 +0.12 / +1.28 / +0.44 / +0.77             4
+              100/350: langsam allein    225 0.56 +1.09 / +0.98 / -0.13 / +0.69             3
+                 50/200: Woche zuerst   7376 0.58 +0.19 / +1.54 / +0.19 / +0.62             3
+50/200: Tag zuerst (Woche noch nicht)   2020 0.75 +0.13 / +1.53 / +0.04 / +1.00             3
+              10/40 W: Tag war zuerst   3110 0.77 +0.19 / +1.60 / +0.15 / +0.94             3
+        10/40 W: Woche ohne Tag davor   7072 0.51 +0.15 / +1.37 / +0.15 / +0.61             3
+                        100/350: alle   5263 0.70 +0.17 / +1.27 / +0.41 / +0.77             4
+                         50/200: alle   9396 0.61 +0.18 / +1.54 / +0.16 / +0.69             3
+                        10/40 W: alle  10182 0.59 +0.16 / +1.47 / +0.15 / +0.71             3
