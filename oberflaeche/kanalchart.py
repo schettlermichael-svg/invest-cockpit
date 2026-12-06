@@ -401,6 +401,8 @@ def _im_chart(ereig, tage):
 
 
 def _kanal_lage(k, zu, zo):
+    """Lage des Kurses zum Kanal – auf die gezeigten zwei Stellen gerundet, damit Zahl und Wort zusammenpassen."""
+    k, zu, zo = round(float(k), 2), round(float(zu), 2), round(float(zo), 2)
     return "Kurs darüber" if k > zo else "Kurs darunter" if k < zu else "Kurs im Kanal"
 
 
@@ -429,11 +431,11 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None, im_chart=(
                 if ue and ue["m100"] == ue["m100"] and ue["m350"] == ue["m350"] else ()),
               (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}" + ("" if gilt[-1] else " · unter der 200er: kein E5"),
                "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
-              *(((f"350er {_de(ue['m350'])} · Kurs {_de(ue['atr'], 1)} ATR darüber", "strich", LINIE_350),
+              *(((f"350er {_de(ue['m350'])} · Kurs {_de(abs(ue['atr']), 1)} ATR {'darüber' if ue['atr'] >= 0 else 'darunter'}", "strich", LINIE_350),
                  (f"überdehnt ab {_de(ue['ab'])} (350er + 10 ATR)", "strich", ROT))
                 if ue and all(ue[k_] == ue[k_] for k_ in ("m350", "ab", "atr")) else ()),
               (f"Warnzone am Hoch: {_de(hh * (1 - rw.AM_HOCH / 100))}–{_de(hh)} (bis 3 % unter dem Hoch)", "flaeche", ROT),
-              (f"−25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),
+              (f"25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),
               ("HEUTE", None, None),
               (f"{_de((1 - k / hh) * 100, 1)} % unter dem Hoch", None, TEXT),
               (f"Lage: {lage}", None, TEXT), (f"Warnung: {warn}", None, ROT if warn != "–" else TEXT),

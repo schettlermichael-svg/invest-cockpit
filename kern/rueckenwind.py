@@ -209,6 +209,20 @@ def anflug_heute(c):
 KREUZ_ANZEIGE_TAGE = 20       # ✚ steht 20 Handelstage nach der Kreuzung (einstieg46.py, Micky 06.12.2026: „20 Tage, mit Alter“)
 
 
+def _abstand_hoch(tk, c):
+    """% unter dem 52-Wochen-Schlusshoch – aus denselben dividendenbereinigten Tageskursen wie Chart und Messungen
+    (daten.kurse_gespeichert), wenn sie bis zum selben Tag reichen; sonst aus der Kursmatrix (nur splitbereinigt).
+    06.12.2026: vorher immer aus der Matrix – bei Titeln mit Dividende wichen 🔝 und ⤵ der Liste vom Chart ab."""
+    import daten
+    try:
+        g = daten.kurse_gespeichert(tk)
+        g = g["Close"].dropna() if g is not None else None
+    except Exception:  # noqa: BLE001
+        g = None
+    q = g if g is not None and len(g) and g.index[-1].date() == c.index[-1].date() else c
+    return float((1 - q.iloc[-1] / q.iloc[-JAHR_TAGE:].max()) * 100)
+
+
 def kreuz_lage(df):
     """Die Kreuzungen am letzten Schluss aus den Tageskerzen (einstieg.kreuz_reihen) → {"kreuz_50_200", "kreuz_100_350",
     "kreuz_10_40": Handelstage seit der Kreuzung, wenn sie höchstens 20 Tage her ist und die kurze Linie oben steht, sonst
@@ -522,7 +536,7 @@ def rechnen(netz=False):
         vol = V[tk].reindex(c.index)
         zufluss = _ud(c, vol)                         # Volumen-Zufluss des Titels selbst (Akkumulation)
         kurs_hoch = bool(rh and rh["kurs_hoch"])
-        abstand = float((1 - c.iloc[-1] / c.iloc[-JAHR_TAGE:].max()) * 100)
+        abstand = _abstand_hoch(tk, c)
         trocken = abstand <= HOCH_MITTEL and _trocken(vol)   # nur in der Konsolidierung nahe am Hoch (Minervini: ≤ 25 %)
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
