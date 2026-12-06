@@ -52,7 +52,8 @@ ANKER_NAMEN = ("AVWAP 1", "AVWAP 2", "Profil")
 KREUZ_MESSUNG = {"50/200": "einstieg31/42: +0,61 gegen +0,42 R, Truppe +1,25 gegen +0,49, 3 von 4",
                  "100/350": "einstieg42: +0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4",
                  "↗ 50/200": "einstieg42: +0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4",
-                 "↗ 100/350": "einstieg42: +0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4"}
+                 "↗ 100/350": "einstieg42: +0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4",
+                 "50/200 4h": "einstieg50, nur 2 Jahre: Truppe +1,85 gegen +0,92 R, 3 von 4; alle Titel +0,78 gegen +0,72"}
 AVWAP_FARBE = ("#0E7490", "#9A3412")
 
 
@@ -121,7 +122,9 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     hoch = cs.rolling(jahr, min_periods=jahr // 2).max().to_numpy()[s0:] if ebene in HOCH_EBENEN else None
     leer = np.zeros(N, bool)
     kr_ = {k: v[s0:] for k, v in rueckenwind.kreuzung_reihen(cs).items()} if ist_tag else {}
-    kreuz_w = enge_w = naht_w = leer
+    kreuz_w = enge_w = naht_w = kreuz_4 = leer
+    if ebene == "4 Stunden":                                                         # einstieg50: trägt in der Truppe
+        kreuz_4 = rueckenwind.kreuzungen(cs.rolling(eb["kurz"]).mean(), cs.rolling(eb["lang"]).mean())[0][s0:]
     if ebene == "Woche":                                                             # einstieg40/42: tragen auf der Woche
         k_, en_, na_, _ = rueckenwind.woche_reihen(df)
         kreuz_w, enge_w, naht_w = k_[s0:], en_[s0:], na_[s0:]
@@ -287,6 +290,11 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
               f'text-anchor="middle">✚ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang '
               f'trägt ein Einstieg am Tag (einstieg40: Truppe +1,18 gegen +0,73 R, 3 von 4)</title></text>')
+        if kreuz_4[i]:
+            ereig.append(("✚", i, "Kreuzung 50/200 (4 Std.)"))
+            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
+              f'text-anchor="middle">✚ 50/200<title>{d.index[i]:%d.%m.%Y %H:%M}: die 50er kreuzt die 200er auf 4 Stunden '
+              f'nach oben ({KREUZ_MESSUNG["50/200 4h"]})</title></text>')
         if enge_w[i]:
             ereig.append(("◆", i, "Enge der Woche"))
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
@@ -401,12 +409,13 @@ def _im_chart(ereig, tage):
     return [t_ for _, t_ in sorted(zeilen, reverse=True)] or ["keine im sichtbaren Zeitraum"]
 
 
-def _kanal_bedeutung(gruen, ueber50, ist_tag):
+def _kanal_bedeutung(gruen, ueber50, ist_tag, ebene="Tag"):
     """Was der Kanal für diesen Titel heißt – unter der Kanal-Zeile der Skizze (Micky 06.12.2026: „unter dem chart in
     der box bei linien und kanal hätte ich gerne: was der kanal bedeutet“). Zahlen: E5 +0,54 R, E1 +0,92 R (EINSTIEGE);
     leiser Rücksetzer unter der 200er in der Truppe +0,11 R, 0 von 4 (einstieg30)."""
-    if not ist_tag:
-        return ["dort landet ein normaler Rücksetzer", "auf dieser Ebene ungemessen"]
+    if not ist_tag:                                  # 4 Stunden, Stunde: einstieg50 (2 Jahre) – Kauf im Kanal ohne Vorteil
+        return ["dort landet ein normaler Rücksetzer", "Kauf hier gemessen ohne Vorteil (2 Jahre)"
+                if ebene in ("4 Stunden", "Stunde") else "auf dieser Ebene ungemessen"]
     if gruen:
         return ["normaler Rücksetzer im Aufwärtstrend", "Kauf erst mit leisem Volumen (E5, +0,54 R)",
                 "oder als 1. Rücksetzer nach Kreuzung (E1, +0,92 R)", "schon drin: kein Grund zu verkaufen"]
@@ -498,18 +507,18 @@ def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene, im_chart=()):
               (f"{kn} {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"{ln} {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
               (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}", "flaeche", KANAL_AUS),
-              *((z_, "einzug", TEXT_2) for z_ in _kanal_bedeutung(False, False, False))]
+              *((z_, "einzug", TEXT_2) for z_ in _kanal_bedeutung(False, False, False, ebene))]
     if hoch is not None:
         hh = float(np.nanmax(hoch[-1:]))
         from rueckenwind_seite import AM_HOCH
         zeilen += [(f"Warnzone am Hoch: {_de(hh * (1 - AM_HOCH / 100))}–{_de(hh)}", "flaeche", ROT),
                    (f"{_de((1 - k / hh) * 100, 1)} % unter dem 52-Wochen-Hoch", None, TEXT)]
-    if ebene == "Woche":
+    if ebene in ("Woche", "4 Stunden"):
         zeilen += [("ZEICHEN IM CHART (zuletzt)", None, None)] + [(z_, None, TEXT) for z_ in im_chart]
     zeilen += [("GEMESSEN AUF DIESER EBENE", None, None)]
     zeilen += [(z_, None, TEXT) for z_ in (MESSUNG.get(ebene) or ("nichts – Karte zum Lesen, kein Befehl",))]
-    zeilen += [("Gemessen ist der Tag: Einstiege, Zeichen und", None, TEXT_3),
-               ("Warnungen stehen im Tageschart und in der Liste.", None, TEXT_3)]
+    zeilen += [("Gemessen ist vor allem der Tag: Einstiege, Zeichen", None, TEXT_3),
+               ("und Warnungen stehen im Tageschart und in der Liste.", None, TEXT_3)]
     return _zeilen_svg(x0, y0, zeilen)
 
 
@@ -517,5 +526,7 @@ MESSUNG = {   # was auf der Ebene gemessen ist (Skizze); 4 Stunden und Stunde: n
     "Woche": ("✚ 10/40 (Kreuzung in 4 Wochen): trägt, +1,18 R", "◆ Enge der Woche: trägt, +0,71 R (alle Titel)",
               "−25 % unter dem Hoch: trägt (+1,29 R)", "Stufe 2 / über der 40er: verkehrt, kein Filter",
               "Einstiege auf Wochenkerzen: ohne Vorteil"),
-    "4 Stunden": ("nichts – nur 2 Jahre Kurse, zu wenig für", "unseren Maßstab (4 Abschnitte)"),
-    "Stunde": ("nichts – nur 2 Jahre Kurse, zu wenig für", "unseren Maßstab (4 Abschnitte)")}
+    "4 Stunden": ("nur 2 Jahre (einstieg50):", "✚ 50/200: Truppe +1,85 gegen +0,92 R, 3 von 4",
+                  "Kanal: ohne Vorteil · Timing: Kauf am Schluss", "des Tages besser"),
+    "Stunde": ("nur 2 Jahre (einstieg50):", "✚ 50/200 und Kanal: ohne Vorteil",
+               "Timing: Kauf am Schluss des Tages besser")}

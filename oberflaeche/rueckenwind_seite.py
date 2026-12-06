@@ -529,10 +529,10 @@ def _lage_zeichen(x, f, wort=False):
                        ("✚ 50/200", "", None), ("↗ 50/200", "naht", x.get("naht_50_200")),
                        ("✚ 100/350", "", None), ("↗ 100/350", "naht", x.get("naht_100_350")),
                        ("⤵", f">{zahl(WEIT_UNTER_HOCH, 0)} % unter dem Hoch", ab is not None and ab > WEIT_UNTER_HOCH),
-                       ("✚ 10/40 W", "", None), ("↗ 10/40 W", "naht", x.get("naht_10_40")),
+                       ("✚ 10/40 W", "", None), ("↗ 10/40 W", "naht", x.get("naht_10_40")), ("✚ 50/200 4h", "", None),
                        ("◆ Enge W", "", x.get("enge_woche"))):
         if z_.startswith("✚"):
-            alt = _alter(x.get("kreuz_" + z_[2:].replace(" W", "").replace("/", "_")))
+            alt = _alter(x.get("kreuz_" + z_[2:].replace(" W", "").replace(" 4h", "_4h").replace("/", "_")))
             if alt is not None:
                 teile.append(z_ + (f" · {alt}" if alt else ""))
         elif ja:
@@ -649,6 +649,8 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                "+0,63 gegen +0,36 R, 4 von 4"),
               ("✚ 10/40 W · n T", "Woche: die 10er kreuzte die 40er nach oben, vor n Handelstagen (Ende der "
                                    "Kreuzungswoche; steht 20 Tage)", "+0,59 gegen +0,42 R; Truppe +1,05 bis +1,19 bis Tag 20"),
+              ("✚ 50/200 4h · n T", "4 Stunden: die 50er kreuzte die 200er nach oben, vor n Handelstagen (steht 20 Tage)",
+               "nur 2 Jahre (einstieg50): Truppe +1,85 gegen +0,92 R, 3 von 4; alle Titel kaum (+0,78 gegen +0,72)"),
               ("↗ 10/40 W", "Woche: die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen bei gleichem Tempo",
                "+0,61 gegen +0,42 R, Truppe +1,36 gegen +0,49, 3 von 4"),
               ("◆ Enge W", "Woche: die letzte Woche ruhig – Schwankung 5 Wochen unter 60 % der 50 Wochen",
@@ -746,6 +748,9 @@ KREUZ_ABSCHNITTE = (   # Seite Kreuzungen (Micky 05.12.2026): Feld in rueckenwin
      "am Tag selbst Truppe +1,14 R (4 von 4), Tage 1–20 +0,75 bis +1,05; danach übernimmt E1 (einstieg46)"),
     ("kreuz_10_40", "✚ 10/40 W – gekreuzt in den letzten 20 Tagen", "Woche", "die 10-Wochen-Linie kreuzte die 40-Wochen-"
      "Linie (Ende der Kreuzungswoche); Truppe +1,05 bis +1,19 R bis Tag 20 (einstieg46, 3 von 4)"),
+    ("kreuz_50_200_4h", "✚ 50/200 4h – gekreuzt in den letzten 20 Tagen", "4 Stunden", "die 50er kreuzte die 200er auf "
+     "4-Stunden-Kerzen nach oben und steht noch darüber; Kauf an der Kreuzung Truppe +1,85 gegen +0,92 R (3 von 4), alle "
+     "Titel kaum (+0,78 gegen +0,72) – nur 2 Jahre gemessen (einstieg50), kein Einstieg E1–E7"),
     ("e1_heute", "↩ E1 · Rücksetzer nach Kreuzung – heute", "Tag", "der erste Rücksetzer (1,5–3 ATR unter dem 10-Tage-Hoch, "
      "über der 50er) in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W – E1 feuert heute (einstieg45: "
      "Truppe +1,07 gegen +0,49 R; 91–93 % aller Kreuzungen setzen so zurück, einstieg44)"),

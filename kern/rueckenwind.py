@@ -244,6 +244,27 @@ def _tagesframe(tk, B):
     return b
 
 
+def _kreuz_4h(tk, tf):
+    """✚ 50/200 auf 4 Stunden (einstieg50, Micky 06.12.2026: „1 und 2“ – im 4-Std.-Chart und als Zeichen in der Liste):
+    Alter der jüngsten Kreuzung in Handelstagen, solange die 50er noch über der 200er steht und sie höchstens
+    KREUZ_ANZEIGE_TAGE zurückliegt; sonst None. 4-Std.-Kerzen wie im Chart (tpo_daten, tiefe.vier_stunden)."""
+    import tiefe
+    import tpo_daten
+    try:
+        k4 = tiefe.vier_stunden(tpo_daten.kerzen(tk, tf, abruf=False))
+    except Exception:  # noqa: BLE001 – ohne 30-Minuten-Kerzen keine 4-Std.-Kreuzung
+        return None
+    if k4 is None or len(k4) < KREUZ_LANG + 12:
+        return None
+    m5, m2 = k4["Close"].rolling(KREUZ_KURZ).mean(), k4["Close"].rolling(KREUZ_LANG).mean()
+    hoch = np.nonzero(kreuzungen(m5, m2)[0])[0]
+    if not len(hoch) or not m5.iloc[-1] > m2.iloc[-1]:
+        return None
+    tage = pd.Index(k4.index.normalize().unique())
+    alter = len(tage) - 1 - int(tage.get_loc(k4.index[hoch[-1]].normalize()))
+    return alter if alter <= KREUZ_ANZEIGE_TAGE else None
+
+
 def _abstand_hoch(tk, c):
     """% unter dem 52-Wochen-Schlusshoch – aus denselben dividendenbereinigten Tageskursen wie Chart und Messungen
     (daten.kurse_gespeichert), wenn sie bis zum selben Tag reichen; sonst aus der Kursmatrix (nur splitbereinigt).
@@ -593,6 +614,7 @@ def rechnen(netz=False):
         x["ueberdehnung"] = _ueberdehnung(tk, B)
         x.update(_woche(tk, B))                  # ✚ 10/40 und ◆ Enge der Woche (einstieg40, Micky 05.12.2026)
         x.update(kreuz_lage(tf))                 # ✚ mit Alter, E1-Fenster
+        x["kreuz_50_200_4h"] = _kreuz_4h(tk, tf)  # ✚ 50/200 auf 4 Stunden (einstieg50)
         x["uebernahme"] = _uebernahme(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
