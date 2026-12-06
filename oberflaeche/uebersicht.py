@@ -98,7 +98,7 @@ def _markt_spalten(mm):
         sym, wort, _ = zeichen.halt(x)
         zeilen_ = ([(sym, wort)] if sym else []) + \
                   [("dagegen:", zeichen.klartext(k, seite_k)) for k in x.get("keim") or []] + \
-                  [("trägt:", zeichen.klartext(k, seite_t)) for k in x.get("traegt") or []]
+                  [("dafür:", zeichen.klartext(k, seite_t)) for k in x.get("traegt") or []]   # 06.12.2026: nicht „trägt“ (= gemessen)
         phase = f'Zirkel: Jahreszeit {x["wort"]}' if x.get("wort") else "Zirkel: jung"
         b_ = x.get("bestaetigt", "")
         spalten.append(
@@ -106,7 +106,7 @@ def _markt_spalten(mm):
             f'<div style="font-size:13px;color:{TEXT_3}">{t(name)}</div>'
             f'<div style="display:flex;align-items:center;gap:8px">{punkt(x["ampel"], PUNKT_KLEIN)}'
             f'<span style="font-size:15px;font-weight:600">{t(x.get("spalte") or "")}</span>'
-            f'<span style="color:{GRUEN if b_ == "✓" else GELB}">{b_}</span></div>'
+            f'<span style="color:{GRUEN if b_ == "✓" else GELB}">{b_} {"bestätigt den Markt" if b_ == "✓" else "bestätigt den Markt nicht" if b_ else ""}</span></div>'
             f'<div style="font-size:13px;color:{TEXT_2}">{t(phase)} ({t(x.get("name") or "")})</div>'
             + "".join(f'<div style="font-size:13px;color:{TEXT_2};line-height:1.4">{z} {t(k)}</div>'
                       for z, k in dict.fromkeys(zeilen_))
@@ -256,7 +256,7 @@ def seite_uebersicht():
                     f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen ({zahl(gw["linie_vor"])}) · '
                     f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>'
                     f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
-                    f'tragen E1–E7 (Kronleuchter-Exit, Truppe: +0,75 R; steigt das Gelände nicht: −0,06 R). Alles darunter ist '
+                    f'tragen E1–E7 (Kronleuchter-Exit, Kraft mit Rang ≥ 70: +0,79 R, 4 von 4; steigt das Gelände nicht: +0,06 R; einstieg48). Alles darunter ist '
                     f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
     gelaende += _anfuehrer_karte()                # die zweite gemessene Ampel (einstieg38, Micky 05.12.2026)
     kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)

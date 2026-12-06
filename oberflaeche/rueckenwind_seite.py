@@ -123,10 +123,11 @@ def _mitglieder(erg, art, g, setup, drei):
     liste = sorted(((tk, x) for tk, x in erg["titel"].items() if x.get(feld) == g["name"]), key=lambda p: -p[1]["rang"])
     if not liste:
         return '<div class="mg"><i>keine Titel mit Daten</i></div>'
-    zeilen = []
+    zeilen, da = [], set()                           # da: Zeichen, die in dieser Liste vorkommen (Schlüssel nur dafür)
     for tk, x in liste:
         k = klasse(x)
         s_ = setup.get(tk)
+        da |= {z_ for z_, ja in (("◆", _marke(tk, wl, " ").strip()), ("▲▲▲", tk in drei), ("⚡", x.get("rs_tempo_spitze"))) if ja}
         zeilen.append(f'<div><b>{_marke(tk, wl, " ")}{tk}{" ▲▲▲" if tk in drei else ""}{" ⚡" if x.get("rs_tempo_spitze") else ""}</b>'
                       f'<span class="k{k or ""}">{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</span><span>{x["rang"]}</span>'
                       f'<span>{"+" if x["tempo"] >= 0 else ""}{x["tempo"]}</span>'
@@ -134,8 +135,10 @@ def _mitglieder(erg, art, g, setup, drei):
                       f'<a href="?seite=Titelseite&t={tk}" target="_blank">Titelseite →</a></div>')
     return ('<div class="mg"><div class="k"><span>Titel</span><span>Klasse</span><span>RS-Rang</span><span>Tempo</span>'
             '<span>Einstieg</span><span></span></div>' + "".join(zeilen)
-            + '<p>nach RS-Rang · Tempo = RS-Rang heute gegen vor 4 Wochen · ◆ Watchlist · ▲▲▲ dreifacher Rückenwind · '
-              '⚡ RS-Linie in 4 Wochen unter den besten 10 %</p></div>')
+            + '<p>nach RS-Rang · Tempo = RS-Rang heute gegen vor 4 Wochen'   # 06.12.2026: Schlüssel nur für Zeichen, die da sind
+            + "".join(f' · {z_} {w_}' for z_, w_ in (("◆", "Watchlist bzw. 🎯 Trade"), ("▲▲▲", "dreifacher Rückenwind"),
+                                                      ("⚡", "RS-Linie in 4 Wochen unter den besten 10 %")) if z_ in da)
+            + '</p></div>')
 
 
 KLASSEN_FARBE = (GRUEN, GRUEN, TEXT_2, GELB, TEXT_2)   # Garde, Angriff grün (Truppe Kraft) · Vorhut gelb (Warnung, einstieg33) · Einzelkämpfer, Rückzug ohne Unterschied (05.12.2026)
@@ -317,14 +320,15 @@ def einstiege_block(erg):
            f'<b style="color:{ROT}">🔴 Gelände steigt nicht – Einstiege ohne gemessenen Vorteil</b>')
     return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
-                 f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Truppe Kraft, Gelände steigt, Stopp 3 ATR): '
-                 f'E1–E5 +0,74 R · E6 Flagge +0,77 R · beliebiger Tag +0,51 R; ▲▲▲ +1,04 R; 🚩 Rückeroberung +1,28 R. Übernahmetitel (🤝) sind kein '
+                 f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp 3 ATR): E1–E7 der Truppe (Kraft, '
+                 f'Rang ≥ 70, Gelände steigt) +0,79 R gegen den beliebigen Tag der Truppe +0,49 R (einstieg48); steigt das '
+                 f'Gelände nicht +0,06 R. ▲▲▲ +1,04 gegen +0,67 R; 🚩 Rückeroberung +1,28 gegen +0,69 R. Übernahmetitel (🤝) sind kein '
                  f'Einstieg (gemessen −1,57 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
 
 AN50_ERKLAERUNG = ("überdehnt gewesen, heute höchstens 1 ATR über der 50er oder sie berührt – Kauf dort wieder normal "
-                   "(+0,46 R statt +0,23)")
+                   "(altes Maß, einstieg18: +0,46 R statt +0,23)")
 
 
 def an50_block(erg):
@@ -592,10 +596,10 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
                        "99 % aller Titel", "ab 70 volle Stufe: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R (einstieg24)")]),
-    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E7 in der Truppe +0,75 R"),
+    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
                   ("🟡", "schwächere Stufe: Truppe Kraft, Gelände steigt, Rang unter 70", ""),
                   ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder Gelände steigt nicht",
-                   "steigt das Gelände nicht −0,06 R"),
+                   "steigt das Gelände nicht +0,06 R (einstieg48)"),
                   ("E1", "erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W, über der 50er",
                    "+0,92 R nach 70 T; Kronleuchter Truppe +1,07 R"),
                   ("E2", "Enge: Schwankung 5 Tage unter 60 % der 50 Tage, über der 50er", "+0,83 R"),
@@ -611,18 +615,19 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                   ("🐻", "Short: gefallener Anführer, raus am Schluss von Tag 5",
                    "+0,14 R in der Korrektur, über alle Tage ±0")]),
     ("🌡️ Überdehnung", [("⚠️", "überdehnt: Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er",
-                         "+0,23 statt +0,41 R"),
+                         "+0,16 statt +0,42 R, 3 von 4 hinten (einstieg41)"),
                         ("⏳", "wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste Rücksetzer ist "
                               "zu früh", ""),
-                        ("↗", "nähert sich: 7–10 ATR über der 350er – nur Hinweis", "noch +0,52 R"),
+                        ("↗", "nähert sich: 7–10 ATR über der 350er – nur Hinweis", "altes Maß (einstieg15–19): +0,52 statt +0,41 R"),
                         ("✓", "normalisiert: nach der Überdehnung die 50er berührt (bis 20 Tage) – Kauf wieder normal",
-                         "+0,45 R"),
-                        ("↘", "an der 50er: überdehnt gewesen, heute höchstens 1 ATR über der 50er", "+0,46 R"),
+                         "altes Maß (einstieg15–19): +0,45 statt +0,23 R"),
+                        ("↘", "an der 50er: überdehnt gewesen, heute höchstens 1 ATR über der 50er",
+                         "altes Maß (einstieg18): +0,46 statt +0,23 R"),
                         ("🤝", "Übernahme?: Kurs festgenagelt (Schwankung 5 Tage ≤ 1 %) – Überdehnung und Enge sagen "
                               "dann nichts; sperrt E2 und E5", "")]),
     ("RS", [("🦈", "RS-Hoch vor dem Kurs: die RS-Linie macht ein neues Hoch, bevor der Kurs es tut",
              "+0,50 gegen +0,43 R, 4 von 4"),
-            ("🥷", "verdeckte Stärke: die RS-Linie steigt in 20 Tagen um ≥ 2 %, während der Kurs nachgibt",
+            ("🥷", "verdeckte Stärke: die RS-Linie steigt in 20 Tagen um ≥ 2 %, während der Kurs nicht gestiegen ist",
              "+0,74 gegen +0,44 R, 4 von 4"),
             ("⏫ ⬆️ ↗️ ↘️ ⬇️", "Richtung der RS-Linie gegen den S&P 500: steigt schneller · steigt · dreht nach oben · "
                              "dreht nach unten · fällt – sie entscheidet mit über die Klasse", "")]),

@@ -442,5 +442,5 @@ def ueberdehnung_meldung(rw=None):
                       + (" · ◆/🎯" if tk in eigen else ""))
     rest = len(treffer) - len(einzeln)
     if rest:
-        zeilen.append(f"+ {rest} weitere – Seite Einstiege und Truppen (Block Überdehnung)")
+        zeilen.append(f"+ {rest} weitere – Seite Einstiege (↘ An der 50er)")   # 06.12.2026: Block auf Truppen gibt es nicht mehr
     return zeilen

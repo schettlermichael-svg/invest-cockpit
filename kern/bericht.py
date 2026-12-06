@@ -136,7 +136,7 @@ def beobachten(r, tr=None):
     if ne:
         kurs = ne["kurs"]
         if kurs > ne["rueck_oben"] and kurs > ne["m200"]:
-            wer = "E1/E5" if kurs > ne["m50"] else "E5"        # E1 nur über der 50er, E5 über der 200er (einstieg30)
+            wer = "E1/E5" if kurs > ne["m50"] and einstieg.e1_wartet(ne) else "E5"   # E1 nur über der 50er und im offenen Fenster
             aus["long"].append(f'{wer} Rücksetzer-Zone {_zahl(ne["rueck_unten"])}–{_zahl(ne["rueck_oben"])} '
                                f'({_pz(ne["rueck_oben"], kurs)}) – 🔔 Kurs kreuzt {_zahl(ne["rueck_oben"])} abwärts.')
         w = einstieg._werte(df)

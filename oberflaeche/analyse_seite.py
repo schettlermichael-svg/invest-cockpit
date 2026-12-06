@@ -157,9 +157,9 @@ def rs_zeilen(df, idx, rel):
             z.append(("🟢" if d > 0 else "🔴", f"{k}: {_p(d)[:-2]} Prozentpunkte gegenüber dem S&P 500 (Titel {_p(t_[k])}, "
                                                 f"S&P 500 {_p(s_[k])})"))
     for x in (rel or {}).get("staerke") or []:
-        z.append(("🦈", f"Stärke in der Korrektur: {x}"))
+        z.append(("🟢", f"Stärke in der Korrektur: {x} (Lesekarte: allein gemessen ohne Vorteil)"))   # 06.12.2026: nicht 🦈
     for x in (rel or {}).get("schwaeche") or []:
-        z.append(("🐻", f"Schwäche in der Stärke: {x}"))
+        z.append(("📉", f"Schwäche in der Stärke: {x} (Warnung: +0,30 gegen +0,49 R, 4 von 4 hinten)"))   # 06.12.2026: wie Liste
     import rs as rs_
     rh = rs_.hoch(df["Close"], idx)                       # eine Rechnung mit Rückenwind und Chart (29.11.2026)
     if rh is None:
@@ -310,5 +310,5 @@ def seite_analyse(tk):
              ("Branche", r["bra"], tiefe.cmf(r["alle"][r["bra"]]) if r["bra"] and r["alle"].get(r["bra"]) is not None else None),
              ("Titel", r["tk"], tiefe.cmf(df))]
     teile.append(karte(rang_tabelle(r["rang"], r["sek"]) + zeilen(geld_zeilen(r["rang"], r["sek"], titel._rueckenwind(r["tk"]),
-                                                                              cmf_l)), "Geldfluss"))
+                                                                              cmf_l)), "Geldfluss (CMF: Lesekarte, gemessen verkehrt – mit Abfluss schnitten Käufe besser ab)"))
     return seite("".join(teile), oben=8, unten=8)  # Layout

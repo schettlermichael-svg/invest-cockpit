@@ -61,7 +61,7 @@ KREUZ_PAARE = (("50/200", 50, 200, "Tag"), ("100/350", KREUZ_SCHNELL, KREUZ_LANG
 # Handelstag der Kreuzungswoche), E1 = erster Rücksetzer in den 60 Tagen danach, solange die kurze Linie oben steht
 GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen (einstieg48: beste Fassung)
 UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
-UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R) · nähert sich ab 7 ATR
+UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R; einstieg41: +0,16 statt +0,42) · nähert sich ab 7 ATR
 NORMAL_TAGE = 20                                      # „normalisiert“ steht 20 Tage nach der Berührung der 50er
 UEBERNAHME_ATR, UEBERNAHME_FAKTOR, UEBERNAHME_SPANNE = 0.01, 3.0, 0.03   # 🤝 festgenagelt: Schwankung 5 Tage ≤ 1 % des
 UEBERNAHME_TAGE, UEBERNAHME_VOR = 5, 20               # Kurses, ≤ ⅓ der üblichen (Median des Jahres davor), Spanne 5 Tage ≤ 3 %
@@ -370,9 +370,10 @@ def naehe(df):
     kreuz = []
     for p_ in kreuz_reihen(df):                                   # E1/E7: Lage an allen drei Kreuzungen
         k_ = int(p_["kreuz"][-1]) if len(p_["kreuz"]) else None
+        kam = bool(np.any(p_["ue"][k_ + 1:i] & w["rueck"][k_ + 1:i])) if k_ is not None else False   # erster Rücksetzer vor heute
         kreuz.append({"name": p_["name"], "ebene": p_["ebene"], "ueber": bool(p_["ue"][i]),
                       "seit": i - k_ if k_ is not None else None, "tag": w["d"].index[k_] if k_ is not None else None,
-                      "bis": None if p_["bis"][i] != p_["bis"][i] else int(p_["bis"][i])})
+                      "bis": None if p_["bis"][i] != p_["bis"][i] else int(p_["bis"][i]), "rueck_kam": kam})
     hochs = np.nonzero(w["neu"][:i])[0]
     hoch_tag = int(hochs[-1]) if len(hochs) else None
     a = w["a"][i]
@@ -384,6 +385,13 @@ def naehe(df):
             "unter_h10": (w["h10"][i] - w["c"][i]) / a if a else None,
             "leise": w["v_leise"][i] / w["v50"][i] if w["v50"][i] else None,
             "hoch52": w["hoch"][i], "seit_hoch": i - hoch_tag if hoch_tag is not None else None}
+
+
+def e1_wartet(ne):
+    """Die Kreuzungen, nach denen E1 noch kommen kann (06.12.2026): kurze Linie oben, höchstens KREUZ_FENSTER Tage her,
+    der erste Rücksetzer kam noch nicht → Liste der kreuz-Einträge aus naehe."""
+    return [k_ for k_ in (ne or {}).get("kreuz") or [] if k_["ueber"] and k_["seit"] is not None
+            and k_["seit"] <= KREUZ_FENSTER and not k_["rueck_kam"]]
 
 
 def trade_name(arten):

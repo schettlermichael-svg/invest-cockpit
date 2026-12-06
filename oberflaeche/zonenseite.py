@@ -177,8 +177,12 @@ def einstieg_karten(r):
     kl = x.get("klasse")
     la = r["fuehrte"]["lage"].get("Tag") or {}
     ampel, wort = livermore.lage(la.get("spalte"))
+    gw = einstieg.gelaende_werte() or {}                                   # 06.12.2026: Stand statt Regel in Klammern
+    lage_g = (f'S&amp;P 500 {zahl(gw["kurs"])} {"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200er '
+              f'{zahl(gw["linie"])}, die {"steigt" if gw["linie"] > gw["linie_vor"] else "fällt"}' if gw.get("linie") else
+              "Regel: S&amp;P 500 über steigender 200er")
     k1 = [f'<b style="color:{GRUEN if steigt else ROT}">Gelände {"steigt ✓" if steigt else "steigt nicht ✗"}</b> '
-          f'<span style="color:{TEXT_3}">(S&amp;P 500 über steigender 200er)</span>',
+          f'<span style="color:{TEXT_3}">({lage_g})</span>',
           f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
           + (" ✓" if kl in rueckenwind.ANGRIFF_KLASSEN else f' <span style="color:{TEXT_3}">(Kraft = 1–2)</span>'),
           (f'Rang <b>{x["rang"]}</b>' + (" ✓" if x["rang"] >= einstieg.RANG_VOLL else "")
@@ -210,11 +214,15 @@ def einstieg_karten(r):
             k1.append(f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])} <span style="color:{TEXT_3}">(überdehnt ab 10 = '
                       f'{zahl(u["linie"])})</span>')
     z, p = (lambda v_: zahl(v_)), (lambda v_: f'{"+" if v_ >= 0 else "−"}{zahl(abs(v_), 1)} %')
-    offen = [k_ for k_ in ne["kreuz"] if k_["ueber"] and k_["seit"] is not None and k_["seit"] <= einstieg.KREUZ_FENSTER]
+    offen = einstieg.e1_wartet(ne)
+    vorbei = [k_ for k_ in ne["kreuz"] if k_["ueber"] and k_["seit"] is not None and k_["seit"] <= einstieg.KREUZ_FENSTER
+              and k_["rueck_kam"]]
     e1 = (" · ".join(f'Kreuzung {k_["name"]} vor {k_["seit"]} T. – Fenster offen bis Tag {einstieg.KREUZ_FENSTER}'
                      for k_ in offen) + ", wartet auf den ersten Rücksetzer" if offen else
-          "kein Fenster offen – keine Kreuzung 50/200, 100/350 oder 10/40 W in den letzten "
-          f"{einstieg.KREUZ_FENSTER} Tagen")
+          "kein Fenster offen – " + (" · ".join(f'nach der Kreuzung {k_["name"]} vor {k_["seit"]} T. kam der erste '
+                                                  f'Rücksetzer schon' for k_ in vorbei) if vorbei else
+                                     "keine Kreuzung 50/200, 100/350 oder 10/40 W in den letzten "
+                                     f"{einstieg.KREUZ_FENSTER} Tagen"))
     naht = [k_ for k_ in ne["kreuz"] if k_["bis"]]
     e7 = (" · ".join(f'↗ {k_["name"]} naht – Kreuzung bei gleichem Tempo in ≈ {k_["bis"]} '
                      f'{"Wochen" if k_["ebene"] == "Woche" else "Tagen"}' for k_ in naht) if naht else
@@ -223,7 +231,9 @@ def einstieg_karten(r):
     e2 = (f'Schwankung {zahl((ne["enge"] or 0) * 100, 0)} % der 50 Tage – feuert unter {zahl(einstieg.ENGE_ANTEIL * 100, 0)} %'
           + ("" if ne["kurs"] > ne["m50"] else " (und über der 50er)"))
     sh = ne["seit_hoch"]
-    e4 = ((f'52W-Schlusshoch {z(ne["hoch52"])} ({p((ne["hoch52"] / ne["kurs"] - 1) * 100)}), letztes Hoch vor {sh} T. – '
+    neu_heute = ne["hoch52"] == ne["hoch52"] and ne["kurs"] > ne["hoch52"]          # 06.12.2026: heute selbst ein neues Hoch
+    e4 = (((f'heute neues 52W-Schlusshoch (über {z(ne["hoch52"])}), das vorige vor {sh} T. – ' if neu_heute else
+            f'52W-Schlusshoch {z(ne["hoch52"])} ({p((ne["hoch52"] / ne["kurs"] - 1) * 100)} über dem Kurs), letztes Hoch vor {sh} T. – ')
            + ("Pause lang genug" if sh >= einstieg.BASE_TAGE else f'Pause erst ab {einstieg.BASE_TAGE} T.'))
           if sh is not None and ne["hoch52"] == ne["hoch52"] else "kein früheres 52W-Hoch in den Kursen")
     e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem 10-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
@@ -335,6 +345,7 @@ def _story_html(r):
     geld = ("🌞 Geld fließt zu" if c is not None and c > tiefe.CMF_GRENZE else
             "❄️ Geld fließt ab" if c is not None and c < -tiefe.CMF_GRENZE else "🟡 Geld neutral")
     geld += f' (CMF 20 {zahl(c, 2)})' if c is not None else ""
+    geld += " – Lesekarte, gemessen verkehrt: mit Abfluss schnitten Käufe besser ab"   # 06.12.2026: wie Systemkarte
     spalten = []
     for i, (kopf_, amp, zeilen_) in enumerate(karten_):
         zeilen_ = list(zeilen_) + ([geld] if i == 1 else [])

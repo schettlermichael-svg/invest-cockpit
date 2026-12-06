@@ -212,20 +212,24 @@ KREUZ_ANZEIGE_TAGE = 20       # ✚ steht 20 Handelstage nach der Kreuzung (eins
 def kreuz_lage(df):
     """Die Kreuzungen am letzten Schluss aus den Tageskerzen (einstieg.kreuz_reihen) → {"kreuz_50_200", "kreuz_100_350",
     "kreuz_10_40": Handelstage seit der Kreuzung, wenn sie höchstens 20 Tage her ist und die kurze Linie oben steht, sonst
-    None; "e1_fenster": {name, seit} der jüngsten Kreuzung, deren 60 Tage für E1 noch laufen, sonst None}."""
+    None; "e1_fenster": {name, seit} der jüngsten Kreuzung, deren 60 Tage für E1 noch laufen und nach der der erste
+    Rücksetzer noch nicht kam, sonst None}."""
     import einstieg
     leer = {"kreuz_50_200": None, "kreuz_100_350": None, "kreuz_10_40": None, "e1_fenster": None}
     if df is None or len(df) < einstieg.ENGE_LANG + 2:
         return leer
     n = len(df.dropna(subset=["High", "Low", "Close"]))
     aus, offen = dict(leer), []
+    rueck = einstieg._werte(df)["rueck"]
     for p_ in einstieg.kreuz_reihen(df):
         if not len(p_["kreuz"]) or not p_["ue"][-1]:
             continue
-        alter = n - 1 - int(p_["kreuz"][-1])
+        k = int(p_["kreuz"][-1])
+        alter = n - 1 - k
         if alter <= KREUZ_ANZEIGE_TAGE:
             aus["kreuz_" + p_["name"].replace(" W", "").replace("/", "_")] = alter
-        if alter <= einstieg.KREUZ_FENSTER:
+        gekommen = bool(np.any(p_["ue"][k + 1:n] & rueck[k + 1:n]))       # der erste Rücksetzer kam schon (oder heute: E1)
+        if alter <= einstieg.KREUZ_FENSTER and not gekommen:              # 06.12.2026: Fenster heißt „wartet auf den Rücksetzer“
             offen.append((alter, p_["name"]))
     aus["e1_fenster"] = {"seit": min(offen)[0], "name": min(offen)[1]} if offen else None
     return aus

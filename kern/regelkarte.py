@@ -388,7 +388,7 @@ BEREICHE = [
                "1–20 trägt in der Truppe +0,75 bis +1,21 R; vorher nur am Tag selbst bzw. 4 Wochen) · "
                "↗ 50/200 · ↗ 100/350 (Kreuzung bei gleichem Tempo der letzten 5 Tage in ≤ 10 Tagen) · ↗ 10/40 W (≤ 4 Wochen); "
                "bei ↗ die Spalte „Kreuzung“ (in ≈ n Tagen bzw. Wochen); dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
-               "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, wartet auf den Rücksetzer). Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
+               "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, kurze Linie oben, der erste Rücksetzer kam noch nicht – seit 06.12.2026 geprüft, vorher zählte auch, wer schon zurückgesetzt hatte). Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
                "Gemessen einstieg42 (alle Titel +0,59 bis +0,70 R gegen +0,42; Truppe +0,98 bis +1,36 gegen +0,49). Nur "
                "Long: die Kreuzungen nach unten tragen weder als Warnung (einstieg42: +0,37 gegen +0,42 R) noch als Short "
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
@@ -558,7 +558,8 @@ BEREICHE = [
          "350er + 7 ATR 20; gemessen einstieg15–19 (Micky 03.12.2026: „ständig den Überblick … wer sich auf eine "
          "Überdehnung zubewegt … ob normalisiert“)",
          regel="Abstand des Tagesschlusses zur 350-Tage-Linie in ATR 20 (Wilder). ⚠️ überdehnt ab 10 ATR: dort zu kaufen "
-               "ist der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T, 3 von 4 Abschnitten), ein Short verliert "
+               "ist der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T, 3 von 4 Abschnitten; heutiges Maß einstieg41: "
+               "+0,16 statt +0,42 R), ein Short verliert "
                "trotzdem (−0,24 R). ⏳ wirkt nach (bis 05.12.2026 ⚠️), bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
                "normalisiert 20 Tage ab der Berührung (Kauf dort +0,45 R); ↗ nähert sich bei 7–10 ATR (nur Hinweis, "
                "+0,52 R). ↘ an der 50er: wirkt nach und heute höchstens 1 ATR über der 50er, oder heute normalisiert "
