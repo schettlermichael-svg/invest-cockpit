@@ -138,10 +138,12 @@ def seite_performance():
         if p.get("ziel_jahr") is not None:
             z_ = p["wochen"][-1]["ziel"]
             ab = (p["wochen"][-1]["wert"] / z_ - 1) * 100
-            zeichen += ampelzeile(f'Gegen den Zielpfad: {"+" if ab >= 0 else "−"}{zahl(abs(ab), 1)} % '
-                                  f'(Ziel Woche {p["wochen"][-1]["nr"]}: {zahl(z_, 0)} €)', "grau",
-                                  "Über dem Zielpfad: Regeln unverändert, Gewinne laufen mit dem Kronleuchter-Exit; darunter: "
-                                  "das System prüfen, nicht die Größe erhöhen")
+            wert = p["wochen"][-1]["wert"]                  # 06.12.2026 (Micky): nur der Satz, der gerade gilt
+            zeichen += ampelzeile(f'{"Über" if ab >= 0 else "Unter"} dem Zielpfad: {"+" if ab >= 0 else "−"}{zahl(abs(ab), 1)} % '
+                                  f'({zahl(wert, 0)} € statt {zahl(z_, 0)} € in Woche {p["wochen"][-1]["nr"]})', "grau",
+                                  "Regeln unverändert lassen, Gewinne mit dem Kronleuchter-Exit laufen lassen." if ab >= 0 else
+                                  "Nicht die Positionen vergrößern, um aufzuholen. Erst prüfen, ob die Trades nach den Regeln "
+                                  "liefen: Einstieg, Stopp, Kronleuchter-Exit.")
     tabelle = "".join(
         f'<tr><td>W {z["nr"]}</td><td>{z["datum"][8:10]}.{z["datum"][5:7]}.{z["datum"][:4]}</td>'  # Layout
         f'<td style="text-align:right">{zahl(z["wert"], 0)} €</td>'
