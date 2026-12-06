@@ -209,16 +209,47 @@ def anflug_heute(c):
 KREUZ_ANZEIGE_TAGE = 20       # ✚ steht 20 Handelstage nach der Kreuzung (einstieg46.py, Micky 06.12.2026: „20 Tage, mit Alter“)
 
 
+_GESPEICHERT = {}
+
+
+def _gespeichert(tk):
+    """Die gespeicherten Tageskurse (daten.kurse_gespeichert, dividendenbereinigt), gemerkt je Dateistand."""
+    import daten
+    pfad = os.path.join(daten.SPEICHER, f"{tk.upper().replace('^', '_')}.csv")
+    try:
+        stand = os.path.getmtime(pfad)
+    except OSError:
+        return None
+    if _GESPEICHERT.get(tk, (None,))[0] != stand:
+        try:
+            g = daten.kurse_gespeichert(tk)
+            g = g.dropna(subset=["Close"]) if g is not None else None
+        except Exception:  # noqa: BLE001
+            g = None
+        _GESPEICHERT[tk] = (stand, g)
+    return _GESPEICHERT[tk][1]
+
+
+def _tagesframe(tk, B):
+    """Die Tageskerzen eines Titels für Kreuzungen, Anflug, Überdehnung, Woche und Übernahme: dieselben
+    dividendenbereinigten Kurse wie Chart und Messungen, wenn sie bis zum selben Tag reichen wie die Kursmatrix B;
+    sonst B (nur splitbereinigt). 06.12.2026: vorher immer B – bei Titeln mit Dividende kreuzten die Linien in der
+    Liste an anderen Tagen als im Chart (UPS: Liste „↗ 50/200 naht“, Chart ✚ am 01.12.)."""
+    b = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"]) \
+        if tk in B["Close"].columns else None
+    g = _gespeichert(tk)
+    if g is not None and len(g) and (b is None or not len(b) or g.index[-1].date() == b.index[-1].date()) \
+            and all(k in g.columns for k in ("Open", "High", "Low", "Close", "Volume")):
+        return g[["Open", "High", "Low", "Close", "Volume"]]
+    return b
+
+
 def _abstand_hoch(tk, c):
     """% unter dem 52-Wochen-Schlusshoch – aus denselben dividendenbereinigten Tageskursen wie Chart und Messungen
     (daten.kurse_gespeichert), wenn sie bis zum selben Tag reichen; sonst aus der Kursmatrix (nur splitbereinigt).
     06.12.2026: vorher immer aus der Matrix – bei Titeln mit Dividende wichen 🔝 und ⤵ der Liste vom Chart ab."""
-    import daten
-    try:
-        g = daten.kurse_gespeichert(tk)
-        g = g["Close"].dropna() if g is not None else None
-    except Exception:  # noqa: BLE001
-        g = None
+    g = _gespeichert(tk)
+    g = g["Close"] if g is not None else None
     q = g if g is not None and len(g) and g.index[-1].date() == c.index[-1].date() else c
     return float((1 - q.iloc[-1] / q.iloc[-JAHR_TAGE:].max()) * 100)
 
@@ -404,7 +435,7 @@ def _uebernahme(tk, B):
     import einstieg
     if tk not in B["Close"].columns:
         return False
-    df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+    df = _tagesframe(tk, B)
     try:
         return einstieg.uebernahme(df)
     except Exception:  # noqa: BLE001
@@ -437,7 +468,7 @@ def _woche(tk, B):
     import tiefe
     if tk not in B["Close"].columns:
         return {"enge_woche": False, "naht_10_40": None}
-    df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+    df = _tagesframe(tk, B)
     w = tiefe.woche(df)
     if len(w) and df.index[-1] < w.index[-1]:                                     # laufende Woche nicht mitzählen
         w = w.iloc[:-1]
@@ -452,7 +483,7 @@ def _ueberdehnung(tk, B):
     import einstieg
     if tk not in B["Close"].columns:
         return None
-    df = pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")}).dropna(subset=["Close"])
+    df = _tagesframe(tk, B)
     try:
         u = einstieg.ueberdehnung(df)
     except Exception:  # noqa: BLE001 – ohne Kurse keine Überdehnung
@@ -537,12 +568,13 @@ def rechnen(netz=False):
         zufluss = _ud(c, vol)                         # Volumen-Zufluss des Titels selbst (Akkumulation)
         kurs_hoch = bool(rh and rh["kurs_hoch"])
         abstand = _abstand_hoch(tk, c)
+        tf = _tagesframe(tk, B)                  # dieselben Tageskerzen wie der Chart (06.12.2026)
         trocken = abstand <= HOCH_MITTEL and _trocken(vol)   # nur in der Konsolidierung nahe am Hoch (Minervini: ≤ 25 %)
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),
              "rs_hoch_vor_kurs": rs_hoch and not kurs_hoch, "rs_tief": bool(rh and rh["am_tief"]),
              "abstand_hoch": round(abstand, 1),
-             **anflug_heute(B["Close"][tk].dropna() if tk in B["Close"].columns else c),   # 2 Jahre: die 350er braucht mehr als die 320 Tage von C
+             **anflug_heute(tf["Close"] if tf is not None else c),   # 2 Jahre: die 350er braucht mehr als die 320 Tage von C
              "momentum": {k: [round(float(mom[k][tk]) * 100, 1), bool(mom[k][tk] >= spitze[k])]
                           for k in MOMENTUM_FENSTER if tk in mom[k] and mom[k][tk] == mom[k][tk]},
              "rs_tempo": round(rs_tempo, 1) if rs_tempo is not None else None,
@@ -560,8 +592,7 @@ def rechnen(netz=False):
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
         x["ueberdehnung"] = _ueberdehnung(tk, B)
         x.update(_woche(tk, B))                  # ✚ 10/40 und ◆ Enge der Woche (einstieg40, Micky 05.12.2026)
-        x.update(kreuz_lage(pd.DataFrame({k: B[k][tk] for k in ("Open", "High", "Low", "Close", "Volume")})   # ✚ mit
-                            .dropna(subset=["Close"]) if tk in B["Close"].columns else None))          # Alter, E1-Fenster
+        x.update(kreuz_lage(tf))                 # ✚ mit Alter, E1-Fenster
         x["uebernahme"] = _uebernahme(tk, B)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
