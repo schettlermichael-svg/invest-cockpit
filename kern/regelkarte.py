@@ -363,21 +363,21 @@ BEREICHE = [
          "Woche, 4 Stunden und Stunde genauso; „ich möchte das volumenprofil selbst verankern können. ebenso den avwap. "
          "hier möchte ich auch eine zange bilden können“ (Balkennummer per Maus über der Kerze)",
          regel="Tag: ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone 1,5–3 ATR "
-               "unter dem 10-Tage-Hoch, immer gezeigt: grün, wo E5 gilt (Schluss über der 200er), grau, wo nicht. Warnzone "
-               "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E6, ✚ Kreuzung 50/200 und 100/350 am Tag, ↗ am ersten Tag des "
+               "unter dem 10-Tage-Hoch, immer gezeigt: grün, wo der Schluss über der 200er steht (dort kann E5 kommen, wenn das Volumen leise ist), grau, wo nicht. Warnzone "
+               "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E7, ✚ Kreuzung 50/200 und 100/350 am Tag, ↗ am ersten Tag des "
                "Anflugs (≤ 10 Tage), 100er dünn violett (einstieg42), Kauf und Stopp "
                "bzw. die gehaltene Position. Eigene Anker (Micky 05.12.2026) je Titel und Ebene per Balkennummer (Hinweis über der "
                "Kerze, 1 = letzte): AVWAP 1 und AVWAP 2 (avwap.linie, Zange = Fläche dazwischen) und Profil ab dem Anker "
                "(Wertzone 70 %, POC, tiefe.profil); ohne Anker kein Profil (das Jahresprofil war ungemessen). Sein "
                "Werkzeug, Lesekarte – kein Zeichen (AVWAP ohne Edge einstieg23, Profil-Regeln höchstens Karte einstieg32). Unten Volumen "
-               "und RS-Linie mit ● 🦈 und ■ 🥷. Kurs, Volumen und RS genau untereinander; Skizze unter dem Chart: Zahlen von heute, Lage und Warnung der Liste. Raus aus "
+               "und RS-Linie mit ● 🦈 und ■ 🥷. Kurs, Volumen und RS genau untereinander; Skizze unter dem Chart: Zahlen von heute (Kanal mit Lage des Kurses, 100er über/unter der 350er, Warnzone von–bis), Lage und Warnung der Liste und – seit 06.12.2026 statt einer Legende (Micky: „dann gehe alles durch“) – die Zeichen, die im Chart stehen, je Zeichen das letzte mit Datum und die Anzahl im Bild (kanalchart._im_chart; auf der Woche ✚ ↗ ◆ 10/40). Raus aus "
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
                "E4-Linie, Flagge (die Überdehnungslinie seit 05.12.2026 abends wieder drin: 350er dünn und „überdehnt ab“ = 350er + 10 ATR 20 rot gestrichelt, nach einstieg41 – die 350er trennt als einzige Linie, Kauf ab 10 ATR +0,16 statt +0,42 R). Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
                "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne 🦈/🥷; die Skizze "
                "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde ungemessen – nur 2 Jahre Kurse). "
                "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten und Zeichenleiste ist seit "
                "05.12.2026 entfernt.",
-         messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._skizze_ebene", "kanalchart.kerzen",
+         messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._im_chart", "kanalchart._kanal_lage", "kanalchart._skizze_ebene", "kanalchart.kerzen",
                   "kanalchart.nummer", "kanalchart.zeitpunkt", "kanalchart._pos", "avwap.linie", "zonenseite.anker_laden",
                   "zonenseite.anker_setzen"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Seite Kreuzungen", quelle="Micky 05.12.2026: „dann möchte ich in unserer app eine eigene seite nur mit den "

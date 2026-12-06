@@ -3,8 +3,8 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
 
   Linien    kurze und lange Linie der Ebene (Tag 50er/200er, Woche 10er/40er, 4 Stunden und Stunde 50/200 Kerzen),
             10er und 20er nach Wahl.
-  Kanal     die Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – immer gezeigt. Am Tag grün, wo E5 gilt (Schluss
-            über der 200er), grau, wo nicht; auf den anderen Ebenen grau.
+  Kanal     die Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – immer gezeigt. Am Tag grün, wo der Schluss über
+            der 200er steht (dort kann E5 kommen, wenn das Volumen leise ist), grau, wo nicht; auf den anderen Ebenen grau.
   Warnung   (Tag, Woche) am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch (einstieg33: +0,28 gegen +0,47 R) als
             rote Fläche; die Linie −25 % unter dem Hoch (darunter trägt ein Kauf: +0,63 gegen +0,36 R).
   Kreuzung  (Tag) ✚ 50/200 und ✚ 100/350 am Tag der Kreuzung, ↗ am ersten Tag des Anflugs (Kreuzung in ≤ 10 Tagen bei
@@ -22,7 +22,8 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
   Unten     Volumen mit Schnitt; RS-Linie zum S&P 500, am Tag mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
             während der Kurs nachgibt (🥷, zeichen.rs_steigt_reihe).
   Skizze    unter dem Chart über die ganze Breite (seit 05.12.2026; Kurs, Volumen und RS stehen genau untereinander): Linien und Kanal mit den Zahlen von heute; am Tag Lage und Warnungen der Liste in Worten, auf den
-            anderen Ebenen, was dort gemessen ist (MESSUNG).
+            anderen Ebenen, was dort gemessen ist (MESSUNG). Seit 06.12.2026 sagt jede Zeile etwas über diesen Titel
+            (Micky: „dann gehe alles durch“): statt einer Legende die Zeichen, die im Chart stehen, mit Datum und Anzahl.
 Gemessen ist der Tag (einstieg1–39) und die Woche (einstieg40: ✚ Kreuzung 10/40 in 4 Wochen und ◆ Enge der Woche tragen,
 Stufe 2 und über der 40er wirken verkehrt, Einstiege auf Wochenkerzen ohne Vorteil); 4 Stunden und Stunde sind
 ungemessen (nur 2 Jahre Kurse).
@@ -200,9 +201,11 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
               + (f' stroke-dasharray="{strich}"' if strich else "") + f'><title>{t_esc(titel)}</title></polyline>')
 
     gilt = (c > m200) if ist_tag else np.zeros(N, bool)
-    flaeche(zo, zu, gilt, GRUEN, 0.13, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch – E5 gilt (über der 200er)")  # Layout
+    flaeche(zo, zu, gilt, GRUEN, 0.13, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch, Schluss über der 200er – "  # Layout
+            "hier kann E5 kommen, wenn das Volumen 3 Tage unter 70 % des Schnitts liegt; E1, wenn der Kurs über der 50er "
+            "steht und eine Kreuzung höchstens 60 Tage zurückliegt")  # Layout
     flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – "  # Layout
-            + ("hier gilt E5 nicht (Schluss unter der 200er)" if ist_tag else "auf dieser Ebene ungemessen"))
+            + ("Schluss unter der 200er: hier kommt kein E5" if ist_tag else "auf dieser Ebene ungemessen"))
     kurve(np.where(gilt, zo, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, zu, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, np.nan, zo), KANAL_AUS, 0.8)  # Layout
@@ -239,10 +242,10 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: +0,16 "  # Layout
               "statt +0,42 R); erst an der 50er wieder normal")
     if m100 is not None:                                                             # 100er: Kreuzung 100/350 (E1, einstieg42)
-        kurve(m100, LINIE_100, 1.3, titel="100er – Kreuzung 100/350 (E7, danach E1)")  # Layout
-    kurve(m200, LINIE_200, 2.2, titel="200er – E5 gilt über ihr; Kreuzung 50/200" if ist_tag else ln)  # Layout
-    kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2, E6 über ihr; Kreuzung 50/200" if ist_tag else kn)  # Layout
-    etiketten = []
+        kurve(m100, LINIE_100, 1.3, titel="100er – kreuzt sie die 350er nach oben: ✚ 100/350 mit E7, danach E1")  # Layout
+    kurve(m200, LINIE_200, 2.2, titel="200er – E5 nur über ihr; kreuzt die 50er sie nach oben: ✚ 50/200 mit E7, danach E1" if ist_tag else ln)  # Layout
+    kurve(m50, LINIE_50, 3.4, titel="50er – E1, E2 und E6 nur über ihr; kreuzt sie die 200er nach oben: ✚ 50/200" if ist_tag else kn)  # Layout
+    etiketten, ereig = [], []                                                       # ereig: (Zeichen, Kerze, Text) für die Skizze
     if ist_tag:
         for y_, text, farbe in ((m100[-1], f"100er {_de(m100[-1])}", LINIE_100),
                                 (w["m2"][-1], f"350er {_de(w['m2'][-1])}", LINIE_350),
@@ -270,6 +273,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     for i in range(N):                                                               # ▲ Einstiege (nur Tag gemessen)
         arten = [k for k in einstieg.EINSTIEGE if vl[k][g_e[i]]] if g_e[i] >= 0 and ist_tag else []
         if arten:
+            ereig.append(("▲", i, " + ".join(einstieg.EINSTIEGE[k][0] for k in arten) if len(arten) > 1
+                          else f"{einstieg.EINSTIEGE[arten[0]][0]} {einstieg.EINSTIEGE[arten[0]][1]}"))
             text = "·".join(einstieg.EINSTIEGE[k][0] for k in arten)
             y_ = Y(l[i]) + 4  # Layout
             A(f'<g><title>{d.index[i]:%d.%m.%Y}: ' + t_esc(" + ".join(f"{einstieg.EINSTIEGE[k][0]} {einstieg.EINSTIEGE[k][1]}"
@@ -277,14 +282,17 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
               + f'</title><path d="M{X(i):.1f},{y_:.1f} l4,7 l-8,0 z" fill="{GRUEN}"/>'
               f'<text x="{X(i):.1f}" y="{y_ + 18:.1f}" fill="{GRUEN}" font-size="10" font-weight="700" text-anchor="middle">{text}</text></g>')  # Layout
         if kreuz_w[i]:
+            ereig.append(("✚", i, "Kreuzung 10/40"))
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
               f'text-anchor="middle">✚ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang '
               f'trägt ein Einstieg am Tag (einstieg40: Truppe +1,18 gegen +0,73 R, 3 von 4)</title></text>')
         if enge_w[i]:
+            ereig.append(("◆", i, "Enge der Woche"))
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
               f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter 60 % der 50 Wochen '
               f'(einstieg40: alle Titel +0,71 gegen +0,42 R, 3 von 4)</title></text>')
         if naht_w[i] and not (i and naht_w[i - 1]) and m200[i] == m200[i]:          # ↗ erste Woche des Anflugs
+            ereig.append(("↗", i, "10/40 nähert sich"))
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" '  # Layout
               f'text-anchor="middle">↗ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er läuft auf die 40er zu – Kreuzung in '
               f'höchstens 4 Wochen bei gleichem Tempo (einstieg42: Truppe +1,36 gegen +0,49 R, 3 von 4)</title></text>')
@@ -294,10 +302,12 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             if not kr_ or wert != wert:
                 continue
             if kr_[f"kreuz_{k_}"][i]:
+                ereig.append(("✚", i, f"Kreuzung {name_}"))
                 A(f'<text x="{X(i):.1f}" y="{Y(wert) + 16 + tiefer:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
                   f'text-anchor="middle">✚ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} kreuzt die {lang_} nach oben '
                   f'({KREUZ_MESSUNG[name_]})</title></text>')
             elif kr_[f"naht_{k_}"][i] and not (i and kr_[f"naht_{k_}"][i - 1]):     # ↗ erster Tag des Anflugs
+                ereig.append(("↗", i, f"{name_} nähert sich"))
                 A(f'<text x="{X(i):.1f}" y="{Y(wert) - 8 - tiefer:.1f}" fill="{TEXT_2}" font-size="10" '  # Layout
                   f'text-anchor="middle">↗ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} läuft auf die {lang_} zu – '
                   f'Kreuzung bei gleichem Tempo in ≈ {kr_[f"bis_{k_}"][i]:.0f} Tagen ({KREUZ_MESSUNG["↗ " + name_]})</title></text>')
@@ -354,12 +364,15 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         Yr = lambda x: y_rs + RSFELD_H * (1 - (x - r0) / ((r1 - r0) or 1))             # noqa: E731
         A('<polyline points="' + " ".join(f"{X(i):.1f},{Yr(x):.1f}" for i, x in enumerate(rs_l) if x == x)
           + f'" fill="none" stroke="{LILA}" stroke-width="1.6"/>')
+        ereig += [("●", i, "RS-Hoch vor dem Kurs 🦈") for i in np.nonzero(hai)[0]]
+        ereig += [("■", i, "RS steigt, Kurs nicht 🥷") for i in np.nonzero(ninja)[0]]
         for i in np.nonzero(hai)[0]:
             A(f'<circle cx="{X(i):.1f}" cy="{Yr(rs_l[i]):.1f}" r="3" fill="{LILA}"><title>{d.index[i]:%d.%m.%Y}: RS-Hoch vor '
               f'dem Kurs 🦈</title></circle>')
         for i in np.nonzero(ninja)[0]:
             A(f'<rect x="{X(i) - 2.5:.1f}" y="{Yr(rs_l[i]) - 2.5:.1f}" width="5" height="5" fill="{TEXT}"><title>'  # Layout
-              f'{d.index[i]:%d.%m.%Y}: RS steigt, während der Kurs nachgibt 🥷</title></rect>')
+              f'{d.index[i]:%d.%m.%Y}: RS steigt, während der Kurs nachgibt 🥷 – RS-Linie in 20 Tagen ≥ 2 % höher, Kurs nicht '
+              f'gestiegen</title></rect>')
         A(f'<text x="{LINKS - 6}" y="{y_rs + 12}" fill="{TEXT_3}" font-size="11" text-anchor="end">RS</text>')  # Layout
     schritt = "month" if eb["datum"] == "%m.%y" else "day"
     letzt_x = -99  # Layout
@@ -368,14 +381,30 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             A(f'<text x="{X(i):.1f}" y="{y_datum}" fill="{TEXT_3}" font-size="10" text-anchor="middle">{d.index[i]:{eb["datum"]}}</text>')  # Layout
             letzt_x = X(i)
     sk, h_sk = _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, H + 6,   # Layout: Skizze unter dem Chart
-                    {"m350": w["m2"][-1], "ab": w["ueber_linie"][-1], "atr": w["ueber_abst"][-1], "m100": m100[-1]} if ist_tag else None)
+                    {"m350": w["m2"][-1], "ab": w["ueber_linie"][-1], "atr": w["ueber_abst"][-1], "m100": m100[-1]} if ist_tag else None,
+                    _im_chart(ereig, d.index))
     A(sk)
     A("</svg>")
     s[0] = s[0].replace(f'viewBox="0 0 {B} {H}"', f'viewBox="0 0 {B} {H + 6 + h_sk + 4}"')   # Layout
     return "".join(s)
 
 
-def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
+def _im_chart(ereig, tage):
+    """Die Zeichen, die im Chart stehen, für die Skizze: je Zeichen das letzte mit Datum und die Anzahl im Bild – keine
+    Legende (Micky 06.12.2026). Neueste zuerst."""
+    letzt = {}
+    for z_, i, text in sorted(ereig, key=lambda e_: e_[1]):
+        letzt[z_] = (letzt.get(z_, (0,))[0] + 1, i, text)
+    zeilen = [(i, f"{z_} {tage[i]:%d.%m.%Y} {text}" + (f" · {n_}× im Bild" if n_ > 1 else ""))
+              for z_, (n_, i, text) in letzt.items()]
+    return [t_ for _, t_ in sorted(zeilen, reverse=True)] or ["keine im sichtbaren Zeitraum"]
+
+
+def _kanal_lage(k, zu, zo):
+    return "Kurs darüber" if k > zo else "Kurs darunter" if k < zu else "Kurs im Kanal"
+
+
+def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None, im_chart=()):
     """Die Skizze unter dem Chart (seit 05.12.2026, vorher rechts unten neben Volumen und RS) → (SVG, Höhe): Linien und Kanal mit den Zahlen von heute, Lage und Warnungen (dieselben Zeichen wie die
     Liste, rueckenwind_seite) in Worten."""
     import rueckenwind
@@ -386,7 +415,7 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
     eb = EBENE[ebene]
     k = float(c[-1])
     if ebene != "Tag":
-        return _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene)
+        return _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene, im_chart)
     hh = float(np.nanmax(hoch[-1:]))
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(tk) or {}
     kreis = zeichen.laden()
@@ -396,21 +425,20 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None):
     zeilen = [("LINIEN UND KANAL", None, None),
               (f"50er {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"200er {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
-              *(((f"100er {_de(ue['m100'])} · Kreuzung 100/350 (E7, danach E1)", "linie", LINIE_100),) if ue and ue["m100"] == ue["m100"] else ()),
-              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])}" + ("" if gilt[-1] else " · E5 gilt erst über der 200er"),
+              *(((f"100er {_de(ue['m100'])} · {'über' if ue['m100'] > ue['m350'] else 'unter'} der 350er", "linie", LINIE_100),)
+                if ue and ue["m100"] == ue["m100"] and ue["m350"] == ue["m350"] else ()),
+              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}" + ("" if gilt[-1] else " · unter der 200er: kein E5"),
                "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
               *(((f"350er {_de(ue['m350'])} · Kurs {_de(ue['atr'], 1)} ATR darüber", "strich", LINIE_350),
                  (f"überdehnt ab {_de(ue['ab'])} (350er + 10 ATR)", "strich", ROT))
                 if ue and all(ue[k_] == ue[k_] for k_ in ("m350", "ab", "atr")) else ()),
-              (f"Warnung am Hoch: bis −3 % ({_de(hh)})", "flaeche", ROT),
+              (f"Warnzone am Hoch: {_de(hh * (1 - rw.AM_HOCH / 100))}–{_de(hh)} (bis 3 % unter dem Hoch)", "flaeche", ROT),
               (f"−25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),
               ("HEUTE", None, None),
               (f"{_de((1 - k / hh) * 100, 1)} % unter dem Hoch", None, TEXT),
               (f"Lage: {lage}", None, TEXT), (f"Warnung: {warn}", None, ROT if warn != "–" else TEXT),
-              ("ZEICHEN", None, None),
-              ("▲ Einstieg E1–E7 · ✚ Kreuzung 50/200, 100/350", None, GRUEN),
-              ("↗ Kreuzung naht (in ≤ 10 Tagen)", None, TEXT),
-              ("● RS-Hoch vor dem Kurs (🦈)", None, LILA), ("■ RS steigt, während der Kurs fällt (🥷)", None, TEXT)]
+              ("ZEICHEN IM CHART (zuletzt)", None, None),
+              *((z_, None, GRUEN if z_.startswith("▲") else LILA if z_.startswith("●") else TEXT) for z_ in im_chart)]
     return _zeilen_svg(x0, y0, zeilen)
 
 
@@ -444,18 +472,21 @@ def _zeilen_svg(x0, y0, zeilen):
     return "".join(s), hoehe
 
 
-def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene):
+def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene, im_chart=()):
     """Skizze der Woche, 4 Stunden und Stunde: Linien und Kanal mit den Zahlen von heute, darunter, was auf dieser Ebene
     gemessen ist – sonst klar „ungemessen“."""
     kn, ln = f'{eb["kurz"]}er', f'{eb["lang"]}er'
     zeilen = [("LINIEN UND KANAL", None, None),
               (f"{kn} {_de(m50[-1])} · Kurs {'über' if k > m50[-1] else 'unter'} ihr", "linie", LINIE_50),
               (f"{ln} {_de(m200[-1])} · Kurs {'über' if k > m200[-1] else 'unter'} ihr", "linie", LINIE_200),
-              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} (Rücksetzer-Zone)", "flaeche", KANAL_AUS)]
+              (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}", "flaeche", KANAL_AUS)]
     if hoch is not None:
         hh = float(np.nanmax(hoch[-1:]))
-        zeilen += [(f"Warnung am Hoch: bis −3 % ({_de(hh)})", "flaeche", ROT),
+        from rueckenwind_seite import AM_HOCH
+        zeilen += [(f"Warnzone am Hoch: {_de(hh * (1 - AM_HOCH / 100))}–{_de(hh)}", "flaeche", ROT),
                    (f"{_de((1 - k / hh) * 100, 1)} % unter dem 52-Wochen-Hoch", None, TEXT)]
+    if ebene == "Woche":
+        zeilen += [("ZEICHEN IM CHART (zuletzt)", None, None)] + [(z_, None, TEXT) for z_ in im_chart]
     zeilen += [("GEMESSEN AUF DIESER EBENE", None, None)]
     zeilen += [(z_, None, TEXT) for z_ in (MESSUNG.get(ebene) or ("nichts – Karte zum Lesen, kein Befehl",))]
     zeilen += [("Gemessen ist der Tag: Einstiege, Zeichen und", None, TEXT_3),
