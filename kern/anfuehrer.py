@@ -4,8 +4,9 @@
             Anführer von gestern) – Luks Scanner: ADR 20 ≥ 5 %, Dollar-Umsatz 20 Tage ≥ 50 Mio $; hat er weniger als
             50 Titel, gilt die weite Fassung (ADR ≥ 4 %, Umsatz ≥ 10 Mio $) wie in der Messung.
   krank     Anteil der Liste mit Schluss heute unter dem EMA 20.
-  Ampel     🟢 unter 30 % krank · 🟡 30–50 % · 🔴 über 50 %. Gemessen trägt nur 🟢: Einstiege der Truppe +1,00 gegen
-            +0,75 R, in 4 von 4 Abschnitten vorn (Luks Fassung +1,09 R); bei 30–50 % +0,45 R (0 von 4).
+  Ampel     🟢 unter 30 % krank · 🟡 30–50 % · 🔴 über 50 %. einstieg38 (alte Einstiege): Truppe 🟢 +1,00 gegen +0,75 R,
+            30–50 % +0,45 R. einstieg47 (06.12.2026, E1–E7 von heute, Kraft mit Rang ≥ 70, steigendes Gelände): 🟢 +1,11 ·
+            🟡 +1,02 · 🔴 +0,69 R, je 4 von 4; ohne steigendes Gelände tragen sie auch bei 🟢 nicht.
   Feedback  Anteil der Einstiege mit voller Stufe (Truppe) der letzten 20 Handelstage aus dem Vorwärts-Protokoll, die
             bis heute am Anfangsstopp ausgestoppt sind; ab 40 % Warnung (einstieg38: dann −0,19 R, 0 von 4; selten).
             Erst ab 10 Einstiegen im Fenster.

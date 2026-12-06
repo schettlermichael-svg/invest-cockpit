@@ -410,7 +410,9 @@ BEREICHE = [
                "(Luks Scanner ADR ≥ 5 %, Dollar-Umsatz ≥ 50 Mio $; unter 50 Titeln die weite Fassung ADR ≥ 4 %, ≥ 10 Mio $). "
                "Krank = Schluss unter dem EMA 20. 🟢 unter 30 % krank · 🟡 30–50 % · 🔴 darüber. Gemessen (einstieg38, 10 Jahre, "
                "Kronleuchter-Exit): Einstiege der Truppe bei 🟢 +1,00 gegen +0,75 R, 4 von 4 (Luks Fassung +1,09 R); bei 30–50 % "
-               "+0,45 R, 0 von 4. Feedback: Anteil der Einstiege mit voller Stufe der letzten 20 Handelstage (Vorwärts-Protokoll), "
+               "+0,45 R, 0 von 4. Neu gemessen 06.12.2026 (einstieg47, E1–E7 von heute, Kraft mit Rang ≥ 70): bei steigendem "
+               "Gelände 🟢 +1,11 · 🟡 +1,02 · 🔴 +0,69 R (je 4 von 4); ohne steigendes Gelände tragen sie auch bei 🟢 nicht "
+               "(fallende 200er +0,02 R) – das Gelände entscheidet, die Anführer stufen ab. Feedback: Anteil der Einstiege mit voller Stufe der letzten 20 Handelstage (Vorwärts-Protokoll), "
                "die am Anfangsstopp ausgestoppt sind – ab 40 % Warnung (−0,19 R, 0 von 4; selten), ab 10 Einstiegen. Short nach "
                "Luks Umschalten trägt mit Kauf am Schluss nicht (schwache Erholung −0,40 R). Die alte Ampel steht als Lesekarte "
                "und bestimmt nur noch das Fenster der Korrektur.",
