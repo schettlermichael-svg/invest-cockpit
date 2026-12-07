@@ -394,6 +394,16 @@ BEREICHE = [
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
          messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite.kreuz_kacheln", "rueckenwind_seite._kontext",
                   "rueckenwind_seite._zeile"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+    dict(name="Prüfung Liste gegen Chart", quelle="Micky 07.12.2026: „kontrolliere jeden titel der dort aufgelistet ist und "
+         "gleiche ihn mit dem chart ab“; 08.12.2026: „bei jedem titel prüfen, ob die jeweiligen Angaben dahinter stimmen. "
+         "Sei es in der liste oder im chart“",
+         regel="Seite System, zwei Knöpfe. 1 · Seite Kreuzungen: jeder Titel jedes Abschnitts gegen die Marken seines Charts "
+               "(✚ mit Alter, ↗, ⏳/↩ E1). 2 · Alle Titel: die Listenzeile (Einstieg, Lage, Warnung, Überdehnung, RS) gegen "
+               "Chart-Marken und Skizze (▲ am letzten Tag, ✚/↗, % unter dem Hoch für ⤵ und 🔝, ATR über der 350er für ⚠️, ● und ■ "
+               "am letzten Tag), dazu die Skizze in sich (Kurs zu 50er/200er, Kanal-Lage, Warnzone). Gefunden und berichtigt "
+               "07.12.2026: Scheinkreuzung am Entstehungstag der langen Linie bei jungen Titeln (rueckenwind.kreuzungen).",
+         messung=["pruefung.pruefen", "pruefung.pruefen_alle", "pruefung.FORTSCHRITT_JE", "pruefung.RUNDUNG_ATR",
+                  "pruefung.RUNDUNG_KURS", "pruefung.RUNDUNG_ANTEIL"], pruefer=[], luecke="ist selbst der Prüfer"),
     dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
          "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
          "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",

@@ -14,6 +14,9 @@ import re
 
 import pandas as pd
 
+FORTSCHRITT_JE = 5                       # Layout: Fortschrittsbalken alle 5 Titel
+RUNDUNG_ATR = 0.05                       # ATR steht auf eine Stelle gerundet in der Skizze
+RUNDUNG_KURS, RUNDUNG_ANTEIL = 0.011, 0.0005   # Kurse stehen auf zwei Stellen gerundet
 _KREUZ = {"50/200": r"die 50er kreuzt die 200er nach oben", "100/350": r"die 100er kreuzt die 350er nach oben"}
 _NAHT = {"50/200": r"die 50er läuft auf die 200er zu", "100/350": r"die 100er läuft auf die 350er zu"}
 
@@ -132,6 +135,7 @@ def pruefen_alle(erg, fortschritt=None):
       Skizze     Kurs über/unter 50er und 200er, 100er über/unter 350er, Kanal-Lage, Warnzone = 97 % des Hochs
     → [{Titel, Spalte, Liste, Chart}] – nur die Abweichungen; dazu als letzte Zeile die Zahl der geprüften Titel."""
     import einstieg
+    import rueckenwind
     import rueckenwind_seite as rw
     import zonenseite
     kx = rw._kontext(erg)
@@ -141,7 +145,7 @@ def pruefen_alle(erg, fortschritt=None):
     def F(tk, sp, li, ch):
         aus.append({"Titel": tk, "Spalte": sp, "Liste": li, "Chart": ch})
     for k, tk in enumerate(alle):
-        if fortschritt and k % 5 == 0:
+        if fortschritt and k % FORTSCHRITT_JE == 0:
             fortschritt(k / max(len(alle), 1), f"{k + 1} von {len(alle)}: {tk}")
         x = erg["titel"][tk]
         try:
@@ -174,7 +178,7 @@ def pruefen_alle(erg, fortschritt=None):
                 v1, v2 = _pz(tag, kurz_oben[0] + r" (\d[\d.]*,\d+)"), _pz(tag, kurz_oben[1] + r" (\d[\d.]*,\d+)")
                 oben = v1 is not None and v2 is not None and v1 > v2 if paar == "50/200" else \
                     "100er" in tag and "über der 350er" in re.sub(r"<title>.*?</title>", "", tag)
-                soll = a_c if a_c is not None and a_c <= 20 and oben else None
+                soll = a_c if a_c is not None and a_c <= rueckenwind.KREUZ_ANZEIGE_TAGE and oben else None
                 if soll != a_l:
                     F(tk, f"Lage ✚ {paar}", f"vor {a_l} T" if a_l is not None else "–",
                       f"✚ vor {a_c} T" + ("" if oben else ", kurze Linie nicht mehr oben") if a_c is not None else "keine ✚")
@@ -207,7 +211,7 @@ def pruefen_alle(erg, fortschritt=None):
             m = re.search(r"350er [\d.,]+ · Kurs (\d+,\d) ATR (darüber|darunter)", re.sub(r"<title>.*?</title>", "", tag))
             if m:
                 atr = float(m.group(1).replace(",", ".")) * (1 if m.group(2) == "darüber" else -1)
-                if ("⚠️" in ueb) != (atr >= einstieg.UEBER_ATR) and abs(atr - einstieg.UEBER_ATR) > 0.05:   # Rundung
+                if ("⚠️" in ueb) != (atr >= einstieg.UEBER_ATR) and abs(atr - einstieg.UEBER_ATR) > RUNDUNG_ATR:
                     F(tk, "🌡️ ⚠️", "⚠️" if "⚠️" in ueb else "–", f"{atr:.1f} ATR über der 350er")
                 if ueb.startswith("↗") and not (einstieg.UEBER_NAH <= atr < einstieg.UEBER_ATR):
                     F(tk, "🌡️ ↗", "↗", f"{atr:.1f} ATR über der 350er")
@@ -229,17 +233,17 @@ def pruefen_alle(erg, fortschritt=None):
                     v = float(m.group(1).replace(".", "").replace(",", "."))
                     if (round(kurs, 2) > v) != (m.group(2) == "über") and round(kurs, 2) != v:
                         F(tk, f"Skizze {nm}", m.group(0), f"Kurs {kurs:.2f}")
-            m = re.search(r"Kanal (\d[\d.]*,\d+)–(\d[\d.]*,\d+) · Kurs (darüber|im Kanal|darunter)", sk)
+            m = re.search(r"Kanal (\d[\d.]*,\d+)–(\d[\d.]*,\d+) · Kurs (?P<lage>darüber|im Kanal|darunter)", sk)
             if m:
                 u_, o_ = (float(g.replace(".", "").replace(",", ".")) for g in m.groups()[:2])
                 k2 = round(kurs, 2)
                 soll = "darüber" if k2 > o_ else "darunter" if k2 < u_ else "im Kanal"
-                if soll != m.group(3):
+                if soll != m.group("lage"):
                     F(tk, "Skizze Kanal", m.group(0), f"Kurs {kurs:.2f}")
             m = re.search(r"Warnzone am Hoch: (\d[\d.]*,\d+)–(\d[\d.]*,\d+)", sk)
             if m:
                 a_, b_ = (float(g.replace(".", "").replace(",", ".")) for g in m.groups())
-                if abs(a_ - b_ * (1 - rw.AM_HOCH / 100)) > 0.011 + 0.0005 * b_:
+                if abs(a_ - b_ * (1 - rw.AM_HOCH / 100)) > RUNDUNG_KURS + RUNDUNG_ANTEIL * b_:
                     F(tk, "Skizze Warnzone", m.group(0), "untere Grenze ≠ 97 % des Hochs")
         except Exception as ex:  # noqa: BLE001 – ein Titel, der nicht rechnet, wird gemeldet
             F(tk, "Fehler", "", f"{type(ex).__name__}: {ex}"[:120])   # Layout
