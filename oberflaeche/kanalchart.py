@@ -91,7 +91,7 @@ def zeitpunkt(df, nr):
     return ts.tz_localize(None) if ts.tzinfo is not None else ts
 
 
-def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=False, ebene="Tag"):
+def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=False, ebene="Tag", stand=None):
     """SVG des Kanalcharts einer Ebene. e = tiefe.ebene(...), t = zonen.trade (nur Tag), rs = {"index": Kurse}, gd =
     Auswahl aus TAG_GD, anker = Zeitpunkte (AVWAP 1, AVWAP 2, Profil) oder None, position = gehaltene Position
     (depotleiste.positionsmarken, nur Tag)."""
@@ -127,7 +127,9 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         kreuz_4 = rueckenwind.kreuzungen(cs.rolling(eb["kurz"]).mean(), cs.rolling(eb["lang"]).mean())[0][s0:]
     if ebene == "Woche":                                                             # einstieg40/42: tragen auf der Woche
         k_, en_, na_, _ = rueckenwind.woche_reihen(df)
-        kreuz_w, enge_w, naht_w = k_[s0:], en_[s0:], na_[s0:]
+        kreuz_w, enge_w, naht_w = k_[s0:].copy(), en_[s0:].copy(), na_[s0:].copy()
+        if stand is not None and N and pd.Timestamp(stand).normalize() < d.index[-1]:   # laufende Woche: gemessen ist nur
+            kreuz_w[-1] = enge_w[-1] = naht_w[-1] = False                               # die abgeschlossene (wie die Liste)
     m100 = cs.rolling(einstieg.KREUZ_SCHNELL).mean().to_numpy()[s0:] if ist_tag else None
     gd_r = {g: cs.rolling(g).mean().to_numpy()[s0:] for g in gd if g in TAG_GD}
     hai = ninja = rs_l = None
@@ -402,10 +404,11 @@ def _im_chart(ereig, tage):
     """Die Zeichen, die im Chart stehen, für die Skizze: je Zeichen das letzte mit Datum und die Anzahl im Bild – keine
     Legende (Micky 06.12.2026). Neueste zuerst."""
     letzt = {}
-    for z_, i, text in sorted(ereig, key=lambda e_: e_[1]):
-        letzt[z_] = (letzt.get(z_, (0,))[0] + 1, i, text)
+    for z_, i, text in sorted(ereig, key=lambda e_: e_[1]):        # ✚ und ↗ je Kreuzung eine Zeile (07.12.2026)
+        sch = (z_, text) if z_ in ("✚", "↗") else (z_, "")
+        letzt[sch] = (letzt.get(sch, (0,))[0] + 1, i, text)
     zeilen = [(i, f"{z_} {tage[i]:%d.%m.%Y} {text}" + (f" · {n_}× im Bild" if n_ > 1 else ""))
-              for z_, (n_, i, text) in letzt.items()]
+              for (z_, _), (n_, i, text) in letzt.items()]
     return [t_ for _, t_ in sorted(zeilen, reverse=True)] or ["keine im sichtbaren Zeitraum"]
 
 

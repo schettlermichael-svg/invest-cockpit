@@ -479,7 +479,8 @@ def chart(r, ebene, gd=(), position=None):
     tag = ebene == "Tag"
     return kanalchart.bild(r["ebenen"][ebene], r["fuehrte"]["trade"] if tag and not position else None, r["rs"][ebene], gd,
                            anker_laden(r["tk"], ebene), position if tag else None, r["tk"],
-                           r["laufend"] and ebene != "Woche", ebene)
+                           r["laufend"] and ebene != "Woche", ebene,
+                           r["ebenen"]["Tag"]["df"].index[-1] if ebene == "Woche" and r["ebenen"].get("Tag") else None)
 
 
 # ── Eigene Anker (Micky 05.12.2026): AVWAP 1, AVWAP 2 (die Zange) und Profil je Titel und Ebene, als Zeitpunkt ──

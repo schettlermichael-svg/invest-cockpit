@@ -639,6 +639,24 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
     st.markdown(gestaltung.seite(gestaltung.karte(depotleiste.kronleuchter_erklaerung()), oben=0, unten=12),
                 unsafe_allow_html=True)                # Kronleuchter-Exit erklärt (Micky 04.12.2026)
     verbindungen_zeigen()                      # Handy (vorher unten auf Rückenwind)
+    with st.expander("🔎 Prüfung: Seite Kreuzungen gegen den Chart"):   # Micky 07.12.2026
+        st.caption("Zeichnet für jeden Titel der Seite Kreuzungen den Chart wie auf der Titelseite und vergleicht dessen "
+                   "Marken (✚ mit Datum, ↗, ▲ E1) mit der Angabe der Liste. Dauert einige Minuten.")
+        if st.button("Prüfung starten", key="pruefung_kreuzungen"):
+            import pruefung
+            erg_ = _rueckenwind_stand()
+            balken = st.progress(0.0, text="…")
+            import pandas as pd
+            ergebnis = pd.DataFrame(pruefung.pruefen(erg_, lambda a_, t_: balken.progress(min(a_, 1.0), text=t_)))
+            st.session_state["pruefung_kreuzungen_erg"] = ergebnis
+        ergebnis = st.session_state.get("pruefung_kreuzungen_erg")
+        if ergebnis is not None and len(ergebnis):
+            zus = ergebnis.groupby("Abschnitt", sort=False)["passt"].agg(geprüft="size", passt=lambda x: int((x == "✓").sum()))
+            st.dataframe(zus, use_container_width=True)
+            falsch = ergebnis[ergebnis["passt"] == "✗"]
+            st.markdown(f"**Abweichungen: {len(falsch)} von {len(ergebnis)}**")
+            if len(falsch):
+                st.dataframe(falsch, use_container_width=True, hide_index=True)
 elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026, aus der App Titel-Analyse)
     datenstand_zeigen()
     try:
