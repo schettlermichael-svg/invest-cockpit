@@ -374,7 +374,7 @@ BEREICHE = [
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
                "E4-Linie, Flagge (die Überdehnungslinie seit 05.12.2026 abends wieder drin: 350er dünn und „überdehnt ab“ = 350er + 10 ATR 20 rot gestrichelt, nach einstieg41 – die 350er trennt als einzige Linie, Kauf ab 10 ATR +0,16 statt +0,42 R). Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
                "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne 🦈/🥷; die Skizze "
-               "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe +1,85 gegen +0,92 R, 3 von 4 – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
+               "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe +1,81 gegen +0,92 R und über alle Titel +0,97 gegen +0,72 R, je 3 von 4 (berichtigt 07.12.2026: ohne Scheinkreuzungen am Entstehungstag der 200er) – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
                "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten und Zeichenleiste ist seit "
                "05.12.2026 entfernt.",
          messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._im_chart", "kanalchart._kanal_lage", "kanalchart._kanal_bedeutung", "kanalchart._skizze_ebene", "kanalchart.kerzen",

@@ -28,7 +28,15 @@ KERN = '/home/claude/invest-cockpit/kern'; sys.path.append(KERN)
 import klassen_robust as kr
 import einstieg38 as e38
 import vcp_zone, einstieg, tiefe, tpo_daten
-from einstieg45 import kreuzungen
+
+def kreuzungen(kurz, lang, pause, anflug, tempo):
+    """Kreuzung nach oben wie die App (rueckenwind.kreuzungen, berichtigt 07.12.2026): die pause Kerzen davor müssen
+    gerechnet und darunter sein – der erste Tag, an dem die lange Linie entsteht, ist keine Kreuzung."""
+    ue = (kurz > lang).to_numpy()
+    gueltig = (kurz.notna() & lang.notna()).to_numpy()
+    vorher = pd.Series(np.where(gueltig, ue, np.nan)).shift(1).rolling(pause, min_periods=pause).max().to_numpy()
+    return ue & gueltig & (vorher == 0), None, None
+
 
 FE = ('Führend', 'Erstarkend')
 TPO = H + '/tpo_in/tpo'

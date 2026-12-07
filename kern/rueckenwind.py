@@ -177,7 +177,9 @@ def kreuzungen(kurz, lang, pause=KREUZ_PAUSE, anflug=ANFLUG_TAGE, tempo=ANFLUG_T
     darum nicht dabei."""
     ue = (kurz > lang).to_numpy()
     gueltig = (kurz.notna() & lang.notna()).to_numpy()
-    vorher = pd.Series(ue & gueltig).shift(1).rolling(pause, min_periods=pause).max().to_numpy()
+    vorher = pd.Series(np.where(gueltig, ue, np.nan)).shift(1).rolling(pause, min_periods=pause).max().to_numpy()
+    # 07.12.2026: die pause Kerzen davor müssen gerechnet sein – sonst galt bei jungen Titeln der erste Tag, an dem die
+    # lange Linie überhaupt entsteht, als Kreuzung (Prüfung Kreuzungen: MMED, BOBS, MANE, SUNB, SVAQ, MDLN)
     hoch = ue & gueltig & (vorher == 0)
     abst = (lang - kurz).to_numpy()
     zu = (abst - (lang - kurz).shift(tempo).to_numpy()) / tempo           # Änderung des Abstands je Kerze (< 0: zusammen)

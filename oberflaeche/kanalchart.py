@@ -53,7 +53,7 @@ KREUZ_MESSUNG = {"50/200": "einstieg31/42: +0,61 gegen +0,42 R, Truppe +1,25 geg
                  "100/350": "einstieg42: +0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4",
                  "↗ 50/200": "einstieg42: +0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4",
                  "↗ 100/350": "einstieg42: +0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4",
-                 "50/200 4h": "einstieg50, nur 2 Jahre: Truppe +1,85 gegen +0,92 R, 3 von 4; alle Titel +0,78 gegen +0,72"}
+                 "50/200 4h": "einstieg50, nur 2 Jahre: Truppe +1,81 gegen +0,92 R, alle Titel +0,97 gegen +0,72, je 3 von 4"}
 AVWAP_FARBE = ("#0E7490", "#9A3412")
 
 
@@ -530,7 +530,7 @@ MESSUNG = {   # was auf der Ebene gemessen ist (Skizze); 4 Stunden und Stunde: n
     "Woche": ("✚ 10/40 (Kreuzung in 4 Wochen): trägt, +1,18 R", "◆ Enge der Woche: trägt, +0,71 R (alle Titel)",
               "−25 % unter dem Hoch: trägt (+1,29 R)", "Stufe 2 / über der 40er: verkehrt, kein Filter",
               "Einstiege auf Wochenkerzen: ohne Vorteil"),
-    "4 Stunden": ("nur 2 Jahre (einstieg50):", "✚ 50/200: Truppe +1,85 gegen +0,92 R, 3 von 4",
+    "4 Stunden": ("nur 2 Jahre (einstieg50):", "✚ 50/200: Truppe +1,81 gegen +0,92 R, 3 von 4",
                   "Kanal: ohne Vorteil · Timing: Kauf am Schluss", "des Tages besser"),
     "Stunde": ("nur 2 Jahre (einstieg50):", "✚ 50/200 und Kanal: ohne Vorteil",
                "Timing: Kauf am Schluss des Tages besser")}
