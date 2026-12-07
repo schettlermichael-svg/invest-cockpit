@@ -45,15 +45,16 @@ def pruefen(erg, fortschritt=None):
     auftraege = [(name, feld_, ebene, rw.ticker_aus_link(z["Titel"]), z.get("Kreuzung", ""))
                  for (feld_, _, _, _), (name, ebene, _, df) in zip(rw.KREUZ_ABSCHNITTE, teile)
                  for z in df.to_dict("records")]
+    auftraege.sort(key=lambda a_: a_[3])                        # je Titel einmal rechnen (ein Titel steht oft mehrfach)
     cache, aus = {}, []
     for k, (name, feld_, ebene, tk, text) in enumerate(auftraege):
         if fortschritt:
             fortschritt(k / max(len(auftraege), 1), f"{k + 1} von {len(auftraege)}: {tk}")
         try:
             if tk not in cache:
-                t_ = zonenseite.abgelegt(tk) or zonenseite.seite_zonen(tk)
+                t_ = zonenseite.abgelegt(tk)                    # die Titelseite aus dem Schrank, sonst nur die Rechnung
                 cache.clear()                                   # nur ein Titel im Speicher
-                cache[tk] = {"r": t_["r"], "svg": {}}
+                cache[tk] = {"r": t_["r"] if t_ else zonenseite.rechnen(tk), "svg": {}}
             c_ = cache[tk]
 
             def svg(eb):
@@ -109,4 +110,5 @@ def pruefen(erg, fortschritt=None):
                         "passt": "✗"})
     if fortschritt:
         fortschritt(1.0, f"{len(auftraege)} geprüft")
-    return aus
+    reihe = [n for n, *_ in teile]
+    return sorted(aus, key=lambda z: (reihe.index(next(n for n in reihe if n.split(" – ")[0] == z["Abschnitt"])), z["Titel"]))
