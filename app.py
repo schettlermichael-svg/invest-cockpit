@@ -657,6 +657,21 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
             st.markdown(f"**Abweichungen: {len(falsch)} von {len(ergebnis)}**")
             if len(falsch):
                 st.dataframe(falsch, use_container_width=True, hide_index=True)
+    with st.expander("🔎 Prüfung: alle Titel – Liste gegen Chart"):        # Micky 08.12.2026
+        st.caption("Für jeden Titel die Zeile, wie sie in den Listen steht (Einstieg, Lage, Warnung, Überdehnung, RS), "
+                   "gegen die Marken seines Charts und die Skizze darunter; dazu die Skizze in sich. Dauert etwa eine Stunde.")
+        if st.button("Prüfung starten", key="pruefung_alle"):
+            import pandas as pd
+            import pruefung
+            balken = st.progress(0.0, text="…")
+            abw, n_ = pruefung.pruefen_alle(_rueckenwind_stand(), lambda a_, t_: balken.progress(min(a_, 1.0), text=t_))
+            st.session_state["pruefung_alle_erg"] = (pd.DataFrame(abw, columns=["Titel", "Spalte", "Liste", "Chart"]), n_)
+        if st.session_state.get("pruefung_alle_erg"):
+            abw, n_ = st.session_state["pruefung_alle_erg"]
+            st.markdown(f"**{n_} Titel geprüft · Abweichungen: {len(abw)}**")
+            if len(abw):
+                st.dataframe(abw.groupby("Spalte").size().rename("Anzahl"), use_container_width=True)
+                st.dataframe(abw, use_container_width=True, hide_index=True)
 elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026, aus der App Titel-Analyse)
     datenstand_zeigen()
     try:
