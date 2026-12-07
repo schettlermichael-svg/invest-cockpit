@@ -104,7 +104,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     from masse import JAHR_TAGE
     from rueckenwind_seite import AM_HOCH, WEIT_UNTER_HOCH
     am_hoch, weit_unter = 1 - AM_HOCH / 100, 1 - WEIT_UNTER_HOCH / 100
-    if not e or e.get("df") is None or len(e["df"]) < einstieg.ENGE_LANG + 2:
+    mindest = (einstieg.ENGE_LANG if ebene == "Tag" else EBENE[ebene]["lang"]) + 2   # Woche: 42 – die 10/40 der Liste
+    if not e or e.get("df") is None or len(e["df"]) < mindest:                        # braucht nur 40 Wochen (07.12.2026)
         return f'<p style="color:{TEXT_2}">ungemessen – zu wenige Kerzen</p>'
     ist_tag, eb = ebene == "Tag", EBENE[ebene]
     df = kerzen(e)
