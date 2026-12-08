@@ -1,0 +1,38 @@
+Eigene Frühindikatoren des Geländes (einstieg55.py, 08.12.2026, Micky: „eventuell entwerfen wir einen eigenen
+
+Echo im Mittel 53% (Gelände steigt 55%, steigt nicht 43%); Ø Einstiege im Fenster 287
+
+Wucht der Anführer 35% → 61.5%: 3 Schübe – 02.18 01.19 08.23
+Wucht der Anführer 35% → 65.0%: 0 Schübe – 
+Wucht der Anführer 35% → 70.0%: 0 Schübe – 
+Wucht der Anführer 40% → 61.5%: 5 Schübe – 02.18 01.19 12.21 08.23 08.24
+Wucht der Anführer 40% → 65.0%: 3 Schübe – 02.18 07.18 12.21
+Wucht der Anführer 40% → 70.0%: 1 Schübe – 02.18
+
+--- Vorlauf (an, Gelände steigt noch nicht) gegen aus · als Verstärker bei steigendem Gelände ---
+                                                Kandidat Tage Vorlauf davon 2022  n Vorlauf  Ø R Vorlauf                               je Abschnitt  Ø R aus  Ø R mit (Gel.)  Ø R ohne  vorn
+Echo: ≥ 50% der Einstiege (20 T) im Plus, nicht gestoppt           6%        60%       3406        -0.16 17-19: +0.30 / 22-23: -0.38 / 24-26: +1.01     0.17            0.82      0.75     4
+Echo: ≥ 60% der Einstiege (20 T) im Plus, nicht gestoppt           4%        65%       2228        -0.14 17-19: +0.66 / 22-23: -0.30 / 24-26: +0.78     0.11            0.89      0.72     4
+Echo: ≥ 70% der Einstiege (20 T) im Plus, nicht gestoppt           1%        74%        549        -0.25                22-23: -0.24 / 24-26: -0.69     0.07            1.10      0.73     4
+                   Echo: Ø R der Einstiege (20 T) ≥ +0.3           1%        76%        663        -0.34                               22-23: -0.34     0.09            0.91      0.75     3
+                   Echo: Ø R der Einstiege (20 T) ≥ +0.5           0%        25%        102        -0.70                               22-23: -0.70     0.06            1.24      0.75     3
+                          Wucht der Anführer 35% → 61.5%           1%         0%        524         1.78                17-19: +1.87 / 22-23: +1.31    -0.04            1.03      0.77     2
+                          Wucht der Anführer 35% → 65.0%           0%         0%          0          NaN                                                0.06             NaN      0.79     0
+                          Wucht der Anführer 35% → 70.0%           0%         0%          0          NaN                                                0.06             NaN      0.79     0
+                          Wucht der Anführer 40% → 61.5%           2%        46%       1001         0.75                17-19: +1.87 / 22-23: -0.12    -0.02            0.66      0.83     2
+                          Wucht der Anführer 40% → 65.0%           1%       100%        477        -0.38                               22-23: -0.38     0.08           -0.16      0.83     0
+                          Wucht der Anführer 40% → 70.0%           0%         0%          0          NaN                                                0.06            0.62      0.79     1
+
+--- Vorsprung in Handelstagen vor dem Einschalten des Geländes (– = nicht an) ---
+                                                Kandidat 11.10.17 04.02.19 29.05.20 09.03.23 12.05.25
+Echo: ≥ 50% der Einstiege (20 T) im Plus, nicht gestoppt        –        –        –        –        8
+Echo: ≥ 60% der Einstiege (20 T) im Plus, nicht gestoppt        –        –        –        –        –
+Echo: ≥ 70% der Einstiege (20 T) im Plus, nicht gestoppt        –        –        –        –        –
+                   Echo: Ø R der Einstiege (20 T) ≥ +0.3        –        –        –        –        –
+                   Echo: Ø R der Einstiege (20 T) ≥ +0.5        –        –        –        –        –
+                          Wucht der Anführer 35% → 61.5%        –       22        –        –        –
+                          Wucht der Anführer 35% → 65.0%        –        –        –        –        –
+                          Wucht der Anführer 35% → 70.0%        –        –        –        –        –
+                          Wucht der Anführer 40% → 61.5%        –       22        –        –        –
+                          Wucht der Anführer 40% → 65.0%        –        –        –        –        –
+                          Wucht der Anführer 40% → 70.0%        –        –        –        –        –
