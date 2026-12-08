@@ -1,0 +1,50 @@
+Frühindikatoren des Geländes, zweiter Durchgang (einstieg52.py, 08.12.2026, Micky: „welche indikatoren zeigen ein
+
+Gelände steigt: E1–E7 Kraft · Rang ≥ 70 +0.79 R (n 42098) · steigt nicht +0.06 R (n 10075): 17-19: +0.82 / 22-23: -0.14 / 24-26: +0.99
+
+Zweig-Schub: 5 Signale (Abstand > 90 Tage) – 08.01.19, 05.10.20, 08.02.21, 03.11.23, 24.04.25
+Deemer Breakaway Momentum: 6 Signale (Abstand > 90 Tage) – 09.01.19, 11.09.19, 08.06.20, 08.10.20, 28.10.22, 05.05.25
+Lowry 90-%-Tage: 10 Signale (Abstand > 90 Tage) – 15.02.18, 16.10.18, 04.06.19, 02.03.20, 28.09.20, 23.09.21, 13.05.22, 21.12.23, 08.08.24, 09.04.25
+
+--- Vorlauf (Indikator an, Gelände steigt noch nicht) gegen „aus“ – Kraft · Rang ≥ 70, E1–E7; Tage = Anteil aller Handelstage im Vorlauf, davon 2022 = Anteil dieser Tage im Bärenmarkt 2022 ---
+                                    Kandidat Tage davon 2022  n Vorlauf  Ø R Vorlauf                               je Abschnitt  vorn (von 3)  Ø R aus
+                                 Zweig-Schub   1%         0%        733         1.81                17-19: +1.88 / 24-26: +1.73             2    -0.08
+                   Deemer Breakaway Momentum   4%        52%       3374         0.15 17-19: +1.88 / 22-23: -0.22 / 24-26: +1.79             2     0.01
+                             Lowry 90-%-Tage  16%        47%       8826         0.06 17-19: +0.80 / 22-23: -0.13 / 24-26: +1.77             2     0.00
+               A/D-Linie am Hoch vor dem S&P   2%         0%       1362        -0.06                17-19: +1.41 / 22-23: -0.11             2     0.07
+             Netto-Hochs am Hoch vor dem S&P   3%        33%        871         0.14 17-19: +1.41 / 22-23: -0.18 / 24-26: +0.74             1     0.05
+         🦈-Anteil steigt bei schwachem Markt  11%        47%       4312         0.23 17-19: +0.17 / 22-23: +0.14 / 24-26: +0.73             1    -0.07
+                XLY/XLP über steigender 50er   6%        26%       3152        -0.02                17-19: +1.87 / 22-23: -0.30             1     0.09
+                IWM/SPY über steigender 50er   5%        68%       3405        -0.12                22-23: -0.15 / 24-26: +0.72             0     0.15
+                QQQ/SPY über steigender 50er  10%        10%       2504        -0.01                17-19: +1.43 / 22-23: -0.14             1     0.08
+Revier gleich gewichtet/SPY über steig. 50er  13%        46%       7878        -0.03 17-19: +1.87 / 22-23: -0.21 / 24-26: +0.78             1     0.36
+               MACD des SPY dreht unter null   5%        42%       1412         0.29 17-19: +0.83 / 22-23: +0.06 / 24-26: +0.68             2     0.02
+
+--- Vorsprung in Handelstagen vor jedem Einschalten des Geländes (– = nicht an) ---
+                                    Kandidat 11.10.17 04.02.19 29.05.20 09.03.23 12.05.25
+                                 Zweig-Schub        –       18        –        –       12
+                   Deemer Breakaway Momentum        –       17        –        –        5
+                             Lowry 90-%-Tage        –       74       62      120       22
+               A/D-Linie am Hoch vor dem S&P        –        –        –       24        0
+             Netto-Hochs am Hoch vor dem S&P        –        –        –        –        –
+         🦈-Anteil steigt bei schwachem Markt        –        –        –        –        –
+                XLY/XLP über steigender 50er        5       15       10       27        –
+                IWM/SPY über steigender 50er        7        –        –        2        –
+                QQQ/SPY über steigender 50er        –        1      120       29        –
+Revier gleich gewichtet/SPY über steig. 50er       27       20        3       91        6
+               MACD des SPY dreht unter null        –        –        –        –        –
+
+--- Paare (beide an, Gelände steigt noch nicht), n ≥ 100, die 12 besten nach Ø R ---
+                                                          Paar  n Vorlauf  Ø R                je Abschnitt  vorn
+                   Zweig-Schub + MACD des SPY dreht unter null        142 2.20 17-19: +2.68 / 24-26: +1.93     2
+                    Zweig-Schub + XLY/XLP über steigender 50er        407 1.87                17-19: +1.87     1
+      Deemer Breakaway Momentum + XLY/XLP über steigender 50er        407 1.87                17-19: +1.87     1
+                       Zweig-Schub + Deemer Breakaway Momentum        614 1.85 17-19: +1.88 / 24-26: +1.79     2
+                                 Zweig-Schub + Lowry 90-%-Tage        733 1.81 17-19: +1.88 / 24-26: +1.73     2
+    Zweig-Schub + Revier gleich gewichtet/SPY über steig. 50er        643 1.80 17-19: +1.88 / 24-26: +1.66     2
+             Zweig-Schub + 🦈-Anteil steigt bei schwachem Markt        120 1.66 17-19: +2.29 / 24-26: +1.63     2
+                    Zweig-Schub + QQQ/SPY über steigender 50er        212 1.43                17-19: +1.43     1
+      Deemer Breakaway Momentum + QQQ/SPY über steigender 50er        212 1.43                17-19: +1.43     1
+     Deemer Breakaway Momentum + MACD des SPY dreht unter null        117 0.99 17-19: +2.82 / 22-23: -0.23     1
+Netto-Hochs am Hoch vor dem S&P + IWM/SPY über steigender 50er        116 0.72                24-26: +0.72     0
+  IWM/SPY über steigender 50er + MACD des SPY dreht unter null        213 0.67 22-23: +0.61 / 24-26: +1.31     2

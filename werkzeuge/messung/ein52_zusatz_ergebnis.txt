@@ -1,0 +1,9 @@
+Zusatz zu einstieg52: Zweig-Schub als Verstärker bei steigendem Gelände und die Regel „Gelände steigt ODER
+Basis: beliebiger Tag Kraft · Rang ≥ 70 n 117411 · Ø +0.43 R · 17-19: +0.08 / 20-21: +0.70 / 22-23: +0.17 / 24-26: +0.64 · vorn 0
+1 · Gelände steigt, mit Zweig (60 T)    n 9627 · Ø +1.84 R · 17-19: +1.08 / 20-21: +1.79 / 22-23: +1.90 / 24-26: +2.23 · vorn 4
+    Gelände steigt, ohne Zweig          n 32471 · Ø +0.48 R · 17-19: -0.07 / 20-21: +0.99 / 22-23: +0.23 / 24-26: +0.55 · vorn 2
+2 · heutige Regel (Gelände steigt)      n 42098 · Ø +0.79 R · 17-19: +0.19 / 20-21: +1.23 / 22-23: +0.51 / 24-26: +0.90 · vorn 4
+    Gelände steigt ODER Zweig           n 42831 · Ø +0.81 R · 17-19: +0.28 / 20-21: +1.23 / 22-23: +0.51 / 24-26: +0.92 · vorn 4
+    nur der Zusatz (Zweig, Gelände aus) n 733 · Ø +1.81 R · 17-19: +1.88 / 24-26: +1.73 · vorn 2
+    ausgeschlossen bleibt               n 9342 · Ø -0.08 R · 17-19: +0.15 / 22-23: -0.14 / 24-26: +0.53 · vorn 1
+Zusatztage: 33 von 2019-01-08 bis 2025-05-09 · [(2019, 1), (2019, 2), (2025, 4), (2025, 5)]
