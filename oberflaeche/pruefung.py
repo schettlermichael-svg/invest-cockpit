@@ -65,6 +65,10 @@ def pruefen(erg, fortschritt=None):
                     c_["svg"][eb] = zonenseite.chart(c_["r"], eb)
                 return c_["svg"][eb]
             tage = pd.DatetimeIndex(c_["r"]["ebenen"]["Tag"]["df"].dropna(subset=["Close"]).index).normalize()
+            if erg.get("stand") and tage[-1] != pd.Timestamp(erg["stand"]).normalize():   # anderer Kursstand: nicht vergleichbar
+                aus.append({"Abschnitt": name.split(" – ")[0], "Titel": tk, "Liste": text or "ja",
+                            "Chart": f"Kursstand {tage[-1]:%d.%m.} statt {pd.Timestamp(erg['stand']):%d.%m.}", "passt": "✗"})
+                continue
             paar = next((p for p in ("50/200", "100/350", "10/40") if p.replace("/", "_") in feld_), None)
             if feld_ == "kreuz_50_200_4h":
                 d = _daten(svg("4 Stunden"), r"die 50er kreuzt die 200er auf 4 Stunden", zeit=True)
