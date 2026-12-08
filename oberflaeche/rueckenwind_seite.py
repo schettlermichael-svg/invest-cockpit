@@ -82,7 +82,7 @@ def _wochenfeld(punkt):
 
 def einstiege_kurz():
     """Einstieg jedes Titels als Zeichen für die Liste (Micky 05.12.2026: nur Zeichen) → {Ticker: „🟢 E2 🚩“}: Stufe,
-    Einstieg, 🚩 Rückeroberung; Short „🐻“. Den Wortlaut mit Name, Überdehnung und Zahlen hat setups()."""
+    alle Einstiege des Tages (E1 E5), 🚩 Rückeroberung; Short „🐻“. Den Wortlaut mit Name, Überdehnung und Zahlen hat setups()."""
     import einstieg
     import zirkel
     rw = (laden() or {}).get("titel") or {}
@@ -97,7 +97,9 @@ def einstiege_kurz():
             continue
         s_ = zirkel.stufe(tk, t_, rw, steigt)
         if s_:
-            aus[tk] = f'{einstieg.STUFE[s_[0]]} {einstieg.EINSTIEGE[t_["art"]][0]}' + (" 🚩" if t_.get("rueck") else "")
+            arten = [a_ for a_ in (t_.get("arten") or [t_["art"]]) if a_ in einstieg.EINSTIEGE]   # alle, die feuern
+            aus[tk] = (f'{einstieg.STUFE[s_[0]]} ' + " ".join(einstieg.EINSTIEGE[a_][0] for a_ in arten)   # (MAZE 08.12.: E1 + E5)
+                       + (" 🚩" if t_.get("rueck") else ""))
     return aus
 
 

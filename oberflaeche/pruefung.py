@@ -183,7 +183,7 @@ def pruefen_alle(erg, fortschritt=None):
                 a_l = (0 if m.group(1) == "heute" else int(m.group(2))) if m else None
                 kurz_oben = {"50/200": ("50er", "200er"), "100/350": ("100er", "350er")}[paar]
                 v1, v2 = _pz(tag, kurz_oben[0] + r" (\d[\d.]*,\d+)"), _pz(tag, kurz_oben[1] + r" (\d[\d.]*,\d+)")
-                oben = v1 is not None and v2 is not None and v1 > v2 if paar == "50/200" else \
+                oben = v1 is not None and v2 is not None and v1 >= v2 if paar == "50/200" else \
                     "100er" in tag and "über der 350er" in re.sub(r"<title>.*?</title>", "", tag)
                 soll = a_c if a_c is not None and a_c <= rueckenwind.KREUZ_ANZEIGE_TAGE and oben else None
                 if soll != a_l:
