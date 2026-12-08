@@ -60,6 +60,8 @@ KREUZ_PAARE = (("50/200", 50, 200, "Tag"), ("100/350", KREUZ_SCHNELL, KREUZ_LANG
 # E1 und E7 an allen drei Kreuzungen nach oben (Micky 05.12.2026, einstieg44/45): E7 = Kauf am Kreuzungstag (Woche: letzter
 # Handelstag der Kreuzungswoche), E1 = erster Rücksetzer in den 60 Tagen danach, solange die kurze Linie oben steht
 GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen (einstieg48: beste Fassung)
+SCHUB_TIEF, SCHUB_HOCH, SCHUB_FENSTER = 0.40, 0.615, 10   # Zweig-Schub: 10-Tage-EMA Steigende ÷ (Steigende + Fallende)
+SCHUB_GILT = 60            # Schubphase: 60 Handelstage nach dem Schub (einstieg52: Verstärker +1,84 gegen +0,48 R, 4 von 4)
 UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
 UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R; einstieg41: +0,16 statt +0,42) · nähert sich ab 7 ATR
 NORMAL_TAGE = 20                                      # „normalisiert“ steht 20 Tage nach der Berührung der 50er
@@ -443,15 +445,47 @@ def folge_gruppe(t, x):
     return 1 if e is not None and FOLGE_ENGE[0] <= e <= FOLGE_ENGE[1] else 2
 
 
+def schub_stand(C):
+    """Zweig-Schub im Revier (Micky 08.12.2026, einstieg52): der 10-Tage-EMA des Anteils steigender Titel springt in
+    höchstens 10 Tagen von unter 0,40 auf über 0,615. C = Schlusskurse der Titel (Tag × Titel). → {"an": in den
+    SCHUB_GILT Handelstagen nach dem letzten Schub, "tag", "tage" (seit dem Schub), "ema", "signale": erste Tage je Schub}
+    oder None. Gemessen: Verstärker bei steigendem Gelände +1,84 gegen +0,48 R (4 von 4); vor dem Gelände +1,81 R
+    (nur 2 Wenden: 2019, 2025; nie im Bärenmarkt 2022)."""
+    if C is None or not len(C):
+        return None
+    C = C[C.notna().sum(axis=1) > 0.5 * C.notna().sum(axis=1).max()]   # Layout: Feiertagszeilen ohne Kurse weg
+    r = C.pct_change(fill_method=None)
+    auf, ab = (r > 0).sum(axis=1), (r < 0).sum(axis=1)
+    ema = (auf / (auf + ab).replace(0, np.nan)).ewm(span=SCHUB_FENSTER, adjust=False).mean()
+    schub = (ema > SCHUB_HOCH) & (ema.rolling(SCHUB_FENSTER).min() < SCHUB_TIEF)
+    tage = list(schub[schub].index)
+    erste = [t for i, t in enumerate(tage) if i == 0 or C.index.get_loc(t) - C.index.get_loc(tage[i - 1]) > SCHUB_GILT]
+    if not tage:
+        return {"an": False, "tag": None, "tage": None, "ema": round(float(ema.iloc[-1]), 3), "signale": []}
+    seit = len(C) - 1 - C.index.get_loc(tage[-1])
+    return {"an": seit < SCHUB_GILT, "tag": f"{erste[-1]:%Y-%m-%d}", "tage": int(len(C) - 1 - C.index.get_loc(erste[-1])),
+            "ema": round(float(ema.iloc[-1]), 3), "signale": [f"{t:%Y-%m-%d}" for t in erste]}
+
+
+def schub():
+    """Die Schubphase aus dem letzten Rückenwind-Lauf (rueckenwind.rechnen) oder None."""
+    import rueckenwind
+    return (rueckenwind.laden() or {}).get("schub")
+
+
 def gelaende(idx=None):
     """Gelände (Tag): steigt der S&P 500 (über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen)? → True/False
-    oder None ohne Kurse."""
+    oder None ohne Kurse. Ohne idx (der Stand von heute) gilt seit 08.12.2026 auch die Schubphase als steigendes
+    Gelände – Frühstart nach dem Zweig-Schub (Micky: „Verstärker + Frühstart“; einstieg52, nur 2 Wenden gemessen)."""
+    live = idx is None
     if idx is None:
         import daten
         idx = daten.kurse_gespeichert(daten.INDEX)
     if idx is None or len(idx) < GELAENDE_LINIE + GELAENDE_VERGLEICH:
         return None
-    return bool(gelaende_reihe(idx).iloc[-1])
+    if bool(gelaende_reihe(idx).iloc[-1]):
+        return True
+    return bool((schub() or {}).get("an")) if live else False
 
 
 def gelaende_werte():
@@ -469,8 +503,19 @@ def gelaende_werte():
     r = gelaende_reihe(idx)
     wechsel = r.ne(r.shift()).cumsum()
     seit = r[wechsel == wechsel.iloc[-1]].index[0]
+    sb = schub() or {}
     return {"steigt": bool(r.iloc[-1]), "kurs": float(c.iloc[-1]), "linie": float(m.iloc[-1]),
-            "linie_vor": float(m.iloc[-1 - GELAENDE_VERGLEICH]), "seit": seit, "tag": c.index[-1]}
+            "linie_vor": float(m.iloc[-1 - GELAENDE_VERGLEICH]), "seit": seit, "tag": c.index[-1],
+            "schub": sb if sb.get("an") else None, "frueh": bool(sb.get("an")) and not bool(r.iloc[-1])}
+
+
+def schub_text(sb):
+    """Ein Satz zur Schubphase für Lage, Einstiege, Powerplay und Morgenmeldung."""
+    return (f"⚡ Schubphase seit {pd.Timestamp(sb['tag']):%d.%m.%Y} (Tag {sb['tage'] + 1} von {SCHUB_GILT}): Zweig-Schub – "
+            f"der Markt kippte in höchstens {SCHUB_FENSTER} Tagen von breitem Verkauf in breiten Kauf. Gemessen "
+            f"(einstieg52): Einstiege E1–E7 der Kraft mit Rang ≥ 70 in den {SCHUB_GILT} Tagen danach +1,84 R gegen +0,48 R "
+            f"ohne Schub (4 von 4); vor dem steigenden Gelände +1,81 R – das gilt hier als Frühstart, belegt aber nur an "
+            f"2 Wenden (2019, 2025), nie im Bärenmarkt 2022.")
 
 
 def gelaende_reihe(idx):

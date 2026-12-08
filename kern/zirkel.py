@@ -407,8 +407,12 @@ def heisse():
     ohne = len(alle_lang) - len(lang)
     kurz = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") == "anfuehrer"),
                   key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
-    gel = "Gelände steigt" if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
+    gw = einstieg.gelaende_werte() or {}
+    gel = ("Gelände steigt" if gw.get("steigt") else "⚡ Frühstart – Schubphase (Zweig-Schub), Gelände gilt als steigend"
+           if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil")
+    sb = gw.get("schub")
     zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
+             ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – Einstiege gemessen +1,84 gegen +0,48 R"] if sb else []) + \
              ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])

@@ -244,17 +244,22 @@ def seite_uebersicht():
     gw = einstieg.gelaende_werte()
     gelaende = ""
     if gw:
-        farbe_g = GRUEN if gw["steigt"] else ROT
+        farbe_g = GRUEN if gw["steigt"] or gw.get("frueh") else ROT
+        titel_g = ("Gelände steigt – Einstiege tragen" if gw["steigt"] else
+                   "⚡ Frühstart – Schubphase, das Gelände gilt als steigend" if gw.get("frueh") else
+                   "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil")
+        schub_g = (f'<div style="font-size:15px;color:{TEXT};margin-top:8px;line-height:1.5">{t(einstieg.schub_text(gw["schub"]))}'
+                   f'</div>' if gw.get("schub") else "")
         gelaende = (f'<div style="background:{KARTE};border:2px solid {farbe_g};border-radius:12px;padding:20px 24px;'
                     f'margin-bottom:16px">'
                     f'<div style="font-size:13px;color:{TEXT_3};letter-spacing:0.06em;text-transform:uppercase">Gelände · die '
                     f'eine Ampel · gemessen</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px">'
                     f'<span style="width:28px;height:28px;border-radius:50%;background:{farbe_g};flex-shrink:0"></span>'
-                    f'<span style="font-size:28px;font-weight:600">{"Gelände steigt – Einstiege tragen" if gw["steigt"] else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"}</span></div>'
+                    f'<span style="font-size:28px;font-weight:600">{titel_g}</span></div>'
                     f'<div style="font-size:15px;color:{TEXT_2};margin-top:8px;line-height:1.5">S&amp;P 500 {zahl(gw["kurs"])} '
                     f'{"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200-Tage-Linie {zahl(gw["linie"])}, die '
                     f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen ({zahl(gw["linie_vor"])}) · '
-                    f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>'
+                    f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>{schub_g}'
                     f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
                     f'tragen E1–E7 (Kronleuchter-Exit, Kraft mit Rang ≥ 70: +0,79 R, 4 von 4; steigt das Gelände nicht: +0,06 R; einstieg48). Alles darunter ist '
                     f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout

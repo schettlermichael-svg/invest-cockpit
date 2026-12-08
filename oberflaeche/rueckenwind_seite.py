@@ -267,6 +267,17 @@ STOPP_ERKLAERUNG = ("Abstand zum Stopp (3 ATR unter dem Kauf): 🟢 bis 8 % · �
                     "Einstieg, sondern über die Positionsgröße: je weiter der Stopp, desto weniger Stück bei gleichem Risiko")
 
 
+def schub_banner():
+    """⚡ Schubphase als Banner über Einstiege und Powerplay (Micky 08.12.2026: getrennt zeigen, kein vierter
+    Verstärker – die Schubphase gilt für den ganzen Markt) oder ""."""
+    import einstieg
+    sb = (einstieg.gelaende_werte() or {}).get("schub")
+    if not sb:
+        return ""
+    return seite(f'<p style="color:{TEXT};font-size:14px;margin:0;border-left:3px solid {GRUEN};padding:6px 10px;'
+                 f'background:{KARTE}">{t(einstieg.schub_text(sb))}</p>', oben=8, unten=0)   # Layout
+
+
 def einstiege_block(erg):
     """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E7 am letzten Schluss über alle
     Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py,
@@ -598,7 +609,7 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
                        "99 % aller Titel", "ab 70 volle Stufe: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R (einstieg24)")]),
-    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
+    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt (oder ⚡ Schubphase), Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
                   ("🟡", "schwächere Stufe: Truppe Kraft, Gelände steigt, Rang unter 70", ""),
                   ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder Gelände steigt nicht",
                    "steigt das Gelände nicht +0,06 R (einstieg48)"),
@@ -881,7 +892,7 @@ def powerplay_kopf(teile):
         for name, df in teile)
     hinweis = "" if einstieg.gelaende() is True else \
         f'<p style="color:{TEXT};font-size:14px;margin:10px 0 0;border-left:3px solid {GELB};padding-left:10px">{t(POWER_GELAENDE)}</p>'
-    return seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>{hinweis}'
+    return schub_banner() + seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>{hinweis}'
                  f'<p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">{t(POWER_TEXT)}</p>', oben=12, unten=4)   # Layout
 
 

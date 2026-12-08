@@ -184,7 +184,7 @@ def einstieg_karten(r):
     gw = einstieg.gelaende_werte() or {}                                   # 06.12.2026: Stand statt Regel in Klammern
     lage_g = (f'S&amp;P 500 {zahl(gw["kurs"])} {"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200er '
               f'{zahl(gw["linie"])}, die {"steigt" if gw["linie"] > gw["linie_vor"] else "fällt"}' if gw.get("linie") else
-              "Regel: S&amp;P 500 über steigender 200er")
+              "Regel: S&amp;P 500 über steigender 200er") + (" · ⚡ Schubphase" if gw.get("schub") else "")
     k1 = [f'<b style="color:{GRUEN if steigt else ROT}">Gelände {"steigt ✓" if steigt else "steigt nicht ✗"}</b> '
           f'<span style="color:{TEXT_3}">({lage_g})</span>',
           f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'

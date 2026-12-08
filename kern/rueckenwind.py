@@ -690,7 +690,12 @@ def rechnen(netz=False):
         anf = {"liste": anfuehrer.zustand(B, list(rv.index)), "feedback": anfuehrer.feedback(B)}
     except Exception as ex:  # noqa: BLE001 – ohne Liste steht die Kachel grau mit Grund
         anf = {"fehler": repr(ex)}
-    erg = {"stand": stand, "gruppen": gruppen, "titel": titel, "ohne_daten": ohne_daten, "anfuehrer": anf}
+    import einstieg
+    try:                                         # Zweig-Schub im Revier (einstieg52, Micky 08.12.2026)
+        sb = einstieg.schub_stand(C[[t for t in rv.index if t in C.columns]])
+    except Exception as ex:  # noqa: BLE001 – ohne Schub bleibt das Gelände allein
+        sb = {"fehler": repr(ex)}
+    erg = {"stand": stand, "gruppen": gruppen, "titel": titel, "ohne_daten": ohne_daten, "anfuehrer": anf, "schub": sb}
     json_schreiben(_pfad("stand.json"), erg, ensure_ascii=False)
     return erg
 
