@@ -49,6 +49,7 @@ GOLD, TEXT = "#B08D57", "#1F2A30"
 KANAL_AUS = "#9CA3AF"                      # Kanal, wo E5 nicht gilt bzw. auf ungemessenen Ebenen
 PROFIL_STUFEN = 48                         # Layout: Balken des Profils
 ANKER_NAMEN = ("AVWAP 1", "AVWAP 2", "Profil")
+KREUZ_FARBE, KREUZ_KERN = "#111827", "#EAB308"   # ✚ Kreuzung: dunkler Ring, goldener Kern – hebt sich von allen Linien ab
 KREUZ_MESSUNG = {"50/200": "einstieg31/42: +0,61 gegen +0,42 R, Truppe +1,25 gegen +0,49, 3 von 4",
                  "100/350": "einstieg42: +0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4",
                  "↗ 50/200": "einstieg42: +0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4",
@@ -161,6 +162,18 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     X = lambda i: LINKS + (ende - LINKS) * (i + 0.5) / N                           # noqa: E731  Layout
     Y = lambda y: OBEN + KURSFELD_H * (1 - (y - pmin) / (pmax - pmin))                 # noqa: E731
     halb = (ende - LINKS) / N / 2
+
+    def kreuz_marke(i, wert, text_y, text, titel):
+        """✚ Kreuzung gut sichtbar (Micky 08.12.2026: „die kreuzungen der gleitenden durchschnitte im chart markieren“):
+        senkrechte Linie durch das Kursfeld, Ring genau am Schnittpunkt der Linien, Beschriftung darunter."""
+        x_ = X(i)
+        A(f'<g><title>{titel}</title>'
+          f'<line x1="{x_:.1f}" x2="{x_:.1f}" y1="{OBEN}" y2="{OBEN + KURSFELD_H}" stroke="{KREUZ_FARBE}" stroke-width="1.2" '
+          f'stroke-dasharray="4 4" opacity="0.55"/>'
+          f'<circle cx="{x_:.1f}" cy="{Y(wert):.1f}" r="7" fill="{KREUZ_KERN}" fill-opacity="0.25" stroke="{KREUZ_FARBE}" stroke-width="2.5"/>'
+          f'<circle cx="{x_:.1f}" cy="{Y(wert):.1f}" r="3.5" fill="{KREUZ_KERN}"/>'
+          f'<text x="{x_:.1f}" y="{text_y:.1f}" fill="{KREUZ_FARBE}" font-size="12" font-weight="700" '
+          f'text-anchor="middle">{text}</text></g>')   # Layout
     y_vol = OBEN + KURSFELD_H + LUECKE
     y_rs = y_vol + VOLFELD_H + LUECKE
     y_datum = y_rs + RSFELD_H + 16                                                 # Layout: Monate unter dem RS-Feld
@@ -290,14 +303,14 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
               f'<text x="{X(i):.1f}" y="{y_ + 18:.1f}" fill="{GRUEN}" font-size="10" font-weight="700" text-anchor="middle">{text}</text></g>')  # Layout
         if kreuz_w[i]:
             ereig.append(("✚", i, "Kreuzung 10/40"))
-            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
-              f'text-anchor="middle">✚ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang '
-              f'trägt ein Einstieg am Tag (einstieg40: Truppe +1,18 gegen +0,73 R, 3 von 4)</title></text>')
+            kreuz_marke(i, m200[i], Y(m200[i]) + 22, "✚ 10/40",  # Layout
+                        f'Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang trägt ein Einstieg am Tag '
+                        f'(einstieg40: Truppe +1,18 gegen +0,73 R, 3 von 4)')
         if kreuz_4[i]:
             ereig.append(("✚", i, "Kreuzung 50/200 (4 Std.)"))
-            A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
-              f'text-anchor="middle">✚ 50/200<title>{d.index[i]:%d.%m.%Y %H:%M}: die 50er kreuzt die 200er auf 4 Stunden '
-              f'nach oben ({KREUZ_MESSUNG["50/200 4h"]})</title></text>')
+            kreuz_marke(i, m200[i], Y(m200[i]) + 22, "✚ 50/200",  # Layout
+                        f'{d.index[i]:%d.%m.%Y %H:%M}: die 50er kreuzt die 200er auf 4 Stunden nach oben '
+                        f'({KREUZ_MESSUNG["50/200 4h"]})')
         if enge_w[i]:
             ereig.append(("◆", i, "Enge der Woche"))
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
@@ -315,9 +328,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
                 continue
             if kr_[f"kreuz_{k_}"][i]:
                 ereig.append(("✚", i, f"Kreuzung {name_}"))
-                A(f'<text x="{X(i):.1f}" y="{Y(wert) + 16 + tiefer:.1f}" fill="{TEXT}" font-size="11" font-weight="700" '  # Layout
-                  f'text-anchor="middle">✚ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} kreuzt die {lang_} nach oben '
-                  f'({KREUZ_MESSUNG[name_]})</title></text>')
+                kreuz_marke(i, wert, Y(wert) + 22 + tiefer, f"✚ {name_}",  # Layout
+                            f'{d.index[i]:%d.%m.%Y}: die {kurz_} kreuzt die {lang_} nach oben ({KREUZ_MESSUNG[name_]})')
             elif kr_[f"naht_{k_}"][i] and not (i and kr_[f"naht_{k_}"][i - 1]):     # ↗ erster Tag des Anflugs
                 ereig.append(("↗", i, f"{name_} nähert sich"))
                 A(f'<text x="{X(i):.1f}" y="{Y(wert) - 8 - tiefer:.1f}" fill="{TEXT_2}" font-size="10" '  # Layout
