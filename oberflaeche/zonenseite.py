@@ -11,19 +11,23 @@ from gestaltung import (BLAU, GELB, GRUEN, KARTE, PUNKT_KLEIN, RAND, ROT, TEXT, 
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 
-def rechnen(tk, laufend=False):
-    """Kurse, feinere Kerzen, drei Ebenen (tiefe.ebene) und die Fährte (zonen.fuehrte)."""
+def rechnen(tk, laufend=False, abruf=True):
+    """Kurse, feinere Kerzen, drei Ebenen (tiefe.ebene) und die Fährte (zonen.fuehrte). abruf=False: nur die
+    gespeicherten 30-Minuten-Kerzen, kein Netz (die Prüfung, Seite System)."""
     import avwap
     import daten
     import quellen
     import tiefe
     import tpo_daten
     import zonen
-    df = daten.kurse(tk, laufend=laufend)
+    def holen(t_):                                  # abruf=False: dieselben gespeicherten Kurse wie die Liste
+        g_ = None if abruf else daten.kurse_gespeichert(t_)
+        return g_ if g_ is not None and len(g_) else daten.kurse(t_, laufend=laufend if t_ == tk else False)
+    df = holen(tk)
     df.attrs["ticker"] = tk
     try:
         tpo_daten.merken(tk)
-        d30 = tpo_daten.kerzen(tk, df.iloc[:-1] if df.attrs.get("laufend") else df, abruf=True)
+        d30 = tpo_daten.kerzen(tk, df.iloc[:-1] if df.attrs.get("laufend") else df, abruf=abruf)
         if df.attrs.get("laufend"):
             heute = tpo_daten.heute(tk)
             if heute is not None:
@@ -42,12 +46,12 @@ def rechnen(tk, laufend=False):
               "Stunde": tiefe.ebene("Stunde", tiefe.stunde(d30), d30, zt)}
     import sektoren
     try:
-        index = daten.kurse(daten.INDEX)["Close"]
+        index = holen(daten.INDEX)["Close"]
     except Exception:  # noqa: BLE001 – ohne Index keine RS-Linie
         index = None
     etf = sektoren.sektor_von((daten.steckbrief(tk) or {}).get("sektor", ""))
     try:
-        sektor = daten.kurse(etf)["Close"] if etf else None
+        sektor = holen(etf)["Close"] if etf else None
     except Exception:  # noqa: BLE001
         sektor = None
     rs = {"Woche": {"index": index, "sektor": sektor}, "Tag": {"index": index, "sektor": sektor},

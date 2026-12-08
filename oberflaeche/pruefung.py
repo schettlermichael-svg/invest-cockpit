@@ -57,7 +57,7 @@ def pruefen(erg, fortschritt=None):
             if tk not in cache:
                 t_ = zonenseite.abgelegt(tk)                    # die Titelseite aus dem Schrank, sonst nur die Rechnung
                 cache.clear()                                   # nur ein Titel im Speicher
-                cache[tk] = {"r": t_["r"] if t_ else zonenseite.rechnen(tk), "svg": {}}
+                cache[tk] = {"r": t_["r"] if t_ else zonenseite.rechnen(tk, abruf=False), "svg": {}}
             c_ = cache[tk]
 
             def svg(eb):
@@ -151,7 +151,7 @@ def pruefen_alle(erg, fortschritt=None):
         try:
             z = rw._zeile(tk, x, kx)
             t_ = zonenseite.abgelegt(tk)
-            r = t_["r"] if t_ else zonenseite.rechnen(tk)
+            r = t_["r"] if t_ else zonenseite.rechnen(tk, abruf=False)
             tag = zonenseite.chart(r, "Tag")
             if "zu wenige Kerzen" in tag:
                 continue
