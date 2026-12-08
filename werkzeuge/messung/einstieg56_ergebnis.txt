@@ -1,0 +1,80 @@
+Bärenmarkt-Wächter + Frühzeichen (einstieg56.py, 08.12.2026, Micky: „dann lass uns einen indikator finden. es muss eine
+
+E1–E7 Kraft · Rang ≥ 70 bei NICHT steigendem Gelände: n 10075, Ø +0.06 R
+
+Wächter laut an den Einstiegstagen ohne Gelände: Z Zinsdruck 75% (2022: 100%, sonst 39%) · K Kreditdruck 11% (2022: 5%, sonst 19%) · A Arbeitsmarkt 0% (2022: 0%, sonst 0%) · Z oder K 83% (2022: 100%, sonst 58%) · Z oder K oder A 83% (2022: 100%, sonst 58%) · Z, K, A oder I 87% (2022: 100%, sonst 67%)
+
+--- Vorlauf: Frühzeichen an, Wächter ruhig, Gelände steigt noch nicht (E1–E7 Kraft · Rang ≥ 70) ---
+                   Frühzeichen         Wächter    n   Ø R                               je Abschnitt Anteil 2022
+Breite 515 ≥ 50 % und steigend    ohne Wächter 3008 -0.31                17-19: +1.37 / 22-23: -0.47         53%
+Breite 515 ≥ 50 % und steigend     Z Zinsdruck  702  0.43                17-19: +1.37 / 22-23: -0.09          0%
+Breite 515 ≥ 50 % und steigend   K Kreditdruck 2773 -0.47                17-19: -0.67 / 22-23: -0.47         58%
+Breite 515 ≥ 50 % und steigend  A Arbeitsmarkt 3008 -0.31                17-19: +1.37 / 22-23: -0.47         53%
+Breite 515 ≥ 50 % und steigend        Z oder K  467 -0.11                17-19: -0.67 / 22-23: -0.09          0%
+Breite 515 ≥ 50 % und steigend Z oder K oder A  467 -0.11                17-19: -0.67 / 22-23: -0.09          0%
+Breite 515 ≥ 50 % und steigend  Z, K, A oder I  467 -0.11                17-19: -0.67 / 22-23: -0.09          0%
+   Revier gleich gewichtet/SPY    ohne Wächter 7878 -0.03 17-19: +1.87 / 22-23: -0.21 / 24-26: +0.78         64%
+   Revier gleich gewichtet/SPY     Z Zinsdruck 1460  0.83 17-19: +1.87 / 22-23: -0.09 / 24-26: +0.78          0%
+   Revier gleich gewichtet/SPY   K Kreditdruck 7163 -0.17                22-23: -0.25 / 24-26: +0.77         67%
+   Revier gleich gewichtet/SPY  A Arbeitsmarkt 7878 -0.03 17-19: +1.87 / 22-23: -0.21 / 24-26: +0.78         64%
+   Revier gleich gewichtet/SPY        Z oder K 1004  0.38                22-23: -0.09 / 24-26: +0.77          0%
+   Revier gleich gewichtet/SPY Z oder K oder A 1004  0.38                22-23: -0.09 / 24-26: +0.77          0%
+   Revier gleich gewichtet/SPY  Z, K, A oder I  712  0.47                22-23: -0.09 / 24-26: +1.44          0%
+                       XLY/XLP    ohne Wächter 3152 -0.02                17-19: +1.87 / 22-23: -0.30         48%
+                       XLY/XLP     Z Zinsdruck  555  1.32                17-19: +1.87 / 22-23: -0.21          0%
+                       XLY/XLP   K Kreditdruck 2693 -0.34                               22-23: -0.34         54%
+                       XLY/XLP  A Arbeitsmarkt 3152 -0.02                17-19: +1.87 / 22-23: -0.30         48%
+                       XLY/XLP        Z oder K  148 -0.21                               22-23: -0.21          0%
+                       XLY/XLP Z oder K oder A  148 -0.21                               22-23: -0.21          0%
+                       XLY/XLP  Z, K, A oder I  148 -0.21                               22-23: -0.21          0%
+               Lowry 90-%-Tage    ohne Wächter 8826  0.06 17-19: +0.80 / 22-23: -0.13 / 24-26: +1.77         61%
+               Lowry 90-%-Tage     Z Zinsdruck 1974  0.80 17-19: +0.85 / 22-23: +0.09 / 24-26: +1.77          1%
+               Lowry 90-%-Tage   K Kreditdruck 7839 -0.07 17-19: -0.45 / 22-23: -0.15 / 24-26: +1.77         65%
+               Lowry 90-%-Tage  A Arbeitsmarkt 8826  0.06 17-19: +0.80 / 22-23: -0.13 / 24-26: +1.77         61%
+               Lowry 90-%-Tage        Z oder K 1271  0.48 17-19: -0.45 / 22-23: +0.09 / 24-26: +1.77          1%
+               Lowry 90-%-Tage Z oder K oder A 1271  0.48 17-19: -0.45 / 22-23: +0.09 / 24-26: +1.77          1%
+               Lowry 90-%-Tage  Z, K, A oder I 1271  0.48 17-19: -0.45 / 22-23: +0.09 / 24-26: +1.77          1%
+                        Deemer    ohne Wächter 3374  0.15 17-19: +1.88 / 22-23: -0.22 / 24-26: +1.79         66%
+                        Deemer     Z Zinsdruck  838  1.34 17-19: +1.88 / 22-23: -0.06 / 24-26: +1.79          0%
+                        Deemer   K Kreditdruck 2963 -0.08                22-23: -0.22 / 24-26: +1.79         76%
+                        Deemer  A Arbeitsmarkt 3374  0.15 17-19: +1.88 / 22-23: -0.22 / 24-26: +1.79         66%
+                        Deemer        Z oder K  427  0.82                22-23: -0.06 / 24-26: +1.79          0%
+                        Deemer Z oder K oder A  427  0.82                22-23: -0.06 / 24-26: +1.79          0%
+                        Deemer  Z, K, A oder I  427  0.82                22-23: -0.06 / 24-26: +1.79          0%
+                      🦈-Anteil    ohne Wächter 4312  0.23 17-19: +0.17 / 22-23: +0.14 / 24-26: +0.73         60%
+                      🦈-Anteil     Z Zinsdruck 1313  0.43 17-19: +0.22 / 22-23: -0.40 / 24-26: +0.73          1%
+                      🦈-Anteil   K Kreditdruck 3823  0.19 17-19: -0.45 / 22-23: +0.16 / 24-26: +0.72         65%
+                      🦈-Anteil  A Arbeitsmarkt 4312  0.23 17-19: +0.17 / 22-23: +0.14 / 24-26: +0.73         60%
+                      🦈-Anteil        Z oder K  943  0.29 17-19: -0.45 / 22-23: -0.40 / 24-26: +0.72          2%
+                      🦈-Anteil Z oder K oder A  943  0.29 17-19: -0.45 / 22-23: -0.40 / 24-26: +0.72          2%
+                      🦈-Anteil  Z, K, A oder I  602  0.37 17-19: -0.45 / 22-23: -0.40 / 24-26: +1.49          2%
+                    MACD dreht    ohne Wächter 1412  0.29 17-19: +0.83 / 22-23: +0.06 / 24-26: +0.68         53%
+                    MACD dreht     Z Zinsdruck  562  0.82 17-19: +1.19 / 22-23: +0.80 / 24-26: +0.68          0%
+                    MACD dreht   K Kreditdruck 1290  0.16 17-19: -0.53 / 22-23: +0.02 / 24-26: +0.68         54%
+                    MACD dreht  A Arbeitsmarkt 1412  0.29 17-19: +0.83 / 22-23: +0.06 / 24-26: +0.68         53%
+                    MACD dreht        Z oder K  488  0.58 17-19: -0.41 / 22-23: +0.80 / 24-26: +0.68          0%
+                    MACD dreht Z oder K oder A  488  0.58 17-19: -0.41 / 22-23: +0.80 / 24-26: +0.68          0%
+                    MACD dreht  Z, K, A oder I  279  1.05 17-19: -0.41 / 22-23: +0.80 / 24-26: +1.88          0%
+   gelockerter Schub 42 → 60 %    ohne Wächter 7720  0.04 17-19: +0.81 / 22-23: -0.17 / 24-26: +1.73         76%
+   gelockerter Schub 42 → 60 %     Z Zinsdruck 1498  0.92 17-19: +0.86 / 22-23: -0.01 / 24-26: +1.73          1%
+   gelockerter Schub 42 → 60 %   K Kreditdruck 6781 -0.12 17-19: -0.52 / 22-23: -0.19 / 24-26: +1.73         82%
+   gelockerter Schub 42 → 60 %  A Arbeitsmarkt 7720  0.04 17-19: +0.81 / 22-23: -0.17 / 24-26: +1.73         76%
+   gelockerter Schub 42 → 60 %        Z oder K  795  0.52 17-19: -0.50 / 22-23: -0.01 / 24-26: +1.73          2%
+   gelockerter Schub 42 → 60 % Z oder K oder A  795  0.52 17-19: -0.50 / 22-23: -0.01 / 24-26: +1.73          2%
+   gelockerter Schub 42 → 60 %  Z, K, A oder I  795  0.52 17-19: -0.50 / 22-23: -0.01 / 24-26: +1.73          2%
+       Zweig-Schub (Vergleich)    ohne Wächter  733  1.81                17-19: +1.88 / 24-26: +1.73          0%
+       Zweig-Schub (Vergleich)     Z Zinsdruck  733  1.81                17-19: +1.88 / 24-26: +1.73          0%
+       Zweig-Schub (Vergleich)   K Kreditdruck  317  1.73                               24-26: +1.73          0%
+       Zweig-Schub (Vergleich)  A Arbeitsmarkt  733  1.81                17-19: +1.88 / 24-26: +1.73          0%
+       Zweig-Schub (Vergleich)        Z oder K  317  1.73                               24-26: +1.73          0%
+       Zweig-Schub (Vergleich) Z oder K oder A  317  1.73                               24-26: +1.73          0%
+       Zweig-Schub (Vergleich)  Z, K, A oder I  317  1.73                               24-26: +1.73          0%
+
+--- Index-Ebene: Anteil der Tage mit lautem Wächter je Phase ohne Gelände (Bärenmärkte: 12.07–08.09, 04.22–04.23) ---
+        Wächter 12.07 06.10 08.10 08.11 08.15 12.15 10.18 03.20 02.22 04.22 03.25
+    Z Zinsdruck    0%    0%    0%    0%    0%    0%   22%    0%  100%   89%    0%
+  K Kreditdruck   72%    0%   57%   82%  100%   79%   56%  100%   23%    5%    0%
+ A Arbeitsmarkt   77%    0%    0%    0%    0%    0%    0%   73%    0%    0%    0%
+       Z oder K   72%    0%   57%   82%  100%   79%   78%  100%  100%   89%    0%
+Z oder K oder A   90%    0%   57%   82%  100%   79%   78%  100%  100%   89%    0%
+ Z, K, A oder I   91%    0%   57%   82%  100%   79%   78%  100%  100%   89%   18%
