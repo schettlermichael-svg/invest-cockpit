@@ -248,8 +248,14 @@ def seite_uebersicht():
         titel_g = ("Gelände steigt – Einstiege tragen" if gw["steigt"] else
                    "⚡ Frühstart – Schubphase, das Gelände gilt als steigend" if gw.get("frueh") else
                    "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil")
+        sb_ = einstieg.schub() or {}
         schub_g = (f'<div style="font-size:15px;color:{TEXT};margin-top:8px;line-height:1.5">{t(einstieg.schub_text(gw["schub"]))}'
-                   f'</div>' if gw.get("schub") else "")
+                   f'</div>' if gw.get("schub") else
+                   f'<div style="font-size:14px;color:{TEXT_2};margin-top:8px">⚡ Zweig-Schub: keiner in den letzten '
+                   f'{einstieg.SCHUB_GILT} Tagen · Anteil steigender Titel im Revier (10-Tage-Schnitt) '
+                   f'{zahl(sb_["ema"] * 100, 0)} % – Schub, wenn er in höchstens {einstieg.SCHUB_FENSTER} Tagen von unter '
+                   f'{zahl(einstieg.SCHUB_TIEF * 100, 0)} % auf über {zahl(einstieg.SCHUB_HOCH * 100, 1)} % springt '
+                   f'(Frühstart des Geländes, einstieg52)</div>' if sb_.get("ema") is not None else "")
         gelaende = (f'<div style="background:{KARTE};border:2px solid {farbe_g};border-radius:12px;padding:20px 24px;'
                     f'margin-bottom:16px">'
                     f'<div style="font-size:13px;color:{TEXT_3};letter-spacing:0.06em;text-transform:uppercase">Gelände · die '
