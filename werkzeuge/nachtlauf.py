@@ -115,6 +115,7 @@ def main():
         n = daten.kurse_viele(alle + [daten.INDEX] + [p_["ticker"] for p_ in depot.laden()["positionen"]])
         for w in {depot.waehrung(t) for t in alle} - {"EUR"}:
             depot.fx(w)
+        daten.kurse_geladen()                    # ältere Titelseiten im Schrank gelten nun als veraltet
         return f"{n} Titel"
 
     def lage():

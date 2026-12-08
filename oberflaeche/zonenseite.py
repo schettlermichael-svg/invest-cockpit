@@ -427,9 +427,12 @@ def codezeit():
 
 
 def ablage_grenze():
-    """Abgelegte Titelseiten älter als das Programm oder das Depot gelten als veraltet."""
+    """Abgelegte Titelseiten älter als das Programm, das Depot oder die Tageskurse des letzten Frühlaufs gelten als
+    veraltet (Kurse seit 08.12.2026, daten.kurse_geladen)."""
+    import daten
     import depot
-    return max([codezeit()] + ([os.path.getmtime(depot.DATEI)] if os.path.exists(depot.DATEI) else []))
+    return max([codezeit(), daten.kurse_stand_zeit()]
+               + ([os.path.getmtime(depot.DATEI)] if os.path.exists(depot.DATEI) else []))
 
 
 def _pfad(tk):

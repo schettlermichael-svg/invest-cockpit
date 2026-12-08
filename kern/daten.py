@@ -95,6 +95,26 @@ def kurse_viele(ticker_liste, jahre=3, paket=50):
     return n
 
 
+KURSE_STAND = "_kurse_stand"     # Marke im Kursspeicher: wann der Frühlauf die Tageskurse zuletzt geladen hat
+
+
+def kurse_geladen():
+    """Den Kursstand des Frühlaufs markieren (08.12.2026): Titelseiten, die vorher abgelegt wurden, gelten als veraltet
+    (zonenseite.ablage_grenze) – ein Seiten-Lauf nach einer Programmänderung um 02:15 hatte den Schrank mit den Kursen
+    vom Freitag gefüllt, und der Frühlauf übersprang die „frischen“ Seiten (1426 Titelseiten einen Tag alt)."""
+    pfad = os.path.join(SPEICHER, KURSE_STAND)
+    with open(pfad, "w", encoding="utf-8") as f:
+        f.write(datetime.now().isoformat())
+
+
+def kurse_stand_zeit():
+    """Änderungszeit der Marke oder 0."""
+    try:
+        return os.path.getmtime(os.path.join(SPEICHER, KURSE_STAND))
+    except OSError:
+        return 0
+
+
 def kurse_gespeichert(ticker):
     """Tageskurse nur aus dem Speicher (ohne Abruf), sonst None."""
     pfad = os.path.join(SPEICHER, f"{ticker.upper().replace('^', '_')}.csv")
