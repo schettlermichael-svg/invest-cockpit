@@ -404,6 +404,23 @@ BEREICHE = [
                "07.12.2026: Scheinkreuzung am Entstehungstag der langen Linie bei jungen Titeln (rueckenwind.kreuzungen).",
          messung=["pruefung.pruefen", "pruefung.pruefen_alle", "pruefung.FORTSCHRITT_JE", "pruefung.RUNDUNG_ATR",
                   "pruefung.RUNDUNG_KURS", "pruefung.RUNDUNG_ANTEIL"], pruefer=[], luecke="ist selbst der Prüfer"),
+    dict(name="Hai-Radar · Marktphase", quelle="Micky 08.12.2026: „heute sind keine haie im wasser. es ist ein guter tag "
+         "zum surfen. oder, heute sind haie gesichtet worden, bleibt lieber draußen. gelände steigt nicht ist etwas für "
+         "risikofreudige surfer“ – „wir finden unseren zuverlässigen hai radar“ – „ja, baue es so ein“",
+         regel="🏄 Surfen = Gelände steigt · 🌊 Unruhige See = Gelände steigt nicht, beide Wächter ruhig · 🦈 Haie im Wasser = "
+               "Gelände steigt nicht, ein Wächter laut. Wächter Zinsdruck: IEF unter seiner 200er, die tiefer steht als vor 20 "
+               "Tagen; Wächter Arbeitsmarkt: Erstanträge (FRED ICSA) im 4-Wochen-Schnitt ≥ 15 % über dem Tief der 52 Wochen, "
+               "eine Woche später bekannt. Stufe der Einstiege: 🏄 und 🌊 wie bisher „Gelände steigt“, 🦈 = ⚪. Gemessen "
+               "(einstieg57/58): Einstiege 🏄 +0,79 R, 🌊 +0,73 R, 🦈 −0,16 R (64 % voller Verlust); S&P-Absturz ≥ 10 % in 60 "
+               "Tagen: 🦈 43 %, 🌊 13 %; Alarm 2008 am 07.01.08, 2022 am 11.02.22. 🌅 Frühzeichen (MACD dreht unter null "
+               "oder Lowry-90-%-Tag) in 🌊: +0,72 gegen −0,13 R (einstieg56).",
+         messung=["einstieg.ZINS_ETF", "einstieg.ARBEIT_REIHE", "einstieg.ARBEIT_SCHNITT", "einstieg.ARBEIT_JAHR",
+                  "einstieg.ARBEIT_SCHWELLE", "einstieg.ARBEIT_VERZUG", "einstieg.MACD_KURZ", "einstieg.MACD_LANG",
+                  "einstieg.MACD_SIGNAL", "einstieg.MACD_DREHT", "einstieg.MARKT_MERKEN", "einstieg.PHASEN", "einstieg.PHASE_MESSUNG",
+                  "einstieg.LOWRY_AUF", "einstieg.LOWRY_ZWEI", "einstieg.LOWRY_AB", "einstieg.LOWRY_NACH",
+                  "einstieg.waechter", "einstieg.fruehzeichen", "einstieg.markt", "einstieg.frei", "einstieg.markt_satz",
+                  "einstieg.lowry_stand", "rueckenwind_seite.markt_banner"], pruefer=[],
+         luecke="kein Prüfer – nur 2 Bärenmärkte (2008, 2022) und der Crash 2020 in 20 Jahren"),
     dict(name="Zweig-Schub · Schubphase", quelle="Micky 08.12.2026: „welche indikatoren zeigen ein steigendes gelände "
          "an, bevor die masse es sieht“ – gewählt: „Verstärker + Frühstart“, auf Powerplay getrennt zeigen; abends: „frühstart "
          "zurückstufen“ (einstieg54)",

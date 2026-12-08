@@ -137,9 +137,11 @@ def _urteil(r, be):
     import rueckenwind
     import zirkel
     tr = r["fuehrte"]["trade"]
-    steigt = einstieg.gelaende()
-    m_g = _marke("Gelände steigt" if steigt else "Gelände steigt nicht", GRUEN if steigt else ROT,
-                 "S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen (Tag). Nur dann tragen E1–E7.")
+    mk = einstieg.markt() or {}
+    steigt = einstieg.frei()
+    m_g = _marke(f'{mk.get("zeichen", "")} {mk.get("name", "Marktphase unbekannt").split(" – ")[0]}',
+                 GRUEN if mk.get("phase") == "surfen" else GELB if mk.get("phase") == "see" else ROT,
+                 f'Hai-Radar (Tag): {mk.get("name", "")} – {mk.get("messung", "")}')
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
     kl = x.get("klasse")
     kraft = kl in rueckenwind.ANGRIFF_KLASSEN
@@ -176,7 +178,8 @@ def einstieg_karten(r):
     ne = einstieg.naehe(df)
     if not ne:
         return ""
-    steigt = einstieg.gelaende()
+    steigt = einstieg.frei()
+    mk = einstieg.markt() or {}
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
     kl = x.get("klasse")
     la = r["fuehrte"]["lage"].get("Tag") or {}
@@ -185,7 +188,8 @@ def einstieg_karten(r):
     lage_g = (f'S&amp;P 500 {zahl(gw["kurs"])} {"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200er '
               f'{zahl(gw["linie"])}, die {"steigt" if gw["linie"] > gw["linie_vor"] else "fällt"}' if gw.get("linie") else
               "Regel: S&amp;P 500 über steigender 200er") + (" · ⚡ Schubphase" if gw.get("schub") else "")
-    k1 = [f'<b style="color:{GRUEN if steigt else ROT}">Gelände {"steigt ✓" if steigt else "steigt nicht ✗"}</b> '
+    k1 = [f'<b style="color:{GRUEN if steigt else ROT}">{mk.get("zeichen", "")} {t(mk.get("name", "Marktphase unbekannt").split(" – ")[0])} '
+          f'{"✓" if steigt else "✗"}</b> '
           f'<span style="color:{TEXT_3}">({lage_g})</span>',
           f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
           + (" ✓" if kl in rueckenwind.ANGRIFF_KLASSEN else f' <span style="color:{TEXT_3}">(Kraft = 1–2)</span>'),

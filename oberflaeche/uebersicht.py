@@ -240,12 +240,13 @@ def seite_uebersicht():
                                                + [f"Keim – {y}" for y in x.get("keim") or []]) or "keine Zeichen gemessen")
                          for n, x in ((mm or {}).get("indizes") or {}).items())
     pendel = "".join(ampelzeile(n, a, x) for n, (a, x) in instr.items())
-    import einstieg                              # die eine gemessene Ampel (Micky 03.12.2026): das Gelände
-    gw = einstieg.gelaende_werte()
+    import einstieg                              # die eine gemessene Ampel: seit 08.12.2026 der Hai-Radar (Marktphase)
+    TAUSEND = 1000                               # Layout: Erstanträge in Tausend
+    mk = einstieg.markt()
     gelaende = ""
-    if gw:
-        farbe_g = GRUEN if gw["steigt"] else ROT
-        titel_g = "Gelände steigt – Einstiege tragen" if gw["steigt"] else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
+    if mk:
+        gw, w = mk["gelaende"], mk["waechter"]
+        farbe_g = {"surfen": GRUEN, "see": GELB, "haie": ROT}[mk["phase"]]
         sb_ = einstieg.schub() or {}
         schub_g = (f'<div style="font-size:15px;color:{TEXT};margin-top:8px;line-height:1.5">{t(einstieg.schub_text(gw["schub"]))}'
                    f'</div>' if gw.get("schub") else
@@ -254,19 +255,47 @@ def seite_uebersicht():
                    f'{zahl(sb_["ema"] * 100, 0)} % – Schub, wenn er in höchstens {einstieg.SCHUB_FENSTER} Tagen von unter '
                    f'{zahl(einstieg.SCHUB_TIEF * 100, 0)} % auf über {zahl(einstieg.SCHUB_HOCH * 100, 1)} % springt '
                    f'(Verstärker bei steigendem Gelände, einstieg52/54)</div>' if sb_.get("ema") is not None else "")
+
+        def zeile_(farbe, text):
+            return (f'<div style="font-size:15px;color:{TEXT_2};margin-top:8px;line-height:1.5;display:flex;gap:8px">'
+                    f'<span style="width:10px;height:10px;border-radius:50%;background:{farbe};flex-shrink:0;margin-top:7px">'
+                    f'</span><span>{text}</span></div>')   # Layout
+        z_ = w.get("zins")
+        zins = (zeile_(ROT if z_["laut"] else GRUEN,
+                       f'<b>Wächter Zinsdruck {"laut" if z_["laut"] else "ruhig"}</b> – US-Staatsanleihen 7–10 Jahre '
+                       f'({einstieg.ZINS_ETF}) {zahl(z_["kurs"])} {"unter" if z_["kurs"] < z_["linie"] else "über"} ihrer 200er '
+                       f'{zahl(z_["linie"])}, die {"fällt" if z_["linie"] < z_["linie_vor"] else "steigt"} (vor 20 Tagen '
+                       f'{zahl(z_["linie_vor"])}) · laut, wenn unter fallender 200er: die Zinsen steigen im Trend (wie 2022) · '
+                       f'Schluss {z_["tag"]:%d.%m.}') if z_ else zeile_(TEXT_3, "Wächter Zinsdruck: keine Daten"))
+        a_ = w.get("arbeit")
+        arbeit = (zeile_(ROT if a_["laut"] else GRUEN,
+                         f'<b>Wächter Arbeitsmarkt {"laut" if a_["laut"] else "ruhig"}</b> – Erstanträge auf '
+                         f'Arbeitslosenhilfe im 4-Wochen-Schnitt {zahl(a_["schnitt"] / TAUSEND, 0)} Tsd., '
+                         f'{zahl(a_["abstand"] * 100, 0)} % über ihrem Jahrestief {zahl(a_["tief"] / TAUSEND, 0)} Tsd. · laut ab '
+                         f'{zahl(einstieg.ARBEIT_SCHWELLE * 100, 0)} %: eine Rezession droht (wie 2008) · Woche bis '
+                         f'{a_["woche"]:%d.%m.}') if a_ else zeile_(TEXT_3, "Wächter Arbeitsmarkt: keine Daten"))
+        fr = mk.get("frueh") or {}
+        frueh = (zeile_(GRUEN, "🌅 <b>Frühzeichen</b> – " + " und ".join(x for x, ja in (("der MACD des S&amp;P dreht unter null",
+                                                                                         fr.get("macd")),
+                                                                                        ("ein Lowry-90-%-Tag (Panikkauf nach "
+                                                                                         "Panikverkauf)", fr.get("lowry"))) if ja)
+                        + ": in der Korrektur ohne Haie gemessen +0,72 R gegen −0,13 R (einstieg56)")
+                 if mk["phase"] == "see" and (fr.get("macd") or fr.get("lowry")) else "")
         gelaende = (f'<div style="background:{KARTE};border:2px solid {farbe_g};border-radius:12px;padding:20px 24px;'
                     f'margin-bottom:16px">'
-                    f'<div style="font-size:13px;color:{TEXT_3};letter-spacing:0.06em;text-transform:uppercase">Gelände · die '
-                    f'eine Ampel · gemessen</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px">'
-                    f'<span style="width:28px;height:28px;border-radius:50%;background:{farbe_g};flex-shrink:0"></span>'
-                    f'<span style="font-size:28px;font-weight:600">{titel_g}</span></div>'
-                    f'<div style="font-size:15px;color:{TEXT_2};margin-top:8px;line-height:1.5">S&amp;P 500 {zahl(gw["kurs"])} '
-                    f'{"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200-Tage-Linie {zahl(gw["linie"])}, die '
-                    f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen ({zahl(gw["linie_vor"])}) · '
-                    f'so seit {gw["seit"]:%d.%m.%Y} · Ebene Tag, Schluss {gw["tag"]:%d.%m.}</div>{schub_g}'
-                    f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Gemessen (10 Jahre): nur bei steigendem Gelände '
-                    f'tragen E1–E7 (Kronleuchter-Exit, Kraft mit Rang ≥ 70: +0,79 R, 4 von 4; steigt das Gelände nicht: +0,06 R; einstieg48). Alles darunter ist '
-                    f'Beschreibung der Lage, nicht gemessen.</div></div>')   # Layout
+                    f'<div style="font-size:13px;color:{TEXT_3};letter-spacing:0.06em;text-transform:uppercase">Marktphase heute · '
+                    f'Hai-Radar · gemessen</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px">'
+                    f'<span style="font-size:34px;line-height:1">{mk["zeichen"]}</span>'
+                    f'<span style="font-size:28px;font-weight:600">{t(mk["name"])}</span></div>'
+                    + zeile_(GRUEN if gw["steigt"] else ROT,
+                             f'<b>Gelände {"steigt" if gw["steigt"] else "steigt nicht"}</b> – S&amp;P 500 {zahl(gw["kurs"])} '
+                             f'{"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200-Tage-Linie {zahl(gw["linie"])}, die '
+                             f'{"höher" if gw["linie"] > gw["linie_vor"] else "nicht höher"} steht als vor 20 Tagen '
+                             f'({zahl(gw["linie_vor"])}) · so seit {gw["seit"]:%d.%m.%Y} · Schluss {gw["tag"]:%d.%m.}')
+                    + zins + arbeit + frueh + schub_g
+                    + f'<div style="font-size:13px;color:{TEXT_3};margin-top:8px">Gemessen ({t(mk["name"].split(" – ")[0])}): '
+                      f'{t(mk["messung"])}. Die Wächter zählen nur, wenn das Gelände nicht steigt – bei steigendem Gelände ist '
+                      f'Zinsdruck kein Hai (+1,08 R). Ebene Tag; Einstiege 10 Jahre, S&amp;P 20 Jahre (einstieg57/58).</div></div>')   # Layout
     gelaende += _anfuehrer_karte()                # die zweite gemessene Ampel (einstieg38, Micky 05.12.2026)
     kacheln = [                                  # Beschreibung, nicht gemessen: ohne Ampelfarbe (grau)
         _kachel("Markt (Notizbuch) · Lesekarte, gemessen ohne Vorteil", "grau", mm["wort"], "", "", markt_mehr,

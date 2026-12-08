@@ -86,7 +86,7 @@ def einstiege_kurz():
     import einstieg
     import zirkel
     rw = (laden() or {}).get("titel") or {}
-    steigt = einstieg.gelaende()
+    steigt = einstieg.frei()
     aus = {}
     for tk, f in zirkel.feld().items():
         t_ = f.get("trade")
@@ -110,7 +110,7 @@ def setups():
     import einstieg
     import zirkel
     rw = (laden() or {}).get("titel") or {}
-    steigt = einstieg.gelaende()
+    steigt = einstieg.frei()
     return {tk: " · ".join(x for x in (zirkel.einstieg_wort(tk, f["trade"], rw, steigt), zirkel.dreifach(tk, f["trade"], rw))
                            if x)
             for tk, f in zirkel.feld().items() if f.get("trade")}
@@ -267,6 +267,17 @@ STOPP_ERKLAERUNG = ("Abstand zum Stopp (3 ATR unter dem Kauf): 🟢 bis 8 % · �
                     "Einstieg, sondern über die Positionsgröße: je weiter der Stopp, desto weniger Stück bei gleichem Risiko")
 
 
+def markt_banner():
+    """Die Marktphase des Hai-Radars als Banner über Einstiege und Powerplay (Micky 08.12.2026: „ja, baue es so ein“)."""
+    import einstieg
+    mk = einstieg.markt()
+    if not mk:
+        return ""
+    farbe = {"surfen": GRUEN, "see": GELB, "haie": ROT}[mk["phase"]]
+    return seite(f'<p style="color:{TEXT};font-size:14px;margin:0;border-left:3px solid {farbe};padding:6px 10px;'
+                 f'background:{KARTE}">{t(einstieg.markt_satz(mk))}</p>', oben=8, unten=0)   # Layout
+
+
 def schub_banner():
     """⚡ Schubphase als Banner über Einstiege und Powerplay (Micky 08.12.2026: getrennt zeigen, kein vierter
     Verstärker – die Schubphase gilt für den ganzen Markt) oder ""."""
@@ -288,7 +299,7 @@ def einstiege_block(erg):
     import zirkel
     import zonen
     feld, wl = zirkel.feld(), watchlists.laden()
-    rw, steigt = (erg or {}).get("titel") or {}, einstieg.gelaende()
+    rw, steigt = (erg or {}).get("titel") or {}, einstieg.frei()
 
     def folge(tk):
         t_ = feld[tk]["trade"]
@@ -302,8 +313,8 @@ def einstiege_block(erg):
     for tk in lang:
         s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
         gruppen_[s_[0] if s_ else "ohne"].append(tk)
-    wort = {"voll": "volle Stufe – Truppe Kraft, Gelände steigt, Rang ≥ 70 · Reihenfolge: ▲▲▲ und 🚩, dann Enge 0,5–0,8, dann der Rest",
-            "schwach": "schwächer – Truppe Kraft, Gelände steigt, Rang unter 70",
+    wort = {"voll": "volle Stufe – Truppe Kraft, keine Haie, Rang ≥ 70 · Reihenfolge: ▲▲▲ und 🚩, dann Enge 0,5–0,8, dann der Rest",
+            "schwach": "schwächer – Truppe Kraft, keine Haie, Rang unter 70",
             "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
 
     def tabelle(tks, short=False):
@@ -329,13 +340,13 @@ def einstiege_block(erg):
                  f'gefallener Anführer ({len(kurz)}) <span style="font-weight:400;font-size:13px;color:{TEXT_3}">kurz und '
                  f'gezielt: höchstens {zonen.SHORT_FRIST} Tage</span></summary>'
                  + (tabelle(kurz, True) if kurz else f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
-    gel = (f'<b style="color:{GRUEN}">🟢 Gelände steigt – Einstiege tragen</b>' if steigt else
-           f'<b style="color:{ROT}">🔴 Gelände steigt nicht – Einstiege ohne gemessenen Vorteil</b>')
+    gel = (f'<b style="color:{GRUEN}">Keine Haie – Einstiege tragen</b>' if steigt else
+           f'<b style="color:{ROT}">🦈 Haie im Wasser – Einstiege ohne gemessenen Vorteil</b>')
     return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
                  f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp 3 ATR): E1–E7 der Truppe (Kraft, '
-                 f'Rang ≥ 70, Gelände steigt) +0,79 R gegen den beliebigen Tag der Truppe +0,49 R (einstieg48); steigt das '
-                 f'Gelände nicht +0,06 R. ▲▲▲ +1,04 gegen +0,67 R; 🚩 Rückeroberung +1,28 gegen +0,69 R. Übernahmetitel (🤝) sind kein '
+                 f'Rang ≥ 70) bei steigendem Gelände +0,79 R, in der Korrektur ohne Haie 🌊 +0,73 R, bei 🦈 Haien −0,16 R '
+                 f'(einstieg57/58). ▲▲▲ +1,04 gegen +0,67 R; 🚩 Rückeroberung +1,28 gegen +0,69 R. Übernahmetitel (🤝) sind kein '
                  f'Einstieg (gemessen −1,57 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
@@ -609,10 +620,10 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
                        "99 % aller Titel", "ab 70 volle Stufe: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R (einstieg24)")]),
-    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
-                  ("🟡", "schwächere Stufe: Truppe Kraft, Gelände steigt, Rang unter 70", ""),
-                  ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder Gelände steigt nicht",
-                   "steigt das Gelände nicht +0,06 R (einstieg48)"),
+    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, keine Haie (🏄 oder 🌊), Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
+                  ("🟡", "schwächere Stufe: Truppe Kraft, keine Haie, Rang unter 70", ""),
+                  ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder 🦈 Haie im Wasser",
+                   "🦈 −0,16 R (einstieg57)"),
                   ("E1", "erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W, über der 50er",
                    "+0,92 R nach 70 T; Kronleuchter Truppe +1,07 R"),
                   ("E2", "Enge: Schwankung 5 Tage unter 60 % der 50 Tage, über der 50er", "+0,83 R"),
@@ -852,9 +863,9 @@ POWER_TEXT = ("Powerplay (Micky 08.12.2026): Titel der Truppe – Garde oder Ang
               "Stopp 3 ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre mit ✚4h: ohne +1,18 R · einer +1,29 · "
               "zwei +2,15 (3 von 4) · alle drei +3,29 R (4 von 4); 10 Jahre ▲▲▲ und 🚩 zusammen +1,65 gegen +0,66 R ohne, "
               "4 von 4. Gekauft wird mit einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
-POWER_GELAENDE = ("⚪ Das Gelände steigt nicht (S&P 500 nicht über seiner steigenden 200er): dann trägt auch Powerplay "
-                  "nicht – ▲▲▲ +0,07 R, 🚩 −0,19 R (einstieg51). Kein Frühindikator trennt die Korrektur vom Bärenmarkt "
-                  "(8 geprüft). Die Titel stehen zur Beobachtung da.")
+POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bärenmarkt-Wächter ist laut – dann trägt auch "
+                  "Powerplay nicht (einstieg51: ohne steigendes Gelände ▲▲▲ +0,07 R, 🚩 −0,19 R; einstieg57: 🦈 −0,16 R). "
+                  "Die Titel stehen zur Beobachtung da.")
 
 
 def powerplay_liste(erg):
@@ -890,9 +901,9 @@ def powerplay_kopf(teile):
         f'<div style="color:{TEXT_3};font-size:12px">davon Einstieg heute '
         f'{int(df["Einstieg"].astype(str).str.match(r"^[🟢🟡⚪]").sum()) if len(df) else 0}</div></div>'   # Layout
         for name, df in teile)
-    hinweis = "" if einstieg.gelaende() is True else \
-        f'<p style="color:{TEXT};font-size:14px;margin:10px 0 0;border-left:3px solid {GELB};padding-left:10px">{t(POWER_GELAENDE)}</p>'
-    return schub_banner() + seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>{hinweis}'
+    hinweis = "" if einstieg.frei() is not False else \
+        f'<p style="color:{TEXT};font-size:14px;margin:10px 0 0;border-left:3px solid {ROT};padding-left:10px">{t(POWER_GELAENDE)}</p>'
+    return markt_banner() + schub_banner() + seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>{hinweis}'
                  f'<p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">{t(POWER_TEXT)}</p>', oben=12, unten=4)   # Layout
 
 

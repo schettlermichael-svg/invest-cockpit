@@ -93,14 +93,18 @@ def fred(reihe):
     pfad = _pfad("fred_" + reihe)
     if not _frisch(pfad):
         print(f"FRED: lade {reihe} …", flush=True)
-        schluessel = open(SCHLUESSEL, encoding="utf-8").read().strip() if os.path.exists(SCHLUESSEL) else ""
-        if schluessel:
-            df = _fred_api(reihe, schluessel)
-        else:
-            df = pd.read_csv(io.StringIO(_curl(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={reihe}")))
-            df.columns = ["Datum", reihe]
-        df[reihe] = pd.to_numeric(df[reihe], errors="coerce")
-        df.dropna().to_csv(pfad, index=False)
+        try:
+            schluessel = open(SCHLUESSEL, encoding="utf-8").read().strip() if os.path.exists(SCHLUESSEL) else ""
+            if schluessel:
+                df = _fred_api(reihe, schluessel)
+            else:
+                df = pd.read_csv(io.StringIO(_curl(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={reihe}")))
+                df.columns = ["Datum", reihe]
+            df[reihe] = pd.to_numeric(df[reihe], errors="coerce")
+            df.dropna().to_csv(pfad, index=False)
+        except Exception:  # noqa: BLE001 – FRED nicht erreichbar: der letzte Stand gilt (Hai-Radar, 08.12.2026)
+            if not os.path.exists(pfad):
+                raise
     s = pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")[reihe]
     return s.dropna()
 

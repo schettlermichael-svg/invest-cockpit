@@ -144,7 +144,7 @@ def rechnen(ticker_liste, prozesse=None, melden=print):
     try:                                            # Vorwärts-Protokoll der Einstiege (02.12.2026)
         import einstieg
         import rueckenwind
-        neu = einstieg.protokollieren(feld, (rueckenwind.laden() or {}).get("titel") or {}, einstieg.gelaende())
+        neu = einstieg.protokollieren(feld, (rueckenwind.laden() or {}).get("titel") or {}, einstieg.frei())
         melden(f"  Vorwärts-Protokoll: {neu} neue Einstiege abgelegt")
     except Exception as ex:  # noqa: BLE001 – das Protokoll darf den Lauf nicht kippen
         melden(f"  Vorwärts-Protokoll gescheitert: {type(ex).__name__}: {ex}")
@@ -291,7 +291,7 @@ def stufe(tk, t, rw=None, steigt=None):
     if not t or t.get("art") not in einstieg.EINSTIEGE:
         return None
     rw = rw if rw is not None else _rw()
-    return einstieg.stufe(t, rw.get(tk), einstieg.gelaende() if steigt is None else steigt)
+    return einstieg.stufe(t, rw.get(tk), einstieg.frei() if steigt is None else steigt)
 
 
 def einstieg_wort(tk, t, rw=None, steigt=None):
@@ -383,7 +383,7 @@ def heisse():
     import zonen
     rw = _rw()
     f_ = feld()
-    steigt = einstieg.gelaende()
+    steigt = einstieg.frei()
 
     def zeile(tk, sym):
         x, t = rw.get(tk) or {}, f_[tk]["trade"]
@@ -408,9 +408,9 @@ def heisse():
     kurz = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") == "anfuehrer"),
                   key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
     gw = einstieg.gelaende_werte() or {}
-    gel = "Gelände steigt" if steigt else "Gelände steigt nicht – Einstiege ohne gemessenen Vorteil"
+    mk = einstieg.markt()
     sb = gw.get("schub")
-    zeilen = [f"Gelände (S&P 500, Tag): {gel}"] + \
+    zeilen = [f"{mk['zeichen']} Marktphase (Tag): {mk['name']}" if mk else "Marktphase unbekannt – keine Kurse"] + \
              ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Gelände gemessen +1,84 gegen +0,48 R"] if sb else []) + \
              ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \

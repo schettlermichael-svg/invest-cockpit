@@ -695,7 +695,13 @@ def rechnen(netz=False):
         sb = einstieg.schub_stand(C[[t for t in rv.index if t in C.columns]])
     except Exception as ex:  # noqa: BLE001 – ohne Schub bleibt das Gelände allein
         sb = {"fehler": repr(ex)}
-    erg = {"stand": stand, "gruppen": gruppen, "titel": titel, "ohne_daten": ohne_daten, "anfuehrer": anf, "schub": sb}
+    try:                                         # 🌅 Lowry-90-%-Tag im Revier (Hai-Radar, einstieg56, 08.12.2026)
+        rt = [t for t in rv.index if t in C.columns and t in V.columns]
+        fr = einstieg.lowry_stand(C[rt], V[rt])
+    except Exception as ex:  # noqa: BLE001 – ohne Lowry bleibt der MACD
+        fr = {"fehler": repr(ex)}
+    erg = {"stand": stand, "gruppen": gruppen, "titel": titel, "ohne_daten": ohne_daten, "anfuehrer": anf, "schub": sb,
+           "frueh": fr}
     json_schreiben(_pfad("stand.json"), erg, ensure_ascii=False)
     return erg
 

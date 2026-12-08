@@ -467,6 +467,28 @@ def schub_stand(C):
             "ema": round(float(ema.iloc[-1]), 3), "signale": [f"{t:%Y-%m-%d}" for t in erste]}
 
 
+LOWRY_AUF, LOWRY_ZWEI, LOWRY_AB, LOWRY_NACH = 0.90, 0.80, 0.10, 20   # Lowry: 90-%-Aufwärtstag (oder zwei 80-%-Tage)
+# binnen 20 Tagen nach einem 90-%-Abwärtstag, Anteil des Aufwärtsvolumens im Revier (einstieg52; gilt SCHUB_GILT Tage)
+
+
+def lowry_stand(C, V):
+    """Lowry-90-%-Tag im Revier (Paul Desmond, Dow Award 2002; einstieg52/56): Panikkauf nach Panikverkauf. C, V =
+    Schlusskurse und Volumen (Tag × Titel). → {"lowry": in den SCHUB_GILT Tagen nach dem letzten Signal, "tag"} oder None."""
+    if C is None or V is None or not len(C):
+        return None
+    C = C[C.notna().sum(axis=1) > 0.5 * C.notna().sum(axis=1).max()]   # Layout: Feiertagszeilen ohne Kurse weg
+    V = V.reindex(index=C.index, columns=C.columns)
+    r = C.pct_change(fill_method=None)
+    auf, ab = V.where(r > 0).sum(axis=1), V.where(r < 0).sum(axis=1)
+    a = auf / (auf + ab).replace(0, np.nan)
+    nach = (a <= LOWRY_AB).astype(int).rolling(LOWRY_NACH, min_periods=1).max().astype(bool).shift(1, fill_value=False)
+    sig = ((a >= LOWRY_AUF) | ((a >= LOWRY_ZWEI) & (a.shift(1) >= LOWRY_ZWEI))) & nach
+    tage = list(sig[sig].index)
+    if not tage:
+        return {"lowry": False, "tag": None}
+    return {"lowry": len(C) - 1 - C.index.get_loc(tage[-1]) < SCHUB_GILT, "tag": f"{tage[-1]:%Y-%m-%d}"}
+
+
 def schub():
     """Die Schubphase aus dem letzten Rückenwind-Lauf (rueckenwind.rechnen) oder None."""
     import rueckenwind
@@ -515,6 +537,101 @@ def schub_text(sb):
             f"Gelände ist er kein Frühstart – das trug nur in einer einzigen Fassung an 2 Wenden.")
 
 
+# ── Hai-Radar (Micky 08.12.2026: „heute sind keine haie im wasser … oder heute sind haie gesichtet worden“) ──
+ZINS_ETF = "IEF"           # Zinsdruck: 7–10-jährige US-Staatsanleihen unter ihrer fallenden 200er (Zinsen steigen im Trend)
+ARBEIT_REIHE = "ICSA"      # Arbeitsmarkt: Erstanträge auf Arbeitslosenhilfe (FRED, wöchentlich)
+ARBEIT_SCHNITT, ARBEIT_JAHR = 4, 52                 # 4-Wochen-Schnitt gegen sein Tief der 52 Wochen
+ARBEIT_SCHWELLE = 0.15     # laut ab 15 % über dem Jahrestief (einstieg58: Alarm 2008 am 07.01.08; 10 % zu unruhig, 20 % später)
+ARBEIT_VERZUG = 7          # Tage: die Wochenzahl ist erst rund eine Woche später bekannt
+MACD_KURZ, MACD_LANG, MACD_SIGNAL, MACD_DREHT = 12, 26, 9, 5   # 🌅 MACD dreht: Standardwerte, höher als vor 5 Tagen
+MARKT_MERKEN = 3600        # Sekunden: die Marktphase wird je Stunde einmal gerechnet
+PHASEN = {"surfen": ("🏄", "Surfen – keine Haie, das Gelände steigt"),
+          "see": ("🌊", "Unruhige See – Korrektur ohne Haie"),
+          "haie": ("🦈", "Haie im Wasser – Bärenmarkt-Umfeld, bleib draußen")}
+PHASE_MESSUNG = {"surfen": "Einstiege E1–E7 der Kraft mit Rang ≥ 70 +0,79 R; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
+                 "see": "das Gelände steigt nicht, beide Wächter sind ruhig: Einstiege +0,73 R (fast wie bei steigendem "
+                        "Gelände), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage – für mutige Surfer",
+                 "haie": "das Gelände steigt nicht und ein Wächter ist laut: Einstiege −0,16 R, 64 % mit vollem Verlust, "
+                         "S&P-Absturz ≥ 10 % in 60 Tagen an 43 % der Tage"}
+_MARKT = {}
+
+
+def waechter():
+    """Die beiden Bärenmarkt-Wächter (einstieg56–58) am letzten bekannten Tag → {"zins": {laut, kurs, linie, linie_vor,
+    tag}, "arbeit": {laut, schnitt, tief, abstand, woche}} – ein Teil None, wenn seine Daten fehlen."""
+    import marktdaten
+    aus = {"zins": None, "arbeit": None}
+    try:
+        c = marktdaten.yahoo(ZINS_ETF).dropna()
+        m = c.rolling(GELAENDE_LINIE).mean()
+        aus["zins"] = {"laut": bool(c.iloc[-1] < m.iloc[-1] and m.iloc[-1] < m.iloc[-1 - GELAENDE_VERGLEICH]),
+                       "kurs": float(c.iloc[-1]), "linie": float(m.iloc[-1]),
+                       "linie_vor": float(m.iloc[-1 - GELAENDE_VERGLEICH]), "tag": c.index[-1]}
+    except Exception:  # noqa: BLE001 – ohne Anleihen kein Zinswächter
+        pass
+    try:
+        ic = marktdaten.fred(ARBEIT_REIHE).dropna()
+        ic = ic[ic.index <= pd.Timestamp.now().normalize() - pd.Timedelta(days=ARBEIT_VERZUG)]
+        s4 = ic.rolling(ARBEIT_SCHNITT).mean()
+        tief = s4.rolling(ARBEIT_JAHR).min()
+        ab = float(s4.iloc[-1] / tief.iloc[-1] - 1)
+        aus["arbeit"] = {"laut": ab >= ARBEIT_SCHWELLE, "schnitt": float(s4.iloc[-1]), "tief": float(tief.iloc[-1]),
+                         "abstand": ab, "woche": ic.index[-1]}
+    except Exception:  # noqa: BLE001 – ohne FRED kein Arbeitsmarktwächter
+        pass
+    return aus
+
+
+def fruehzeichen(idx=None):
+    """🌅 Frühzeichen (einstieg56): MACD 12/26/9 des S&P unter null, über seiner Signallinie und höher als vor 5 Tagen –
+    oder ein Lowry-90-%-Tag in den letzten 60 Tagen (Nachtlauf, rueckenwind: frueh). → {"macd": bool, "lowry": bool}."""
+    import daten
+    import rueckenwind
+    if idx is None:
+        idx = daten.kurse_gespeichert(daten.INDEX)
+    macd = False
+    if idx is not None and len(idx) > 40:
+        c = idx["Close"].dropna()
+        m = c.ewm(span=MACD_KURZ, adjust=False).mean() - c.ewm(span=MACD_LANG, adjust=False).mean()
+        sg = m.ewm(span=MACD_SIGNAL, adjust=False).mean()
+        macd = bool(m.iloc[-1] < 0 and m.iloc[-1] > sg.iloc[-1] and m.iloc[-1] > m.iloc[-1 - MACD_DREHT])
+    return {"macd": macd, "lowry": bool(((rueckenwind.laden() or {}).get("frueh") or {}).get("lowry"))}
+
+
+def markt():
+    """Die Marktphase von heute (Hai-Radar, einstieg57/58): 🏄 surfen (Gelände steigt) · 🌊 see (Gelände steigt nicht, beide
+    Wächter ruhig) · 🦈 haie (Gelände steigt nicht, ein Wächter laut). → {phase, zeichen, name, messung, gelaende (dict),
+    waechter, frueh} oder None ohne Kurse; gemerkt je Stunde."""
+    import time as _t
+    schluessel = int(_t.time() // MARKT_MERKEN)
+    if _MARKT.get("s") == schluessel:
+        return _MARKT["m"]
+    gw = gelaende_werte()
+    if not gw:
+        return None
+    w = waechter()
+    laut = any((w.get(k) or {}).get("laut") for k in ("zins", "arbeit"))
+    phase = "surfen" if gw["steigt"] else ("haie" if laut else "see")
+    m = {"phase": phase, "zeichen": PHASEN[phase][0], "name": PHASEN[phase][1], "messung": PHASE_MESSUNG[phase],
+         "gelaende": gw, "waechter": w, "frueh": fruehzeichen() if phase != "surfen" else {"macd": False, "lowry": False}}
+    _MARKT.update(s=schluessel, m=m)
+    return m
+
+
+def frei():
+    """Lässt der Markt Long-Einstiege zu? True in 🏄 und 🌊, False in 🦈, None ohne Kurse (Stufe der Einstiege)."""
+    m = markt()
+    return None if m is None else m["phase"] != "haie"
+
+
+def markt_satz(m):
+    """Ein Satz zur Marktphase für Banner und Morgenmeldung."""
+    fr = m.get("frueh") or {}
+    z = " · 🌅 Frühzeichen: " + " und ".join(x for x, ja in (("MACD dreht", fr.get("macd")), ("Lowry-90-%-Tag", fr.get("lowry")))
+                                             if ja) if m["phase"] == "see" and (fr.get("macd") or fr.get("lowry")) else ""
+    return f"{m['zeichen']} Marktphase: {m['name']}{z} – gemessen: {m['messung']}."
+
+
 def gelaende_reihe(idx):
     """Gelände je Tag (Streifen über dem Chart): S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen."""
     c = idx["Close"].dropna()
@@ -524,22 +641,23 @@ def gelaende_reihe(idx):
 
 def stufe(t, x, steigt):
     """Stufe eines Long-Einstiegs → ("voll" | "schwach" | "ohne", Grund). t = Trade (plan), x = Titel des Rückenwinds,
-    steigt = gelaende(). Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter-Exit): voll = Kraft,
-    Gelände steigt, Rang ≥ 70; schwächer = Kraft, Gelände steigt, Rang unter 70."""
+    steigt = frei() – seit 08.12.2026 der Hai-Radar: True in 🏄 und 🌊, False in 🦈 (einstieg57/58; vorher gelaende()).
+    Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter-Exit): voll = Kraft, keine Haie,
+    Rang ≥ 70; schwächer = Kraft, keine Haie, Rang unter 70."""
     if not t or t.get("richtung", 1) <= 0 or t.get("art") not in EINSTIEGE:
         return None
     import rueckenwind
     kl, rang = (x or {}).get("klasse"), (x or {}).get("rang")
     fehlt = []
     if steigt is not True:
-        fehlt.append("Gelände steigt nicht")
+        fehlt.append("🦈 Haie im Wasser (Bärenmarkt-Umfeld)")
     if kl not in rueckenwind.ANGRIFF_KLASSEN:
         fehlt.append(f"Truppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
     if fehlt:
         return "ohne", "ohne gemessenen Vorteil: " + ", ".join(fehlt)
     if rang is not None and rang >= RANG_VOLL:
-        return "voll", f"Truppe Kraft, Gelände steigt, Rang {rang}"
-    return "schwach", f"Truppe Kraft, Gelände steigt, Rang {rang if rang is not None else '–'} (unter 70: +0,70 statt +0,74 R)"
+        return "voll", f"Truppe Kraft, keine Haie, Rang {rang}"
+    return "schwach", f"Truppe Kraft, keine Haie, Rang {rang if rang is not None else '–'} (unter 70: +0,70 statt +0,74 R)"
 
 
 # ── Vorwärts-Protokoll (Micky 02.12.2026): die echte Bestätigung kommt erst mit neuen Daten. Jeder Einstieg des

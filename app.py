@@ -431,7 +431,7 @@ def einstiege_zeigen():
     if not erg:
         return
     _seitenkopf("Einstiege", "Wo greife ich heute an?", erg)
-    st.markdown(rw.schub_banner(), unsafe_allow_html=True)
+    st.markdown(rw.markt_banner() + rw.schub_banner(), unsafe_allow_html=True)
     st.markdown(rw.einstiege_block(erg), unsafe_allow_html=True)
     st.markdown(rw.an50_block(erg), unsafe_allow_html=True)
     with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
