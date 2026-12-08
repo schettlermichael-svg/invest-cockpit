@@ -187,7 +187,9 @@ def einstieg_karten(r):
     gw = einstieg.gelaende_werte() or {}                                   # 06.12.2026: Stand statt Regel in Klammern
     lage_g = (f'S&amp;P 500 {zahl(gw["kurs"])} {"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200er '
               f'{zahl(gw["linie"])}, die {"steigt" if gw["linie"] > gw["linie_vor"] else "fällt"}' if gw.get("linie") else
-              "Regel: S&amp;P 500 über steigender 200er") + (" · ⚡ Schubphase" if gw.get("schub") else "")
+              "Regel: S&amp;P 500 über steigender 200er") + (" · ⚡ Schubphase" if gw.get("schub") else "") + \
+        "".join(f" · Wächter {nm} laut" for k_, nm in (("zins", "Zinsdruck"), ("arbeit", "Arbeitsmarkt"))
+                if ((mk.get("waechter") or {}).get(k_) or {}).get("laut") and mk.get("phase") != "surfen")
     k1 = [f'<b style="color:{GRUEN if steigt else ROT}">{mk.get("zeichen", "")} {t(mk.get("name", "Marktphase unbekannt").split(" – ")[0])} '
           f'{"✓" if steigt else "✗"}</b> '
           f'<span style="color:{TEXT_3}">({lage_g})</span>',
