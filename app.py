@@ -59,7 +59,7 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Lage", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
+ansicht_liste = ["Powerplay", "Lage", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
 # Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
 # jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
@@ -437,6 +437,32 @@ def einstiege_zeigen():
         st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
 
 
+def powerplay_zeigen():
+    """Seite „Powerplay“ (Micky 08.12.2026, einstieg51): die Titel der Truppe mit allen drei Verstärkern (✚4h, ▲▲▲, 🚩)
+    und die, die sich nähern (2 von 3) – ganz oben im Menü, damit das Setup heraussticht."""
+    import rueckenwind_seite as rw
+    erg = _rueckenwind_stand()
+    if not erg:
+        return
+    _seitenkopf("Powerplay", "Wo kommt alles zusammen?", erg)
+    teile = rw.powerplay_liste(erg)
+    st.markdown(rw.powerplay_kopf(teile), unsafe_allow_html=True)
+    spalten = {n: st.column_config.TextColumn(n, width=rw.POWER_BREITE[n], help=rw.SPALTEN_HILFE.get(n))
+               for n in rw.POWER_SPALTEN}
+    spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.POWER_BREITE["Titel"])
+    spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.POWER_BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
+                                                    format="%d")
+    for name, df in teile:
+        with st.expander(f"{name} ({len(df)})", expanded=True):
+            if len(df):
+                _tabelle(df, {k: v for k, v in spalten.items() if k in df.columns}, f"pp_{name}",
+                         min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
+            else:
+                st.caption("heute keiner")
+    with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
+        st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)
+
+
 def truppen_zeigen():
     """Seite „Truppen“ (Micky 03.12.2026, neu geordnet 05.12.2026): wer hat Kraft und Nachschub? Kacheln, dann nur die
     Schlachtordnung (Garde bis Rückzug) mit Zeichen in jeder Spalte, ▲▲▲ als Auswahl und die Zeichenerklärung."""
@@ -612,9 +638,9 @@ def datenstand_zeigen():
 
 if ansicht == "Lage":                          # vier Seiten statt Rückenwind (Micky 03.12.2026)
     zeigen("uebersicht")
-elif ansicht in ("Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung"):
+elif ansicht in ("Powerplay", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung"):
     try:
-        {"Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Kreuzungen": kreuzungen_zeigen,
+        {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Kreuzungen": kreuzungen_zeigen,
          "Watchlist": watchlist_zeigen,
          "Strömung": stroemung_zeigen}[ansicht]()
     except Exception as e:  # noqa: BLE001

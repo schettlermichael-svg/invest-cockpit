@@ -833,6 +833,58 @@ def kreuzungen_liste(erg):
     return aus
 
 
+POWER_SPALTEN = ("Titel", "Klasse", "Powerplay", "Fehlt") + SPALTEN[1:]
+POWER_BREITE = {**BREITE, "Klasse": 120, "Powerplay": 150, "Fehlt": 70}   # Layout: px
+POWER_TEXT = ("Powerplay (Micky 08.12.2026): Titel der Truppe – Garde oder Angriff, Rang ≥ 70 –, bei denen die drei "
+              "Verstärker zusammenkommen: ✚4h die 50er hat die 200er auf 4 Stunden nach oben gekreuzt (≤ 20 Handelstage) · "
+              "▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung (Tag). Gemessen an E1–E7 der Truppe (einstieg51, Kauf am Schluss, "
+              "Stopp 3 ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre mit ✚4h: ohne +1,18 R · einer +1,29 · "
+              "zwei +2,15 (3 von 4) · alle drei +3,29 R (4 von 4); 10 Jahre ▲▲▲ und 🚩 zusammen +1,65 gegen +0,66 R ohne, "
+              "4 von 4. Gekauft wird mit einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
+POWER_GELAENDE = ("⚪ Das Gelände steigt nicht (S&P 500 nicht über seiner steigenden 200er): dann trägt auch Powerplay "
+                  "nicht – ▲▲▲ +0,07 R, 🚩 −0,19 R (einstieg51). Kein Frühindikator trennt die Korrektur vom Bärenmarkt "
+                  "(8 geprüft). Die Titel stehen zur Beobachtung da.")
+
+
+def powerplay_liste(erg):
+    """Seite Powerplay (Micky 08.12.2026: „eine eigene seite nur für dieses setup … da kommen nur die titel drauf, die
+    diese kriterien erfüllen oder sich diesen kriterien annähern“): alle drei Verstärker · nähert sich = 2 von 3.
+    Je Abschnitt Einstieg heute zuerst (nach Stufe), dann Rang. → [(Name, DataFrame)]."""
+    import rueckenwind
+    kx = _kontext(erg)
+    abschnitte = {"⚡ Powerplay – alle drei Verstärker": [], "Nähert sich – 2 von 3": []}
+    def long_heute(tk):
+        e_ = kx["ein"].get(tk, "")
+        return bool(e_) and not e_.startswith("🐻")
+    for tk, x in sorted(erg["titel"].items(), key=lambda p: (not long_heute(p[0]), kx["ordnung"](p))):
+        p_ = rueckenwind.powerplay({**x, "rueck": x.get("rueck") or ((kx["feld"].get(tk) or {}).get("trade") or {}).get("rueck")})
+        if not p_ or len(p_["da"]) < rueckenwind.POWERPLAY_NAH:
+            continue
+        k = klasse(x)
+        z_ = _zeile(tk, x, kx)
+        z_.update({"Klasse": f"{k} · {KLASSEN[k - 1]}", "Powerplay": " · ".join(p_["da"]), "Fehlt": " ".join(p_["fehlt"])})
+        abschnitte["⚡ Powerplay – alle drei Verstärker" if not p_["fehlt"] else "Nähert sich – 2 von 3"].append(z_)
+    return [(name, pd.DataFrame(z, columns=[c for c in POWER_SPALTEN if c != "Fehlt" or name.startswith("Nähert")]))
+            for name, z in abschnitte.items()]
+
+
+def powerplay_kopf(teile):
+    """Kacheln (Zahl je Abschnitt, davon mit Einstieg heute), die Erklärung und – wenn das Gelände nicht steigt – der
+    Hinweis."""
+    import einstieg
+    kacheln = "".join(
+        f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;min-width:200px">'
+        f'<div style="color:{TEXT_2};font-size:13px">{t(name)}</div>'
+        f'<div style="color:{GRUEN if len(df) else TEXT_3};font-size:26px;font-weight:600">{len(df)}</div>'
+        f'<div style="color:{TEXT_3};font-size:12px">davon Einstieg heute '
+        f'{int(df["Einstieg"].astype(str).str.match(r"^[🟢🟡⚪]").sum()) if len(df) else 0}</div></div>'   # Layout
+        for name, df in teile)
+    hinweis = "" if einstieg.gelaende() is True else \
+        f'<p style="color:{TEXT};font-size:14px;margin:10px 0 0;border-left:3px solid {GELB};padding-left:10px">{t(POWER_GELAENDE)}</p>'
+    return seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>{hinweis}'
+                 f'<p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">{t(POWER_TEXT)}</p>', oben=12, unten=4)   # Layout
+
+
 WATCH_SPALTEN = ("Titel", "Klasse") + SPALTEN[1:]
 ABGLEICH_STAND = os.path.join(HIER, "..", "daten", "nachtlauf", "von_tv_stand.txt")
 

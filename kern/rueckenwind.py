@@ -145,6 +145,37 @@ def dreifach(x):
     return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" and bool(x.get("fuehrt"))
 
 
+POWERPLAY_RANG = 70        # Truppe wie in der Messung: Garde oder Angriff mit Rang ≥ 70 (einstieg51)
+POWERPLAY_NAH = 2          # nähert sich: 2 von 3 Verstärkern (+2,15 gegen +1,18 R, 3 von 4 – einstieg51)
+
+
+def truppe_powerplay(x):
+    """Titel der Truppe im Maß von einstieg51: Garde oder Angriff, Rang ≥ 70 (das Gelände steht getrennt)."""
+    return bool(x) and klasse(x) in ANGRIFF_KLASSEN and (x.get("rang") or 0) >= POWERPLAY_RANG
+
+
+def _rueck_truppe(tk, x, B):
+    """🚩 Rückeroberung am letzten Schluss für die Truppe (livermore, wie am Einstieg) – sonst None (nicht gerechnet)."""
+    if not truppe_powerplay(x):
+        return None
+    try:
+        tf = _tagesframe(tk, B)
+        return bool(livermore.rueckeroberung(tf)) if tf is not None and len(tf) else None
+    except Exception:  # noqa: BLE001 – ohne Notizbuch kein Zeichen
+        return None
+
+
+def powerplay(x):
+    """Die Verstärker eines Titels der Truppe (Micky 08.12.2026, Seite Powerplay; einstieg51: sie addieren sich – Truppe
+    E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 · 3 +3,29 R, 4 von 4) → {"da": [Zeichen], "fehlt": [Zeichen]} oder None
+    außerhalb der Truppe. ✚4h = 50er über der 200er auf 4 Stunden, Kreuzung ≤ 20 Handelstage alt."""
+    if not truppe_powerplay(x):
+        return None
+    k4 = x.get("kreuz_50_200_4h")
+    teile = (("✚4h" + (f" {k4} T" if k4 else " heute"), k4 is not None), ("▲▲▲", dreifach(x)), ("🚩", bool(x.get("rueck"))))
+    return {"da": [z for z, ja in teile if ja], "fehlt": [z.split(" ")[0] for z, ja in teile if not ja]}
+
+
 def vorne(x):
     """Die Truppe steht vorne (gemessen 29./30.11.2026): 🦈 RS vor dem Kurs, ⚡ RS-Tempo, 🚀 Momentum oder Rang ≥ 70."""
     return bool(x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") or (x.get("rang") or 0) >= RANG_VORNE
@@ -638,6 +669,7 @@ def rechnen(netz=False):
     for tk, x in titel.items():                  # ⚡ zuerst (Quantil über das Revier), dann die Klasse, die es braucht
         x["rs_tempo_spitze"] = bool(grenze is not None and x.get("rs_tempo") is not None and x["rs_tempo"] >= grenze)
         x["klasse"] = klasse(x)                  # Schlachtordnung Front × Nachschub (Micky 30.11.2026)
+        x["rueck"] = _rueck_truppe(tk, x, B)     # 🚩 für Powerplay (einstieg51, 08.12.2026)
         x["einzelkaempfer"] = x["klasse"] == 3   # Technik: Klassennummer – 🐺 Truppe vorne, Branche ohne Geld
         if x["klasse"] in VORNE_KLASSEN and netz:   # neue Zahlen holen nur, wo die Front nicht zurückweicht …
             try:

@@ -404,6 +404,18 @@ BEREICHE = [
                "07.12.2026: Scheinkreuzung am Entstehungstag der langen Linie bei jungen Titeln (rueckenwind.kreuzungen).",
          messung=["pruefung.pruefen", "pruefung.pruefen_alle", "pruefung.FORTSCHRITT_JE", "pruefung.RUNDUNG_ATR",
                   "pruefung.RUNDUNG_KURS", "pruefung.RUNDUNG_ANTEIL"], pruefer=[], luecke="ist selbst der Prüfer"),
+    dict(name="Seite Powerplay", quelle="Micky 08.12.2026: „ich möchte eine eigene seite nur für dieses setup haben. damit "
+         "es ganz klar hervorsticht. die seite soll Powerplay heißen. da kommen nur die titel drauf, die diese kriterien "
+         "erfüllen oder sich diesen kriterien annähern“ – nähert sich = 2 von 3, Einstieg heute oben, ⚪ mit Hinweis, ganz "
+         "oben im Menü",
+         regel="Truppe = Garde oder Angriff mit Rang ≥ 70. Verstärker: ✚4h (50er über der 200er auf 4 Stunden, Kreuzung "
+               "≤ 20 Handelstage), ▲▲▲, 🚩 Rückeroberung (Tag, für die Truppe im Nachtlauf gerechnet). Alle drei = Powerplay, "
+               "2 von 3 = nähert sich. einstieg51: Truppe E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 (3 von 4) · 3 +3,29 R "
+               "(4 von 4); 10 Jahre ▲▲▲ + 🚩 +1,65 gegen +0,66 R (4 von 4). Steigt das Gelände nicht, trägt es nicht (▲▲▲ "
+               "+0,07, 🚩 −0,19 R); kein Frühindikator trägt (8 geprüft).",
+         messung=["rueckenwind.POWERPLAY_RANG", "rueckenwind.POWERPLAY_NAH", "rueckenwind.powerplay",
+                  "rueckenwind.truppe_powerplay", "rueckenwind._rueck_truppe", "rueckenwind_seite.powerplay_liste",
+                  "rueckenwind_seite.powerplay_kopf"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
          "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
          "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",
