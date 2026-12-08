@@ -1,0 +1,77 @@
+Verstärker zusammen und Frühindikator des Geländes (einstieg51.py, 08.12.2026, Micky: „miss das einmal durch. das wäre
+
+--- A1 · Truppe, 10 Jahre: ▲▲▲ und 🚩 einzeln und zusammen (vorn gegen „ohne“) ---
+               Gruppe     n  Ø R je Abschnitt 17-19/20-21/22-23/24-26  vorn (von 4)
+    Truppe E1–E7 alle 42098 0.79        +0.19 / +1.23 / +0.51 / +0.90             4
+                 ohne 31639 0.66        +0.11 / +1.00 / +0.45 / +0.77             0
+              nur ▲▲▲  5554 1.14        +0.46 / +1.84 / +0.91 / +1.08             4
+                nur 🚩  3532 1.09        +0.20 / +1.62 / +0.63 / +1.54             4
+              ▲▲▲ + 🚩  1373 1.65        +0.51 / +2.36 / +0.97 / +2.16             4
+▲▲▲ (mit oder ohne 🚩)  6927 1.24        +0.47 / +1.93 / +0.94 / +1.28             4
+🚩 (mit oder ohne ▲▲▲)  4905 1.25        +0.29 / +1.89 / +0.71 / +1.70             4
+
+--- A2 · Truppe, 2 Jahre (30-Minuten-Kerzen): ✚4h, ▲▲▲, 🚩 nach Zahl und Art (vorn gegen 0 Verstärker; Zeiträume A Feb–Jun 25 · B Jun–Okt 25 · C Nov 25–Mär 26 · D Mär–Aug 26) ---
+                     Gruppe    n  Ø R           je Zeitraum A/B/C/D  vorn (von 4)
+Truppe E1–E7 alle (2 Jahre) 9995 1.34 +2.32 / +2.04 / +0.62 / +0.00             3
+               0 Verstärker 6286 1.18 +1.58 / +1.97 / +0.68 / -0.07             0
+               1 Verstärker 2592 1.29 +2.16 / +2.04 / +0.41 / +0.08             3
+               2 Verstärker  920 2.15 +3.09 / +3.00 / +0.57 / +0.11             3
+               3 Verstärker  197 3.29 +4.13 / +3.28 / +0.99 / +0.97             4
+                    nur ✚4h 1065 1.35 +1.79 / +1.36 / +0.84 / +0.23             3
+                    nur ▲▲▲  830 0.91 +2.66 / +3.88 / -0.04 / -0.07             2
+                      nur 🚩  697 1.66 +3.23 / +1.90 / +0.70 / +0.38             3
+                  ✚4h + ▲▲▲  432 2.16 +2.72 / +5.81 / -0.33 / +0.18             3
+                    ✚4h + 🚩  328 2.45 +3.54 / +2.42 / +0.93 / +0.08             4
+                    ▲▲▲ + 🚩  160 1.51 +3.57 / +0.04 / +1.03 / -0.03             3
+              ✚4h + ▲▲▲ + 🚩  197 3.29 +4.13 / +3.28 / +0.99 / +0.97             4
+            ✚4h (mit allem) 2022 1.89 +2.54 / +2.16 / +0.68 / +0.27             4
+
+--- B1 · Kraft · Rang ≥ 70, E1–E7, je Gelände (vorn gegen den beliebigen Tag derselben Gruppe, jedes Gelände: Ø +0.43 R) ---
+               Zustand     n  Ø R                  je Abschnitt  vorn
+Gelände steigt (heute) 42098 0.79 +0.19 / +1.23 / +0.51 / +0.90     4
+  Gelände steigt nicht 10075 0.06  +0.82 / +nan / -0.14 / +0.99     2
+
+--- B2 · Vorlauf: Frühindikator an, Gelände steigt noch nicht – gegen „beides aus“ (Kraft · Rang ≥ 70, E1–E7; Tage = Anteil aller Handelstage im Vorlauf) ---
+                                  Frühindikator Tage  n Vorlauf  Ø R Vorlauf          je Abschnitt  vorn  n aus  Ø R aus      je Abschnitt aus
+                       SPY über steigender 50er  10%       3860        -0.28  +1.31 / -0.35 / +nan     1   6215     0.26 +0.72 / +0.04 / +0.99
+                SPY über der 200er (200er egal)   3%       1871        -0.18  -0.73 / -0.17 / +nan     0   8204     0.11 +0.84 / -0.13 / +0.99
+                    Follow-Through-Day (O'Neil)  10%       7009        -0.11 +0.85 / -0.31 / +1.81     2   3066     0.45 +0.78 / +0.37 / +0.46
+                  Breite > 60 % über ihrer 50er  10%       4230        -0.16 +1.76 / -0.42 / +1.94     2   5845     0.21 +0.34 / +0.10 / +0.82
+Breiten-Schub (+25 Punkte in 10 T, 40 T gültig)  13%       8702        -0.03 +0.81 / -0.20 / +1.13     1   1373     0.63 +0.96 / +0.43 / +0.90
+               mehr 52W-Hochs als -Tiefs (10 T)   9%       5821        -0.13 +1.44 / -0.41 / +1.15     2   4254     0.31 +0.38 / +0.26 / +0.72
+Anführer gesund (Rang ≥ 80 zu > 60 % über 50er)  20%       8703        -0.06 +0.73 / -0.25 / +1.18     1   1372     0.81 +1.24 / +0.78 / +0.65
+                Nasdaq 100 über steigender 50er  10%       3144        -0.18  +1.31 / -0.27 / +nan     1   6931     0.16 +0.72 / -0.06 / +0.99
+(zum Vergleich: Gelände steigt nicht insgesamt +0.06 R, n 10075; Gelände steigt +0.79 R)
+
+--- B3 · Wie früh? Je Einschalten des Geländes (nach ≥ 20 Tagen aus, 5 Mal seit 2017): war der Frühindikator schon an, seit wie vielen Handelstagen (Median), was SPY und die Anführer (Rang ≥ 90 am Einschalttag des Indikators) bis zum Gelände schon gelaufen sind ---
+                                  Frühindikator vorher an  Vorlauf T SPY bis Gelände Anführer bis Gelände
+                       SPY über steigender 50er   3 von 5          4           +3.0%                +1.2%
+                SPY über der 200er (200er egal)   5 von 5          3           +0.0%                +0.0%
+                    Follow-Through-Day (O'Neil)   3 von 5         14          +10.6%                +3.4%
+                  Breite > 60 % über ihrer 50er   4 von 5         10           +3.3%                +3.2%
+Breiten-Schub (+25 Punkte in 10 T, 40 T gültig)   4 von 5         40           +3.3%                +0.2%
+               mehr 52W-Hochs als -Tiefs (10 T)   5 von 5         20           +4.2%                +4.7%
+Anführer gesund (Rang ≥ 80 zu > 60 % über 50er)   5 von 5         32           +7.2%                +5.9%
+                Nasdaq 100 über steigender 50er   3 von 5         11           +2.0%                +3.6%
+Einschalttage des Geländes: 11.10.17, 04.02.19, 29.05.20, 09.03.23, 12.05.25
+
+--- B4 · Leader bei NICHT steigendem Gelände (Kraft · Rang ≥ 70, E1–E7; vorn gegen ohne Leader) ---
+           Gruppe    n   Ø R          je Abschnitt  vorn
+E1–E7 ohne Leader 7949  0.10 +0.78 / -0.08 / +0.82     0
+              ▲▲▲  946  0.07 +1.27 / -0.15 / +3.08     2
+                🚩 1535 -0.19 +1.13 / -0.47 / +1.63     2
+       ▲▲▲ oder 🚩 2126 -0.10 +1.04 / -0.35 / +1.98     2
+
+--- B5 · Zusatz: Korrektur oder Bärenmarkt? Vorlauf getrennt nach der Richtung der 200er des SPY (fällt = tiefer als vor 20 Tagen; ein51_zusatz.py) ---
+Gelände aus, 200er fällt    (7789, np.float64(0.05), '17-19: +1.00 / 22-23: -0.11 / 24-26: +1.82')
+Gelände aus, 200er fällt nicht (2286, np.float64(0.09), '17-19: +0.64 / 22-23: -0.30 / 24-26: +0.47')
+SPY über steigender 50er                 Vorlauf, 200er fällt nicht (245, np.float64(0.65), '17-19: +1.31 / 22-23: -1.02') | fällt (3615, np.float64(-0.34))
+SPY über der 200er (200er egal)          Vorlauf, 200er fällt nicht (0, nan, '') | fällt (1871, np.float64(-0.18))
+Follow-Through-Day (O'Neil)              Vorlauf, 200er fällt nicht (1057, np.float64(-0.13), '17-19: +0.73 / 22-23: -0.64 / 24-26: +0.84') | fällt (5952, np.float64(-0.11))
+Breite > 60 % über ihrer 50er            Vorlauf, 200er fällt nicht (235, np.float64(1.51), '17-19: +1.51') | fällt (3995, np.float64(-0.25))
+Breiten-Schub (+25 Punkte in 10 T, 40 T  Vorlauf, 200er fällt nicht (1477, np.float64(-0.1), '17-19: +0.59 / 22-23: -0.41 / 24-26: -0.40') | fällt (7225, np.float64(-0.02))
+mehr 52W-Hochs als -Tiefs (10 T)         Vorlauf, 200er fällt nicht (957, np.float64(0.08), '17-19: +1.51 / 22-23: -0.64 / 24-26: +0.28') | fällt (4864, np.float64(-0.17))
+Anführer gesund (Rang ≥ 80 zu > 60 % übe Vorlauf, 200er fällt nicht (1776, np.float64(-0.06), '17-19: +0.71 / 22-23: -0.46 / 24-26: +0.23') | fällt (6927, np.float64(-0.06))
+Nasdaq 100 über steigender 50er          Vorlauf, 200er fällt nicht (200, np.float64(1.19), '17-19: +1.31 / 22-23: +0.31') | fällt (2944, np.float64(-0.27))
+Tage 200er fällt: 13% [2018, 2019, 2020, 2022, 2023, 2025]
+Tage aus ohne fallende 200er: 14% [2017, 2018, 2019, 2020, 2022, 2023, 2025, 2026]
