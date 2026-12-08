@@ -609,7 +609,7 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
                        "99 % aller Titel", "ab 70 volle Stufe: 70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R (einstieg24)")]),
-    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt (oder ⚡ Schubphase), Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
+    ("Einstieg", [("🟢", "volle Stufe: Truppe Kraft, Gelände steigt, Rang ≥ 70", "E1–E7 +0,79 gegen +0,49 R, 4 von 4 (einstieg48)"),
                   ("🟡", "schwächere Stufe: Truppe Kraft, Gelände steigt, Rang unter 70", ""),
                   ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder Gelände steigt nicht",
                    "steigt das Gelände nicht +0,06 R (einstieg48)"),

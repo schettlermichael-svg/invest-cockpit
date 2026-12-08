@@ -405,11 +405,12 @@ BEREICHE = [
          messung=["pruefung.pruefen", "pruefung.pruefen_alle", "pruefung.FORTSCHRITT_JE", "pruefung.RUNDUNG_ATR",
                   "pruefung.RUNDUNG_KURS", "pruefung.RUNDUNG_ANTEIL"], pruefer=[], luecke="ist selbst der Prüfer"),
     dict(name="Zweig-Schub · Schubphase", quelle="Micky 08.12.2026: „welche indikatoren zeigen ein steigendes gelände "
-         "an, bevor die masse es sieht“ – gewählt: „Verstärker + Frühstart“, auf Powerplay getrennt zeigen",
+         "an, bevor die masse es sieht“ – gewählt: „Verstärker + Frühstart“, auf Powerplay getrennt zeigen; abends: „frühstart "
+         "zurückstufen“ (einstieg54)",
          regel="Zweig-Schub im Revier: 10-Tage-EMA von Steigende ÷ (Steigende + Fallende) springt in ≤ 10 Tagen von < 0,40 "
                "auf > 0,615; 60 Handelstage Schubphase. Verstärker: E1–E7 Kraft · Rang ≥ 70 +1,84 gegen +0,48 R (4 von 4); "
-               "Frühstart: vor dem steigenden Gelände +1,81 R, nur 2 Wenden (2019, 2025), nie im Bärenmarkt 2022 – in der "
-               "Schubphase gilt das Gelände als steigend (einstieg.gelaende ohne idx). Kredit, VIX, Breite, A/D-Linie, Deemer, "
+               "Kein Frühstart: vor dem Gelände +1,81 R nur in der Fassung 40 → 61,5 % an 2 Wenden, jede gelockerte Hürde fällt "
+               "in den Bärenmarkt 2022 (einstieg54); als Verstärker tragen auch die Nachbarn. Kredit, VIX, Breite, A/D-Linie, Deemer, "
                "Lowry, Risikoappetit und MACD tragen nicht (einstieg52/53).",
          messung=["einstieg.SCHUB_TIEF", "einstieg.SCHUB_HOCH", "einstieg.SCHUB_FENSTER", "einstieg.SCHUB_GILT",
                   "einstieg.schub_stand", "einstieg.schub", "einstieg.schub_text", "einstieg.gelaende",
