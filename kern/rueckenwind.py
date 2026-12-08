@@ -267,6 +267,19 @@ def _kreuz_4h(tk, tf):
     return alter if alter <= KREUZ_ANZEIGE_TAGE else None
 
 
+def _rs_kurse(tf, c, spy):
+    """Kurs und Index für die RS-Linie der Liste: die dividendenbereinigten Tageskurse (wie Chart und Messungen), wenn
+    sie und der gespeicherte Index bis zum selben Tag reichen wie die Kursmatrix; sonst die Matrix. 08.12.2026: vorher
+    immer die Matrix – 🦈 der Liste wich an Grenztagen vom ● im Chart ab (Prüfung: ARMK, TPC, NSP)."""
+    import daten
+    s = _gespeichert(daten.INDEX)
+    if tf is not None and s is not None and len(tf) and len(s) and tf.index[-1].date() == c.index[-1].date():
+        s = s["Close"].loc[:tf.index[-1]]
+        if len(s) and s.index[-1].date() == tf.index[-1].date():   # der Index reicht bis zum selben Tag
+            return tf["Close"], s
+    return c, spy
+
+
 def _abstand_hoch(tk, c):
     """% unter dem 52-Wochen-Schlusshoch – aus denselben dividendenbereinigten Tageskursen wie Chart und Messungen
     (daten.kurse_gespeichert), wenn sie bis zum selben Tag reichen; sonst aus der Kursmatrix (nur splitbereinigt).
@@ -580,8 +593,10 @@ def rechnen(netz=False):
         tempo, vortempo = r - a4, a4 - a8
         besch = tempo - vortempo
         c = C[tk].dropna()
-        rh = rs_.hoch(c, spy)                         # jung: seit Börsengang (rs.JUNG_MIN)
-        rs = rh["rs"] if rh else rs_.linie(c, spy)
+        tf = _tagesframe(tk, B)                  # dieselben Tageskerzen wie der Chart (06.12.2026)
+        ca, sa = _rs_kurse(tf, c, spy)            # RS aus denselben bereinigten Kursen wie Chart und Messungen (08.12.)
+        rh = rs_.hoch(ca, sa)                         # jung: seit Börsengang (rs.JUNG_MIN)
+        rs = rh["rs"] if rh else rs_.linie(ca, sa)
         rs_hoch = bool(rh and rh["am_hoch"])
         # Tempo der RS-Linie selbst: Steigung in 4 Wochen und in den 4 Wochen davor (%)
         rs_tempo = float((rs.iloc[-1] / rs.iloc[-1 - WOCHEN4] - 1) * 100) if len(rs) > 2 * WOCHEN4 else None
@@ -591,7 +606,6 @@ def rechnen(netz=False):
         zufluss = _ud(c, vol)                         # Volumen-Zufluss des Titels selbst (Akkumulation)
         kurs_hoch = bool(rh and rh["kurs_hoch"])
         abstand = _abstand_hoch(tk, c)
-        tf = _tagesframe(tk, B)                  # dieselben Tageskerzen wie der Chart (06.12.2026)
         trocken = abstand <= HOCH_MITTEL and _trocken(vol)   # nur in der Konsolidierung nahe am Hoch (Minervini: ≤ 25 %)
         sek, bra, th = sek_von.get(tk), bra_von.get(tk), thema_von.get(tk)
         x = {"rang": int(r), "rang_vor4": int(a4), "tempo": int(tempo), "beschleunigung": int(besch),

@@ -157,6 +157,9 @@ def pruefen_alle(erg, fortschritt=None):
                 continue
             tage = pd.DatetimeIndex(r["ebenen"]["Tag"]["df"].dropna(subset=["Close"]).index).normalize()
             letzt = tage[-1]
+            if erg.get("stand") and letzt != pd.Timestamp(erg["stand"]).normalize():   # anderer Kursstand: nicht vergleichbar
+                F(tk, "Kursstand", f"{pd.Timestamp(erg['stand']):%d.%m.}", f"{letzt:%d.%m.}")
+                continue
             lage, warn, ueb, rs_, ein = (str(z.get(s_) or "") for s_ in ("Lage", "⚠️ Warnung", "🌡️ Überdehnung", "RS",
                                                                           "Einstieg"))
             # Einstieg ⇔ ▲ am letzten Tag
@@ -213,7 +216,7 @@ def pruefen_alle(erg, fortschritt=None):
                 atr = float(m.group(1).replace(",", ".")) * (1 if m.group(2) == "darüber" else -1)
                 if ("⚠️" in ueb) != (atr >= einstieg.UEBER_ATR) and abs(atr - einstieg.UEBER_ATR) > RUNDUNG_ATR:
                     F(tk, "🌡️ ⚠️", "⚠️" if "⚠️" in ueb else "–", f"{atr:.1f} ATR über der 350er")
-                if ueb.startswith("↗") and not (einstieg.UEBER_NAH <= atr < einstieg.UEBER_ATR):
+                if ueb.startswith("↗") and not (einstieg.UEBER_NAH - RUNDUNG_ATR <= atr < einstieg.UEBER_ATR + RUNDUNG_ATR):
                     F(tk, "🌡️ ↗", "↗", f"{atr:.1f} ATR über der 350er")
             # RS-Zeichen am letzten Tag
             hai = [pd.Timestamp(pd.to_datetime(d_, format="%d.%m.%Y")) == letzt
