@@ -85,7 +85,7 @@ def _anfuehrer_karte():
 
 def _markt_spalten(mm):
     """Markt-Kachel (Micky 26.11.2026: Lagebild in drei Schichten): oben Spitze und Heer, die die Ampel bestimmen, darunter
-    S&P 500 und Nasdaq nebeneinander – je Index Livermores Spalte mit ✓/✗ (bestätigt die Lage oder nicht), der Zirkel
+    S&P 500 und Nasdaq untereinander (seit 09.12.2026; nebeneinander lief der Text über den Rand) – je Index Livermores Spalte mit ✓/✗ (bestätigt die Lage oder nicht), der Zirkel
     als Zeichen (Phase und Halt: 🏰 hält · 🌊 Welle · ⛈️ Sturm, Zeichen in Klartext); unten Hochs : Tiefs."""
     import zeichen
     schichten = "".join(
@@ -102,12 +102,13 @@ def _markt_spalten(mm):
         phase = f'Zirkel: Jahreszeit {x["wort"]}' if x.get("wort") else "Zirkel: jung"
         b_ = x.get("bestaetigt", "")
         spalten.append(
-            f'<div style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:4px">'
+            f'<div style="display:flex;flex-direction:column;gap:4px;min-width:0">'   # 09.12.2026: untereinander statt nebeneinander
             f'<div style="font-size:13px;color:{TEXT_3}">{t(name)}</div>'
             f'<div style="display:flex;align-items:center;gap:8px">{punkt(x["ampel"], PUNKT_KLEIN)}'
-            f'<span style="font-size:15px;font-weight:600">{t(x.get("spalte") or "")}</span>'
-            f'<span style="color:{GRUEN if b_ == "✓" else GELB}">{b_} {"bestätigt den Markt" if b_ == "✓" else "bestätigt den Markt nicht" if b_ else ""}</span></div>'
-            f'<div style="font-size:13px;color:{TEXT_2}">{t(phase)} ({t(x.get("name") or "")})</div>'
+            f'<span style="font-size:15px;font-weight:600">{t(x.get("spalte") or "")}</span></div>'
+            + (f'<div style="font-size:13px;color:{GRUEN if b_ == "✓" else GELB}">{b_} '
+               f'{"bestätigt den Markt" if b_ == "✓" else "bestätigt den Markt nicht"}</div>' if b_ else "")
+            + f'<div style="font-size:13px;color:{TEXT_2}">{t(phase)} ({t(x.get("name") or "")})</div>'
             + "".join(f'<div style="font-size:13px;color:{TEXT_2};line-height:1.4">{z} {t(k)}</div>'
                       for z, k in dict.fromkeys(zeilen_))
             + ("" if zeilen_ else f'<div style="font-size:13px;color:{TEXT_3}">keine Zeichen gemessen</div>')
@@ -115,7 +116,7 @@ def _markt_spalten(mm):
     hochs = (f'<div style="font-size:13px;color:{TEXT_2};border-top:1px solid {RAND};padding-top:6px">'
              f'neue 52-Wochen-Hochs : Tiefs {mm["hochs"]} : {mm["tiefs"]}</div>' if mm.get("hochs") is not None else "")
     return (f'<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:8px">{schichten}</div>'
-            f'<div style="display:flex;gap:16px;flex-wrap:wrap">{"".join(spalten)}</div>' + hochs)
+            f'<div style="display:flex;flex-direction:column;gap:12px">{"".join(spalten)}</div>' + hochs)
 
 
 BLUT_RANG = 80   # 🩸 ab VIX-Rang 80 von 100 (10 Jahre): gemessen 01.12.2026 (alte Setups) und 03.12.2026 (E1–E5, einstieg22)

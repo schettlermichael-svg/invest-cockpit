@@ -59,14 +59,14 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Powerplay", "Lage", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
+ansicht_liste = ["Lage", "Powerplay", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
 # Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
 # jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
 # abgebaut, die Seite Setups am 21.11.2026 (Micky: Auswahl und Chart statt Setup-Listen)
 # System (Micky 27.11.2026): die ganze Karte unseres Systems (oberflaeche/systemkarte.html)
 ALTE_SEITEN = {"Übersicht": "Lage", "Konferenzraum": "Lage", "Setups": "Einstiege", "Rückenwind": "Einstiege"}   # alte Lesezeichen
-START = "Einstiege"                              # die Hauptseite jeden Morgen
+START = "Lage"                                   # die erste Seite (Micky 09.12.2026: Lage zuerst, dann Powerplay)
 # Startwerte einmal aus der Adresszeile übernehmen; danach führt Streamlit den Zustand selbst.
 # (Ein index= aus der Adresszeile bei jedem Lauf legte das Bedienelement neu an – dann brauchte
 # ein Wechsel zwei Klicks.)
