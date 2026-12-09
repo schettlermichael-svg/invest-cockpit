@@ -374,7 +374,8 @@ def heisse():
     Klasse (einstieg24.py, 04.12.2026); Short =
     gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
     Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). Seit 04.12.2026 ohne Grenze (Micky: „warum nur 10?“ – vorher 5 + 5):
-    alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Einstiege; Short alle einzeln.
+    alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Einstiege; Short seit
+    09.12.2026 nur „heute Einstieg“ einzeln (Micky), die laufenden (Tag 1–4 von 5) als Zahl.
     → (Text, Anzahl)."""
     import daten
     import einstieg
@@ -405,8 +406,10 @@ def heisse():
     alle_lang = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
     lang = [tk for tk in alle_lang if (stufe(tk, f_[tk]["trade"], rw, steigt) or ("ohne",))[0] != "ohne"]
     ohne = len(alle_lang) - len(lang)
-    kurz = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") == "anfuehrer"),
-                  key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
+    alle_kurz = sorted((tk for tk, x in f_.items() if (x.get("trade") or {}).get("art") == "anfuehrer"),
+                       key=lambda tk: (-klasse_nr(tk), (rw.get(tk) or {}).get("rang") or 0))
+    kurz = [tk for tk in alle_kurz if not f_[tk]["trade"].get("frist_tag")]   # 09.12.2026: nur „heute Einstieg“ einzeln
+    laufen = len(alle_kurz) - len(kurz)
     gw = einstieg.gelaende_werte() or {}
     mk = einstieg.markt()
     sb = gw.get("schub")
@@ -414,9 +417,11 @@ def heisse():
              ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Gelände gemessen +1,84 gegen +0,48 R"] if sb else []) + \
              ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
-             ([zeile(tk, "🐻") for tk in kurz] or ["⚪ Short: heute kein gefallener Anführer"])
+             ([zeile(tk, "🐻") for tk in kurz] or ["🐻 Short: heute kein neuer gefallener Anführer"]) + \
+             ([f"🐻 + {laufen} Short aus den Vortagen (Tag 1–{zonen.SHORT_FRIST - 1} von {zonen.SHORT_FRIST}) – Seite Einstiege"]
+              if laufen else [])
     zeilen += ueberdehnung_meldung(rw)
-    return "\n".join(zeilen), len(alle_lang) + len(kurz)
+    return "\n".join(zeilen), len(alle_lang) + len(alle_kurz)
 
 
 def ueberdehnung_meldung(rw=None):
