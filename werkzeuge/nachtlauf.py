@@ -189,10 +189,16 @@ def main():
     try:                                          # Morgenmeldung: Einstiege E1–E5 nach Stufe (02.12.2026)
         import zirkel
         import meldung
+        import rueckenwind
         text_, n_ = zirkel.heisse()
         stuecke = meldung.teile(text_)                # ohne Grenze (04.12.2026): lange Meldung in Teilen statt gekürzt
+        tag_ = f"{datetime.now():%d.%m.}"         # Micky 09.12.2026: ntfy zeigt bei Meldungen von heute nur die Uhrzeit
+        try:
+            tag_ += f" (Kurse {datetime.strptime(str((rueckenwind.laden() or {}).get('stand'))[:10], '%Y-%m-%d'):%d.%m.})"
+        except (TypeError, ValueError):            # ohne Stand nur das Datum – die Meldung geht trotzdem raus
+            pass
         for k_, st_ in enumerate(stuecke, 1):
-            titel_ = f"Einstiege: {n_}" + (f" ({k_}/{len(stuecke)})" if len(stuecke) > 1 else "")
+            titel_ = f"Einstiege {tag_}: {n_}" + (f" ({k_}/{len(stuecke)})" if len(stuecke) > 1 else "")
             if not _mitteilung(st_, True, titel=titel_, seite="Einstiege", warnung=False):   # hohe Priorität: Push (27.11.)
                 raise RuntimeError("ntfy nahm die Meldung nicht an")
     except Exception as e:  # noqa: BLE001 – ohne Liste läuft der Lauf weiter, aber nie still (Micky 27.11.2026)
