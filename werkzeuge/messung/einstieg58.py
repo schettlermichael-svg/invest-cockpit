@@ -41,36 +41,41 @@ def fassungen(B):
             'Z und nicht V … nur Z': B['Z']}
 
 
-D = pd.concat([pd.read_pickle(x) for x in sorted(glob.glob('ein51_teil[0-3].pkl'))], ignore_index=True)
-D = D.replace([np.inf, -np.inf], np.nan).dropna(subset=['rk']); D['kk'] = D.rk.clip(upper=20); D['abschn'] = e38.abschnitt(D.tag)
-gel, _, _, sp = e52.zustaende()
-D['gel'] = gel.reindex(D.tag).fillna(False).to_numpy(bool)
-G = D[D.sig & (D.rang >= 70) & ~D.gel]
-FT = fassungen(bausteine(sp.index))
-spx = e53.lese('_GSPC'); _, g2, _ = e53.zustaende(); g2 = g2.reindex(spx.index).fillna(False).astype(bool)
-FI = fassungen(bausteine(spx.index))
-fw = (spx.shift(-60) / spx - 1) * 100
-tief = spx[::-1].rolling(60, min_periods=60).min()[::-1].shift(-1); biss = (tief / spx - 1) <= -0.10
-ok = (spx.index >= '2007-06-01') & fw.notna().to_numpy() & ~g2.to_numpy()
-korr = [('2010', '2010-05-01', '2010-10-31'), ('2011', '2011-07-15', '2012-02-28'), ('2015/16', '2015-08-15', '2016-06-30'),
-        ('2018', '2018-10-01', '2019-02-28'), ('2025', '2025-02-15', '2025-05-31')]
-zz = []
-for nm in FT:
-    w = FT[nm].reindex(G.tag).fillna(False).to_numpy(bool)
-    h, r = G[w], G[~w]
-    hj = h.groupby('abschn', observed=True).kk.mean(); rj = r.groupby('abschn', observed=True).kk.mean()
-    wi = FI[nm]
-    m1 = wi.to_numpy() & ok; m0 = ~wi.to_numpy() & ok
-    a07 = wi.loc['2007-11-01':'2009-06-30']; erst = a07[a07 & ~g2.loc[a07.index]].index
-    a22 = wi.loc['2022-01-01':'2022-12-31']; e22 = a22[a22 & ~g2.loc[a22.index]].index
-    fa = ' '.join(f'{lab}:{(wi.loc[a:b] & ~g2.loc[a:b]).mean() / max((~g2.loc[a:b]).mean(), 1e-9):.0%}' for lab, a, b in korr)
-    zz.append((nm, len(h), round(h.kk.mean(), 2), ' / '.join(f'{x}: {y:+.2f}' for x, y in hj.items() if y == y),
-               len(r), round(r.kk.mean(), 2), ' / '.join(f'{x}: {y:+.2f}' for x, y in rj.items() if y == y),
-               f'{biss[m1].mean():.0%}', f'{biss[m0].mean():.0%}', round(fw[m1].mean(), 1), round(fw[m0].mean(), 1),
-               f'{erst[0]:%d.%m.%y}' if len(erst) else '–', f'{e22[0]:%d.%m.%y}' if len(e22) else '–', fa))
-pd.set_option('display.width', 300); pd.set_option('display.max_colwidth', 80)
-T = pd.DataFrame(zz, columns=['Wächter', 'n 🦈', 'Ø R 🦈', 'je Abschnitt 🦈', 'n 🌊', 'Ø R 🌊', 'je Abschnitt 🌊',
-                              'Biss 🦈', 'Biss 🌊', 'S&P 60 T 🦈', 'S&P 60 T 🌊', 'erster Alarm 07/08', 'erster Alarm 2022',
-                              'Fehlalarm (Anteil 🦈 der Tage ohne Gelände)'])
-aus = [__doc__.split('\n')[0], '', T.to_string(index=False)]
-open('einstieg58_ergebnis.txt', 'w').write('\n'.join(aus) + '\n'); print('\n'.join(aus))
+def main():
+    D = pd.concat([pd.read_pickle(x) for x in sorted(glob.glob('ein51_teil[0-3].pkl'))], ignore_index=True)
+    D = D.replace([np.inf, -np.inf], np.nan).dropna(subset=['rk']); D['kk'] = D.rk.clip(upper=20); D['abschn'] = e38.abschnitt(D.tag)
+    gel, _, _, sp = e52.zustaende()
+    D['gel'] = gel.reindex(D.tag).fillna(False).to_numpy(bool)
+    G = D[D.sig & (D.rang >= 70) & ~D.gel]
+    FT = fassungen(bausteine(sp.index))
+    spx = e53.lese('_GSPC'); _, g2, _ = e53.zustaende(); g2 = g2.reindex(spx.index).fillna(False).astype(bool)
+    FI = fassungen(bausteine(spx.index))
+    fw = (spx.shift(-60) / spx - 1) * 100
+    tief = spx[::-1].rolling(60, min_periods=60).min()[::-1].shift(-1); biss = (tief / spx - 1) <= -0.10
+    ok = (spx.index >= '2007-06-01') & fw.notna().to_numpy() & ~g2.to_numpy()
+    korr = [('2010', '2010-05-01', '2010-10-31'), ('2011', '2011-07-15', '2012-02-28'), ('2015/16', '2015-08-15', '2016-06-30'),
+            ('2018', '2018-10-01', '2019-02-28'), ('2025', '2025-02-15', '2025-05-31')]
+    zz = []
+    for nm in FT:
+        w = FT[nm].reindex(G.tag).fillna(False).to_numpy(bool)
+        h, r = G[w], G[~w]
+        hj = h.groupby('abschn', observed=True).kk.mean(); rj = r.groupby('abschn', observed=True).kk.mean()
+        wi = FI[nm]
+        m1 = wi.to_numpy() & ok; m0 = ~wi.to_numpy() & ok
+        a07 = wi.loc['2007-11-01':'2009-06-30']; erst = a07[a07 & ~g2.loc[a07.index]].index
+        a22 = wi.loc['2022-01-01':'2022-12-31']; e22 = a22[a22 & ~g2.loc[a22.index]].index
+        fa = ' '.join(f'{lab}:{(wi.loc[a:b] & ~g2.loc[a:b]).mean() / max((~g2.loc[a:b]).mean(), 1e-9):.0%}' for lab, a, b in korr)
+        zz.append((nm, len(h), round(h.kk.mean(), 2), ' / '.join(f'{x}: {y:+.2f}' for x, y in hj.items() if y == y),
+                   len(r), round(r.kk.mean(), 2), ' / '.join(f'{x}: {y:+.2f}' for x, y in rj.items() if y == y),
+                   f'{biss[m1].mean():.0%}', f'{biss[m0].mean():.0%}', round(fw[m1].mean(), 1), round(fw[m0].mean(), 1),
+                   f'{erst[0]:%d.%m.%y}' if len(erst) else '–', f'{e22[0]:%d.%m.%y}' if len(e22) else '–', fa))
+    pd.set_option('display.width', 300); pd.set_option('display.max_colwidth', 80)
+    T = pd.DataFrame(zz, columns=['Wächter', 'n 🦈', 'Ø R 🦈', 'je Abschnitt 🦈', 'n 🌊', 'Ø R 🌊', 'je Abschnitt 🌊',
+                                  'Biss 🦈', 'Biss 🌊', 'S&P 60 T 🦈', 'S&P 60 T 🌊', 'erster Alarm 07/08', 'erster Alarm 2022',
+                                  'Fehlalarm (Anteil 🦈 der Tage ohne Gelände)'])
+    aus = [__doc__.split('\n')[0], '', T.to_string(index=False)]
+    open('einstieg58_ergebnis.txt', 'w').write('\n'.join(aus) + '\n'); print('\n'.join(aus))
+
+
+if __name__ == '__main__':
+    main()

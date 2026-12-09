@@ -1,0 +1,31 @@
+Gelände je Sektor und je Branche (einstieg59.py, 09.12.2026, Micky: „wenn die wenigen riesen den s&p prägen können
+
+Fälle mit Sektor-Gelände: 100% · mit Branchen-Gelände: 100%
+
+--- Je Gelände allein: steigt gegen steigt nicht ---
+         Gelände  n steigt  Ø R steigt                                              je Abschnitt vorn  n nicht  Ø R nicht  Trennung
+     S&P (heute)     42098        0.79 17-19: +0.19 / 20-21: +1.23 / 22-23: +0.51 / 24-26: +0.90         10075       0.06      0.73
+      Sektor-ETF     39221        0.58 17-19: +0.14 / 20-21: +0.89 / 22-23: +0.14 / 24-26: +0.81         12939       0.86     -0.28
+Branche (Revier)     41637        0.61 17-19: +0.13 / 20-21: +1.01 / 22-23: +0.18 / 24-26: +0.84         10536       0.80     -0.18
+
+--- S&P bzw. Hai-Radar × Sektor-Gelände (vorn gegen „S&P nicht, Sektor nicht“) ---
+                      Lage     n   Ø R                                              je Abschnitt  vorn
+ S&P steigt, Sektor steigt 36050  0.65 17-19: +0.13 / 20-21: +0.89 / 22-23: +0.38 / 24-26: +0.81     1
+  S&P steigt, Sektor nicht  6035  1.65 17-19: +0.52 / 20-21: +2.93 / 22-23: +1.05 / 24-26: +1.64     2
+  S&P nicht, Sektor steigt  3171 -0.18                17-19: +0.20 / 22-23: -0.31 / 24-26: +0.41     0
+   S&P nicht, Sektor nicht  6904  0.17                17-19: +1.04 / 22-23: -0.06 / 24-26: +1.49     0
+🌊 Korrektur, Sektor steigt   831  0.36                17-19: +0.21 / 22-23: +0.47 / 24-26: +0.41     1
+ 🌊 Korrektur, Sektor nicht  1643  0.92                17-19: +1.12 / 22-23: -0.02 / 24-26: +1.49     2
+     🦈 Haie, Sektor steigt  2340 -0.37                               17-19: +0.11 / 22-23: -0.37     0
+      🦈 Haie, Sektor nicht  5261 -0.07                               17-19: -0.61 / 22-23: -0.06     0
+
+--- S&P bzw. Hai-Radar × Branche-Gelände (vorn gegen „S&P nicht, Branche nicht“) ---
+                       Lage     n   Ø R                                              je Abschnitt  vorn
+ S&P steigt, Branche steigt 36709  0.70 17-19: +0.09 / 20-21: +1.01 / 22-23: +0.53 / 24-26: +0.83     2
+  S&P steigt, Branche nicht  5389  1.42 17-19: +0.66 / 20-21: +2.55 / 22-23: +0.38 / 24-26: +1.54     2
+  S&P nicht, Branche steigt  4928 -0.03                17-19: +0.61 / 22-23: -0.28 / 24-26: +1.27     1
+   S&P nicht, Branche nicht  5147  0.14                17-19: +0.98 / 22-23: -0.01 / 24-26: +0.49     0
+🌊 Korrektur, Branche steigt  1359  0.82                17-19: +0.68 / 22-23: +0.35 / 24-26: +1.27     2
+ 🌊 Korrektur, Branche nicht  1115  0.62                17-19: +1.03 / 22-23: -0.25 / 24-26: +0.49     1
+     🦈 Haie, Branche steigt  3569 -0.35                               17-19: -0.40 / 22-23: -0.35     0
+      🦈 Haie, Branche nicht  4032  0.01                               17-19: -0.53 / 22-23: +0.01     1
