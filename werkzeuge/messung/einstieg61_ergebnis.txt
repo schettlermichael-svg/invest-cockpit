@@ -1,0 +1,42 @@
+Kandidaten für den Wechsel (einstieg61.py, 10.12.2026, Micky: Beobachtungsliste bei 🦈 auf Powerplay – „okay, dann 1“).
+
+--- je 🦈-Phase: Lauf ab dem ersten Tag nach 🦈 (Median), Anteil unter den 10 % besten (+120 T) ---
+          🦈-Phase                         Gruppe  Titel +60 T +120 T unter 10 % besten  × Zufall
+23.10.18–14.11.18 K1 RS am Hoch am letzten 🦈-Tag    108   +0%    +8%                4%       0.4
+23.10.18–14.11.18   K2 RS am Hoch an einem 🦈-Tag    248   -0%    +8%                3%       0.3
+23.10.18–14.11.18               Truppe Rang ≥ 70    450   +1%    +8%               10%       1.0
+23.10.18–14.11.18                  K1 und Truppe    108   +0%    +8%                4%       0.4
+23.10.18–14.11.18                           Rest   1030   +2%    +9%               10%       1.0
+23.10.18–14.11.18                           alle   1500   +1%    +9%               10%       1.0
+30.03.20–28.05.20 K1 RS am Hoch am letzten 🦈-Tag     37  +16%   +17%                8%       0.8
+30.03.20–28.05.20   K2 RS am Hoch an einem 🦈-Tag    295  +11%   +18%               11%       1.1
+30.03.20–28.05.20               Truppe Rang ≥ 70    470  +13%   +19%               13%       1.3
+30.03.20–28.05.20                  K1 und Truppe     37  +16%   +17%                8%       0.8
+30.03.20–28.05.20                           Rest   1068   +7%   +22%                9%       0.9
+30.03.20–28.05.20                           alle   1564   +8%   +21%               10%       1.0
+11.02.22–17.03.22 K1 RS am Hoch am letzten 🦈-Tag     23  -13%   -10%                9%       0.9
+11.02.22–17.03.22   K2 RS am Hoch an einem 🦈-Tag    427   -5%    -7%               11%       1.1
+11.02.22–17.03.22               Truppe Rang ≥ 70    519   -7%    -9%               13%       1.3
+11.02.22–17.03.22                  K1 und Truppe     23  -13%   -10%                9%       0.9
+11.02.22–17.03.22                           Rest   1125  -14%   -14%                9%       0.9
+11.02.22–17.03.22                           alle   1718  -12%   -12%               10%       1.0
+11.04.22–10.03.23 K1 RS am Hoch am letzten 🦈-Tag     85   +4%    +8%                4%       0.4
+11.04.22–10.03.23   K2 RS am Hoch an einem 🦈-Tag   1046   +3%    +8%                7%       0.7
+11.04.22–10.03.23               Truppe Rang ≥ 70    524   +5%   +10%               12%       1.2
+11.04.22–10.03.23                  K1 und Truppe     79   +2%    +7%                4%       0.4
+11.04.22–10.03.23                           Rest    562   +5%   +11%               13%       1.3
+11.04.22–10.03.23                           alle   1735   +4%    +9%               10%       1.0
+
+--- Mittel über die Phasen ---
+                                med  top
+g                                       
+K1 RS am Hoch am letzten 🦈-Tag  +6%   6%
+K2 RS am Hoch an einem 🦈-Tag    +7%   8%
+Truppe Rang ≥ 70                +7%  12%
+K1 und Truppe                   +6%   6%
+Rest                            +7%  10%
+alle                            +7%  10%
+
+Urteil: Die RS-Kandidaten (K1/K2) treffen die späteren Leader nicht besser als der Zufall, eher schlechter (6–8 % unter
+den 10 % besten gegen 10 % Zufall; K1 in keiner Phase darüber). Truppe Rang ≥ 70: 12 % (1,2-fach, 3 von 4 Phasen darüber).
+Liste „Kandidaten für den Wechsel“ nicht gebaut. 2022/23 liefen die übrigen, vorher geschlagenen Titel am besten (13 %).
