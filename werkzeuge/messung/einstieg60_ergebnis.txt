@@ -1,0 +1,37 @@
+Haifischkäfig – Filter innerhalb 🦈 (einstieg60.py, 10.12.2026, Micky: „wir müssen also mit einem haifischkäfig ins
+
+🦈-Tage in den 10 Jahren: 17% · Jahre: 2017, 2018, 2020, 2022, 2023, 2026
+
+--- Kandidaten (Einstiege der Truppe an 🦈-Tagen; „über 0“ = Abschnitte mit Ø R > 0) ---
+                                 Filter    n   Ø R                je Abschnitt  über 0
+                                 🦈 alle 7601 -0.16 17-19: -0.45 / 22-23: -0.16 0 von 2
+                    1 🦈 + 🌅 Frühzeichen 6852 -0.15 17-19: -0.42 / 22-23: -0.14 0 von 2
+                               🦈 ohne 🌅  749 -0.30 17-19: -0.83 / 22-23: -0.29 0 von 2
+                        2 🦈 + ▲▲▲ und 🚩  259 -0.38 17-19: -1.00 / 22-23: -0.38 0 von 2
+                            🦈 + nur ▲▲▲  486 -0.04 17-19: -1.00 / 22-23: -0.04 0 von 2
+                              🦈 + nur 🚩  896 -0.61 17-19: +0.61 / 22-23: -0.62 1 von 2
+                      🦈 ohne Verstärker 5960 -0.09 17-19: -0.53 / 22-23: -0.09 0 von 2
+3 🦈 + RS-Linie am Hoch, S&P unter 200er 1574 -0.03 17-19: -0.82 / 22-23: -0.03 0 von 2
+               🦈 RS-Linie nicht am Hoch 5783 -0.20 17-19: -0.39 / 22-23: -0.20 0 von 2
+                      4 🦈 nur Zinsdruck 7601 -0.16 17-19: -0.45 / 22-23: -0.16 0 von 2
+                     🦈 nur Arbeitsmarkt    0   NaN             zu wenige Fälle        
+                           🦈 beide laut    0   NaN             zu wenige Fälle        
+            6 🦈 + S&P-200er steigt noch 1221 -0.32 17-19: -0.06 / 22-23: -0.32 0 von 2
+                    🦈 + S&P-200er fällt 6380 -0.13 17-19: -0.72 / 22-23: -0.13 0 von 2
+                   🦈 + 200er steigt + 🌅  506 -0.28 17-19: +0.15 / 22-23: -0.29 1 von 2
+          🦈 + 200er steigt + RS am Hoch  304 -0.27 17-19: -0.86 / 22-23: -0.26 0 von 2
+       🦈 + 200er steigt + nur Zinsdruck 1221 -0.32 17-19: -0.06 / 22-23: -0.32 0 von 2
+
+--- 5 Verpasster Lauf: Wechsel von 🦈 (≥ 10 T) auf 🌊/🏄 · 30 spätere Leader (Median) ---
+          🦈-Phase  Kal.-Tage Leader: Tief→Wechsel Leader: Wechsel→+120 T Anteil vor dem Wechsel  Tief vor Wechsel (Kal.-T) S&P Tief→Wechsel S&P Wechsel→+120 T
+30.03.20–29.05.20         60                 +68%                  +149%                    21%                         56             +24%               +19%
+17.02.22–18.03.22         29                 +22%                   +76%                    19%                         23              +7%                -8%
+11.04.22–12.01.23        276                 +43%                  +135%                    18%                         30             +12%               +11%
+03.02.23–09.03.23         34                  +6%                  +123%                     4%                         16              +0%               +16%
+
+--- 🦈-Phasen ab Nov. 2017 (Tage) ---
+2018: 11.10. (1), 23.–25.10. (3), 30.10.–05.11. (5), 12.–14.11. (3) · 2020: 30.03.–28.05. (42, Fälle ausgenommen)
+2022/23: 11.–14.02. (2), 17.02.–17.03. (20), 11.04.22–11.01.23 (190), Jan. 23 (4), 03.02.–08.03. (23), 10.03. (1), 25.–31.10.23 (5)
+2026: 19.–27.11. (6, nach dem Ende der Fälle 17.08.2026) · 2024–26 sonst kein 🦈 → im neuesten Abschnitt ungeprüft.
+Urteil: kein Käfig erfüllt den Maßstab (höchstens 2 Abschnitte mit 🦈, keiner in beiden über 0). Alle 🦈-Fälle: Zinsdruck laut,
+Arbeitsmarkt nie. 200er steigt noch: nicht freundlicher (−0,32 gegen −0,13 R). Verpasst: 4–21 % des Laufs der späteren Leader.
