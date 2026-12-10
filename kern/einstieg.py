@@ -23,8 +23,8 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
   E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Truppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
      Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
      Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
-  🤝 Übernahme sperrt E2 und E5 (04.12.2026, einstieg24.py: mit 🤝 −1,57 R über alle Titel, ohne +0,58 R): ein am
-     Angebotspreis festgenagelter Kurs ist keine Enge.
+  🤝 Übernahme wird gezeigt, nicht gesperrt: vom 04.12. bis 10.12.2026 sperrte sie E2 und E5 (einstieg24: mit 🤝 −1,57 R);
+     Housel-Regel (einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 R – Sperre aufgehoben.
 
 Stufe (statt der Note; gezeigt, nicht gefiltert) – seit 04.12.2026 nach dem Kronleuchter-Exit (einstieg24.py, Micky):
   🟢 voll       Truppe Kraft · Gelände steigt · Rang ≥ 70 (Rang 90+ +0,74 · 80–89 +0,74 · 70–79 +0,73 R)
@@ -105,10 +105,6 @@ def _werte(df):
         w["ueber_linie"] = w["m2"] + UEBER_ATR * w["a20"]                  # Überdehnung: Abstand zur 350er in ATR 20
         w["ueber_abst"] = (c - w["m2"]) / w["a20"]
         w["an50"] = l <= w["m50"]                                           # berührt die 50er: dort normalisiert
-        ueblich = pd.Series(tr / c).rolling(JAHR_TAGE, min_periods=JAHR_TAGE // 2).median().shift(UEBERNAHME_VOR).to_numpy()
-        a5 = pd.Series(tr).rolling(UEBERNAHME_TAGE).mean().to_numpy() / c
-        sp5 = ((cs.rolling(UEBERNAHME_TAGE).max() - cs.rolling(UEBERNAHME_TAGE).min()) / cs).to_numpy()
-        w["uebern"] = (a5 <= UEBERNAHME_ATR) & (ueblich >= UEBERNAHME_FAKTOR * a5) & (sp5 <= UEBERNAHME_SPANNE)   # 🤝 je Tag
     return w
 
 
@@ -166,8 +162,6 @@ def verlauf(df):
         aus["e2"] = (w["a_k"] < ENGE_ANTEIL * w["a_l"]) & (c > w["m50"])
         aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:])
         aus["e5"] = w["rueck5"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
-        aus["e2"] &= ~w["uebern"]                                 # 🤝 festgenagelt ist keine Enge (04.12.2026)
-        aus["e5"] &= ~w["uebern"]
     aus["e6"] = _flagge(w)
     hochs = np.nonzero(w["neu"])[0]                               # E4: erstes 52-Wochen-Hoch nach ≥ 120 Tagen Base
     for p_, q_ in zip(hochs[:-1], hochs[1:]):
@@ -330,8 +324,9 @@ def uebernahme(df):
     """🤝 Übernahme? (Micky 03.12.2026): Kurs am Angebotspreis festgenagelt – die Schwankung der letzten 5 Tage ist höchstens
     1 % des Kurses und höchstens ein Drittel der üblichen (Median des Jahres davor, ohne die letzten 20 Tage), die Spanne
     der Schlusskurse der 5 Tage höchstens 3 %. Dann erzeugen E2 (Enge) und die Überdehnung (winzige ATR) Fehlsignale.
-    Geprüft an SLN (Merck KGaA, 19.10.2026) und den Übernahmetiteln ITGR, TECH, UTZ, HZO. Seit 04.12.2026 sperrt 🤝 E2 und
-    E5 (verlauf, w["uebern"] – dieselbe Regel je Tag; einstieg24.py: mit 🤝 −1,57 R)."""
+    Geprüft an SLN (Merck KGaA, 19.10.2026) und den Übernahmetiteln ITGR, TECH, UTZ, HZO. Vom 04.12. bis 10.12.2026 sperrte
+    🤝 E2 und E5 (einstieg24: mit 🤝 −1,57 R); Housel-Regel (einstieg62): 2024–26 mit 🤝 +0,87 R (n 327, Median +0,40) gegen
+    +0,71 R (Median −0,96) – Sperre aufgehoben, 🤝 nur noch gezeigt."""
     d = df.dropna(subset=["High", "Low", "Close"])
     if len(d) < JAHR_TAGE // 2:
         return False
@@ -550,9 +545,11 @@ PHASEN = {"surfen": ("🏄", "Surfen – keine Haie, das Gelände steigt"),
           "haie": ("🦈", "Haie im Wasser – Bärenmarkt-Umfeld, bleib draußen")}
 PHASE_MESSUNG = {"surfen": "Einstiege E1–E7 der Kraft mit Rang ≥ 70 +0,79 R; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
                  "see": "das Gelände steigt nicht, beide Wächter sind ruhig: Einstiege +0,73 R (fast wie bei steigendem "
-                        "Gelände), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage – für mutige Surfer",
+                        "Gelände), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage; 2024–26 sogar +0,99 "
+                        "gegen +0,90 R bei steigendem Gelände (einstieg62)",
                  "haie": "das Gelände steigt nicht und ein Wächter ist laut: Einstiege −0,16 R, 64 % mit vollem Verlust, "
-                         "S&P-Absturz ≥ 10 % in 60 Tagen an 43 % der Tage"}
+                         "S&P-Absturz ≥ 10 % in 60 Tagen an 43 % der Tage; 2024–26 gab es kein 🦈 – für die jüngste Zeit ungeprüft "
+                         "(einstieg62)"}
 _MARKT = {}
 
 

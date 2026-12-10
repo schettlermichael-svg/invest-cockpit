@@ -338,7 +338,8 @@ BEREICHE = [
                "Momentum (🚀) · 💰 Nachschub · Lage (📈 Livermores Spalte Aufwärtstrend · ✚ Kreuzung 50/200 heute · ⤵ mehr als 25 % "
                "unter dem 52-Wochen-Schlusshoch) · ⚠️ Warnung (🔝 am Hoch ≤ 3 % · 📉 Schwäche in der Stärke · 🕳️ RS-Linie am "
                "52-Wochen-Tief · Vorhut · ⛈️ Sturm) · 📅 Zahlen. Maßstab: in Liste und Chart, wer in 4 von 4 Abschnitten vorn liegt "
-               "oder in 3 von 4 mit mindestens +0,10 R; Karte bei 3 von 4 mit kleinerem Abstand; Warnungen spiegelbildlich "
+               "oder in 3 von 4 mit mindestens +0,10 R – und im neuesten Abschnitt 2024–26 vorn, wo er prüfbar ist (Housel-Regel, "
+               "10.12.2026); Karte bei 3 von 4 mit kleinerem Abstand; Warnungen spiegelbildlich "
                "(einstieg27–39). Raus 05.12.2026: Volumen-Spalte (🏜️ trocken ohne Vorteil, 🧲 Absorption nur Karte), ⚡ RS-Tempo "
                "aus der RS-Spalte (+0,57 gegen +0,49 R, 3 von 4 – Karte auf der Titelseite), 🟡 Einzelkämpfer/Vorhut und 🔴 Rückzug "
                "in der Kraft-Spalte (einstieg33: Einzelkämpfer +0,39, Rückzug +0,44 R ohne Unterschied, Vorhut +0,34 gegen +0,45 als "
@@ -413,7 +414,11 @@ BEREICHE = [
                "eine Woche später bekannt. Stufe der Einstiege: 🏄 und 🌊 wie bisher „Gelände steigt“, 🦈 = ⚪. Gemessen "
                "(einstieg57/58): Einstiege 🏄 +0,79 R, 🌊 +0,73 R, 🦈 −0,16 R (64 % voller Verlust); S&P-Absturz ≥ 10 % in 60 "
                "Tagen: 🦈 43 %, 🌊 13 %; Alarm 2008 am 07.01.08, 2022 am 11.02.22. 🌅 Frühzeichen (MACD dreht unter null "
-               "oder Lowry-90-%-Tag) in 🌊: +0,72 gegen −0,13 R (einstieg56).",
+               "oder Lowry-90-%-Tag) in 🌊: +0,72 gegen −0,13 R (einstieg56). Housel-Regel (einstieg62): 2024–26 kein 🦈 – "
+               "jüngst ungeprüft; 🏄 gegen 🌊 2024–26 +0,90 gegen +0,99 R (das Gelände allein trennt jüngst nicht, die "
+               "Trennung trägt der Hai-Radar); 🌅 in 🌊 2024–26 +1,13 gegen +0,63 R. Kein Haifischkäfig (einstieg60: 🌅, ▲▲▲ + 🚩, "
+               "RS-Linie am Hoch, 200er steigt – keiner über 0); RS-Linie am Hoch bei 🦈 sagt die Leader nach dem Wechsel "
+               "nicht voraus (einstieg61: 6 % unter den 10 % besten gegen 10 % Zufall).",
          messung=["einstieg.ZINS_ETF", "einstieg.ARBEIT_REIHE", "einstieg.ARBEIT_SCHNITT", "einstieg.ARBEIT_JAHR",
                   "einstieg.ARBEIT_SCHWELLE", "einstieg.ARBEIT_VERZUG", "einstieg.MACD_KURZ", "einstieg.MACD_LANG",
                   "einstieg.MACD_SIGNAL", "einstieg.MACD_DREHT", "einstieg.MARKT_MERKEN", "einstieg.PHASEN", "einstieg.PHASE_MESSUNG",
@@ -428,7 +433,7 @@ BEREICHE = [
                "auf > 0,615; 60 Handelstage Schubphase. Verstärker: E1–E7 Kraft · Rang ≥ 70 +1,84 gegen +0,48 R (4 von 4); "
                "Kein Frühstart: vor dem Gelände +1,81 R nur in der Fassung 40 → 61,5 % an 2 Wenden, jede gelockerte Hürde fällt "
                "in den Bärenmarkt 2022 (einstieg54); als Verstärker tragen auch die Nachbarn. Kredit, VIX, Breite, A/D-Linie, Deemer, "
-               "Lowry, Risikoappetit und MACD tragen nicht (einstieg52/53).",
+               "Lowry, Risikoappetit und MACD tragen nicht (einstieg52/53). 2024–26 +2,23 gegen +0,55 R (einstieg62).",
          messung=["einstieg.SCHUB_TIEF", "einstieg.SCHUB_HOCH", "einstieg.SCHUB_FENSTER", "einstieg.SCHUB_GILT",
                   "einstieg.schub_stand", "einstieg.schub", "einstieg.schub_text", "einstieg.gelaende",
                   "rueckenwind_seite.schub_banner"], pruefer=[], luecke="kein Prüfer – Anzeige und Stufe"),
@@ -440,10 +445,24 @@ BEREICHE = [
                "≤ 20 Handelstage), ▲▲▲, 🚩 Rückeroberung (Tag, für die Truppe im Nachtlauf gerechnet). Alle drei = Powerplay, "
                "2 von 3 = nähert sich. einstieg51: Truppe E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 (3 von 4) · 3 +3,29 R "
                "(4 von 4); 10 Jahre ▲▲▲ + 🚩 +1,65 gegen +0,66 R (4 von 4). Steigt das Gelände nicht, trägt es nicht (▲▲▲ "
-               "+0,07, 🚩 −0,19 R); kein Frühindikator trägt (8 geprüft).",
+               "+0,07, 🚩 −0,19 R); in 🌊 ohne Haie aber schon: 2024–26 ▲▲▲ +3,08 (n 39), 🚩 +1,63 (n 97) gegen +0,82 R "
+               "(einstieg62); kein Frühindikator trägt (8 geprüft).",
          messung=["rueckenwind.POWERPLAY_RANG", "rueckenwind.POWERPLAY_NAH", "rueckenwind.powerplay",
                   "rueckenwind.truppe_powerplay", "rueckenwind._rueck_truppe", "rueckenwind_seite.powerplay_liste",
                   "rueckenwind_seite.powerplay_kopf"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+    dict(name="Housel-Regel · neuester Abschnitt", quelle="Micky 10.12.2026 nach Morgan Housel: „die auswertung der vergangenheit "
+         "ist sehr mit vorsicht zu genießen … er empfiehlt daher, sich eher an der jüngsten vergangenheit zu orientieren“ – "
+         "gewählt: „Pflicht, wo prüfbar, plus Inventur“",
+         regel="Jede Messung zeigt die vier Abschnitte 17-19 / 20-21 / 22-23 / 24-26. Ein Zeichen zählt nur, wenn es auch "
+               "im neuesten Abschnitt vorn liegt, sofern er prüfbar ist (≥ 30 Fälle auf beiden Seiten). Fall 1 prüfbar und vorn "
+               "→ bleibt · Fall 2 prüfbar und nicht vorn → zurückstufen, auch wenn die älteren Abschnitte es tragen · Fall 3 "
+               "unter 30 Fälle → bleibt, „jüngst ungeprüft“, nachprüfen, sobald neue Fälle da sind. Inventur 10.12.2026 "
+               "(einstieg62): Fall 1 – ▲▲▲, 🚩, ▲▲▲ + 🚩 addieren sich, ✚4h, Zweig-Schub, 🌅 in 🌊, E1–E7 (E3 und E5 knapp), "
+               "Rang ≥ 70 (knapp), Kronleuchter 8 ATR gegen den Maßstab, 🩸 auf Marktebene. Fall 2 – das Gelände allein "
+               "(🏄 +0,90 gegen 🌊 +0,99 R; ist seit 08.12. keine Bedingung mehr, die Stufe liest den Hai-Radar) und die "
+               "🤝-Sperre für E2/E5 (2024–26 mit 🤝 +0,87 gegen +0,71 R, n 327 – aufgehoben, 🤝 nur gezeigt). Fall 3 – 🦈 "
+               "(2024–26 keine Haie).",
+         messung=[], pruefer=[], luecke="kein Prüfer – Maßstab der Messungen"),
     dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
          "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
          "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",
@@ -582,7 +601,8 @@ BEREICHE = [
                "≤ 25 % und ≤ ½ Stange, über der 50er, Volumen über dem 50-Tage-Schnitt; Truppe +0,45 R nach 70 T, mit "
                "Kronleuchter-Exit +0,77) · E7 Kreuzung (05.12.2026: Kauf am Tag der Kreuzung 50/200 oder 100/350 bzw. am Ende "
                "der Kreuzungswoche 10/40, Regel wie ✚; einstieg45: +0,86 R alt, Kronleuchter Truppe +1,16, alle +0,61 gegen +0,42; "
-               "91–93 % setzen danach zurück, der Rücksetzer – E1 – ist nicht stärker, einstieg44). 🤝 Übernahme sperrt E2 und E5 (einstieg24: mit 🤝 −1,57 R, ohne +0,58). Stufe "
+               "91–93 % setzen danach zurück, der Rücksetzer – E1 – ist nicht stärker, einstieg44). 🤝 Übernahme sperrte E2 und E5 vom 04.12. bis 10.12.2026 (einstieg24: mit 🤝 −1,57 R, ohne +0,58); Housel-Regel "
+               "(einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 – nur noch gezeigt. Stufe "
                "(04.12.2026, einstieg24 mit Kronleuchter-Exit): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
                "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen; einstieg48: unter 12 Fassungen mit die beste – Trennung +0,73 R, Puffer 1 % +0,77 nur durch −1…0 % mit 1 von 4, Nasdaq gleich, 50er und Breite trennen nicht), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
                "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
@@ -601,7 +621,8 @@ BEREICHE = [
     dict(name="🤝 Übernahme? (Kurs festgenagelt)", quelle="Micky 03.12.2026 (SLN und SGRY als E2 Enge und überdehnt: Fehlsignal)",
          regel="Schwankung der letzten 5 Tage höchstens 1 % des Kurses und höchstens ein Drittel der üblichen (Median des "
                "Jahres davor ohne die letzten 20 Tage), Spanne der Schlusskurse 5 Tage höchstens 3 % → 🤝 Übernahme? am "
-               "Einstieg, in der Spalte Überdehnung, im Überdehnungsblock und in Karte 1. Gezeigt, nicht gefiltert; "
+               "Einstieg, in der Spalte Überdehnung, im Überdehnungsblock und in Karte 1. Gezeigt, nicht gefiltert (die Sperre für "
+               "E2/E5 vom 04.12. ist seit 10.12.2026 aufgehoben: 2024–26 mit 🤝 +0,87 gegen +0,71 R, einstieg62); "
                "geprüft an SLN (Merck KGaA), SGRY (HealthSpan), PTC (Schneider), QGEN (EQT), PAG (Penske/Mitsui) und ITGR, TECH, UTZ, HZO. Nicht gemessen in R.",
          messung=["einstieg.uebernahme", "rueckenwind._uebernahme"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Überdehnung (350er + 10 ATR)", quelle="Curtis Faith, Way of the Turtle (2007): ATR Channel Breakout "

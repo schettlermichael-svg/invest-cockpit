@@ -1,0 +1,35 @@
+Housel-Inventur (einstieg62.py, 10.12.2026, Micky: „1“ – Pflicht, wo prüfbar, plus Inventur; nach Morgan Housel: „eher an
+
+Zweig-Schub in F52: ja
+
+                        Zeichen                                  Vergleich neuester Abschnitt 24-26: Ø R Zeichen gg Vergleich               Fall                                        ältere Abschnitte (≥ 30 Fälle)
+           Gelände steigt (S&P)                       Gelände steigt nicht                     +0.90 gg +0.99 (n 18461 / 828)          2 versagt                         17-19: +0.19 gg +0.82 / 22-23: +0.51 gg -0.14
+       🦈 Haie (draußen bleiben)               🌊 gegen 🦈 (🌊 muss vorn sein)                                          n 828 / 0 3 jüngst ungeprüft                         17-19: +0.88 gg -0.45 / 22-23: +0.13 gg -0.16
+             🌅 Frühzeichen in 🌊                                   🌊 ohne 🌅                       +1.13 gg +0.63 (n 596 / 232)            1 trägt                                                 17-19: +0.85 gg +1.41
+             Rang ≥ 70 (Truppe)                  Rang < 70, Gelände steigt                                        n 18461 / 0 3 jüngst ungeprüft                                                                      
+                ▲▲▲ (Powerplay)                     Truppe ohne Verstärker                    +1.28 gg +0.77 (n 2657 / 14334)            1 trägt 17-19: +0.47 gg +0.11 / 20-21: +1.93 gg +1.00 / 22-23: +0.94 gg +0.45
+    🚩 Rückeroberung (Powerplay)                     Truppe ohne Verstärker                    +1.70 gg +0.77 (n 1969 / 14334)            1 trägt 17-19: +0.29 gg +0.11 / 20-21: +1.89 gg +1.00 / 22-23: +0.71 gg +0.45
+                        ▲▲▲ + 🚩  nur einer von beiden (addieren sie sich?)                      +2.16 gg +1.27 (n 499 / 3628)            1 trägt 17-19: +0.51 gg +0.37 / 20-21: +2.36 gg +1.78 / 22-23: +0.97 gg +0.70
+▲▲▲ in 🌊 (Gelände steigt nicht)                          🌊 ohne Verstärker                        +3.08 gg +0.82 (n 39 / 708)            1 trägt                         17-19: +1.35 gg +0.84 / 22-23: -0.13 gg +0.11
+  🚩 in 🌊 (Gelände steigt nicht)                          🌊 ohne Verstärker                        +1.63 gg +0.82 (n 97 / 708)            1 trägt                         17-19: +1.17 gg +0.84 / 22-23: +0.26 gg +0.11
+                ✚4h (Powerplay)              Truppe ohne ✚4h (nur 2 Jahre)                     +1.89 gg +1.20 (n 2022 / 7973)            1 trägt                                                                      
+       Zweig-Schub (Verstärker)            Truppe außerhalb der Schubphase                    +2.23 gg +0.55 (n 3870 / 14591)            1 trägt 17-19: +1.08 gg -0.07 / 20-21: +1.79 gg +0.99 / 22-23: +1.90 gg +0.23
+                    Einstieg E1 beliebiger Tag (Rang ≥ 70, Gelände steigt)                    +1.30 gg +0.62 (n 1289 / 38900)            1 trägt 17-19: +0.22 gg -0.02 / 20-21: +2.03 gg +0.70 / 22-23: +0.34 gg +0.47
+                    Einstieg E2 beliebiger Tag (Rang ≥ 70, Gelände steigt)                    +1.41 gg +0.62 (n 2755 / 38900)            1 trägt 17-19: +0.47 gg -0.02 / 20-21: +1.02 gg +0.70 / 22-23: +1.07 gg +0.47
+                    Einstieg E3 beliebiger Tag (Rang ≥ 70, Gelände steigt)                     +0.63 gg +0.62 (n 534 / 38900)            1 trägt 17-19: -0.10 gg -0.02 / 20-21: +1.38 gg +0.70 / 22-23: +0.79 gg +0.47
+                    Einstieg E4 beliebiger Tag (Rang ≥ 70, Gelände steigt)                     +0.97 gg +0.62 (n 727 / 38900)            1 trägt 17-19: +0.00 gg -0.02 / 20-21: +1.26 gg +0.70 / 22-23: +0.24 gg +0.47
+                    Einstieg E5 beliebiger Tag (Rang ≥ 70, Gelände steigt)                   +0.69 gg +0.62 (n 11768 / 38900)            1 trägt 17-19: +0.11 gg -0.02 / 20-21: +1.07 gg +0.70 / 22-23: +0.46 gg +0.47
+                    Einstieg E6 beliebiger Tag (Rang ≥ 70, Gelände steigt)                     +0.87 gg +0.62 (n 882 / 38900)            1 trägt 17-19: -0.37 gg -0.02 / 20-21: +1.29 gg +0.70 / 22-23: +0.90 gg +0.47
+                    Einstieg E7 beliebiger Tag (Rang ≥ 70, Gelände steigt)                    +1.44 gg +0.62 (n 1549 / 38900)            1 trägt 17-19: +0.29 gg -0.02 / 20-21: +2.13 gg +0.70 / 22-23: +0.41 gg +0.47
+
+--- Aus anderen Messungen, neuester Abschnitt 24-26 ---
+🤝 Übernahme an E2/E5 (einstieg24u.py = einstieg24 ohne die Sperre, alle Titel): mit 🤝 +0.87 R (n 327, Median +0.40,
+   voller Verlust 28 %) gegen ohne +0.71 R (n 49849, Median −0.96, 51 %) → Fall 2: Sperre aufgehoben, 🤝 nur gezeigt.
+   Ältere Abschnitte: mit 🤝 −0.46 / −1.43 / −5.34 gegen +0.15 / +0.77 / +0.30. Truppe 24-26: n 14 → Fall 3.
+🩸 Blut (einstieg22, VIX-Rang ≥ 80): alle Titel +1.13 gegen +0.54 → Fall 1 (Zeichen auf Marktebene); Truppe +0.64 gegen +0.90
+   (war schon 1 von 4, steht so in der Karte).
+Rang (einstieg24 D, Kraft, Gelände steigt): ≥ 90 +0.87 · 80–89 +0.96 · 70–79 +0.79 gegen < 70 +0.77 → Fall 1, knapp.
+Kronleuchter 8 ATR (einstieg21 B): +1.07 gegen Maßstab fest 70 T +0.96 → Fall 1 (10 ATR +1.27, fest 250 T +1.67 jüngst höher).
+Position 2 im Verlust (einstieg22): +1.10 gegen erste +0.95 → Fall 1. Zahlen in 1–5 T: +1.18 → Fall 1.
+Vorreiter (einstieg59, nicht eingebaut): +1.64 gegen +0.81 → Fall 1.
+Urteil: Fall 2 = Gelände allein (keine Bedingung mehr) und 🤝-Sperre (aufgehoben). Fall 3 = 🦈.
