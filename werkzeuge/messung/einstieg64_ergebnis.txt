@@ -1,0 +1,81 @@
+Volumenprofil an Mickys Anker (einstieg64.py, 11.12.2026, Micky: „ich verankere immer an der letzten deutlichen
+
+--- Schwung ≥ 2 ATR · alle Titel (vorn = Abschnitte über dem beliebigen Tag, Stopp 3 ATR) ---
+                                 Fall               Stopp      n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+                       beliebiger Tag         Stopp 3 ATR 591938 0.45   -1.00            53% 17-19: +0.42 / 20-21: +0.65 / 22-23: +0.20 / 24-26: +0.51     0 +0.51 gg +0.51
+                Rücksetzer an die VAL         Stopp 3 ATR 246914 0.47   -0.89            50% 17-19: +0.48 / 20-21: +0.67 / 22-23: +0.25 / 24-26: +0.51     3 +0.51 gg +0.51
+                Rücksetzer an die VAL Stopp unter der VAL 246914 0.17   -1.00            87% 17-19: +0.28 / 20-21: +0.32 / 22-23: -0.07 / 24-26: +0.15     0 +0.15 gg +0.51
+                Rücksetzer an den POC         Stopp 3 ATR 284626 0.45   -1.00            52% 17-19: +0.46 / 20-21: +0.61 / 22-23: +0.21 / 24-26: +0.51     2 +0.51 gg +0.51
+                Rücksetzer an den POC Stopp unter der VAL 284626 0.37   -1.00            69% 17-19: +0.43 / 20-21: +0.48 / 22-23: +0.11 / 24-26: +0.43     1 +0.43 gg +0.51
+Ausbruch über das Hoch seit dem Anker         Stopp 3 ATR 216577 0.44   -1.00            55% 17-19: +0.42 / 20-21: +0.55 / 22-23: +0.23 / 24-26: +0.51     2 +0.51 gg +0.51
+Ausbruch über das Hoch seit dem Anker Stopp unter der VAL 216577 0.40   -0.79            48% 17-19: +0.39 / 20-21: +0.52 / 22-23: +0.19 / 24-26: +0.48     0 +0.48 gg +0.51
+
+    Ausbruch nach Zahl abgelehnter Vorstöße über die VAH seit dem Anker (Stopp 3 ATR)
+Vorstöße     n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+       0 83390 0.42    -1.0            54% 17-19: +0.42 / 20-21: +0.57 / 22-23: +0.22 / 24-26: +0.47     1 +0.47 gg +0.51
+       1 96407 0.43    -1.0            55% 17-19: +0.41 / 20-21: +0.55 / 22-23: +0.25 / 24-26: +0.50     1 +0.50 gg +0.51
+       2 27925 0.48    -1.0            57% 17-19: +0.48 / 20-21: +0.49 / 22-23: +0.18 / 24-26: +0.67     2 +0.67 gg +0.51
+       3  6960 0.47    -1.0            58% 17-19: +0.44 / 20-21: +0.56 / 22-23: +0.29 / 24-26: +0.57     3 +0.57 gg +0.51
+      4+  1895 0.43    -1.0            61% 17-19: +0.13 / 20-21: +0.80 / 22-23: +0.00 / 24-26: +0.79     2 +0.79 gg +0.51
+
+--- Schwung ≥ 2 ATR · Rang ≥ 70 (vorn = Abschnitte über dem beliebigen Tag, Stopp 3 ATR) ---
+                                 Fall               Stopp      n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+                       beliebiger Tag         Stopp 3 ATR 194620 0.43   -1.00            54% 17-19: +0.47 / 20-21: +0.50 / 22-23: +0.25 / 24-26: +0.49     0 +0.49 gg +0.49
+                Rücksetzer an die VAL         Stopp 3 ATR  60871 0.47   -0.90            50% 17-19: +0.60 / 20-21: +0.53 / 22-23: +0.26 / 24-26: +0.47     3 +0.47 gg +0.49
+                Rücksetzer an die VAL Stopp unter der VAL  60871 0.13   -1.00            87% 17-19: +0.35 / 20-21: +0.30 / 22-23: -0.13 / 24-26: +0.06     0 +0.06 gg +0.49
+                Rücksetzer an den POC         Stopp 3 ATR  91482 0.42   -1.00            53% 17-19: +0.52 / 20-21: +0.45 / 22-23: +0.23 / 24-26: +0.44     1 +0.44 gg +0.49
+                Rücksetzer an den POC Stopp unter der VAL  91482 0.33   -1.00            67% 17-19: +0.46 / 20-21: +0.37 / 22-23: +0.08 / 24-26: +0.34     0 +0.34 gg +0.49
+Ausbruch über das Hoch seit dem Anker         Stopp 3 ATR  85647 0.44   -1.00            57% 17-19: +0.44 / 20-21: +0.43 / 22-23: +0.29 / 24-26: +0.52     2 +0.52 gg +0.49
+Ausbruch über das Hoch seit dem Anker Stopp unter der VAL  85647 0.39   -0.75            46% 17-19: +0.40 / 20-21: +0.39 / 22-23: +0.23 / 24-26: +0.47     0 +0.47 gg +0.49
+
+    Ausbruch nach Zahl abgelehnter Vorstöße über die VAH seit dem Anker (Stopp 3 ATR)
+Vorstöße     n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+       0 30471 0.41    -1.0            56% 17-19: +0.44 / 20-21: +0.46 / 22-23: +0.25 / 24-26: +0.47     1 +0.47 gg +0.49
+       1 38148 0.43    -1.0            56% 17-19: +0.44 / 20-21: +0.43 / 22-23: +0.35 / 24-26: +0.47     1 +0.47 gg +0.49
+       2 12434 0.51    -1.0            58% 17-19: +0.52 / 20-21: +0.39 / 22-23: +0.26 / 24-26: +0.73     3 +0.73 gg +0.49
+       3  3468 0.43    -1.0            60% 17-19: +0.42 / 20-21: +0.43 / 22-23: +0.24 / 24-26: +0.57     1 +0.57 gg +0.49
+      4+  1126 0.42    -1.0            62% 17-19: +0.15 / 20-21: +0.27 / 22-23: -0.37 / 24-26: +1.27     1 +1.27 gg +0.49
+
+--- Schwung ≥ 4 ATR · alle Titel (vorn = Abschnitte über dem beliebigen Tag, Stopp 3 ATR) ---
+                                 Fall               Stopp      n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+                       beliebiger Tag         Stopp 3 ATR 680567 0.44   -1.00            52% 17-19: +0.35 / 20-21: +0.70 / 22-23: +0.23 / 24-26: +0.50     0 +0.50 gg +0.50
+                Rücksetzer an die VAL         Stopp 3 ATR 129949 0.43   -0.84            49% 17-19: +0.39 / 20-21: +0.63 / 22-23: +0.24 / 24-26: +0.51     3 +0.51 gg +0.50
+                Rücksetzer an die VAL Stopp unter der VAL 129949 0.19   -1.00            86% 17-19: +0.25 / 20-21: +0.38 / 22-23: -0.02 / 24-26: +0.23     0 +0.23 gg +0.50
+                Rücksetzer an den POC         Stopp 3 ATR 181842 0.45   -1.00            52% 17-19: +0.37 / 20-21: +0.72 / 22-23: +0.18 / 24-26: +0.55     3 +0.55 gg +0.50
+                Rücksetzer an den POC Stopp unter der VAL 181842 0.38   -0.88            50% 17-19: +0.34 / 20-21: +0.58 / 22-23: +0.14 / 24-26: +0.45     0 +0.45 gg +0.50
+Ausbruch über das Hoch seit dem Anker         Stopp 3 ATR 159308 0.41   -1.00            57% 17-19: +0.33 / 20-21: +0.50 / 22-23: +0.25 / 24-26: +0.51     2 +0.51 gg +0.50
+Ausbruch über das Hoch seit dem Anker Stopp unter der VAL 159308 0.29   -0.26            21% 17-19: +0.23 / 20-21: +0.36 / 22-23: +0.17 / 24-26: +0.37     0 +0.37 gg +0.50
+
+    Ausbruch nach Zahl abgelehnter Vorstöße über die VAH seit dem Anker (Stopp 3 ATR)
+Vorstöße     n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+       0 30966 0.41    -1.0            55% 17-19: +0.37 / 20-21: +0.51 / 22-23: +0.18 / 24-26: +0.55     2 +0.55 gg +0.50
+       1 42772 0.41    -1.0            55% 17-19: +0.36 / 20-21: +0.58 / 22-23: +0.27 / 24-26: +0.47     2 +0.47 gg +0.50
+       2 28680 0.43    -1.0            56% 17-19: +0.36 / 20-21: +0.52 / 22-23: +0.36 / 24-26: +0.50     2 +0.50 gg +0.50
+       3 19426 0.40    -1.0            58% 17-19: +0.27 / 20-21: +0.53 / 22-23: +0.33 / 24-26: +0.48     1 +0.48 gg +0.50
+      4+ 37464 0.38    -1.0            59% 17-19: +0.26 / 20-21: +0.41 / 22-23: +0.12 / 24-26: +0.54     1 +0.54 gg +0.50
+
+--- Schwung ≥ 4 ATR · Rang ≥ 70 (vorn = Abschnitte über dem beliebigen Tag, Stopp 3 ATR) ---
+                                 Fall               Stopp      n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+                       beliebiger Tag         Stopp 3 ATR 231463 0.43   -1.00            53% 17-19: +0.42 / 20-21: +0.52 / 22-23: +0.28 / 24-26: +0.49     0 +0.49 gg +0.49
+                Rücksetzer an die VAL         Stopp 3 ATR  17380 0.50   -0.73            47% 17-19: +0.65 / 20-21: +0.36 / 22-23: +0.36 / 24-26: +0.56     3 +0.56 gg +0.49
+                Rücksetzer an die VAL Stopp unter der VAL  17380 0.17   -1.00            86% 17-19: +0.39 / 20-21: +0.11 / 22-23: -0.05 / 24-26: +0.22     0 +0.22 gg +0.49
+                Rücksetzer an den POC         Stopp 3 ATR  55558 0.42   -1.00            52% 17-19: +0.45 / 20-21: +0.54 / 22-23: +0.18 / 24-26: +0.53     3 +0.53 gg +0.49
+                Rücksetzer an den POC Stopp unter der VAL  55558 0.30   -0.47            37% 17-19: +0.35 / 20-21: +0.35 / 22-23: +0.12 / 24-26: +0.36     0 +0.36 gg +0.49
+Ausbruch über das Hoch seit dem Anker         Stopp 3 ATR  75814 0.42   -1.00            57% 17-19: +0.38 / 20-21: +0.40 / 22-23: +0.32 / 24-26: +0.54     2 +0.54 gg +0.49
+Ausbruch über das Hoch seit dem Anker Stopp unter der VAL  75814 0.27   -0.22            16% 17-19: +0.24 / 20-21: +0.23 / 22-23: +0.20 / 24-26: +0.34     0 +0.34 gg +0.49
+
+    Ausbruch nach Zahl abgelehnter Vorstöße über die VAH seit dem Anker (Stopp 3 ATR)
+Vorstöße     n  Ø R  Median voller Verlust                                              je Abschnitt  vorn          24-26
+       0 10336 0.44    -1.0            56% 17-19: +0.51 / 20-21: +0.23 / 22-23: +0.35 / 24-26: +0.54     3 +0.54 gg +0.49
+       1 16369 0.44    -1.0            56% 17-19: +0.43 / 20-21: +0.43 / 22-23: +0.36 / 24-26: +0.50     3 +0.50 gg +0.49
+       2 13006 0.43    -1.0            57% 17-19: +0.38 / 20-21: +0.37 / 22-23: +0.43 / 24-26: +0.50     2 +0.50 gg +0.49
+       3 10122 0.43    -1.0            58% 17-19: +0.38 / 20-21: +0.45 / 22-23: +0.35 / 24-26: +0.50     2 +0.50 gg +0.49
+      4+ 25981 0.40    -1.0            60% 17-19: +0.28 / 20-21: +0.42 / 22-23: +0.14 / 24-26: +0.59     1 +0.59 gg +0.49
+
+
+Urteil (11.12.2026): Mit Mickys Anker (Tief, an dem die Bewegung begann) liegen Rücksetzer an VAL und POC und der Ausbruch
+über das Hoch seit dem Anker auf der Höhe des beliebigen Tages (+0,45 R): VAL +0,47 (3 von 4, aber 2024–26 gleichauf
++0,51 gg +0,51 → nach der Housel-Regel nicht vorn), POC +0,45, Ausbruch +0,44. Der Stopp knapp unter der VAL (Median nur
+0,54 ATR unter dem Kauf) kostet: +0,17 statt +0,47 R, 87 % voller Verlust – das Pendeln in der Wertzone wirft ihn raus.
+Zahl abgelehnter Vorstöße über die VAH: ohne stetiges Muster (2024–26 bei Rang ≥ 70 zwei Vorstöße +0,73 gg +0,49, n 4003;
+in den älteren Abschnitten nicht). Nicht eingebaut. Die Messung ersetzt nicht Mickys Auge am einzelnen Chart.
