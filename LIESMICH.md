@@ -1,5 +1,7 @@
 # MARAGA INVESTMENT APP (vormals Invest Cockpit)
 
+> **Zuerst lesen: „Handbuch MARAGA INVESTMENT APP.md“** im Mac-Ordner `Schreibtisch/Just EVERYTHING/Investment/Apps/InvestCockpit` (seit 11.12.2026): was die App ist, wo alles liegt, wie man ändert, prüft, auf den Server bringt, zurückspielt und ohne Server wiederherstellt. Dieses LIESMICH bleibt das Tagebuch.
+
 Eine App für das ganze SEPA-System: Makro (Dalio-Quadrant), Zyklus (Marks-Pendel), Sektoren und Rotation,
 Screening und Mustererkennung nach Minervini, später Risikomanagement. Sie zeigt die Instrumente mit Ampeln
 und Deutung – entscheiden tust du.
