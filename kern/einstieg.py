@@ -432,9 +432,10 @@ def _enge_heute(d):
 
 
 def folge_gruppe(t, x):
-    """Reihenfolge in einer Stufe (einstieg24/28.py): 0 = ▲▲▲ oder 🚩 Rückeroberung, 1 = Enge 0,5–0,8, 2 = Rest."""
+    """Reihenfolge in einer Stufe (einstieg24/28.py, 🪶 seit 13.12.2026 nach einstieg66): 0 = ▲▲▲, 🚩 Rückeroberung oder
+    🪶 flacher Rücksetzer, 1 = Enge 0,5–0,8, 2 = Rest."""
     import rueckenwind
-    if rueckenwind.dreifach(x) or (t or {}).get("rueck"):
+    if rueckenwind.dreifach(x) or (t or {}).get("rueck") or rueckenwind.flach(x):
         return 0
     e = (t or {}).get("enge")
     return 1 if e is not None and FOLGE_ENGE[0] <= e <= FOLGE_ENGE[1] else 2

@@ -442,12 +442,18 @@ BEREICHE = [
          "erfüllen oder sich diesen kriterien annähern“ – nähert sich = 2 von 3, Einstieg heute oben, ⚪ mit Hinweis, ganz "
          "oben im Menü",
          regel="Truppe = Garde oder Angriff mit Rang ≥ 70. Verstärker: ✚4h (50er über der 200er auf 4 Stunden, Kreuzung "
-               "≤ 20 Handelstage), ▲▲▲, 🚩 Rückeroberung (Tag, für die Truppe im Nachtlauf gerechnet). Alle drei = Powerplay, "
-               "2 von 3 = nähert sich. einstieg51: Truppe E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 (3 von 4) · 3 +3,29 R "
+               "≤ 20 Handelstage), ▲▲▲, 🚩 Rückeroberung (Tag, für die Truppe im Nachtlauf gerechnet) und seit 13.12.2026 🪶 "
+               "flacher Rücksetzer (Tag: seit dem Hoch des Laufs – ab dem Tief der Bewegung, Schwung ≥ 2 ATR, Lauf ≥ 4 ATR – "
+               "weniger als 15 % des Laufs abgegeben; einstieg66: E1–E7 der Truppe +2,00 gegen +0,77 R, 4 von 4, 2024–26 +2,37 "
+               "gegen +0,87, unabhängig von ▲▲▲ und 🚩; Fibonacci-Stufen tragen nicht, einstieg65). Mindestens 3 von 4 = "
+               "Powerplay (+3,65 R, rund 5 Fälle je Woche), 2 von 4 = nähert sich (+1,92 R); alle vier sind selten (0,7 je Woche). "
+               "Vorher (08.–13.12.): alle drei = Powerplay, 2 von 3 = nähert sich. einstieg51: Truppe E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 (3 von 4) · 3 +3,29 R "
                "(4 von 4); 10 Jahre ▲▲▲ + 🚩 +1,65 gegen +0,66 R (4 von 4). Steigt das Gelände nicht, trägt es nicht (▲▲▲ "
                "+0,07, 🚩 −0,19 R); in 🌊 ohne Haie aber schon: 2024–26 ▲▲▲ +3,08 (n 39), 🚩 +1,63 (n 97) gegen +0,82 R "
                "(einstieg62); kein Frühindikator trägt (8 geprüft).",
-         messung=["rueckenwind.POWERPLAY_RANG", "rueckenwind.POWERPLAY_NAH", "rueckenwind.powerplay",
+         messung=["rueckenwind.POWERPLAY_RANG", "rueckenwind.POWERPLAY_NAH", "rueckenwind.POWERPLAY_VOLL",
+                  "rueckenwind.FLACH_SCHWUNG", "rueckenwind.FLACH_LAUF", "rueckenwind.FLACH_RUECK", "rueckenwind.FLACH_GRENZE",
+                  "rueckenwind.flach_tiefe", "rueckenwind._flach_truppe", "rueckenwind.flach", "rueckenwind.powerplay",
                   "rueckenwind.truppe_powerplay", "rueckenwind._rueck_truppe", "rueckenwind_seite.powerplay_liste",
                   "rueckenwind_seite.powerplay_kopf"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Housel-Regel · neuester Abschnitt", quelle="Micky 10.12.2026 nach Morgan Housel: „die auswertung der vergangenheit "
@@ -606,7 +612,7 @@ BEREICHE = [
                "(04.12.2026, einstieg24 mit Kronleuchter-Exit): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
                "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen; einstieg48: unter 12 Fassungen mit die beste – Trennung +0,73 R, Puffer 1 % +0,77 nur durch −1…0 % mit 1 von 4, Nasdaq gleich, 50er und Breite trennen nicht), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
                "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
-               "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4) und 🚩 Rückeroberung (einstieg28: Front gefallen, "
+               "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4), 🪶 flacher Rücksetzer (einstieg66, +2,00 gegen +0,77 R) und 🚩 Rückeroberung (einstieg28: Front gefallen, "
                "ältere Stellung darüber, +1,28 gegen +0,69 R, 4 von 4; trägt in E2, E5, E6), dann Enge 0,5–0,8 (+1,07 / +0,85, "
                "3 von 4), Rest; Rang und E-Nummer ordnen nicht. Vorher (02.12.): voll erst ab Rang 90, gemessen mit festem "
                "Ausstieg nach 70 Tagen. Gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
@@ -615,7 +621,7 @@ BEREICHE = [
                "an der Kante, Ausbruch, Kauf am Hoch, Rücksetzer an die 20er, Wendetag, NR7, Innenstab, Pocket Pivot, "
                "eingequetscht, Kreuzung 20/70, Ausstieg und Short an der Gegenkreuzung. Stopp-Abstand gemessen 1,5–5 ATR: "
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
-         messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.elite", "einstieg.stufe",
+         messung=["einstieg.signale", "einstieg.plan", "einstieg.gelaende", "einstieg.stufe",
                   "zonen.trade", "zonen.plan_kurz", "zirkel.stufe", "zirkel.einstieg_wort",
                   "einstieg.verlauf", "einstieg.kreuz_reihen", "einstieg.folge_gruppe", "einstieg.flagge_letzte", "livermore.rueckeroberung", "zirkel.trade_wort", "zonenseite._urteil", "zonenseite._setup_html", "zonenseite.einstieg_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="🤝 Übernahme? (Kurs festgenagelt)", quelle="Micky 03.12.2026 (SLN und SGRY als E2 Enge und überdehnt: Fehlsignal)",
@@ -985,7 +991,7 @@ def alle_messungen():
 def _gibt_es(ziel):
     mod, fn = ziel.rsplit(".", 1)
     try:
-        return callable(getattr(importlib.import_module(mod), fn, None))
+        return getattr(importlib.import_module(mod), fn, None) is not None   # Funktion oder benannte feste Regel (Konstante)
     except Exception:  # noqa: BLE001
         return False
 

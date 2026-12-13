@@ -146,7 +146,12 @@ def dreifach(x):
 
 
 POWERPLAY_RANG = 70        # Truppe wie in der Messung: Garde oder Angriff mit Rang ≥ 70 (einstieg51)
-POWERPLAY_NAH = 2          # nähert sich: 2 von 3 Verstärkern (+2,15 gegen +1,18 R, 3 von 4 – einstieg51)
+POWERPLAY_VOLL = 3         # Powerplay: mindestens 3 von 4 Verstärkern (+3,65 R, rund 5 Fälle je Woche – einstieg66, 13.12.2026)
+POWERPLAY_NAH = 2          # nähert sich: 2 von 4 Verstärkern (+1,92 gegen +1,18 R ohne – einstieg66)
+FLACH_SCHWUNG = 2.0        # 🪶 Lauf ab dem Tief der Bewegung: Schwung ≥ 2 ATR (Mickys Anker, einstieg64–66)
+FLACH_LAUF = 4.0           # 🪶 der Lauf muss ≥ 4 ATR groß sein
+FLACH_RUECK = 1.0          # 🪶 Rücksetzer erst ab 1 ATR unter dem Hoch des Laufs (darüber: am Hoch)
+FLACH_GRENZE = 15          # 🪶 flach: weniger als 15 % des Laufs abgegeben (+2,00 gegen +0,77 R, 4 von 4 – einstieg66)
 
 
 def truppe_powerplay(x):
@@ -165,14 +170,68 @@ def _rueck_truppe(tk, x, B):
         return None
 
 
+def flach_tiefe(tf):
+    """🪶 Wie viel des Laufs hat der Kurs abgegeben? (Micky 13.12.2026, einstieg65/66) Lauf = vom Tief der Bewegung (das
+    letzte Schwungtief, Umkehr ≥ FLACH_SCHWUNG ATR, bekannt am Vortag) bis zum höchsten Hoch seither; Tiefe = (Hoch −
+    tiefstes Tief seit dem Hoch, heute eingeschlossen) ÷ Lauf in %. → Prozent, oder None ohne Rücksetzer (am Hoch,
+    weniger als FLACH_RUECK ATR darunter, Lauf unter FLACH_LAUF ATR oder unter dem Anker). Ebene Tag."""
+    import atr as atr_
+    if tf is None or len(tf) < JAHR_TAGE // 2:
+        return None
+    h, l = tf["High"].to_numpy(float), tf["Low"].to_numpy(float)
+    a = atr_.reihe(tf).to_numpy(float)
+    auf, hi, lo, lo_i, anker = True, h[0], l[0], 0, -1
+    for i in range(1, len(h) - 1):                           # Schwünge bis zum Vortag
+        if not a[i] > 0:
+            continue
+        if auf:
+            hi = max(hi, h[i])
+            if l[i] <= hi - FLACH_SCHWUNG * a[i]:
+                auf, lo, lo_i = False, l[i], i
+        else:
+            if l[i] < lo:
+                lo, lo_i = l[i], i
+            if h[i] >= lo + FLACH_SCHWUNG * a[i]:
+                auf, anker, hi = True, lo_i, h[i]
+    t = len(h) - 1
+    if anker < 0 or not a[t] > 0:
+        return None
+    hoch_i = anker + int(np.argmax(h[anker:t])); hoch = h[hoch_i]
+    if hoch_i >= t:
+        return None
+    tief = l[hoch_i + 1:t + 1].min(); lauf = hoch - l[anker]
+    if lauf < FLACH_LAUF * a[t] or hoch - tief < FLACH_RUECK * a[t] or tief <= l[anker]:
+        return None
+    return round(float((hoch - tief) / lauf * 100), 1)
+
+
+def _flach_truppe(tk, x, B):
+    """🪶 Tiefe des Rücksetzers für die Truppe (sonst None, nicht gerechnet)."""
+    if not truppe_powerplay(x):
+        return None
+    try:
+        return flach_tiefe(_tagesframe(tk, B))
+    except Exception:  # noqa: BLE001 – ohne Tageskerzen kein Zeichen
+        return None
+
+
+def flach(x):
+    """🪶 flacher Rücksetzer: weniger als FLACH_GRENZE % des Laufs abgegeben (einstieg66: E1–E7 der Truppe +2,00 gegen
+    +0,77 R, 4 von 4, 2024–26 +2,37 gegen +0,87; unabhängig von ▲▲▲ und 🚩)."""
+    t_ = (x or {}).get("flach_tiefe")
+    return t_ is not None and t_ < FLACH_GRENZE
+
+
 def powerplay(x):
-    """Die Verstärker eines Titels der Truppe (Micky 08.12.2026, Seite Powerplay; einstieg51: sie addieren sich – Truppe
-    E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 · 3 +3,29 R, 4 von 4) → {"da": [Zeichen], "fehlt": [Zeichen]} oder None
-    außerhalb der Truppe. ✚4h = 50er über der 200er auf 4 Stunden, Kreuzung ≤ 20 Handelstage alt."""
+    """Die Verstärker eines Titels der Truppe (Micky 08.12.2026, Seite Powerplay; seit 13.12.2026 vier mit 🪶 flach).
+    Sie addieren sich – Truppe E1–E7, Gelände steigt, 2 Jahre (einstieg66): 0 +1,18 · 1 +1,26 · 2 +1,92 · 3 von 4 und mehr
+    +3,65 R; vorher drei (einstieg51): 0 +1,18 · 1 +1,29 · 2 +2,15 · 3 +3,29 R. → {"da": [Zeichen], "fehlt": [Zeichen]}
+    oder None außerhalb der Truppe. ✚4h = 50er über der 200er auf 4 Stunden, Kreuzung ≤ 20 Handelstage alt."""
     if not truppe_powerplay(x):
         return None
     k4 = x.get("kreuz_50_200_4h")
-    teile = (("✚4h" + (f" {k4} T" if k4 else " heute"), k4 is not None), ("▲▲▲", dreifach(x)), ("🚩", bool(x.get("rueck"))))
+    teile = (("✚4h" + (f" {k4} T" if k4 else " heute"), k4 is not None), ("▲▲▲", dreifach(x)), ("🚩", bool(x.get("rueck"))),
+             (f"🪶 {round(x['flach_tiefe'])} %" if flach(x) else "🪶", flach(x)))
     return {"da": [z for z, ja in teile if ja], "fehlt": [z.split(" ")[0] for z, ja in teile if not ja]}
 
 
@@ -670,6 +729,7 @@ def rechnen(netz=False):
         x["rs_tempo_spitze"] = bool(grenze is not None and x.get("rs_tempo") is not None and x["rs_tempo"] >= grenze)
         x["klasse"] = klasse(x)                  # Schlachtordnung Front × Nachschub (Micky 30.11.2026)
         x["rueck"] = _rueck_truppe(tk, x, B)     # 🚩 für Powerplay (einstieg51, 08.12.2026)
+        x["flach_tiefe"] = _flach_truppe(tk, x, B)   # 🪶 flacher Rücksetzer für Powerplay (einstieg66, 13.12.2026)
         x["einzelkaempfer"] = x["klasse"] == 3   # Technik: Klassennummer – 🐺 Truppe vorne, Branche ohne Geld
         if x["klasse"] in VORNE_KLASSEN and netz:   # neue Zahlen holen nur, wo die Front nicht zurückweicht …
             try:

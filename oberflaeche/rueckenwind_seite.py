@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HIER, "..", "kern"))
 
 from gestaltung import BLAU, GELB, GRUEN, KARTE, RAND, ROT, TEXT, TEXT_2, TEXT_3, seite, t, zahl  # noqa: E402
 
-from rueckenwind import KLASSEN, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
+from rueckenwind import KLASSEN, flach, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
 FELD_FARBE = {"Führend": GRUEN, "Erstarkend": BLAU, "Ermüdend": GELB, "Abgehängt": ROT}
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
 KOPF_SCHRIFT = 12        # Schriftgröße der Kopfzeile
@@ -82,7 +82,7 @@ def _wochenfeld(punkt):
 
 def einstiege_kurz():
     """Einstieg jedes Titels als Zeichen für die Liste (Micky 05.12.2026: nur Zeichen) → {Ticker: „🟢 E2 🚩“}: Stufe,
-    alle Einstiege des Tages (E1 E5), 🚩 Rückeroberung; Short „🐻“. Den Wortlaut mit Name, Überdehnung und Zahlen hat setups()."""
+    alle Einstiege des Tages (E1 E5), 🚩 Rückeroberung, 🪶 flacher Rücksetzer; Short „🐻“. Den Wortlaut mit Name, Überdehnung und Zahlen hat setups()."""
     import einstieg
     import zirkel
     rw = (laden() or {}).get("titel") or {}
@@ -99,7 +99,8 @@ def einstiege_kurz():
         if s_:
             arten = [a_ for a_ in (t_.get("arten") or [t_["art"]]) if a_ in einstieg.EINSTIEGE]   # alle, die feuern
             aus[tk] = (f'{einstieg.STUFE[s_[0]]} ' + " ".join(einstieg.EINSTIEGE[a_][0] for a_ in arten)   # (MAZE 08.12.: E1 + E5)
-                       + (" 🚩" if t_.get("rueck") else ""))
+                       + (" 🚩" if t_.get("rueck") else "")
+                       + (" 🪶" if flach(rw.get(tk)) else ""))   # flacher Rücksetzer (einstieg66)
     return aus
 
 
@@ -313,7 +314,7 @@ def einstiege_block(erg):
     for tk in lang:
         s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
         gruppen_[s_[0] if s_ else "ohne"].append(tk)
-    wort = {"voll": "volle Stufe – Truppe Kraft, keine Haie, Rang ≥ 70 · Reihenfolge: ▲▲▲ und 🚩, dann Enge 0,5–0,8, dann der Rest",
+    wort = {"voll": "volle Stufe – Truppe Kraft, keine Haie, Rang ≥ 70 · Reihenfolge: ▲▲▲, 🚩 und 🪶, dann Enge 0,5–0,8, dann der Rest",
             "schwach": "schwächer – Truppe Kraft, keine Haie, Rang unter 70",
             "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
 
@@ -346,8 +347,8 @@ def einstiege_block(erg):
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
                  f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp 3 ATR): E1–E7 der Truppe (Kraft, '
                  f'Rang ≥ 70) bei steigendem Gelände +0,79 R, in der Korrektur ohne Haie 🌊 +0,73 R, bei 🦈 Haien −0,16 R '
-                 f'(einstieg57/58). ▲▲▲ +1,04 gegen +0,67 R; 🚩 Rückeroberung +1,28 gegen +0,69 R. Übernahmetitel (🤝) sind kein '
-                 f'Einstieg (gemessen −1,57 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
+                 f'(einstieg57/58). ▲▲▲ +1,04 gegen +0,67 R; 🚩 Rückeroberung +1,28 gegen +0,69 R; 🪶 flacher Rücksetzer '
+                 f'+2,00 gegen +0,77 R (einstieg66). 🤝 Übernahme wird gezeigt, nicht gesperrt (2024–26 +0,87 gegen +0,71 R). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
 
@@ -636,6 +637,9 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                    "+0,86 R nach 70 T; Kronleuchter Truppe +1,16 R (einstieg45)"),
                   ("🚩", "Rückeroberung: die Front ist gefallen, eine ältere Stellung darüber wird zurückerobert",
                    "+1,28 gegen +0,69 R (E2, E5, E6)"),
+                  ("🪶", "flacher Rücksetzer: seit dem Hoch des Laufs (ab dem Tief der Bewegung, Schwung ≥ 2 ATR) weniger "
+                        "als 15 % des Laufs abgegeben – Käufer halten den Kurs (Ebene Tag, nur die Truppe)",
+                   "+2,00 gegen +0,77 R, 4 von 4; 2024–26 +2,37 gegen +0,87 (einstieg66)"),
                   ("🐻", "Short: gefallener Anführer, raus am Schluss von Tag 5",
                    "+0,14 R in der Korrektur, über alle Tage ±0")]),
     ("🌡️ Überdehnung", [("⚠️", "überdehnt: Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er",
@@ -857,12 +861,14 @@ def kreuzungen_liste(erg):
 
 POWER_SPALTEN = ("Titel", "Klasse", "Powerplay", "Fehlt") + SPALTEN[1:]
 POWER_BREITE = {**BREITE, "Klasse": 120, "Powerplay": 150, "Fehlt": 70}   # Layout: px
-POWER_TEXT = ("Powerplay (Micky 08.12.2026): Titel der Truppe – Garde oder Angriff, Rang ≥ 70 –, bei denen die drei "
-              "Verstärker zusammenkommen: ✚4h die 50er hat die 200er auf 4 Stunden nach oben gekreuzt (≤ 20 Handelstage) · "
-              "▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung (Tag). Gemessen an E1–E7 der Truppe (einstieg51, Kauf am Schluss, "
-              "Stopp 3 ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre mit ✚4h: ohne +1,18 R · einer +1,29 · "
-              "zwei +2,15 (3 von 4) · alle drei +3,29 R (4 von 4); 10 Jahre ▲▲▲ und 🚩 zusammen +1,65 gegen +0,66 R ohne, "
-              "4 von 4. Gekauft wird mit einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
+POWER_TEXT = ("Powerplay (Micky 08.12.2026, seit 13.12.2026 mit vier Verstärkern): Titel der Truppe – Garde oder Angriff, "
+              "Rang ≥ 70 –, bei denen mindestens drei der vier Verstärker zusammenkommen: ✚4h die 50er hat die 200er auf "
+              "4 Stunden nach oben gekreuzt (≤ 20 Handelstage) · ▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung · 🪶 flacher "
+              "Rücksetzer, weniger als 15 % des Laufs abgegeben (Tag). Gemessen an E1–E7 der Truppe bei steigendem Gelände "
+              "(Kauf am Schluss, Stopp 3 ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre (einstieg66): ohne "
+              "+1,18 R · einer +1,26 · zwei +1,92 · drei oder vier +3,65 R; 🪶 allein über 10 Jahre +2,00 gegen +0,77 R "
+              "(4 von 4), ▲▲▲ und 🚩 zusammen +1,65 gegen +0,66 R (einstieg51). Nähert sich = 2 von 4. Gekauft wird mit "
+              "einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
 POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bärenmarkt-Wächter ist laut – dann trägt auch "
                   "Powerplay nicht (einstieg51: ohne steigendes Gelände ▲▲▲ +0,07 R, 🚩 −0,19 R; einstieg57: 🦈 −0,16 R). "
                   "Die Titel stehen zur Beobachtung da.")
@@ -870,11 +876,13 @@ POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bären
 
 def powerplay_liste(erg):
     """Seite Powerplay (Micky 08.12.2026: „eine eigene seite nur für dieses setup … da kommen nur die titel drauf, die
-    diese kriterien erfüllen oder sich diesen kriterien annähern“): alle drei Verstärker · nähert sich = 2 von 3.
+    diese kriterien erfüllen oder sich diesen kriterien annähern“): seit 13.12.2026 mindestens 3 von 4 Verstärkern ·
+    nähert sich = 2 von 4.
     Je Abschnitt Einstieg heute zuerst (nach Stufe), dann Rang. → [(Name, DataFrame)]."""
     import rueckenwind
     kx = _kontext(erg)
-    abschnitte = {"⚡ Powerplay – alle drei Verstärker": [], "Nähert sich – 2 von 3": []}
+    voll, nah = f"⚡ Powerplay – {rueckenwind.POWERPLAY_VOLL} oder 4 Verstärker", f"Nähert sich – {rueckenwind.POWERPLAY_NAH} von 4"
+    abschnitte = {voll: [], nah: []}
     def long_heute(tk):
         e_ = kx["ein"].get(tk, "")
         return bool(e_) and not e_.startswith("🐻")
@@ -885,7 +893,7 @@ def powerplay_liste(erg):
         k = klasse(x)
         z_ = _zeile(tk, x, kx)
         z_.update({"Klasse": f"{k} · {KLASSEN[k - 1]}", "Powerplay": " · ".join(p_["da"]), "Fehlt": " ".join(p_["fehlt"])})
-        abschnitte["⚡ Powerplay – alle drei Verstärker" if not p_["fehlt"] else "Nähert sich – 2 von 3"].append(z_)
+        abschnitte[voll if len(p_["da"]) >= rueckenwind.POWERPLAY_VOLL else nah].append(z_)
     return [(name, pd.DataFrame(z, columns=[c for c in POWER_SPALTEN if c != "Fehlt" or name.startswith("Nähert")]))
             for name, z in abschnitte.items()]
 

@@ -439,8 +439,8 @@ def einstiege_zeigen():
 
 
 def powerplay_zeigen():
-    """Seite „Powerplay“ (Micky 08.12.2026, einstieg51): die Titel der Truppe mit allen drei Verstärkern (✚4h, ▲▲▲, 🚩)
-    und die, die sich nähern (2 von 3) – ganz oben im Menü, damit das Setup heraussticht."""
+    """Seite „Powerplay“ (Micky 08.12.2026, einstieg51; seit 13.12.2026 vier Verstärker, einstieg66): die Titel der Truppe
+    mit mindestens 3 von 4 Verstärkern (✚4h, ▲▲▲, 🚩, 🪶) und die, die sich nähern (2 von 4)."""
     import rueckenwind_seite as rw
     erg = _rueckenwind_stand()
     if not erg:
