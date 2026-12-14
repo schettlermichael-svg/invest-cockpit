@@ -1,6 +1,4 @@
-"""Die Einstiege E1, E2, E4–E7 (E3 EP-Gap am 14.12.2026 entfernt, einstieg68: Rang ≥ 70 mit Gelände steigt 2024–26 nur
-+0,49 gegen +0,41 R am beliebigen Tag, der Dornröschen-EP nach Kullamägi mit Vernachlässigung +0,31 / +0,43 gegen +0,42 R –
-Micky: „E3 raus, Fund gegenprüfen“; die Nummern bleiben, damit Messungen und Handbuch passen; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
+"""Die Einstiege E1–E7 (E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
 beliebigen Tag derselben Truppe +0,30 R).
 
@@ -14,7 +12,13 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
      10-Tage-Hoch, über der 50er. Nach 92 % der Kreuzungen kommt er; die übrigen scheitern fast alle.
   E2 Enge                                          +0,33 / +0,83   (einstieg5.py, einstieg5d.py)
      Schwankung der letzten 5 Tage unter 60 % der 50 Tage, Kurs über der 50er (Minervini VCP, Crabel).
-  (E3 EP-Gap – entfernt 14.12.2026, s. oben; war: Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3×, +0,32 / +0,71)
+  E3 Erwachen aus dem Mittelfeld (14.12.2026, einstieg68–70; Micky: „E3 raus, Fund gegenprüfen“, dann „als neuen E3 aufnehmen“)
+     Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts, der Titel war vorher NICHT ruhig
+     (ruhig = 63 Tage ±15 % und Spanne ≤ 1,40 oder 126 Tage ±20 % und Spanne ≤ 1,60) – trägt nur bei RS-Rang 50–69
+     (stufe). Kronleuchter, Gelände steigt, 10 Jahre: +1,11 R gegen +0,40 R am beliebigen Tag desselben Rangs, 3 von 4,
+     2024–26 +1,31 R (n 72; 2017–19 −1,18). Trägt in allen 9 Schwellen (Lücke 8/10/15 %, Volumen 2/3/5×). Ruhige
+     Titel nur +0,42 R (der Dornröschen-EP nach Bonde/Kullamägi trägt bei uns nicht, einstieg68), Rang ≥ 70 (das alte
+     E3 EP-Gap) 2024–26 nur +0,49 gegen +0,41 R, Rang < 50 gemischt.
   E4 Neues Hoch nach langer Pause (52W-Schlusshoch nach ≥ 120 Tagen ohne)  +0,28 / +0,66   (einstieg12.py; O'Neil)
      erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her.
   E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
@@ -55,6 +59,9 @@ LINIE = 50                                            # … über der 50-Tage-Li
 E5_LINIE = 200                                        # E5 über der 200er (einstieg30.py, Micky 05.12.2026)
 LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage unter 70 % des 50-Tage-Schnitts
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
+GAP, GAP_VOLUMEN = 1.10, 3.0                          # E3: Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3×
+E3_RANG = (50, 70)                                    # E3 trägt nur bei RS-Rang 50–69 (einstieg69/70)
+RUHIG = ((63, 0.15, 1.40), (126, 0.20, 1.60))         # E3: ruhig = n Tage ±x % und Spanne Hoch ÷ Tief ≤ y (dann trägt es nicht)
 KREUZ_SCHNELL, KREUZ_LANGSAM, KREUZ_FENSTER = 100, 350, 60   # E1: erster Rücksetzer in 60 Tagen nach der Kreuzung
 KREUZ_PAARE = (("50/200", 50, 200, "Tag"), ("100/350", KREUZ_SCHNELL, KREUZ_LANGSAM, "Tag"), ("10/40 W", 10, 40, "Woche"))
 # E1 und E7 an allen drei Kreuzungen nach oben (Micky 05.12.2026, einstieg44/45): E7 = Kauf am Kreuzungstag (Woche: letzter
@@ -71,7 +78,7 @@ AN50_ATR = 1.0                                        # „an der 50er“: Schlu
 UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⏳", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
-EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.92), "e2": ("E2", "Enge", 0.83),
+EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.92), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "Erwachen aus dem Mittelfeld", 1.11),
              "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54),
              "e6": ("E6", "Flagge", 0.45), "e7": ("E7", "Kreuzung", 0.86)}
 # Name, gemessen Ø R 70 T in der Truppe der damaligen Messung (E6: einstieg24; E1 nach allen drei Kreuzungen und E7:
@@ -144,7 +151,7 @@ def kreuz_reihen(df):
 def verlauf(df):
     """Wo hat welcher Einstieg gefeuert? → {"e1": bool-Array, …} je Tageskerze (dieselben Regeln wie am letzten Schluss)."""
     w = _werte(df)
-    n, c = w["n"], w["c"]
+    n, c, o, h, l, v = w["n"], w["c"], w["o"], w["h"], w["l"], w["v"]
     aus = {k: np.zeros(n, bool) for k in EINSTIEGE}
     if n < ENGE_LANG + 2:
         return aus
@@ -160,6 +167,11 @@ def verlauf(df):
                     break
     with np.errstate(invalid="ignore"):
         aus["e2"] = (w["a_k"] < ENGE_ANTEIL * w["a_l"]) & (c > w["m50"])
+        cs, hs, ls = pd.Series(c).shift(1), pd.Series(h).shift(1), pd.Series(l).shift(1)
+        ruhig = np.zeros(n, bool)
+        for t_, x_, y_ in RUHIG:                                  # E3: vorher ruhig? (bis zum Vortag)
+            ruhig |= (((cs / cs.shift(t_) - 1).abs() <= x_) & (hs.rolling(t_).max() / ls.rolling(t_).min() <= y_)).to_numpy()
+        aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:]) & ~ruhig[1:]
         aus["e5"] = w["rueck5"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
     aus["e6"] = _flagge(w)
     hochs = np.nonzero(w["neu"])[0]                               # E4: erstes 52-Wochen-Hoch nach ≥ 120 Tagen Base
@@ -640,7 +652,7 @@ def stufe(t, x, steigt):
     """Stufe eines Long-Einstiegs → ("voll" | "schwach" | "ohne", Grund). t = Trade (plan), x = Titel des Rückenwinds,
     steigt = frei() – seit 08.12.2026 der Hai-Radar: True in 🏄 und 🌊, False in 🦈 (einstieg57/58; vorher gelaende()).
     Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter-Exit): voll = Kraft, keine Haie,
-    Rang ≥ 70; schwächer = Kraft, keine Haie, Rang unter 70."""
+    Rang ≥ 70; schwächer = Kraft, keine Haie, Rang unter 70. E3 allein (seit 14.12.2026): voll nur bei Rang 50–69, sonst ohne."""
     if not t or t.get("richtung", 1) <= 0 or t.get("art") not in EINSTIEGE:
         return None
     import rueckenwind
@@ -650,8 +662,12 @@ def stufe(t, x, steigt):
         fehlt.append("🦈 Haie im Wasser (Bärenmarkt-Umfeld)")
     if kl not in rueckenwind.ANGRIFF_KLASSEN:
         fehlt.append(f"Truppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
+    if set(t.get("arten") or [t["art"]]) == {"e3"} and not (rang is not None and E3_RANG[0] <= rang < E3_RANG[1]):
+        fehlt.append(f"E3 trägt nur bei Rang {E3_RANG[0]}–{E3_RANG[1] - 1} (Rang {rang if rang is not None else '–'})")
     if fehlt:
         return "ohne", "ohne gemessenen Vorteil: " + ", ".join(fehlt)
+    if set(t.get("arten") or [t["art"]]) == {"e3"}:
+        return "voll", f"Truppe Kraft, keine Haie, Rang {rang} – E3 im Mittelfeld (einstieg69/70: +1,11 gegen +0,40 R)"
     if rang is not None and rang >= RANG_VOLL:
         return "voll", f"Truppe Kraft, keine Haie, Rang {rang}"
     return "schwach", f"Truppe Kraft, keine Haie, Rang {rang if rang is not None else '–'} (unter 70: +0,70 statt +0,74 R)"

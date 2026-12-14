@@ -1,0 +1,19 @@
+Vor dem Einbau des neuen E3 (einstieg70.py, 14.12.2026, Micky: „Als neuen E3 aufnehmen“ – „Erwachen aus dem
+Mittelfeld“: RS-Rang 50–69, Lücke ≥ 10 %, Volumen ≥ 3×, Gelände steigt; Schwellen unverändert, nichts schöngerechnet).
+Zwei offene Fragen für die Regel in der App:
+  1. Dürfen ruhige Titel mitzählen? (einstieg69 schloss sie aus: 63 T ±15 % und Spanne ≤ 1,40 oder 126 T ±20 % und ≤ 1,60)
+  2. Wie verteilt es sich auf die Truppe? (Kraft wie einstieg51: vorn [Hai, Tempo, Rakete, Rang ≥ 70] mit ≥ 1 Geld-Feld
+     Führend/Erstarkend, oder nicht vorn, RS steigt und beide Felder) – die App zeigt Rang < 70 mit Kraft als 🟡, sonst ⚪.
+Ebene Tag, 10 Jahre (ohne 15.02.–31.05.2020), Kauf am Schluss des Lückentags, Stopp 3 ATR, Kronleuchter 8 ATR (gekappt 20).
+Vergleich: beliebiger Tag Rang 50–69 (jeder 10.), Gelände steigt.
+
+Gruppe (Rang 50–69, Gelände steigt)     n  Ø R  Median  Gewinn %  ≥5R % 17-19 / 20-21 / 22-23 / 24-26  n 24–26
+                        Lücke, alle   341 0.65   -0.60        39    5.0 +0.10 / +0.67 / +1.46 / +0.62      193
+    Lücke, ohne ruhige (einstieg69)   111 1.11   -0.60        40    8.1 -1.18 / +1.01 / +1.09 / +1.31       72
+                  Lücke, nur ruhige   230 0.42   -0.57        39    3.5 +0.26 / +0.44 / +1.57 / +0.22      121
+        Lücke, Kraft (🟡 in der App)   149 0.80   -0.60        39    5.4 -0.17 / +0.76 / +0.07 / +1.15       87
+   Lücke, ohne Kraft (⚪ in der App)   192 0.53   -0.51        39    4.7 +0.31 / +0.60 / +2.38 / +0.20      106
+          Lücke, Kraft, ohne ruhige    58 1.48   -0.60        41    8.6 -1.30 / +0.99 / +0.74 / +1.95       38
+               beliebiger Tag, alle 58284 0.40   -1.00        34    6.2 +0.03 / +0.70 / +0.55 / +0.39    23799
+              beliebiger Tag, Kraft 13232 0.58   -0.96        36    7.8 +0.24 / +1.17 / +0.38 / +0.43     5375
+         beliebiger Tag, ohne Kraft 45052 0.35   -1.00        34    5.8 -0.02 / +0.54 / +0.60 / +0.38    18424

@@ -123,7 +123,7 @@ def beobachten(r, tr=None):
     """🔔 Beobachten (04.12.2026): die Linien aus unserem System, an denen TradingView Alarm geben soll → {"long": [...],
     "short": [...]}. Long: ist heute ein Einstieg da, sein Plan; sonst die Linien, an denen E1/E5 (Rücksetzer-Zone;
     E1 über der 50er, E5 seit 05.12.2026 über der 200er), E6 (Flaggenhoch einer Flagge, die sich bildet) und E4 (52-Wochen-Schlusshoch nach langer Pause)
-    entstehen. E2 Enge hat keine Preislinie (E3 Gap seit 14.12.2026 entfernt). Short: nur der gefallene Anführer. Der Alarm heißt
+    entstehen. E2 Enge und E3 Erwachen haben keine Preislinie. Short: nur der gefallene Anführer. Der Alarm heißt
     „hinschauen“ – gekauft wird am Schluss, wenn der Einstieg feuert."""
     import einstieg
     import zonen
@@ -150,7 +150,7 @@ def beobachten(r, tr=None):
                                + ("– lang genug" if sh >= einstieg.BASE_TAGE else f'(zählt ab {einstieg.BASE_TAGE} T.)')
                                + f' – 🔔 Kurs kreuzt {_zahl(ne["hoch52"])} aufwärts.')
     if not aus["long"]:
-        aus["long"].append("Keine Preislinie für E1–E7 in Reichweite (E2 Enge hat keine Linie).")
+        aus["long"].append("Keine Preislinie für E1–E7 in Reichweite (E2 Enge und E3 Erwachen haben keine Linie).")
     if tr and tr.get("art") == "anfuehrer":
         aus["short"].append(f'Gefallener Anführer: {zonen.plan_kurz(tr, _zahl)}.')
     else:

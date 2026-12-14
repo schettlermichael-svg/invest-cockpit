@@ -251,7 +251,10 @@ def einstieg_karten(r):
           + ("" if ne["kurs"] > ne["m200"] else f' (und über der 200er {z(ne["m200"])})'))
     feuert = einstieg.signale(df)
     k2 = [f'<b>{einstieg.EINSTIEGE[k_][0]}</b> {"<b>feuert heute</b> · " if k_ in feuert else ""}{t(einstieg.EINSTIEGE[k_][1])}: {w_}'
-          for k_, w_ in (("e1", e1), ("e2", e2), ("e4", e4), ("e5", e5),
+          for k_, w_ in (("e1", e1), ("e2", e2), ("e3", f'kommt nur mit einem Ereignis (Lücke ≥ {zahl((einstieg.GAP - 1) * 100, 0)} %, '
+                                                       f'{zahl(einstieg.GAP_VOLUMEN, 0)}× Volumen), wenn der Titel vorher nicht ruhig lag; '
+                                                       f'trägt nur bei RS-Rang {einstieg.E3_RANG[0]}–{einstieg.E3_RANG[1] - 1}'),
+                         ("e4", e4), ("e5", e5),
                          ("e6", f'kommt mit dem ersten Schluss über dem Flaggenhoch (Stange ≥ {zahl(einstieg.FLAGGE_STANGE * 100, 0)} % '
                                 f'in ≤ {einstieg.FLAGGE_STANGE_TAGE} T., Flagge {einstieg.FLAGGE_TAGE[0]}–{einstieg.FLAGGE_TAGE[1]} T., '
                                 f'Rückgang ≤ {zahl(einstieg.FLAGGE_TIEFE * 100, 0)} %)'), ("e7", e7))]
