@@ -1,0 +1,20 @@
+Trefferquote nach Zahl der Verstärker (einstieg71.py, 14.12.2026, Micky: „bei powerplay 3,65 R ist dann die
+Trefferquote doch wesentlich höher als 39 Prozent, oder nicht?“). Daten wie einstieg66: E1–E7 der Truppe (Rang ≥ 70),
+Gelände steigt, Kronleuchter-Exit, Gewinne bei 20 R gekappt. Verstärker: ▲▲▲ (drei), 🚩 (rueck), 🪶 (Tiefe < 15 % des Laufs),
+✚4h (k4, nur 2 Jahre). Je Zahl: n, Ø R, Median, Gewinn %, ≥ 5 R %, ≥ 10 R %.
+
+--- 2 Jahre, alle vier Verstärker ---
+                Zahl    n    R  Median  Gewinn  ab5  ab10
+                alle 9995 1.34   -0.66      41 12.5   5.7
+                   0 6237 1.18   -0.77      39 11.8   5.2
+                   1 2523 1.26   -0.59      43 11.4   4.6
+                   2  943 1.92   -0.48      44 17.2   7.8
+3 oder 4 (Powerplay)  292 3.65    0.40      54 23.3  17.8
+
+--- 10 Jahre, drei Verstärker ohne ✚4h (▲▲▲, 🚩, 🪶) ---
+Zahl     n    R  Median  Gewinn  ab5  ab10
+alle 42098 0.79   -0.89      36  9.1   3.3
+   0 31362 0.65   -0.99      35  8.0   2.9
+   1  8964 1.10   -0.63      41 11.5   4.2
+   2  1647 1.73   -0.40      45 15.7   6.5
+   3   125 1.94   -0.50      44 16.0   7.2
