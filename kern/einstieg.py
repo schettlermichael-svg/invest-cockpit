@@ -78,11 +78,41 @@ AN50_ATR = 1.0                                        # „an der 50er“: Schlu
 UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⏳", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
-EINSTIEGE = {"e1": ("E1", "Rücksetzer nach Kreuzung", 0.92), "e2": ("E2", "Enge", 0.83), "e3": ("E3", "Erwachen aus dem Mittelfeld", 1.11),
-             "e4": ("E4", "Neues Hoch nach langer Pause", 0.66), "e5": ("E5", "leiser Rücksetzer", 0.54),
-             "e6": ("E6", "Flagge", 0.45), "e7": ("E7", "Kreuzung", 0.86)}
-# Name, gemessen Ø R 70 T in der Truppe der damaligen Messung (E6: einstieg24; E1 nach allen drei Kreuzungen und E7:
-# einstieg45 – E1 vorher nur nach 100/350 +0,86); heutiges Maß (Kronleuchter, Truppe Rang ≥ 70): E7 +1,16, E1 +1,07 R
+# ── Die eine Quelle der Einstiege (Micky 14.12.2026: „unsere app muss immer uptodate sein“ → „Eine Quelle für alle
+# Texte“). Name, Regel in Worten und die gemessene Zahl stehen NUR hier; Erklärung (rueckenwind_seite), Systemkarte
+# ({{E:…}}-Platzhalter), Listen und Titelseite lesen von hier. Maß für alle: Kronleuchter-Exit, Stopp 3 ATR, Kauf am
+# Schluss, Truppe Kraft, Gelände steigt, Rang ≥ 70, 10 Jahre, Gewinne bei 20 R gekappt (ein51-Daten, 14.12.2026);
+# E3 bei Rang 50–69 (einstieg70). Vergleich: beliebiger Tag derselben Titel +0,49 R, 2024–26 +0,62 R, 33 % mit Gewinn.
+EINSTIEG_KARTE = {
+    "e1": dict(kurz="E1", name="Rücksetzer nach Kreuzung", r=1.11, r_jung=1.30, treffer=39, quelle="einstieg45",
+               regel="erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W: Schluss 1,5–3 ATR "
+                     "unter dem 10-Tage-Hoch, über der 50er, die kurze Linie noch über der langen"),
+    "e2": dict(kurz="E2", name="Enge", r=1.05, r_jung=1.41, treffer=39, quelle="einstieg5",
+               regel="Schwankung der letzten 5 Tage (ATR) unter 60 % der 50 Tage, Kurs über der 50er"),
+    "e3": dict(kurz="E3", name="Erwachen aus dem Mittelfeld", r=1.11, r_jung=1.31, treffer=40, quelle="einstieg68–70",
+               regel="Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts, vorher nicht ruhig; "
+                     "trägt nur bei RS-Rang 50–69 (Maßstab dort +0,40 R)"),
+    "e4": dict(kurz="E4", name="Neues Hoch nach langer Pause", r=0.73, r_jung=0.97, treffer=34, quelle="einstieg12",
+               regel="erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her"),
+    "e5": dict(kurz="E5", name="leiser Rücksetzer", r=0.65, r_jung=0.69, treffer=35, quelle="einstieg6/30",
+               regel="Schluss 1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er, Volumen der letzten 3 Tage unter 70 % des Schnitts"),
+    "e6": dict(kurz="E6", name="Flagge", r=0.86, r_jung=0.87, treffer=35, quelle="einstieg24",
+               regel="Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage mit Rückgang ≤ 25 % und ≤ ½ Stange; erster Schluss über "
+                     "dem Flaggenhoch, über der 50er, Volumen über dem Schnitt"),
+    "e7": dict(kurz="E7", name="Kreuzung", r=1.16, r_jung=1.44, treffer=39, quelle="einstieg45",
+               regel="Kauf am Tag der Kreuzung 50/200 oder 100/350 nach oben, bzw. am Ende der Kreuzungswoche 10/40"),
+}
+EINSTIEGE = {k: (x["kurz"], x["name"], x["r"]) for k, x in EINSTIEG_KARTE.items()}   # (Kürzel, Name, Ø R) für alle Seiten
+ABGELOEST = (("EP-Gap", "E3 Erwachen aus dem Mittelfeld", "14.12.2026"),)   # (alter Begriff, neuer, seit) – Wächter
+
+
+def einstieg_zahl(k):
+    """„+1,11 R · 2024–26 +1,30 R · 39 % mit Gewinn“ aus der einen Quelle."""
+    x = EINSTIEG_KARTE[k]
+    z = lambda v: f"{v:+.2f}".replace(".", ",")
+    return f'{z(x["r"])} R · 2024–26 {z(x["r_jung"])} R · {x["treffer"]} % mit Gewinn'
+
+
 STUFE = {"voll": "🟢", "schwach": "🟡", "ohne": "⚪"}
 STUFE_FOLGE = {"voll": 0, "schwach": 1, "ohne": 2}
 
@@ -184,6 +214,21 @@ def verlauf(df):
 ZAHLEN_LUECKE_TAGE = 7     # Zahlen in höchstens 7 Kalendertagen (≈ 5 Handelstage): Lückenrisiko (einstieg29.py)
 ZAHLEN_LUECKE_TEXT = ("Lücke durch den Stopp in etwa 1 von 40 Fällen (Truppe; alle Titel 1 von 20) – Verlust ≤ −2 R 2,6-mal "
                       "so oft; im Schnitt kein Schaden. Knock-out: Abstand ≥ 5 ATR oder Aktie statt Knock-out")
+
+
+def platzhalter(text):
+    """Setzt {{E:e1:kurz|name|regel|Regel|r|zahl}} aus EINSTIEG_KARTE ein (Systemkarte); ein unbekannter Platzhalter
+    bleibt stehen und der Wächter (regelkarte.aktualitaet) meldet ihn rot."""
+    import re
+
+    def ein(m):
+        x = EINSTIEG_KARTE.get(m.group(1))
+        if not x:
+            return m.group(0)
+        z = lambda v: f"{v:+.2f}".replace(".", ",")
+        return {"kurz": x["kurz"], "name": x["name"], "regel": x["regel"], "Regel": x["regel"][:1].upper() + x["regel"][1:],
+                "r": f'{z(x["r"])} R · 2024–26 {z(x["r_jung"])} R', "zahl": einstieg_zahl(m.group(1))}.get(m.group(2), m.group(0))
+    return re.sub(r"\{\{E:(e\d):(\w+)\}\}", ein, text)
 
 
 def zahlen_tage(x, heute=None):

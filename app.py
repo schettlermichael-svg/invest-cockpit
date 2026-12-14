@@ -659,8 +659,9 @@ elif ansicht == "Performance":                 # Performance (16.11.2026): Kurve
 elif ansicht == "System":                      # die ganze Karte unseres Systems (Micky 27.11.2026)
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oberflaeche", "systemkarte.html"),
               encoding="utf-8") as f_:
+        import einstieg
         import rueckenwind_seite
-        st.markdown(f_.read().split("\n", 1)[1].replace("{{ZEICHEN_DER_LISTE}}", rueckenwind_seite.erklaerung_karten()),
+        st.markdown(einstieg.platzhalter(f_.read().split("\n", 1)[1]).replace("{{ZEICHEN_DER_LISTE}}", rueckenwind_seite.erklaerung_karten()),
                     unsafe_allow_html=True)   # erste Zeile = Hinweis für die Pflege; Abschnitt 5 aus der ERKLAERUNG
     import depotleiste
     st.markdown(gestaltung.seite(gestaltung.karte(depotleiste.kronleuchter_erklaerung()), oben=0, unten=12),

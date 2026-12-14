@@ -617,9 +617,9 @@ BEREICHE = [
                "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4), 🪶 flacher Rücksetzer (einstieg66, +2,00 gegen +0,77 R) und 🚩 Rückeroberung (einstieg28: Front gefallen, "
                "ältere Stellung darüber, +1,28 gegen +0,69 R, 4 von 4; trägt in E2, E5, E6), dann Enge 0,5–0,8 (+1,07 / +0,85, "
                "3 von 4), Rest; Rang und E-Nummer ordnen nicht. Vorher (02.12.): voll erst ab Rang 90, gemessen mit festem "
-               "Ausstieg nach 70 Tagen. Gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
-               "Gewinne bei 10 R gekappt; beliebiger Tag +0,16 / +0,38): E1 +0,43 / +0,86 · E2 +0,33 / +0,83 · E3 +0,32 / "
-               "+0,71 · E4 +0,28 / +0,66 · E5 +0,25 / +0,54 (20 / 70 Tage). Ohne Edge und darum keine Einstiege: Auslöser "
+               "Ausstieg nach 70 Tagen. Damals (02.12.) gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
+               "Gewinne bei 10 R gekappt; beliebiger Tag +0,16 / +0,38): E1 +0,43 / +0,86 · E2 +0,33 / +0,83 · altes E3 +0,32 / "
+               "+0,71 · E4 +0,28 / +0,66 · E5 +0,25 / +0,54 (20 / 70 Tage). Heute gilt für Name, Regel und Zahl die eine Quelle einstieg.EINSTIEG_KARTE (Kronleuchter-Exit, 14.12.2026). Ohne Edge und darum keine Einstiege: Auslöser "
                "an der Kante, Ausbruch, Kauf am Hoch, Rücksetzer an die 20er, Wendetag, NR7, Innenstab, Pocket Pivot, "
                "eingequetscht, Kreuzung 20/70, Ausstieg und Short an der Gegenkreuzung. Stopp-Abstand gemessen 1,5–5 ATR: "
                "bestes Feld 2–3 ATR. Gezeigt, nicht gefiltert.",
@@ -744,6 +744,52 @@ def _quellen():
         for f in sorted(os.listdir(ordner)):
             if f.endswith(".py"):
                 aus[f[:-3]] = os.path.join(ordner, f)
+    return aus
+
+
+# ── Aktualität (Micky 14.12.2026: „unsere app muss immer uptodate sein“ → Wächter + eine Quelle + Abschlussliste) ─────
+def aktualitaet():
+    """→ [(Datei, Zeile, Fund)]: (1) abgelöste Begriffe (einstieg.ABGELOEST) in sichtbaren Zeichenketten aller Module und
+    in allen HTML-Dateien der Oberfläche – erlaubt nur, wenn dieselbe Zeichenkette den neuen Begriff nennt (Geschichte);
+    (2) Platzhalter {{E:…}} der Systemkarte, die die eine Quelle (einstieg.EINSTIEG_KARTE) nicht auflöst;
+    (3) Einstiege der Quelle ohne Regeltext oder Zahl. Leer = aktuell."""
+    import ast
+    import os
+    import re
+    import einstieg
+    hier = os.path.dirname(os.path.abspath(__file__))
+    aus = []
+    dateien = dict(_quellen())
+    dateien["app"] = os.path.normpath(os.path.join(hier, "..", "app.py"))
+    for m, pfad in dateien.items():
+        baum = ast.parse(open(pfad, encoding="utf-8").read())
+        doku = {id(k.body[0].value) for k in ast.walk(baum)
+                if isinstance(k, (ast.Module, ast.FunctionDef, ast.ClassDef)) and k.body
+                and isinstance(k.body[0], ast.Expr) and isinstance(k.body[0].value, ast.Constant)}
+        eigen = {id(c) for k in baum.body if isinstance(k, ast.Assign) and any(
+            isinstance(tg, ast.Name) and tg.id == "ABGELOEST" for tg in k.targets) for c in ast.walk(k)}
+        for n in ast.walk(baum):
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in doku and id(n) not in eigen:
+                for alt, neu, _ in einstieg.ABGELOEST:
+                    if alt in n.value and neu not in n.value and "alt" not in n.value.lower():
+                        aus.append((m, n.lineno, f"abgelöster Begriff „{alt}“ (seit {_} „{neu}“)"))
+    ordner = os.path.normpath(os.path.join(hier, "..", "oberflaeche"))
+    for f in sorted(os.listdir(ordner)):
+        if not f.endswith(".html"):
+            continue
+        text = open(os.path.join(ordner, f), encoding="utf-8").read()
+        for nr, zeile in enumerate(text.splitlines(), 1):
+            for alt, neu, seit in einstieg.ABGELOEST:
+                for fund in re.finditer(re.escape(alt), zeile):
+                    umgebung = zeile[max(0, fund.start() - 200):fund.end() + 200]
+                    if neu not in umgebung:
+                        aus.append((f, nr, f"abgelöster Begriff „{alt}“ (seit {seit} „{neu}“): …{zeile[max(0, fund.start() - 40):fund.end() + 40]}…"))
+        for fund in re.findall(r"\{\{E:[^}]*\}\}", einstieg.platzhalter(text)):
+            aus.append((f, 0, f"Platzhalter {fund} löst die eine Quelle nicht auf"))
+    for k, x in einstieg.EINSTIEG_KARTE.items():
+        for feld in ("kurz", "name", "regel", "r", "r_jung", "treffer", "quelle"):
+            if x.get(feld) in (None, ""):
+                aus.append(("einstieg", 0, f"{k}: {feld} fehlt in EINSTIEG_KARTE"))
     return aus
 
 
@@ -1053,6 +1099,8 @@ def wachposten():
         if not b.get("pruefer"):
             melde("gelb", "Bereich", "bereich", b["name"], "kein Prüfer sieht diesen Bereich" +
                   (f" – {b['luecke']}" if b.get("luecke") else ""), alarm=False)
+    for m_, z_, fund in aktualitaet():                     # Aktualität (Micky 14.12.2026): nichts Abgelöstes in der App
+        melde("rot", "Aktualität", "inventur", f"{m_}:{z_}", fund)
     # Inventur: jede feste Regel des Codes gehört der Karte, keine Regel steht doppelt
     try:
         inv = inventur()

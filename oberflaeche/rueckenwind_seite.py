@@ -13,6 +13,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HIER, "..", "kern"))
 
 from gestaltung import BLAU, GELB, GRUEN, KARTE, RAND, ROT, TEXT, TEXT_2, TEXT_3, seite, t, zahl  # noqa: E402
+import einstieg  # noqa: E402  – die eine Quelle der Einstiege (ERKLAERUNG)
 
 from rueckenwind import KLASSEN, flach, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
 FELD_FARBE = {"Führend": GRUEN, "Erstarkend": BLAU, "Ermüdend": GELB, "Abgehängt": ROT}
@@ -625,16 +626,8 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                   ("🟡", "schwächere Stufe: Truppe Kraft, keine Haie, Rang unter 70", ""),
                   ("⚪", "ohne gemessenen Vorteil: Truppe ohne Kraft oder 🦈 Haie im Wasser",
                    "🦈 −0,16 R (einstieg57)"),
-                  ("E1", "erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W, über der 50er",
-                   "+0,92 R nach 70 T; Kronleuchter Truppe +1,07 R"),
-                  ("E2", "Enge: Schwankung 5 Tage unter 60 % der 50 Tage, über der 50er", "+0,83 R"),
-                  ("E3", "Erwachen aus dem Mittelfeld: Lücke ≥ 10 %, Volumen ≥ 3-fach, vorher nicht ruhig, Rang 50–69", "+1,11 R"),
-                  ("E4", "neues 52-Wochen-Schlusshoch nach ≥ 120 Tagen ohne", "+0,66 R"),
-                  ("E5", "leiser Rücksetzer: 1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er, Volumen leise", "+0,54 R"),
-                  ("E6", "Flagge: Stange ≥ 25 % in ≤ 20 Tagen, erster Schluss über dem Flaggenhoch",
-                   "+0,45 R, mit Kronleuchter-Exit +0,77 R"),
-                  ("E7", "Kreuzung: Kauf am Tag der Kreuzung 50/200 oder 100/350, bzw. am Ende der Kreuzungswoche 10/40",
-                   "+0,86 R nach 70 T; Kronleuchter Truppe +1,16 R (einstieg45)"),
+                  *[(x["kurz"], f'{x["name"]}: {x["regel"]}', einstieg.einstieg_zahl(k) + f' ({x["quelle"]})')
+                    for k, x in sorted(einstieg.EINSTIEG_KARTE.items())],
                   ("🚩", "Rückeroberung: die Front ist gefallen, eine ältere Stellung darüber wird zurückerobert",
                    "+1,28 gegen +0,69 R (E2, E5, E6)"),
                   ("🪶", "flacher Rücksetzer: seit dem Hoch des Laufs (ab dem Tief der Bewegung, Schwung ≥ 2 ATR) weniger "
