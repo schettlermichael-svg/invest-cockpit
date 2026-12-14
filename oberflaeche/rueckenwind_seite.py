@@ -628,7 +628,6 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                   ("E1", "erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W, über der 50er",
                    "+0,92 R nach 70 T; Kronleuchter Truppe +1,07 R"),
                   ("E2", "Enge: Schwankung 5 Tage unter 60 % der 50 Tage, über der 50er", "+0,83 R"),
-                  ("E3", "EP-Gap: Eröffnung ≥ 10 % darüber, Volumen ≥ 3-fach", "+0,71 R"),
                   ("E4", "neues 52-Wochen-Schlusshoch nach ≥ 120 Tagen ohne", "+0,66 R"),
                   ("E5", "leiser Rücksetzer: 1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er, Volumen leise", "+0,54 R"),
                   ("E6", "Flagge: Stange ≥ 25 % in ≤ 20 Tagen, erster Schluss über dem Flaggenhoch",

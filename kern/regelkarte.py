@@ -577,8 +577,8 @@ BEREICHE = [
          regel="Unter „🔔 Beobachten“ stehen die Linien, an denen Micky selbst bei TradingView Alarm setzt – dann "
                "hinschauen, gekauft wird am Schluss, wenn der Einstieg feuert. Long: ist heute ein Einstieg da, sein Plan; "
                "sonst E1/E5 Rücksetzer-Zone (oberer Rand, abwärts; E1 nur über der 50er, E5 über der 200er – seit 05.12.2026), E6 Flaggenhoch einer Flagge, die "
-               "sich bildet (aufwärts), E4 52-Wochen-Schlusshoch mit der Pause in Tagen (aufwärts). E2 und E3 haben keine "
-               "Preislinie. Short: nur der gefallene Anführer. Vorher (bis 04.12.2026) stand hier die Kante (Front bzw. "
+               "sich bildet (aufwärts), E4 52-Wochen-Schlusshoch mit der Pause in Tagen (aufwärts). E2 hat keine "
+               "Preislinie (E3 seit 14.12.2026 entfernt). Short: nur der gefallene Anführer. Vorher (bis 04.12.2026) stand hier die Kante (Front bzw. "
                "Unterkante) – Livermores Einstieg, gemessen ohne Vorteil (einstieg27: +0,34 R gegen +0,42 am beliebigen "
                "Tag). Einstieg am Schluss statt Sharps Stopp-Kauf: Messung 26.11.2026 (+0,16 R gegen +0,10 bis +0,11 R).",
          messung=["bericht.beobachten", "zonenseite._beobachten_html"], pruefer=[], luecke="kein Prüfer"),
@@ -599,8 +599,9 @@ BEREICHE = [
          regel="Ebene Tag, Kauf am Schluss des Signaltags, Stopp 3 ATR (ATR 14 Tage) darunter. E1 erster Rücksetzer nach "
                "einer Kreuzung 50/200, 100/350 oder 10/40 W (seit 05.12.2026 alle drei, einstieg45: +0,92 R alt, Kronleuchter "
                "Truppe +1,07; vorher nur 100/350) (innerhalb 60 Tagen der erste Tag 1,5–3 ATR unter dem 10-Tage-Hoch, über der 50er) · "
-               "E2 Enge (ATR 5 Tage unter 60 % der ATR 50 Tage, über der 50er) · E3 EP-Gap (Eröffnung ≥ 10 % über dem "
-               "Vortag, Volumen ≥ 3×) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
+               "E2 Enge (ATR 5 Tage unter 60 % der ATR 50 Tage, über der 50er) · E3 EP-Gap – am 14.12.2026 entfernt (einstieg68: "
+               "Rang ≥ 70, Gelände steigt, 2024–26 +0,49 gegen +0,41 R; Dornröschen-EP mit Vernachlässigung +0,31 / +0,43 gegen +0,42 R; "
+               "Micky: „E3 raus, Fund gegenprüfen“; Nummern bleiben) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
                "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er – seit 05.12.2026, vorher über der 50er; einstieg30: unter der "
                "50er über der 200er in der Truppe +0,66 gegen +0,49 R, 4 von 4 –, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
                "(04.12.2026: erster Schluss über dem Flaggenhoch, Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang "
