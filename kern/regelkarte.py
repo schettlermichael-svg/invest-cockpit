@@ -446,7 +446,7 @@ BEREICHE = [
                "flacher Rücksetzer (Tag: seit dem Hoch des Laufs – ab dem Tief der Bewegung, Schwung ≥ 2 ATR, Lauf ≥ 4 ATR – "
                "weniger als 15 % des Laufs abgegeben; einstieg66: E1–E7 der Truppe +2,00 gegen +0,77 R, 4 von 4, 2024–26 +2,37 "
                "gegen +0,87, unabhängig von ▲▲▲ und 🚩; Fibonacci-Stufen tragen nicht, einstieg65). Mindestens 3 von 4 = "
-               "Powerplay (+3,65 R, rund 5 Fälle je Woche), 2 von 4 = nähert sich (+1,92 R); alle vier sind selten (0,7 je Woche). "
+               "Powerplay (+3,65 R, 54 % mit Gewinn statt 39 %, Median +0,40 R – einstieg71; rund 5 Fälle je Woche), 2 von 4 = nähert sich (+1,92 R); alle vier sind selten (0,7 je Woche). "
                "Vorher (08.–13.12.): alle drei = Powerplay, 2 von 3 = nähert sich. einstieg51: Truppe E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 (3 von 4) · 3 +3,29 R "
                "(4 von 4); 10 Jahre ▲▲▲ + 🚩 +1,65 gegen +0,66 R (4 von 4). Steigt das Gelände nicht, trägt es nicht (▲▲▲ "
                "+0,07, 🚩 −0,19 R); in 🌊 ohne Haie aber schon: 2024–26 ▲▲▲ +3,08 (n 39), 🚩 +1,63 (n 97) gegen +0,82 R "

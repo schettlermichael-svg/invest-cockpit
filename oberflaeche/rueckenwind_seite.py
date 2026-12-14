@@ -859,7 +859,8 @@ POWER_TEXT = ("Powerplay (Micky 08.12.2026, seit 13.12.2026 mit vier Verstärker
               "4 Stunden nach oben gekreuzt (≤ 20 Handelstage) · ▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung · 🪶 flacher "
               "Rücksetzer, weniger als 15 % des Laufs abgegeben (Tag). Gemessen an E1–E7 der Truppe bei steigendem Gelände "
               "(Kauf am Schluss, Stopp 3 ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre (einstieg66): ohne "
-              "+1,18 R · einer +1,26 · zwei +1,92 · drei oder vier +3,65 R; 🪶 allein über 10 Jahre +2,00 gegen +0,77 R "
+              "+1,18 R · einer +1,26 · zwei +1,92 · drei oder vier +3,65 R; mit Gewinn 39 → 43 → 44 → 54 %, im Powerplay als einzigem "
+              "Median positiv (+0,40 R), 10 R oder mehr 5 → 18 % (einstieg71); 🪶 allein über 10 Jahre +2,00 gegen +0,77 R "
               "(4 von 4), ▲▲▲ und 🚩 zusammen +1,65 gegen +0,66 R (einstieg51). Nähert sich = 2 von 4. Gekauft wird mit "
               "einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
 POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bärenmarkt-Wächter ist laut – dann trägt auch "
