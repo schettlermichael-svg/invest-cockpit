@@ -6,7 +6,7 @@ RS-Linie und ihr Hoch, die Katalog, Analyse, Chart und Rückenwind teilen. Vorhe
                  mit Dividenden – wie unsere Titelkurse (daten.INDEX, Micky 29.11.2026).
   am Hoch        höchstens 1 % unter ihrem Hoch der letzten 52 Wochen (RS_HOCH), gespiegelt am Tief.
   Kurs am Hoch   Schluss höchstens 3 % unter dem höchsten Schluss der 52 Wochen (KURS_NAH).
-  vor dem Kurs   RS-Linie am Hoch, der Kurs noch nicht (🦈) – gespiegelt am Tief.
+  vor dem Kurs   RS-Linie am Hoch, der Kurs noch nicht (⭐) – gespiegelt am Tief.
   jung           ab einem Quartal plus 8 Wochen Kerzen (Micky 09.11.2026), gemessen seit Börsengang; auf anderen
                  Ebenen im selben Anteil an einem Jahr.
 """

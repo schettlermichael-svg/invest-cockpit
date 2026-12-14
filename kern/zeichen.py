@@ -600,7 +600,7 @@ def relativ(df, idx, start=None):
                 einem Bärenmarkt: 1,98 gegen 1,17, n = 660 Titeltage; in flacheren Korrekturen ohne Vorteil);
       Divergenz siehe divergenz().
     Gestrichen 30.11.2026 (robust gemessen, schwächer als das Feld): „nah am Hoch am Indextief“ (1,16 gegen 1,46) und
-    „RS-Linie am 52-Wochen-Hoch, während der Index fällt“ (1,39; die RS am Hoch zählt über 🦈).
+    „RS-Linie am 52-Wochen-Hoch, während der Index fällt“ (1,39; die RS am Hoch zählt über ⭐).
     Schwäche in der Stärke (Index ≥ 3 % über dem Tief der 60 Tage): Titel seit dem Indextief im Minus; RS-Linie am
     52-Wochen-Tief; tieferes Hoch gegen den Index (divergenz_short)."""
     if df is None or idx is None or len(df) < JUNG_TAGE:

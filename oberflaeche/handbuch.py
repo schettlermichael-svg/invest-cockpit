@@ -11,7 +11,7 @@ der Index bestätigt. Position 1 an der Front, Position 2 eigenständig bei 📒
 | Wort | Bedeutung | Urbild | Meister | Zeichen |
 | --- | --- | --- | --- | --- |
 | System | sechs Spalten, Pivotal Points | Livermores Notizbuch | Livermore | 🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug, Spanne, Front, Setup, Stopp, 📒 |
-| Stärke | standhalten und überwinden (*stark* ≈ starr, fest) | Milons Kalb, Senecas Feuer | O'Neil, Minervini, Livermore | 🦈, RS-Linie, Rang, Klasse 1–2, 📒 |
+| Stärke | standhalten und überwinden (*stark* ≈ starr, fest) | Milons Kalb, Senecas Feuer | O'Neil, Minervini, Livermore | ⭐, RS-Linie, Rang, Klasse 1–2, 📒 |
 | Schwäche | unter Druck nachgeben | Laozis steifer Baum | Wyckoff, Weinstein, O'Neil, Livermore | 🍂, Klasse 5, 🦊, 🐻, Regel 10b/10e |
 | Momentum | Masse × Geschwindigkeit | Sunzis Wildbach | Kullamägi, Livermore | 🚀, 💥 Wucht (Volumen und Tage bis 📒), Volumen-Spur |
 | Trend | ein Körper in Bewegung bleibt in Bewegung | Newtons Trägheit | Livermore | Livermores Spalte je Ebene, 🧭 Einigkeit, Zirkel Jahreszeit 2, RS-Richtung |

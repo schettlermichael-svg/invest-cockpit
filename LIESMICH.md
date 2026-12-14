@@ -1557,14 +1557,14 @@ Schlachtordnung der Titel (Garde … Rückzug) – Micky 23.11.2026.
   Lauer (Base im Aufbau/Rücksetzer – Pivot und Abstand) · 🏃 Enteilt oder ohne Base. Der Zirkel-Lauf legt dafür je Titel
   Pivot und Kurs ins Feld (ab dem nächsten Lauf).
 - Titelliste übersichtlich (23.11.2026): je Klasse der Schlachtordnung ein Abschnitt (Garde und Angriff offen), 10 Spalten
-  als Zeichen – Titel (◆ 🎯 ▲▲▲) · Phase · Setup · Keim (🍂 · 🪨 n) · RS (🦈, Pfeil, Steigung 4 Wo.) · Momentum (🚀, ↑/↓ je
+  als Zeichen – Titel (◆ 🎯 ▲▲▲) · Phase · Setup · Keim (🍂 · 🪨 n) · RS (⭐, Pfeil, Steigung 4 Wo.) · Momentum (🚀, ↑/↓ je
   1M 3M 6M) · Volumen (Ampel, Faktor, 🏜️) · Geld (Ampel, 🐺) · Zahlen (Ampel, 📅 Termin bis 14 Tage) · Hoch. Erklärung an
   der Spaltenüberschrift (`SPALTEN_HILFE`). Sektor, Branche, Thema, letzte Zahlen und Zahlen im Einzelnen stehen jetzt in
   der Rückenwind-Zeile der Titelseite (`titel_zeile`); Rang und Prozente des Momentums standen dort schon.
 - ✈️ freie Bahn wieder als Spalte „Bahn“ in der Titelliste, in der Rückenwind-Zeile der Titelseite und in der ▲▲▲-Liste
   (Micky 23.11.2026: nicht nur im Chart).
 - Titelseite (23.11.2026): die Rückenwind-Zeile ist jetzt drei Karten (`rueckenwind_seite.titel_karten`) – ⚔️ Front (Klasse,
-  🦈, RS-Linie, Rang, Momentum, Hoch, ✈️), 💰 Nachschub (Volumen, Sektor, Branche mit Zirkel, Thema, 🐺), 📊 Fundament
+  ⭐, RS-Linie, Rang, Momentum, Hoch, ✈️), 💰 Nachschub (Volumen, Sektor, Branche mit Zirkel, Thema, 🐺), 📊 Fundament
   (nächste Zahlen, letzte Zahlen, im Einzelnen), je mit eigener Ampel; drei Mal grün = ▲▲▲.
 - Update ohne Warten (23.11.2026): `aktualisieren.sh` wartet nicht mehr auf den Schrank-Lauf (`nachtlauf.py --laeuft`
   entfernt) – neuer Code kommt spätestens 5 Minuten nach dem Hochladen; der Schrank füllt sich danach mit dem neuen Code.

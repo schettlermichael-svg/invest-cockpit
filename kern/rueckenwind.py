@@ -11,7 +11,7 @@ Je Titel des Reviers drei Rückenwinde als Ampeln, dazu Earnings:
          gewichtete Indizes der Revier-Titel), Weg der letzten 4 Wochen, Volumen-Zufluss (Volumen an steigenden gegen
          fallende Tage, 50 Tage).
   Zahlen nur der Termin der nächsten Zahlen (Fundament-Ampeln und Reaktion seit 03.12.2026 entfernt: ohne Wirkung).
-Schlachtordnung (Micky 21.11., gemessen und neu 30.11.2026): Klasse 1–5 aus Front (Truppe vorne: 🦈, ⚡ RS-Tempo,
+Schlachtordnung (Micky 21.11., gemessen und neu 30.11.2026): Klasse 1–5 aus Front (Truppe vorne: ⭐, ⚡ RS-Tempo,
 🚀 oder RS-Rang ≥ 70; sonst RS-Linie steigt oder fällt) und Nachschub (💰 Geld der Branche); in der Klasse die Stärke
 der Truppe, dann der Rang; dazu Abstand zum 52-Wochen-Hoch (nah · mittel · fern).
 Alles aus den Massive-Tagesdateien des Nachtlaufs, gespeichert in daten/rueckenwind/.
@@ -236,7 +236,7 @@ def powerplay(x):
 
 
 def vorne(x):
-    """Die Truppe steht vorne (gemessen 29./30.11.2026): 🦈 RS vor dem Kurs, ⚡ RS-Tempo, 🚀 Momentum oder Rang ≥ 70."""
+    """Die Truppe steht vorne (gemessen 29./30.11.2026): ⭐ RS vor dem Kurs, ⚡ RS-Tempo, 🚀 Momentum oder Rang ≥ 70."""
     return bool(x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") or (x.get("rang") or 0) >= RANG_VORNE
                 or any(v[1] for v in (x.get("momentum") or {}).values()))
 
@@ -360,7 +360,7 @@ def _kreuz_4h(tk, tf):
 def _rs_kurse(tf, c, spy):
     """Kurs und Index für die RS-Linie der Liste: die dividendenbereinigten Tageskurse (wie Chart und Messungen), wenn
     sie und der gespeicherte Index bis zum selben Tag reichen wie die Kursmatrix; sonst die Matrix. 08.12.2026: vorher
-    immer die Matrix – 🦈 der Liste wich an Grenztagen vom ● im Chart ab (Prüfung: ARMK, TPC, NSP)."""
+    immer die Matrix – ⭐ der Liste wich an Grenztagen vom ● im Chart ab (Prüfung: ARMK, TPC, NSP)."""
     import daten
     s = _gespeichert(daten.INDEX)
     if tf is not None and s is not None and len(tf) and len(s) and tf.index[-1].date() == c.index[-1].date():

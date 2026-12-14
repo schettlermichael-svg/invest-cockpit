@@ -121,7 +121,7 @@ def ampelzeile(name, ampel, text="", hilfe=""):
 # Zeichenliste (Micky 21.11.2026, aus der Titel-Analyse, gilt im ganzen Cockpit): jede Aussagezeile beginnt mit genau
 # einem Zeichen, immer in derselben Bedeutung; Bildzeichen sparsam, sonst die Ampel.
 ZEICHEN_LISTE = (("🦬", "Käufer haben die Kontrolle (long)"), ("🐻", "Verkäufer haben die Kontrolle (short)"),
-                 ("🦈", "RS-Hoch vor dem Kurs – die RS-Linie am Hoch, bevor der Kurs es ist"),
+                 ("⭐", "RS-Hoch vor dem Kurs – die RS-Linie am Hoch, bevor der Kurs es ist"),
                  ("🔥", "Beschleunigung (Gewinn, Umsatz, Volumen ab 1,5-fach)"), ("🦊", "Falle"),
                  ("🌞", "Rückenwind (Klasse), Geldzufluss"), ("❄️", "Gegenwind (Klasse), Geldabfluss"), ("🪝", "Widerstand oder Unterstützung"),
                  ("🟢", "Stärke"), ("🟡", "gemischt"), ("🔴", "Schwäche"), ("⚪", "ungemessen"),

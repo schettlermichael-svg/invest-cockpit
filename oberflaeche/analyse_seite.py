@@ -157,7 +157,7 @@ def rs_zeilen(df, idx, rel):
             z.append(("🟢" if d > 0 else "🔴", f"{k}: {_p(d)[:-2]} Prozentpunkte gegenüber dem S&P 500 (Titel {_p(t_[k])}, "
                                                 f"S&P 500 {_p(s_[k])})"))
     for x in (rel or {}).get("staerke") or []:
-        z.append(("🟢", f"Stärke in der Korrektur: {x} (Lesekarte: allein gemessen ohne Vorteil)"))   # 06.12.2026: nicht 🦈
+        z.append(("🟢", f"Stärke in der Korrektur: {x} (Lesekarte: allein gemessen ohne Vorteil)"))   # 06.12.2026: nicht ⭐
     for x in (rel or {}).get("schwaeche") or []:
         z.append(("📉", f"Schwäche in der Stärke: {x} (Warnung: +0,30 gegen +0,49 R, 4 von 4 hinten)"))   # 06.12.2026: wie Liste
     import rs as rs_
@@ -166,7 +166,7 @@ def rs_zeilen(df, idx, rel):
         z.append(("⚪", f"RS-Linie: ungemessen (weniger als {rs_.JUNG_MIN} gemeinsame Kerzen mit dem S&P 500)"))
     else:
         neu, vor = rh["am_hoch"], rh["vor_kurs"]
-        z.append(("🦈" if vor else "🟢" if neu else "🟡" if rh["abstand"] > RS_UNTER_HOCH else "🔴",
+        z.append(("⭐" if vor else "🟢" if neu else "🟡" if rh["abstand"] > RS_UNTER_HOCH else "🔴",
                   f"RS-Linie (Titel ÷ S&P 500): {'am 52W-Hoch' if neu else _p(rh['abstand']) + ' unter ihrem 52W-Hoch'} "
                   f"({_d(rh['tag'])})" + (" – neues Hoch vor dem Kurs" if vor else "")))
     return z

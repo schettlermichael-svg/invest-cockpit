@@ -477,7 +477,7 @@ def truppen_zeigen():
         st.markdown(rw.kopf(erg, titel=False), unsafe_allow_html=True)
         st.markdown(gestaltung.seite("<h3 style='margin:0'>Alle Titel in der Schlachtordnung</h3>"
                                      f"<p style='color:{gestaltung.TEXT_2};font-size:14px;margin:6px 0 0'>Schlachtordnung aus "
-                                     "Front (Truppe vorne: 🦈, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ 70) und Nachschub (💰 Geld der Branche), "
+                                     "Front (Truppe vorne: ⭐, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ 70) und Nachschub (💰 Geld der Branche), "
                                      "gemessen 30.11.2026: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS-Linie "
                                      "steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne, 💰 rot · 4 Vorhut = RS-Linie steigt, 💰 gelb "
                                      "oder rot · 5 Rückzug = Linie dreht nach unten oder fällt. In der Klasse: wer heute einen "

@@ -19,7 +19,7 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             ab dem Anker bis heute, Wertzone 70 % (VAH, VAL) und POC (tiefe.profil). Ohne Anker kein Profil (das
             Profil über das Fenster war ungemessen). Sein Werkzeug, Lesekarte: AVWAP gemessen ohne Edge (einstieg23),
             Profil-Regeln höchstens Karte (einstieg32) – die App leitet daraus kein Zeichen ab.
-  Unten     Volumen mit Schnitt; RS-Linie zum S&P 500, am Tag mit ● RS-Hoch vor dem Kurs (🦈, rs.marken) und ■ RS steigt,
+  Unten     Volumen mit Schnitt; RS-Linie zum S&P 500, am Tag mit ● RS-Hoch vor dem Kurs (⭐, rs.marken) und ■ RS steigt,
             während der Kurs nachgibt (🥷, zeichen.rs_steigt_reihe).
   Skizze    unter dem Chart über die ganze Breite (seit 05.12.2026; Kurs, Volumen und RS stehen genau untereinander): Linien und Kanal mit den Zahlen von heute; am Tag Lage und Warnungen der Liste in Worten, auf den
             anderen Ebenen, was dort gemessen ist (MESSUNG). Seit 06.12.2026 sagt jede Zeile etwas über diesen Titel
@@ -139,7 +139,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     if rs and rs.get("index") is not None:
         rl = rs_mod.linie(cs, rs["index"])
         rs_l = rl.reindex(d.index).to_numpy(float)
-        if ist_tag:                                                                  # 🦈 und 🥷 sind am Tag gemessen
+        if ist_tag:                                                                  # ⭐ und 🥷 sind am Tag gemessen
             hai_s, _ = rs_mod.marken(rl, cs.reindex(rl.index), JAHR_TAGE)
             hai = hai_s.reindex(d.index).fillna(False).to_numpy(bool)
             ninja = zeichen.rs_steigt_reihe(cs, rl).reindex(d.index).fillna(False).to_numpy(bool)
@@ -392,11 +392,11 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         Yr = lambda x: y_rs + RSFELD_H * (1 - (x - r0) / ((r1 - r0) or 1))             # noqa: E731
         A('<polyline points="' + " ".join(f"{X(i):.1f},{Yr(x):.1f}" for i, x in enumerate(rs_l) if x == x)
           + f'" fill="none" stroke="{LILA}" stroke-width="1.6"/>')
-        ereig += [("●", i, "RS-Hoch vor dem Kurs 🦈") for i in np.nonzero(hai)[0]]
+        ereig += [("●", i, "RS-Hoch vor dem Kurs ⭐") for i in np.nonzero(hai)[0]]
         ereig += [("■", i, "RS steigt, Kurs nicht 🥷") for i in np.nonzero(ninja)[0]]
         for i in np.nonzero(hai)[0]:
             A(f'<circle cx="{X(i):.1f}" cy="{Yr(rs_l[i]):.1f}" r="3" fill="{LILA}"><title>{d.index[i]:%d.%m.%Y}: RS-Hoch vor '
-              f'dem Kurs 🦈</title></circle>')
+              f'dem Kurs ⭐</title></circle>')
         for i in np.nonzero(ninja)[0]:
             A(f'<rect x="{X(i) - 2.5:.1f}" y="{Yr(rs_l[i]) - 2.5:.1f}" width="5" height="5" fill="{TEXT}"><title>'  # Layout
               f'{d.index[i]:%d.%m.%Y}: RS steigt, während der Kurs nachgibt 🥷 – RS-Linie in 20 Tagen ≥ 2 % höher, Kurs nicht '

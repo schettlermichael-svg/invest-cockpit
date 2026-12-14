@@ -135,7 +135,7 @@ def pruefen_alle(erg, fortschritt=None):
                  ✚ 50/200 4h mit Alter; ↗ ⇒ ↗ im Chart nach der letzten ✚; ⤵ ⇔ mehr als 25 % unter dem Hoch
       Warnung    🔝 ⇔ höchstens 3 % unter dem Hoch (Skizze)
       🌡️         ⚠️ ⇔ ab 10 ATR über der 350er (Skizze); ↗ ⇒ 7 bis unter 10 ATR
-      RS         🦈 ⇔ ● am letzten Tag; 🥷 ⇔ ■ am letzten Tag
+      RS         ⭐ ⇔ ● am letzten Tag; 🥷 ⇔ ■ am letzten Tag
       Skizze     Kurs über/unter 50er und 200er, 100er über/unter 350er, Kanal-Lage, Warnzone = 97 % des Hochs
     → [{Titel, Spalte, Liste, Chart}] – nur die Abweichungen; dazu als letzte Zeile die Zahl der geprüften Titel."""
     import einstieg
@@ -227,8 +227,8 @@ def pruefen_alle(erg, fortschritt=None):
                    for d_ in re.findall(r"<title>(\d\d\.\d\d\.\d{4}): RS-Hoch vor dem Kurs", tag)]
             nin = [pd.Timestamp(pd.to_datetime(d_, format="%d.%m.%Y")) == letzt
                    for d_ in re.findall(r"<title>(\d\d\.\d\d\.\d{4}): RS steigt, während", tag)]
-            if ("🦈" in rs_) != any(hai):
-                F(tk, "RS 🦈", "🦈" if "🦈" in rs_ else "–", "● heute" if any(hai) else "kein ● heute")
+            if ("⭐" in rs_) != any(hai):
+                F(tk, "RS ⭐", "⭐" if "⭐" in rs_ else "–", "● heute" if any(hai) else "kein ● heute")
             if ("🥷" in rs_) != any(nin):
                 F(tk, "RS 🥷", "🥷" if "🥷" in rs_ else "–", "■ heute" if any(nin) else "kein ■ heute")
             # Skizze in sich

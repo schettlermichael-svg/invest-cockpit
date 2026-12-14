@@ -455,7 +455,7 @@ def titel_karten(tk):
     front = [(f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse")
              + {"Garde": " (Karte: +0,49 gegen +0,42 R, 3 von 4)", "Vorhut": " – Warnung: +0,34 gegen +0,45 R"}.get(
                  KLASSEN[k - 1] if k else "", "")
-             + (" · 🦈 RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
+             + (" · ⭐ RS-Hoch vor Kurs" if x.get("rs_hoch_vor_kurs") else ""),
              f'{PFEIL.get(r, "")} RS-Linie {r or "–"} {_rs_linie(x)}'.strip()
              + (" · ⚡ RS-Tempo: unter den besten 10 % des Reviers (Karte, kein Befehl: +0,57 gegen +0,49 R, 3 von 4)"
                 if x.get("rs_tempo_spitze") else ""),
@@ -515,10 +515,10 @@ def _kreis(tk, kreis):
 
 
 def _rs(x, k=None, wort=False):
-    """RS als Zeichen (Micky 05.12.2026: nur Zeichen): 🦈 RS-Hoch vor Kurs, 🥷 verdeckte Stärke (RS-Linie steigt in 20
-    Tagen, während der Kurs nachgibt – zeichen.rs_linie im Kreislauf), Pfeil der Richtung – „🦈 🥷 ⏫“. Die Steigung in %
+    """RS als Zeichen (Micky 05.12.2026: nur Zeichen): ⭐ RS-Hoch vor Kurs, 🥷 verdeckte Stärke (RS-Linie steigt in 20
+    Tagen, während der Kurs nachgibt – zeichen.rs_linie im Kreislauf), Pfeil der Richtung – „⭐ 🥷 ⏫“. Die Steigung in %
     steht auf der Titelseite; ⚡ RS-Tempo nur dort (einstieg36: Karte)."""
-    return " ".join(s_ for s_ in ("🦈" if x.get("rs_hoch_vor_kurs") else "", "🥷" if _verdeckt(k) else "",
+    return " ".join(s_ for s_ in ("⭐" if x.get("rs_hoch_vor_kurs") else "", "🥷" if _verdeckt(k) else "",
                                   PFEIL.get(_richtung(x), "")) if s_)
 
 
@@ -653,7 +653,7 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                          "altes Maß (einstieg18): +0,46 statt +0,23 R"),
                         ("🤝", "Übernahme?: Kurs festgenagelt (Schwankung 5 Tage ≤ 1 %) – Überdehnung und Enge sagen "
                               "dann nichts; sperrt E2 und E5", "")]),
-    ("RS", [("🦈", "RS-Hoch vor dem Kurs: die RS-Linie macht ein neues Hoch, bevor der Kurs es tut",
+    ("RS", [("⭐", "RS-Hoch vor dem Kurs: die RS-Linie macht ein neues Hoch, bevor der Kurs es tut",
              "+0,50 gegen +0,43 R, 4 von 4"),
             ("🥷", "verdeckte Stärke: die RS-Linie steigt in 20 Tagen um ≥ 2 %, während der Kurs nicht gestiegen ist",
              "+0,74 gegen +0,44 R, 4 von 4"),

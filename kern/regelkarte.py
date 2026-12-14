@@ -296,7 +296,7 @@ BEREICHE = [
                "und Tempo höchstens +5; Abfluss: vor 4 Wochen ab 70, seitdem 20 Punkte verloren. Zufluss ab 1,1, "
                "Abfluss unter 0,9 (Volumen steigender ÷ fallender Tage, 50 Tage); Gruppe stabil: führt seit 8 Wochen, "
                "Rückschlag höchstens 8 %; Kurs am Hoch: höchstens 3 % darunter. Klassen (30.11.2026, "
-               "gemessen, Front × Nachschub): 1 Garde = vorne (🦈, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70) mit 💰 grün · 2 Angriff = "
+               "gemessen, Front × Nachschub): 1 Garde = vorne (⭐, ⚡ RS-Tempo, 🚀 oder Rang ≥ 70) mit 💰 grün · 2 Angriff = "
                "vorne mit 💰 gelb oder RS-Linie steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne mit 💰 rot · 4 Vorhut = "
                "steigt mit 💰 gelb oder rot · 5 Rückzug = fällt; Setups E70 robust 1,39 · 1,24 · 1,22 · 1,19 · 1,15. Das Volumen "
                "des Titels ordnet nicht mehr (gemessen verkehrt). In der Klasse seit 05.12.2026 (Micky): Einstieg heute (nach "
@@ -316,7 +316,7 @@ BEREICHE = [
     dict(name="▲▲▲ Dreifacher Rückenwind", quelle="Micky 23.11.2026; neu gemessen 01.12.2026 (dreifach.py, dreifach2.py)",
          regel="Kraft (Klasse 1 Garde oder 2 Angriff) und 💰 Geld grün und „führt“ aus der Korrektur (seit dem Markttief "
                "klar vor dem Index, nahe am Hoch). Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen 1,19; "
-               "darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn (🚀 1,61, ⚡ 1,50, Rang ≥ 90 1,48, 🦈 1,39, "
+               "darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn (🚀 1,61, ⚡ 1,50, Rang ≥ 90 1,48, ⭐ 1,39, "
                "Zahlen grün 1,35, 🏜️ 1,27 – jeweils gegen die übrigen). Zahlen grün ist darum raus. ▲▲▲ gibt es nur, "
                "solange nach einer Korrektur des Markts das Fenster offen ist. Mit E1–E5 (einstieg22, 03.12.2026, Kronleuchter-Exit): "
                "in der Truppe ▲▲▲ +1,04 R gegen +0,67 ohne, in 4 von 4 Abschnitten vorn; alle Titel +1,05 gegen +0,53, 4 von 4.",
@@ -329,12 +329,12 @@ BEREICHE = [
                "Watchlist, Trade; die ▲▲▲-Tabelle, der Überdehnungs-Block (5 Tabellen) und die Kacheln Überdehnt und An der "
                "50er raus (↘ an der 50er bleibt auf der Seite Einstiege, an50_block). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
                "(einzige Zahl) · Einstieg (🟢/🟡/⚪ E1–E6, 🚩, 🐻) · 🌡️ (⚠️ überdehnt · ⏳ wirkt nach · ↗ · ✓ · ↘ · 🤝) · RS "
-               "(🦈 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ↗ 50/200 ✚ 100/350 ↗ 100/350 ⤵ ✚ 10/40 W ↗ 10/40 W ◆ Enge W; "
+               "(⭐ 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ↗ 50/200 ✚ 100/350 ↗ 100/350 ⤵ ✚ 10/40 W ↗ 10/40 W ◆ Enge W; "
                "Kreuzungen und Anflug seit 05.12.2026 abends nach einstieg42 – die Kreuzungen nach unten tragen nicht und "
                "fehlen, Micky: „was nicht trägt kommt nicht rein“) · ⚠️ Warnung (🔝 📉 🕳️ ⛈️; Vorhut ist "
                "der Abschnitt) · 📅 mit Datum, ⚠️ bis 7 Tage. Leer = nichts, kein „–“. ⚔️ Kraft raus (folgt aus der Klasse). "
                "Zeichenerklärung zum Aufklappen aus ERKLAERUNG – dieselbe Quelle für den Hinweis an der Spalte und Abschnitt 5 "
-               "der Systemkarte. Vorher seit 05.12.2026 morgens: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪) · RS (🦈 🥷 Pfeil) · "
+               "der Systemkarte. Vorher seit 05.12.2026 morgens: Titel · Einstieg mit Stufe · ⚔️ Kraft (🟢 Truppe Kraft, sonst ⚪) · RS (⭐ 🥷 Pfeil) · "
                "Momentum (🚀) · 💰 Nachschub · Lage (📈 Livermores Spalte Aufwärtstrend · ✚ Kreuzung 50/200 heute · ⤵ mehr als 25 % "
                "unter dem 52-Wochen-Schlusshoch) · ⚠️ Warnung (🔝 am Hoch ≤ 3 % · 📉 Schwäche in der Stärke · 🕳️ RS-Linie am "
                "52-Wochen-Tief · Vorhut · ⛈️ Sturm) · 📅 Zahlen. Maßstab: in Liste und Chart, wer in 4 von 4 Abschnitten vorn liegt "
@@ -343,7 +343,7 @@ BEREICHE = [
                "(einstieg27–39). Raus 05.12.2026: Volumen-Spalte (🏜️ trocken ohne Vorteil, 🧲 Absorption nur Karte), ⚡ RS-Tempo "
                "aus der RS-Spalte (+0,57 gegen +0,49 R, 3 von 4 – Karte auf der Titelseite), 🟡 Einzelkämpfer/Vorhut und 🔴 Rückzug "
                "in der Kraft-Spalte (einstieg33: Einzelkämpfer +0,39, Rückzug +0,44 R ohne Unterschied, Vorhut +0,34 gegen +0,45 als "
-               "Warnung). Bis 05.12.2026: Titel · Einstieg · ⚔️ Kraft · RS (🦈 ⚡ Pfeil) · Momentum (🚀) · 💰 Nachschub · Volumen "
+               "Warnung). Bis 05.12.2026: Titel · Einstieg · ⚔️ Kraft · RS (⭐ ⚡ Pfeil) · Momentum (🚀) · 💰 Nachschub · Volumen "
                "(🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
                "⛈️ 1,20 (stabil, aber klein) · Fundament-Ampel 🟢 1,27 / 🔴 1,29 (nachgebildet ohne Schätzungen, "
@@ -371,10 +371,10 @@ BEREICHE = [
                "Kerze, 1 = letzte): AVWAP 1 und AVWAP 2 (avwap.linie, Zange = Fläche dazwischen) und Profil ab dem Anker "
                "(Wertzone 70 %, POC, tiefe.profil); ohne Anker kein Profil (das Jahresprofil war ungemessen). Sein "
                "Werkzeug, Lesekarte – kein Zeichen (AVWAP ohne Edge einstieg23, Profil-Regeln höchstens Karte einstieg32). Unten Volumen "
-               "und RS-Linie mit ● 🦈 und ■ 🥷. Kurs, Volumen und RS genau untereinander; Skizze unter dem Chart: Zahlen von heute (Kanal mit Lage des Kurses, 100er über/unter der 350er, Warnzone von–bis), Lage und Warnung der Liste und – seit 06.12.2026 statt einer Legende (Micky: „dann gehe alles durch“) – die Zeichen, die im Chart stehen, je Zeichen das letzte mit Datum und die Anzahl im Bild (kanalchart._im_chart; auf der Woche ✚ ↗ ◆ 10/40). Unter der Kanal-Zeile, was der Kanal für diesen Titel heißt (kanalchart._kanal_bedeutung, Micky 06.12.2026): grün E5/E1, schon drin kein Verkaufsgrund; grau Kauf trägt gemessen nicht (einstieg30: +0,11 R, 0 von 4); andere Ebenen ungemessen. Raus aus "
+               "und RS-Linie mit ● ⭐ und ■ 🥷. Kurs, Volumen und RS genau untereinander; Skizze unter dem Chart: Zahlen von heute (Kanal mit Lage des Kurses, 100er über/unter der 350er, Warnzone von–bis), Lage und Warnung der Liste und – seit 06.12.2026 statt einer Legende (Micky: „dann gehe alles durch“) – die Zeichen, die im Chart stehen, je Zeichen das letzte mit Datum und die Anzahl im Bild (kanalchart._im_chart; auf der Woche ✚ ↗ ◆ 10/40). Unter der Kanal-Zeile, was der Kanal für diesen Titel heißt (kanalchart._kanal_bedeutung, Micky 06.12.2026): grün E5/E1, schon drin kein Verkaufsgrund; grau Kauf trägt gemessen nicht (einstieg30: +0,11 R, 0 von 4); andere Ebenen ungemessen. Raus aus "
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
                "E4-Linie, Flagge (die Überdehnungslinie seit 05.12.2026 abends wieder drin: 350er dünn und „überdehnt ab“ = 350er + 10 ATR 20 rot gestrichelt, nach einstieg41 – die 350er trennt als einzige Linie, Kauf ab 10 ATR +0,16 statt +0,42 R). Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
-               "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne 🦈/🥷; die Skizze "
+               "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne ⭐/🥷; die Skizze "
                "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe +1,81 gegen +0,92 R und über alle Titel +0,97 gegen +0,72 R, je 3 von 4 (berichtigt 07.12.2026: ohne Scheinkreuzungen am Entstehungstag der 200er) – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
                "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten und Zeichenleiste ist seit "
                "05.12.2026 entfernt.",
@@ -518,7 +518,7 @@ BEREICHE = [
          luecke="kein Prüfer – neu aus der Titel-Analyse"),
     dict(name="Tiefenanalyse: Stärke in der Schwäche, CMF, Sektor-Rang", quelle="O'Neil, Chaikin, Titel-Analyse",
          regel="Stärke in der Schwäche: besser als der S&P 500 an seinen Distributionstagen der "
-               "letzten 25 Sitzungen, an der Mehrheit 🦈. CMF 20 Tage, über +0,05 Zufluss, unter −0,05 Abfluss. Sektor-Rang "
+               "letzten 25 Sitzungen, an der Mehrheit ⭐. CMF 20 Tage, über +0,05 Zufluss, unter −0,05 Abfluss. Sektor-Rang "
                "der 11 Sektor-ETFs über 1M/3M/6M, im Mittel bis 3,5 🌞, ab 8 ❄️. AVWAP und Zange als Zeichen seit 03.12.2026 "
                "entfernt (einstieg23.py, ohne Edge); im Chart seit 05.12.2026 nur ab Mickys eigenen Ankern.",
          messung=["tiefe.cmf", "tiefe.sektor_rang", "tiefe.leistung", "analyse_seite.rs_zeilen", "analyse_seite.geld_zeilen",
