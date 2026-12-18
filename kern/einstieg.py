@@ -76,6 +76,7 @@ FLACH_LAUF = 4.0           # 🪶 der Lauf muss ≥ 4 ATR groß sein
 FLACH_RUECK = 1.0          # 🪶 Rücksetzer erst ab 1 ATR unter dem Hoch des Laufs (darüber: am Hoch)
 FLACH_GRENZE = 15          # 🪶 flach: weniger als 15 % des Laufs abgegeben (einstieg66)
 KREUZ_ANZEIGE_TAGE = 20    # ✚ steht 20 Handelstage nach der Kreuzung (einstieg46.py, Micky 06.12.2026: „20 Tage, mit Alter“)
+NAH_PROZENT = 5            # Titelseite: ein Einstieg gilt als 🟡 nah, wenn seine Kursmarke höchstens 5 % entfernt ist (Micky 18.12.2026)
 MAX_STOPP = 0.08           # Minervini: 8 % – nur noch die Ampel des Risikos, der Stopp geht nach der ATR (29.11.2026)
 SHORT_FRIST = 5            # Haltedauer Short: raus am Schluss von Tag 5 (gemessen bester Ausstieg, 30.11.2026)
 SCHUB_GILT = 60            # Schubphase: 60 Handelstage nach dem Schub (einstieg52: Verstärker +1,84 gegen +0,48 R, 4 von 4)
@@ -113,13 +114,14 @@ SCHWELLEN = {
     "schub_hoch_q": lambda: f"{SCHUB_HOCH:g}".replace(".", ","), "arbeit": lambda: _g(round(ARBEIT_SCHWELLE * 100, 6)),
     "ruhig": lambda: " oder ".join(f"{n} T ±{_g(x * 100)} % und Spanne ≤ {y:.2f}".replace(".", ",") for n, x, y in RUHIG),
     "pp_voll": lambda: _g(POWERPLAY_VOLL), "pp_voll_wort": lambda: ("null", "ein", "zwei", "drei", "vier")[POWERPLAY_VOLL],
-    "pp_nah": lambda: _g(POWERPLAY_NAH), "max_stopp": lambda: _g(MAX_STOPP * 100), "short": lambda: _g(SHORT_FRIST),
+    "pp_nah": lambda: _g(POWERPLAY_NAH), "nah": lambda: _g(NAH_PROZENT), "max_stopp": lambda: _g(MAX_STOPP * 100), "short": lambda: _g(SHORT_FRIST),
 }
 
 
 # Wo eine Schwelle im Text steht ({w} = ihr Wert): der Wächter sucht diese Stellen mit dem heutigen Wert; steht er dort
 # als fester Text statt über schwelle()/{{K:…}}, ist er rot (Geschichte mit „vorher“, „damals“, „altes Maß“ ausgenommen).
 SCHWELLEN_MUSTER = (
+    ("nah", r"nah \(≤ {w} %"),
     ("stopp", r"Stopp:? {w} ATR"),
     ("stopp", r"{w} ATR unter dem Kauf"),
     ("stopp", r"Stopp-Abstand[^\d\n]{0,30}?{w} ATR"),

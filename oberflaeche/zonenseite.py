@@ -167,7 +167,9 @@ def _urteil(r, be):
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>')
 
 
-KARTE_FARBE = ("#C9B79C", "#378ADD", "#2B4A52")   # Layout: Randfarbe der drei Karten über dem Chart
+KARTE_FARBE = ("#C9B79C", "#378ADD", "#2B4A52")
+STAND_REIHE = ("feuert", "nah", "weit")             # Karte 2 (18.12.2026): erst was heute feuert, dann was nah ist, dann der Rest
+NAECHSTE = 2                                        # „Als Nächstes“ zeigt die zwei nächstliegenden Einstiege   # Layout: Randfarbe der drei Karten über dem Chart
 
 
 def einstieg_karten(r):
@@ -227,40 +229,109 @@ def einstieg_karten(r):
             k1.append(f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])} <span style="color:{TEXT_3}">(überdehnt ab {_s("ueber")} = '
                       f'{zahl(u["linie"])})</span>')
     z, p = (lambda v_: zahl(v_)), (lambda v_: f'{"+" if v_ >= 0 else "−"}{zahl(abs(v_), 1)} %')
+    kurs = ne["kurs"]
+    feuert = einstieg.signale(df)
+    nah_p = einstieg.NAH_PROZENT
+
+    def ab(ziel):                                   # Abstand der Kursmarke zum Kurs in % (+ = darüber)
+        return (ziel / kurs - 1) * 100
+
+    def zone_ab():                                  # Weg bis in die Rücksetzer-Zone (0 = schon drin)
+        return max(0.0, -ab(ne["rueck_oben"]))
+
+    zone = f'{z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}'
+    zeilen = []                                     # Karte 2 (Micky 18.12.2026): Einstieg · Stand · Was fehlt
     offen = einstieg.e1_wartet(ne)
     vorbei = [k_ for k_ in ne["kreuz"] if k_["ueber"] and k_["seit"] is not None and k_["seit"] <= einstieg.KREUZ_FENSTER
               and k_["rueck_kam"]]
-    e1 = (" · ".join(f'Kreuzung {k_["name"]} vor {k_["seit"]} T. – Fenster offen bis Tag {einstieg.KREUZ_FENSTER}'
-                     for k_ in offen) + ", wartet auf den ersten Rücksetzer" if offen else
-          "kein Fenster offen – " + (" · ".join(f'nach der Kreuzung {k_["name"]} vor {k_["seit"]} T. kam der erste '
-                                                  f'Rücksetzer schon' for k_ in vorbei) if vorbei else
-                                     "keine Kreuzung 50/200, 100/350 oder 10/40 W in den letzten "
-                                     f"{einstieg.KREUZ_FENSTER} Tagen"))
-    naht = [k_ for k_ in ne["kreuz"] if k_["bis"]]
-    e7 = (" · ".join(f'↗ {k_["name"]} naht – Kreuzung bei gleichem Tempo in ≈ {k_["bis"]} '
-                     f'{"Wochen" if k_["ebene"] == "Woche" else "Tagen"}' for k_ in naht) if naht else
-          "keine Kreuzung in Sicht (" + " · ".join(f'{k_["name"]} {"oben" if k_["ueber"] else "unten"}'
-                                                    for k_ in ne["kreuz"]) + ")")
-    e2 = (f'Schwankung {zahl((ne["enge"] or 0) * 100, 0)} % der {_s("enge_lang")} Tage – feuert unter {zahl(einstieg.ENGE_ANTEIL * 100, 0)} %'
-          + ("" if ne["kurs"] > ne["m50"] else " (und über der 50er)"))
+    if offen:
+        st = " · ".join(f'Kreuzung {k_["name"]} vor {k_["seit"]} T., Fenster offen bis Tag {einstieg.KREUZ_FENSTER}'
+                        for k_ in offen)
+        if kurs > ne["m50"]:
+            zeilen.append(("e1", st, f'erster Rücksetzer: Rücksetzer-Zone {zone} ({p(-zone_ab())})', zone_ab(), "darunter"))
+        else:
+            zeilen.append(("e1", st, f'Kurs zurück über die 50er ({z(ne["m50"])})', None, None))
+    else:
+        zeilen.append(("e1", " · ".join(f'nach {k_["name"]} kam der erste Rücksetzer schon' for k_ in vorbei) if vorbei
+                       else f'keine Kreuzung 50/200, 100/350 oder 10/40 W in den letzten {einstieg.KREUZ_FENSTER} Tagen',
+                       "eine neue Kreuzung", None, None))
+    en = ne["enge"]
+    if en is not None:
+        f_ = f'Schwankung unter {_s("enge")} %' + ("" if kurs > ne["m50"] else f' und Kurs über der 50er ({z(ne["m50"])})')
+        a_ = (en / einstieg.ENGE_ANTEIL - 1) * 100 if kurs > ne["m50"] else None
+        zeilen.append(("e2", f'Schwankung {zahl(en * 100, 0)} % der {_s("enge_lang")} Tage', f_, max(0.0, a_) if a_ is not None else None, "Schwankung"))
+    rang_ = x.get("rang")
+    zeilen.append(("e3", f'Rang {rang_}' if rang_ is not None else "Rang –",
+                   f'nur mit einem Ereignis (Lücke ≥ {_s("gap")} %, {_s("gap_vol")}× Volumen); trägt bei Rang {_s("e3_rang")}',
+                   None, None))
     sh = ne["seit_hoch"]
-    neu_heute = ne["hoch52"] == ne["hoch52"] and ne["kurs"] > ne["hoch52"]          # 06.12.2026: heute selbst ein neues Hoch
-    e4 = (((f'heute neues 52W-Schlusshoch (über {z(ne["hoch52"])}), das vorige vor {sh} T. – ' if neu_heute else
-            f'52W-Schlusshoch {z(ne["hoch52"])} ({p((ne["hoch52"] / ne["kurs"] - 1) * 100)} über dem Kurs), letztes Hoch vor {sh} T. – ')
-           + ("Pause lang genug" if sh >= einstieg.BASE_TAGE else f'Pause erst ab {einstieg.BASE_TAGE} T.'))
-          if sh is not None and ne["hoch52"] == ne["hoch52"] else "kein früheres 52W-Hoch in den Kursen")
-    e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem {_s("rueck_hoch")}-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
-          f'Volumen 3 T. {zahl((ne["leise"] or 0) * 100, 0)} % (leise unter {zahl(einstieg.LEISE_ANTEIL * 100, 0)} %)'
-          + ("" if ne["kurs"] > ne["m200"] else f' (und über der 200er {z(ne["m200"])})'))
-    feuert = einstieg.signale(df)
-    k2 = [f'<b>{einstieg.EINSTIEGE[k_][0]}</b> {"<b>feuert heute</b> · " if k_ in feuert else ""}{t(einstieg.EINSTIEGE[k_][1])}: {w_}'
-          for k_, w_ in (("e1", e1), ("e2", e2), ("e3", f'kommt nur mit einem Ereignis (Lücke ≥ {zahl((einstieg.GAP - 1) * 100, 0)} %, '
-                                                       f'{zahl(einstieg.GAP_VOLUMEN, 0)}× Volumen), wenn der Titel vorher nicht ruhig lag; '
-                                                       f'trägt nur bei RS-Rang {einstieg.E3_RANG[0]}–{einstieg.E3_RANG[1] - 1}'),
-                         ("e4", e4), ("e5", e5),
-                         ("e6", f'kommt mit dem ersten Schluss über dem Flaggenhoch (Stange ≥ {zahl(einstieg.FLAGGE_STANGE * 100, 0)} % '
-                                f'in ≤ {einstieg.FLAGGE_STANGE_TAGE} T., Flagge {einstieg.FLAGGE_TAGE[0]}–{einstieg.FLAGGE_TAGE[1]} T., '
-                                f'Rückgang ≤ {zahl(einstieg.FLAGGE_TIEFE * 100, 0)} %)'), ("e7", e7))]
+    if sh is not None and ne["hoch52"] == ne["hoch52"]:
+        teile = ([] if sh >= einstieg.BASE_TAGE else [f'Pause ab {_s("base")} T.']) + \
+                ([f'Schluss über {z(ne["hoch52"])} ({p(ab(ne["hoch52"]))})'] if ne["hoch52"] > kurs else [])
+        zeilen.append(("e4", f'Pause {sh} T., 52W-Schlusshoch {z(ne["hoch52"])}', " und ".join(teile) or "–",
+                       max(0.0, ab(ne["hoch52"])) if sh >= einstieg.BASE_TAGE else None, "darüber"))
+    else:
+        zeilen.append(("e4", "kein früheres 52W-Hoch in den Kursen", "–", None, None))
+    le = ne["leise"] or 0
+    teile = ([f'Rücksetzer: Rücksetzer-Zone {zone} ({p(-zone_ab())})'] if zone_ab() > 0 else []) + \
+            ([f'Volumen unter {_s("leise")} %'] if le >= einstieg.LEISE_ANTEIL else []) + \
+            ([f'Kurs über der 200er ({z(ne["m200"])})'] if kurs <= ne["m200"] else [])
+    zeilen.append(("e5", f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem {_s("rueck_hoch")}-Tage-Hoch, Volumen 3 T. '
+                         f'{zahl(le * 100, 0)} %', " und ".join(teile) or "–",
+                   zone_ab() if kurs > ne["m200"] else None, "darunter"))
+    w_ = ne["w"]
+    fl = einstieg.flagge_letzte(w_, einstieg.verlauf(df)["e6"]) if w_ else None
+    if fl and fl["ausbruch_tag"] is None:
+        zeilen.append(("e6", f'Flagge Tag {fl["tage"]}',
+                       (f'ab Tag {einstieg.FLAGGE_TAGE[0]}: ' if fl["tage"] < einstieg.FLAGGE_TAGE[0] else "")
+                       + f'Schluss über {z(fl["hoch"])} ({p(ab(fl["hoch"]))}) mit Volumen über dem Schnitt',
+                       max(0.0, ab(fl["hoch"])), "darüber"))
+    else:
+        zeilen.append(("e6", "keine Flagge im Bau",
+                       f'Stange ≥ {_s("flagge_stange")} % in ≤ {_s("flagge_stange_tage")} T., dann Flagge {_s("flagge_tage")} T.',
+                       None, None))
+    naht = [k_ for k_ in ne["kreuz"] if k_["bis"]]
+    if naht:
+        zeilen.append(("e7", " · ".join(f'{k_["name"]} naht' for k_ in naht),
+                       " · ".join(f'Kreuzung bei gleichem Tempo in ≈ {k_["bis"]} {"Wochen" if k_["ebene"] == "Woche" else "Tagen"}'
+                                  for k_ in naht), 0.0, None))
+    else:
+        zeilen.append(("e7", " · ".join(f'{k_["name"]} {"oben" if k_["ueber"] else "unten"}' for k_ in ne["kreuz"]),
+                       "keine Kreuzung in Sicht", None, None))
+
+    def stand_von(k_, a_):
+        return "feuert" if k_ in feuert else "nah" if a_ is not None and a_ <= nah_p else "weit"
+    reihe = [dict(stand=stand_von(k_, a_), k=k_, st=st, fehlt=f_, ab=a_) for k_, st, f_, a_, _art in zeilen]
+    reihe.sort(key=lambda r_: (STAND_REIHE.index(r_["stand"]), (r_["ab"] or 0) if r_["stand"] == "nah" else 0, list(einstieg.EINSTIEGE).index(r_["k"])))
+    farbe = {"feuert": GRUEN, "nah": "#BA7517", "weit": TEXT_3}
+    zeichen = {"feuert": "✓", "nah": "🟡", "weit": "–"}
+    nahe = [r_ for r_ in reihe if r_["stand"] == "nah"]
+    if feuert:
+        kopf = f'<b style="color:{GRUEN}">Heute feuert: ' + " + ".join(
+            f'{einstieg.EINSTIEGE[k_][0]} {t(einstieg.EINSTIEGE[k_][1])}' for k_ in feuert) + "</b>"
+    elif nahe:
+        k_ = nahe[0]["k"]
+        kopf = (f'<b>Heute feuert keiner</b> · nächster: <b style="color:#BA7517">{einstieg.EINSTIEGE[k_][0]} '
+                f'{t(einstieg.EINSTIEGE[k_][1])}</b>')
+    else:
+        kopf = f'<b>Heute feuert keiner</b> · keiner nah (≤ {_s("nah")} %)'
+    td = 'style="padding:4px 6px;vertical-align:top;border-top:1px solid ' + RAND + '"'
+    tab = ('<table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;margin-top:6px">'
+           f'<tr style="color:{TEXT_3};font-size:11.5px"><td style="padding:2px 6px">Einstieg</td>'
+           '<td style="padding:2px 6px">Stand</td><td style="padding:2px 6px">Was fehlt</td></tr>'
+           + "".join(f'<tr><td {td}><b style="color:{farbe[r_["stand"]]}">{zeichen[r_["stand"]]} {einstieg.EINSTIEGE[r_["k"]][0]}</b> '
+                     f'<span style="color:{TEXT if r_["stand"] != "weit" else TEXT_3}">{t(einstieg.EINSTIEGE[r_["k"]][1])}</span></td>'
+                     f'<td {td}>{r_["st"]}</td><td {td}>{"<b>feuert heute</b>" if r_["stand"] == "feuert" else r_["fehlt"]}</td></tr>'
+                     for r_ in reihe) + '</table>'
+           f'<div style="font-size:11.5px;color:{TEXT_3};margin-top:4px">✓ feuert heute · 🟡 nah (≤ {_s("nah")} % bis zur '
+           f'Kursmarke) · – weit · Ebene Tag</div>')
+    k2 = [kopf, tab]
+    if nahe and not feuert:
+        k2.append(f'<div style="margin-top:8px;font-size:11px;font-weight:600;letter-spacing:.12em;color:{TEXT_3}">ALS NÄCHSTES</div>'
+                  + "".join(f'<div><b>{einstieg.EINSTIEGE[r_["k"]][0]} {t(einstieg.EINSTIEGE[r_["k"]][1])}</b> – {r_["fehlt"]}</div>'
+                            for r_ in nahe[:NAECHSTE])
+                  + (f'<div style="font-size:11.5px;color:{TEXT_3}">als 🔔 Alarmlinie unter „Long beobachten“</div>'
+                     if any(r_["k"] in ("e1", "e4", "e5", "e6") for r_ in nahe[:NAECHSTE]) else ""))
     if u and u["stand"] in ("über", "wirkt") and not u["an50"]:
         k2.insert(0, f'<b style="color:{ROT}">⚠️ Überdehnt: Einstiege tragen erst wieder an der 50er</b> '
                      f'<span style="color:{TEXT_3}">(E5 danach gemessen schwächer)</span>')
@@ -268,11 +339,13 @@ def einstieg_karten(r):
     from masse import JAHR_TAGE
     hoch_s = float(df["Close"].iloc[-JAHR_TAGE:].max())                     # Kurs am Hoch: eine Rechnung mit rs
     hinter = rs_mod.KURS_NAH * hoch_s
+    haie = ([f'<b style="color:{ROT}">{mk.get("zeichen", "")} {t(mk.get("name", "").split(" – ")[0])}</b> – jeder Einstieg '
+             f'steht auf ⚪ (gemessen {einstieg.markt_zahl("haie")})'] if mk.get("phase") == "haie" else [])
     if tr:                                                   # der Plan aus einer Quelle (_setup_html): Stufe,
-        k3 = [_setup_html(r)]                                # Position mit Stückzahl, Abstand, ▲▲▲
+        k3 = haie + [_setup_html(r)]                         # Position mit Stückzahl, Abstand, ▲▲▲
     else:
         a_ = ne["atr"] or 0
-        k3 = ["<b>Heute kein Einstieg.</b>",
+        k3 = haie + ["<b>Heute kein Einstieg.</b>",
               f'Stopp-Abstand bei einem Kauf: {_s("stopp")} ATR = {z(einstieg.KAUF_STOPP_ATR * a_)} $ '
               f'({p(-einstieg.KAUF_STOPP_ATR * a_ / ne["kurs"] * 100)})']
     k3.append((f'<span style="color:#BA7517">Kurs in der Hinterherlauf-Zone</span> (ab {z(hinter)})' if ne["kurs"] >= hinter
