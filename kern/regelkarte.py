@@ -371,8 +371,8 @@ BEREICHE = [
          "hier möchte ich auch eine zange bilden können“ (Balkennummer per Maus über der Kerze)",
          regel=f"Tag: ein Jahr. 50er dick blau, 200er grau, 10er und 20er nach Wahl. Kanal = Rücksetzer-Zone {_s('rueck')} ATR "
                f"unter dem {_s('rueck_hoch')}-Tage-Hoch, immer gezeigt: grün, wo der Schluss über der 200er steht (dort kann E5 kommen, wenn das Volumen leise ist), grau, wo nicht. Warnzone "
-               "am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. ▲ E1–E7, ✚ Kreuzung 50/200 und 100/350 am Tag, ↗ am ersten Tag des "
-               "Anflugs (≤ 10 Tage), 100er dünn violett (einstieg42), Kauf und Stopp "
+               f"am Hoch (bis −3 % unter dem 52-Wochen-Schlusshoch), Linie −25 %. Nur was heute gilt (Micky 18.12.2026: „die App auf das Wesentliche reduzieren“): ▲ E1–E7 nur am letzten Schluss, ✚ Kreuzung 50/200 und 100/350 am Tag nur, solange ihr E1-Fenster offen ist ({_s('kreuz_fenster')} Tage; ✚ 4 Std. {_s('kreuz_tage')} Tage), ↗ am ersten Tag eines "
+               "Anflugs, der heute noch läuft (≤ 10 Tage), 100er dünn violett (einstieg42), Kauf und Stopp "
                "bzw. die gehaltene Position. Eigene Anker (Micky 05.12.2026) je Titel und Ebene per Balkennummer (Hinweis über der "
                "Kerze, 1 = letzte): AVWAP 1 und AVWAP 2 (avwap.linie, Zange = Fläche dazwischen) und Profil ab dem Anker "
                "(Wertzone 70 %, POC, tiefe.profil); ohne Anker kein Profil (das Jahresprofil war ungemessen). Sein "

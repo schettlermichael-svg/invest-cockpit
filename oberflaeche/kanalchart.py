@@ -12,7 +12,7 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             gemessen ohne Vorteil und fehlt darum (einstieg42; Micky: „was nicht trägt kommt nicht rein“).
   350er     (Tag) die 350er dünn und die Linie „überdehnt ab“ = 350er + 10 ATR 20 (einstieg.ueber_linie) rot gestrichelt –
             Micky 05.12.2026 nach einstieg41: die 350er trennt als einzige Linie (Kauf ab 10 ATR +0,16 statt +0,42 R).
-  Marken    (Tag) ▲ E1–E7 am Signaltag, ✚ Kreuzung 50/200; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
+  Marken    nur was heute gilt (18.12.2026): (Tag) ▲ E1–E7 am letzten Schluss, ✚ Kreuzung 50/200, solange ihr E1-Fenster offen ist; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
   Anker     Mickys eigene Anker (05.12.2026: „ich möchte das volumenprofil selbst verankern können. ebenso den avwap.
             hier möchte ich auch eine zange bilden können“), je Titel und Ebene per Balkennummer (Maus über der Kerze,
             1 = letzte Kerze): AVWAP 1 und AVWAP 2 (avwap.linie), beide zusammen die Zange (Fläche dazwischen); Profil
@@ -296,8 +296,15 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         if y_ == y_ and pmin <= y_ <= pmax:
             etiketten.append((Y(y_), text, farbe))
     g_e = pd.Index(w["d"].index).get_indexer(d.index)
+    # Nur was heute gilt (Micky 18.12.2026: „die App auf das Wesentliche reduzieren“): ▲ nur der Einstieg am letzten
+    # Schluss, ✚ nur solange ihr Fenster offen ist (E1: KREUZ_FENSTER Tage, ✚4h: KREUZ_ANZEIGE_TAGE), ◆ nur die letzte
+    # Woche, ↗ nur ein Anflug, der heute noch läuft.
+    tag_nr = pd.factorize(d.index.normalize())[0]                                    # Handelstag je Kerze (4h: mehrere)
+    tage = (tag_nr[-1] - tag_nr) * (avwap.WOCHE_TAGE if ebene == "Woche" else 1) if N else tag_nr     # Woche: WOCHE_TAGE je Kerze
     for i in range(N):                                                               # ▲ Einstiege (nur Tag gemessen)
-        arten = [k for k in einstieg.EINSTIEGE if vl[k][g_e[i]]] if g_e[i] >= 0 and ist_tag else []
+        heute = i == N - 1
+        e1_offen, k4_offen = tage[i] <= einstieg.KREUZ_FENSTER, tage[i] <= einstieg.KREUZ_ANZEIGE_TAGE
+        arten = [k for k in einstieg.EINSTIEGE if vl[k][g_e[i]]] if g_e[i] >= 0 and ist_tag and heute else []
         if arten:
             ereig.append(("▲", i, " + ".join(einstieg.EINSTIEGE[k][0] for k in arten) if len(arten) > 1
                           else f"{einstieg.EINSTIEGE[arten[0]][0]} {einstieg.EINSTIEGE[arten[0]][1]}"))
@@ -307,22 +314,22 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
                                                                     for k in arten))
               + f'</title><path d="M{X(i):.1f},{y_:.1f} l4,7 l-8,0 z" fill="{GRUEN}"/>'
               f'<text x="{X(i):.1f}" y="{y_ + 18:.1f}" fill="{GRUEN}" font-size="10" font-weight="700" text-anchor="middle">{text}</text></g>')  # Layout
-        if kreuz_w[i]:
+        if kreuz_w[i] and e1_offen:
             ereig.append(("✚", i, "Kreuzung 10/40"))
             kreuz_marke(i, m200[i], 0, "✚ 10/40",
                         f'Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang trägt ein Einstieg am Tag '
                         f'(einstieg40: Truppe {_m("k1040_tag")}, 3 von 4)')
-        if kreuz_4[i]:
+        if kreuz_4[i] and k4_offen:
             ereig.append(("✚", i, "Kreuzung 50/200 (4 Std.)"))
             kreuz_marke(i, m200[i], 0, "✚ 50/200",
                         f'{d.index[i]:%d.%m.%Y %H:%M}: die 50er kreuzt die 200er auf 4 Stunden nach oben '
                         f'({KREUZ_MESSUNG["50/200 4h"]})')
-        if enge_w[i]:
+        if enge_w[i] and heute:
             ereig.append(("◆", i, "Enge der Woche"))
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
               f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter {_s("enge")} % der 50 Wochen '
               f'(einstieg40: alle Titel {_m("enge_w")}, 3 von 4)</title></text>')
-        if naht_w[i] and not (i and naht_w[i - 1]) and m200[i] == m200[i]:          # ↗ erste Woche des Anflugs
+        if naht_w[i] and not (i and naht_w[i - 1]) and naht_w[i:].all() and m200[i] == m200[i]:          # ↗ erste Woche des Anflugs
             ereig.append(("↗", i, "10/40 nähert sich"))
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" '  # Layout
               f'text-anchor="middle">↗ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er läuft auf die 40er zu – Kreuzung in '
@@ -332,11 +339,11 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             k_ = name_.replace("/", "_")
             if not kr_ or wert != wert:
                 continue
-            if kr_[f"kreuz_{k_}"][i]:
+            if kr_[f"kreuz_{k_}"][i] and e1_offen:
                 ereig.append(("✚", i, f"Kreuzung {name_}"))
                 kreuz_marke(i, wert, tiefer, f"✚ {name_}",
                             f'{d.index[i]:%d.%m.%Y}: die {kurz_} kreuzt die {lang_} nach oben ({KREUZ_MESSUNG[name_]})')
-            elif kr_[f"naht_{k_}"][i] and not (i and kr_[f"naht_{k_}"][i - 1]):     # ↗ erster Tag des Anflugs
+            elif kr_[f"naht_{k_}"][i] and not (i and kr_[f"naht_{k_}"][i - 1]) and kr_[f"naht_{k_}"][i:].all():     # ↗ erster Tag des Anflugs
                 ereig.append(("↗", i, f"{name_} nähert sich"))
                 A(f'<text x="{X(i):.1f}" y="{Y(wert) - 8 - tiefer:.1f}" fill="{TEXT_2}" font-size="10" '  # Layout
                   f'text-anchor="middle">↗ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} läuft auf die {lang_} zu – '
