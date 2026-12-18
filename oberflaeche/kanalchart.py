@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 
 from gestaltung import BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc, zahl
+from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 
 B = 1200                                   # Layout: Breite
 LINKS, PROFIL_B, ZEILE_H = 56, 150, 14     # Layout: Preisachse, Profil rechts vom Kursfeld, Zeile der Skizze
@@ -51,11 +52,11 @@ PROFIL_STUFEN = 48                         # Layout: Balken des Profils
 ANKER_NAMEN = ("AVWAP 1", "AVWAP 2", "Profil")
 KREUZ_FARBE, KREUZ_KERN = "#111827", "#EAB308"   # ✚ Kreuzung: dunkler Ring, goldener Kern – hebt sich von allen Linien ab
 KREUZ_TEXT_Y, KREUZ_RAND = 14, 70          # Layout: Beschriftung oben im Kursfeld; am rechten Rand nach links ausgerichtet
-KREUZ_MESSUNG = {"50/200": "einstieg31/42: +0,61 gegen +0,42 R, Truppe +1,25 gegen +0,49, 3 von 4",
-                 "100/350": "einstieg42: +0,70 gegen +0,42 R, Truppe +1,14 gegen +0,49, 4 von 4",
-                 "↗ 50/200": "einstieg42: +0,60 gegen +0,42 R, Truppe +1,23 gegen +0,49, 3 von 4",
-                 "↗ 100/350": "einstieg42: +0,64 gegen +0,42 R, Truppe +0,98 gegen +0,49, 4 von 4",
-                 "50/200 4h": "einstieg50, nur 2 Jahre: Truppe +1,81 gegen +0,92 R, alle Titel +0,97 gegen +0,72, je 3 von 4"}
+KREUZ_MESSUNG = {"50/200": f"einstieg31/42: {_m('k50200_tag')}, Truppe +1,25 gegen +0,49, 3 von 4",
+                 "100/350": f"einstieg42: {_m('k100350_tag')}, Truppe +1,14 gegen +0,49, 4 von 4",
+                 "↗ 50/200": f"einstieg42: {_m('k50200_nah')}, Truppe {_m('k50200_nah_truppe')}, 3 von 4",
+                 "↗ 100/350": f"einstieg42: {_m('k100350_nah')}, Truppe {_m('k100350_nah_truppe')}, 4 von 4",
+                 "50/200 4h": f"einstieg50, nur 2 Jahre: Truppe {_m('k4h')}, alle Titel {_m('k4h_alle')}, je 3 von 4"}
 AVWAP_FARBE = ("#0E7490", "#9A3412")
 
 
@@ -236,8 +237,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     kurve(np.where(gilt, np.nan, zu), KANAL_AUS, 0.8)  # Layout
     if hoch is not None:
         flaeche(hoch, hoch * am_hoch, np.ones(N, bool), ROT, 0.07,  # Layout
-                "Warnung am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen (+0,28 gegen +0,47 R)")
-        kurve(hoch * weit_unter, GOLD, 1.1, "2 3", "−25 % unter dem 52-Wochen-Schlusshoch: darunter trägt ein Kauf (+0,63 gegen +0,36 R)")  # Layout
+                f"Warnung am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen ({_m('am_hoch')})")
+        kurve(hoch * weit_unter, GOLD, 1.1, "2 3", f"−25 % unter dem 52-Wochen-Schlusshoch: darunter trägt ein Kauf ({_m('tief25')})")  # Layout
     if vw[0] is not None and vw[1] is not None:                                      # Zange: Raum zwischen AVWAP 1 und 2
         flaeche(np.fmax(vw[0], vw[1]), np.fmin(vw[0], vw[1]), np.ones(N, bool), AVWAP_FARBE[0], 0.07,  # Layout
                 "Zange: der Raum zwischen AVWAP 1 und AVWAP 2 (deine Anker)")
@@ -263,8 +264,8 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     if ist_tag:                                                                      # 350er und „überdehnt ab“ (einstieg41)
         m350, ue_l = w["m2"][s0:], w["ueber_linie"][s0:]
         kurve(m350, LINIE_350, 1.2, "1 3", "350er – Maß der Überdehnung")  # Layout
-        kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: +0,16 "  # Layout
-              "statt +0,42 R); erst an der 50er wieder normal")
+        kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: "  # Layout
+              f"{_m('ueberdehnt')}); erst an der 50er wieder normal")
     if m100 is not None:                                                             # 100er: Kreuzung 100/350 (E1, einstieg42)
         kurve(m100, LINIE_100, 1.3, titel="100er – kreuzt sie die 350er nach oben: ✚ 100/350 mit E7, danach E1")  # Layout
     kurve(m200, LINIE_200, 2.2, titel="200er – E5 nur über ihr; kreuzt die 50er sie nach oben: ✚ 50/200 mit E7, danach E1" if ist_tag else ln)  # Layout
@@ -309,7 +310,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             ereig.append(("✚", i, "Kreuzung 10/40"))
             kreuz_marke(i, m200[i], 0, "✚ 10/40",
                         f'Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang trägt ein Einstieg am Tag '
-                        f'(einstieg40: Truppe +1,18 gegen +0,73 R, 3 von 4)')
+                        f'(einstieg40: Truppe {_m("k1040_tag")}, 3 von 4)')
         if kreuz_4[i]:
             ereig.append(("✚", i, "Kreuzung 50/200 (4 Std.)"))
             kreuz_marke(i, m200[i], 0, "✚ 50/200",
@@ -319,12 +320,12 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             ereig.append(("◆", i, "Enge der Woche"))
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
               f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter 60 % der 50 Wochen '
-              f'(einstieg40: alle Titel +0,71 gegen +0,42 R, 3 von 4)</title></text>')
+              f'(einstieg40: alle Titel {_m("enge_w")}, 3 von 4)</title></text>')
         if naht_w[i] and not (i and naht_w[i - 1]) and m200[i] == m200[i]:          # ↗ erste Woche des Anflugs
             ereig.append(("↗", i, "10/40 nähert sich"))
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" '  # Layout
               f'text-anchor="middle">↗ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er läuft auf die 40er zu – Kreuzung in '
-              f'höchstens 4 Wochen bei gleichem Tempo (einstieg42: Truppe +1,36 gegen +0,49 R, 3 von 4)</title></text>')
+              f'höchstens 4 Wochen bei gleichem Tempo (einstieg42: Truppe {_m("k1040_nah_truppe")}, 3 von 4)</title></text>')
         for name_, kurz_, lang_, wert, tiefer in (("50/200", "50er", "200er", m200[i], 0),                # Layout
                                                  ("100/350", "100er", "350er", w["m2"][s0 + i], 14)):   # Layout
             k_ = name_.replace("/", "_")
@@ -546,7 +547,7 @@ MESSUNG = {   # was auf der Ebene gemessen ist (Skizze); 4 Stunden und Stunde: n
     "Woche": ("✚ 10/40 (Kreuzung in 4 Wochen): trägt, +1,18 R", "◆ Enge der Woche: trägt, +0,71 R (alle Titel)",
               "−25 % unter dem Hoch: trägt (+1,29 R)", "Stufe 2 / über der 40er: verkehrt, kein Filter",
               "Einstiege auf Wochenkerzen: ohne Vorteil"),
-    "4 Stunden": ("nur 2 Jahre (einstieg50):", "✚ 50/200: Truppe +1,81 gegen +0,92 R, 3 von 4",
+    "4 Stunden": ("nur 2 Jahre (einstieg50):", f"✚ 50/200: Truppe {_m('k4h')}, 3 von 4",
                   "Kanal: ohne Vorteil · Timing: Kauf am Schluss", "des Tages besser"),
     "Stunde": ("nur 2 Jahre (einstieg50):", "✚ 50/200 und Kanal: ohne Vorteil",
                "Timing: Kauf am Schluss des Tages besser")}

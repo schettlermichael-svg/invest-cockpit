@@ -10,6 +10,7 @@ import pandas as pd
 
 import gestaltung
 from gestaltung import TEXT_2, karte, seite, t, zeilen
+from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 
 # ── Feste Regeln der Anzeige ─────────────────────────────────────────────────────────────────────────────────────────
 WANDER_LETZTE = 5            # Wertwanderung: die letzten 5 Kerzen
@@ -159,7 +160,7 @@ def rs_zeilen(df, idx, rel):
     for x in (rel or {}).get("staerke") or []:
         z.append(("🟢", f"Stärke in der Korrektur: {x} (Lesekarte: allein gemessen ohne Vorteil)"))   # 06.12.2026: nicht ⭐
     for x in (rel or {}).get("schwaeche") or []:
-        z.append(("📉", f"Schwäche in der Stärke: {x} (Warnung: +0,30 gegen +0,49 R, 4 von 4 hinten)"))   # 06.12.2026: wie Liste
+        z.append(("📉", f"Schwäche in der Stärke: {x} (Warnung: {_m('schwaeche')}, 4 von 4 hinten)"))   # 06.12.2026: wie Liste
     import rs as rs_
     rh = rs_.hoch(df["Close"], idx)                       # eine Rechnung mit Rückenwind und Chart (29.11.2026)
     if rh is None:

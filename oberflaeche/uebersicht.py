@@ -18,6 +18,7 @@ from frontkarte import quad_abgleich  # noqa: E402
 import quadbild                                              # noqa: E402
 from gestaltung import (KARTE, RAND, TEXT, GRUEN, GELB, ROT, TEXT_2, TEXT_3, AMPEL, PUNKT_KLEIN, ampelzeile, punkt, seite,
                         t, zahl)  # noqa: E402
+from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 
 
 def _kachel(label, ampel, wert, pfeil, zeile, mehr="", zeile_html=""):
@@ -132,7 +133,7 @@ def blut(m):
     if not m or m.get("vix_rang") is None or m["vix_rang"] < BLUT_RANG:
         return ""
     return (f'🩸 Blut auf den Straßen: Angstindex {zahl(m["vix"], 1)}, Rang {zahl(m["vix_rang"], 0)} von 100 in 10 Jahren '
-            f'– die Herde hat Angst. Gemessen (E1–E5, alle Titel): Einstiege +1,12 R gegen +0,36 bei Ruhe, in 3 von 4 '
+            f'– die Herde hat Angst. Gemessen (E1–E5, alle Titel): Einstiege {_m("blut")} bei Ruhe, in 3 von 4 '
             f'Zeitabschnitten vorn; 2022 hielt die Angst monatelang an. In der Truppe bei steigendem Gelände nur 1 von 4.')
 
 
@@ -280,7 +281,7 @@ def seite_uebersicht():
                                                                                          fr.get("macd")),
                                                                                         ("ein Lowry-90-%-Tag (Panikkauf nach "
                                                                                          "Panikverkauf)", fr.get("lowry"))) if ja)
-                        + ": in der Korrektur ohne Haie gemessen +0,72 R gegen −0,13 R (einstieg56)")
+                        + f": in der Korrektur ohne Haie gemessen {_m('fruehzeichen')} (einstieg56)")
                  if mk["phase"] == "see" and (fr.get("macd") or fr.get("lowry")) else "")
         gelaende = (f'<div style="background:{KARTE};border:2px solid {farbe_g};border-radius:12px;padding:20px 24px;'
                     f'margin-bottom:16px">'

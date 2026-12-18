@@ -723,6 +723,29 @@ Rot heißt Fehler der App: Der Schritt wird rot, und eine Warnung geht aufs Hand
 
 Der erste Probelauf auf dem Mac hat die alten Seiten aus dem Schrank sofort erkannt (UNP, BNY, MA: Einstieg im Chart ≠ Kartentisch).
 
+## Eine Quelle für alle gemessenen Zahlen (14.12. und 18.12.2026)
+
+Micky 14.12.2026: „unsere app muss immer uptodate sein“ → eine Quelle, ein Wächter, eine Abschlussliste. Teil 1 (14.12.)
+die Einstiege E1–E7 (`einstieg.EINSTIEG_KARTE`), Teil 2 (18.12., „dann let´s go“) alles übrige, das an mehr als einer
+Stelle stand. Alle Karten in `kern/einstieg.py`:
+
+| Karte | Inhalt |
+|---|---|
+| `EINSTIEG_KARTE` | E1–E7: Kürzel, Name, Regel, Ø R, 2024–26, % mit Gewinn, Quelle |
+| `VERSTAERKER_KARTE` | ▲▲▲, 🚩, 🪶, ✚4h: Zeichen, Name, Regel, mit/ohne, Abschnitte, Quelle |
+| `POWERPLAY_KARTE` | Reihe 0/1/2/3–4 Verstärker (Ø R, % mit Gewinn), Median, ≥ 10 R, Schwellen voll 3 / nah 2 |
+| `STUFEN_KARTE` | 🟢 🟡 ⚪: Regel, Zahl, Rangbänder |
+| `MARKT_KARTE` | 🏄 🌊 🦈: Ø R der Einstiege je Marktphase, voller Verlust bei 🦈 |
+| `ZEICHEN_KARTE` | 🤝 ⚠️ ↘ 🐻 |
+| `MESSUNGEN` | Lesekarten, Kreuzungen, Warnungen, Markt – jedes Paar, das an zwei Stellen stand (gleiche Zahl, andere Sache = eigener Schlüssel) |
+
+Python-Seiten holen die Zahl mit `einstieg.vs("rueck")` → „+1,28 gegen +0,69 R“ (in den Modulen als `_m`), `zahl()`,
+`baender()`, `powerplay_reihe()`, `markt_zahl()`. Die Systemkarte (HTML) nimmt Platzhalter `{{V|S|Z|G:schlüssel:vs|mit|
+name|regel|Regel|baender|jung}}`, `{{P:reihe|voll|nah|median|treffer}}`, `{{M:surfen|see|haie|verlust}}`, `{{E:e1:…}}`;
+`einstieg.platzhalter` setzt sie beim Anzeigen ein. Der Wächter `regelkarte.aktualitaet()` (rot im Wachposten) meldet
+(1) abgelöste Begriffe, (2) unaufgelöste Platzhalter, (3) fehlende Felder der Karten und (4) jede Zahl der Karten, die
+außerhalb der Quelle als fester Text steht (`kopie_muster`). Neue Messung = Zahl in der Karte ändern, sonst nichts.
+
 ## Eine Quelle je Tatsache (12.11.2026, nach dem unabhängigen Prüf-Agenten)
 
 | Tatsache | eine Quelle | vorher daneben |

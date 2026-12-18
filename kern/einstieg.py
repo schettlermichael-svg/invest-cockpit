@@ -89,7 +89,7 @@ EINSTIEG_KARTE = {
                      "unter dem 10-Tage-Hoch, über der 50er, die kurze Linie noch über der langen"),
     "e2": dict(kurz="E2", name="Enge", r=1.05, r_jung=1.41, treffer=39, quelle="einstieg5",
                regel="Schwankung der letzten 5 Tage (ATR) unter 60 % der 50 Tage, Kurs über der 50er"),
-    "e3": dict(kurz="E3", name="Erwachen aus dem Mittelfeld", r=1.11, r_jung=1.31, treffer=40, quelle="einstieg68–70",
+    "e3": dict(kurz="E3", name="Erwachen aus dem Mittelfeld", r=1.11, r_jung=1.31, treffer=40, quelle="einstieg68–70", massstab=0.40,
                regel="Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts, vorher nicht ruhig; "
                      "trägt nur bei RS-Rang 50–69 (Maßstab dort +0,40 R)"),
     "e4": dict(kurz="E4", name="Neues Hoch nach langer Pause", r=0.73, r_jung=0.97, treffer=34, quelle="einstieg12",
@@ -104,6 +104,114 @@ EINSTIEG_KARTE = {
 }
 EINSTIEGE = {k: (x["kurz"], x["name"], x["r"]) for k, x in EINSTIEG_KARTE.items()}   # (Kürzel, Name, Ø R) für alle Seiten
 ABGELOEST = (("EP-Gap", "E3 Erwachen aus dem Mittelfeld", "14.12.2026"),)   # (alter Begriff, neuer, seit) – Wächter
+
+# ── Die eine Quelle, Teil 2 (Micky 18.12.2026: „dann let´s go“ – Verstärker, Zeichen, Stufen): Zeichen, Name, Regel in
+# Worten und gemessene Zahl stehen NUR hier. Python-Seiten holen sie über vs()/zahl(), die Systemkarte über Platzhalter
+# {{V:…}} {{P:…}} {{S:…}} {{M:…}} {{Z:…}}; der Wächter (regelkarte.aktualitaet) meldet jede Zahl dieser Karten, die
+# irgendwo sonst als fester Text steht, rot. mit/ohne = Ø R mit dem Zeichen gegen ohne (bzw. „statt“ bei Warnungen).
+VERSTAERKER_KARTE = {
+    "dreifach": dict(zeichen="▲▲▲", name="dreifacher Rückenwind", mit=1.04, ohne=0.67, abschnitte="4 von 4",
+                     basis="mit E1–E5 in der Truppe", quelle="einstieg22",
+                     regel="Kraft (Garde oder Angriff), Geld der Branche grün und führt aus der Korrektur – gibt es nur "
+                           "nach einer Korrektur des Markts"),
+    "rueck": dict(zeichen="🚩", name="Rückeroberung", mit=1.28, ohne=0.69, abschnitte="4 von 4",
+                  basis="mit E2, E5 oder E6", quelle="einstieg28",
+                  regel="die Front ist gefallen, eine ältere Stellung darüber wird zurückerobert"),
+    "flach": dict(zeichen="🪶", name="flacher Rücksetzer", mit=2.00, ohne=0.77, abschnitte="4 von 4", mit_jung=2.37,
+                  ohne_jung=0.87, basis="E1–E7 der Truppe", quelle="einstieg66",
+                  regel="seit dem Hoch des Laufs (ab dem Tief der Bewegung, Schwung ≥ 2 ATR) weniger als 15 % des Laufs "
+                        "abgegeben – Käufer halten den Kurs (Ebene Tag, nur die Truppe)"),
+    "k4h": dict(zeichen="✚4h", name="Kreuzung 50/200 auf 4 Stunden", mit=1.81, ohne=0.92, abschnitte="3 von 4",
+                basis="in der Truppe, Nov. 2024 – Nov. 2026", quelle="einstieg50",
+                regel="die 50er hat die 200er auf 4 Stunden nach oben gekreuzt (≤ 20 Handelstage)"),
+}
+POWERPLAY_KARTE = dict(r=(1.18, 1.26, 1.92, 3.65), treffer=(39, 43, 44, 54), median=0.40, zehn=(5, 18), voll=3, nah=2,
+                       quelle="einstieg66/71", basis="E1–E7 der Truppe, Gelände steigt, 2 Jahre")
+STUFEN_KARTE = {
+    "voll": dict(zeichen="🟢", name="volle Stufe", regel="Truppe Kraft, keine Haie (🏄 oder 🌊), Rang ≥ 70",
+                 mit=0.79, ohne=0.49, abschnitte="4 von 4", basis="E1–E7", quelle="einstieg48",
+                 baender=(("70–79", 0.73), ("80–89", 0.74), ("90+", 0.74)), baender_quelle="einstieg24"),
+    "schwach": dict(zeichen="🟡", name="schwächere Stufe", regel="Truppe Kraft, keine Haie, Rang unter 70", mit=0.70,
+                    ohne=0.74, wort="statt", quelle="einstieg24"),
+    "ohne": dict(zeichen="⚪", name="ohne gemessenen Vorteil", regel="Truppe ohne Kraft oder 🦈 Haie im Wasser",
+                 quelle="einstieg57"),
+}
+MARKT_KARTE = dict(surfen=0.79, see=0.73, haie=-0.16, haie_verlust=64, quelle="einstieg57/58")
+ZEICHEN_KARTE = {
+    "uebernahme": dict(zeichen="🤝", name="Übernahme", mit=0.87, ohne=0.71, n=327, quelle="einstieg62",
+                       regel="Kurs festgenagelt (Schwankung 5 Tage ≤ 1 %) – Überdehnung und Enge sagen dann nichts; "
+                             "wird gezeigt, nicht gesperrt"),
+    "ueberdehnt": dict(zeichen="⚠️", name="überdehnt", mit=0.16, ohne=0.42, wort="statt", abschnitte="3 von 4 hinten", quelle="einstieg41",
+                       regel="Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
+    "an50": dict(zeichen="↘", name="an der 50er", mit=0.46, ohne=0.23, wort="statt", quelle="einstieg18",
+                 regel="überdehnt gewesen, heute höchstens 1 ATR über der 50er oder sie berührt – Kauf dort wieder normal"),
+    "short": dict(zeichen="🐻", name="gefallener Anführer (Short)", mit=0.14, quelle="short_ab",
+                  regel="Short: gefallener Anführer, raus am Schluss von Tag 5"),
+}
+# Weitere gemessene Paare, die an mehr als einer Stelle der App stehen (Lesekarten, Kreuzungen, Warnungen, Markt):
+# Schlüssel → (mit, ohne, Wort, Quelle – leer, wo der App-Text keine nennt). Gleiche Zahlen, andere Sache = eigener Schlüssel.
+MESSUNGEN = {k: dict(mit=m, ohne=o, wort=w, quelle=q) for k, (m, o, w, q) in {
+    "schub": (1.84, 0.48, "gegen", "einstieg52"),              # Zweig-Schub als Verstärker
+    "kronleuchter": (0.81, 0.11, "gegen", "einstieg21"),       # Kronleuchter-Exit gegen Livermore + 20er-Notbremse
+    "dreifach_rueck": (1.65, 0.66, "gegen", "einstieg51"),     # ▲▲▲ und 🚩 zusammen, 10 Jahre
+    "fruehzeichen": (0.72, -0.13, "gegen", "einstieg56"),      # 🌅 MACD dreht oder Lowry-90-%-Tag in 🌊
+    "blut": (1.12, 0.36, "gegen", "einstieg22"),             # 🩸 Blut auf den Straßen, alle Titel
+    "rs_tempo": (0.57, 0.49, "gegen", ""),           # ⚡ RS-Tempo
+    "garde": (0.49, 0.42, "gegen", "einstieg33"),              # Garde als Karte
+    "vorhut": (0.34, 0.45, "gegen", "einstieg33"),             # Vorhut als Warnung
+    "lage_auf": (0.92, 0.75, "gegen", "einstieg27/28"),        # 📈 Lage Tag Aufwärtstrend
+    "key_price": (0.47, 0.42, "gegen", ""),          # 🔑 Key Price bestätigt
+    "e5_unter50": (0.66, 0.49, "gegen", "einstieg30"),         # E5 unter der 50er, über der 200er
+    "e7_alle": (0.61, 0.42, "gegen", "einstieg45"),            # E7 Kreuzung, alle Titel
+    "k50200_tag": (0.61, 0.42, "gegen", "einstieg42"),         # ✚ 50/200 am Tag, alle Titel
+    "k50200_tage": (1.21, 0.49, "gegen", "einstieg46"),        # ✚ 50/200 Tage 1–20, Truppe (bis)
+    "k50200_nah": (0.60, 0.42, "gegen", "einstieg42"),         # ↗ 50/200 naht, alle Titel
+    "k50200_nah_truppe": (1.23, 0.49, "gegen", "einstieg42"),
+    "k100350_tag": (0.70, 0.42, "gegen", "einstieg42"),        # ✚ 100/350 am Tag, alle Titel
+    "k100350_nah": (0.64, 0.42, "gegen", "einstieg42"),        # ↗ 100/350 naht
+    "k100350_nah_truppe": (0.98, 0.49, "gegen", "einstieg42"),
+    "k1040_tag": (1.18, 0.73, "gegen", "einstieg40"),          # ✚ 10/40 W in 4 Wochen, Truppe
+    "k1040_nah": (0.61, 0.42, "gegen", "einstieg42"),          # ↗ 10/40 W naht, alle Titel
+    "k1040_nah_truppe": (1.36, 0.49, "gegen", "einstieg42"),
+    "k4h_alle": (0.97, 0.72, "gegen", "einstieg50"),           # ✚ 50/200 auf 4 Stunden, alle Titel
+    "enge_w": (0.71, 0.42, "gegen", "einstieg40"),             # ◆ Enge der Woche
+    "am_hoch": (0.28, 0.47, "gegen", ""),            # 🔝 am Hoch (Warnung)
+    "tief25": (0.63, 0.36, "gegen", ""),             # ⤵ mehr als 25 % unter dem Hoch
+    "schwaeche": (0.30, 0.49, "gegen", ""),             # 📉 Schwäche in der Stärke (Warnung)
+}.items()}
+KARTEN = {"V": VERSTAERKER_KARTE, "S": STUFEN_KARTE, "Z": ZEICHEN_KARTE, "G": MESSUNGEN}
+
+
+def zahl(v, r=False):
+    """+1,28 · −0,16 (echtes Minus, Komma) – mit r=True „+1,28 R“."""
+    s = f"{v:+.2f}".replace(".", ",").replace("-", "−")
+    return s + " R" if r else s
+
+
+def vs(k, wort=None, jung=False):
+    """„+1,28 gegen +0,69 R“ eines Verstärkers, einer Stufe, eines Zeichens oder einer Messung aus der einen Quelle
+    (Wort aus der Karte: „statt“ bei Warnungen, sonst „gegen“)."""
+    x = next(kt[k] for kt in KARTEN.values() if k in kt)
+    wort = wort or x.get("wort", "gegen")
+    m, o = (x["mit_jung"], x["ohne_jung"]) if jung else (x["mit"], x["ohne"])
+    return f"{zahl(m)} {wort} {zahl(o)} R"
+
+
+def baender():
+    """„70–79 +0,73 · 80–89 +0,74 · 90+ +0,74 R“ (volle Stufe nach Rangband)."""
+    return " · ".join(f"{b} {zahl(v)}" for b, v in STUFEN_KARTE["voll"]["baender"]) + " R"
+
+
+def powerplay_reihe(wort=("ohne", "einer", "zwei", "drei oder vier")):
+    """„ohne +1,18 R · einer +1,26 · zwei +1,92 · drei oder vier +3,65 R; mit Gewinn 39 → 43 → 44 → 54 %, …“."""
+    p = POWERPLAY_KARTE
+    r = " · ".join(f"{w} {zahl(v)}" for w, v in zip(wort, p["r"])) + " R"
+    return (f'{r}; mit Gewinn {" → ".join(str(x) for x in p["treffer"])} %, im Powerplay als einzigem Median positiv '
+            f'({zahl(p["median"], True)}), 10 R oder mehr {p["zehn"][0]} → {p["zehn"][1]} %')
+
+
+def markt_zahl(k):
+    return zahl(MARKT_KARTE[k], True)
 
 
 def einstieg_zahl(k):
@@ -228,7 +336,37 @@ def platzhalter(text):
         z = lambda v: f"{v:+.2f}".replace(".", ",")
         return {"kurz": x["kurz"], "name": x["name"], "regel": x["regel"], "Regel": x["regel"][:1].upper() + x["regel"][1:],
                 "r": f'{z(x["r"])} R · 2024–26 {z(x["r_jung"])} R', "zahl": einstieg_zahl(m.group(1))}.get(m.group(2), m.group(0))
-    return re.sub(r"\{\{E:(e\d):(\w+)\}\}", ein, text)
+    text = re.sub(r"\{\{E:(e\d):(\w+)\}\}", ein, text)
+
+    def karte(m):                                         # {{V|S|Z|G:schlüssel:feld}}
+        x = KARTEN[m.group("art")].get(m.group("k"))
+        if not x:
+            return m.group(0)
+        f = m.group("feld")
+        if f in ("vs", "jung") and "ohne" in x:
+            return vs(m.group("k"), jung=f == "jung")
+        if f == "mit":
+            return zahl(x["mit"], True)
+        if f == "baender" and "baender" in x:
+            return baender()
+        if f == "Regel" and "regel" in x:
+            return x["regel"][:1].upper() + x["regel"][1:]
+        w = x.get(f)
+        return str(w) if isinstance(w, str) else m.group(0)
+
+    def pp(m):                                            # {{P:feld}}
+        p, f = POWERPLAY_KARTE, m.group(1)
+        return {"reihe": powerplay_reihe(("0", "1", "2", "3 oder 4")), "voll": zahl(p["r"][p["voll"]], True),
+                "nah": zahl(p["r"][p["nah"]], True), "median": zahl(p["median"], True),
+                "treffer": " → ".join(str(x) for x in p["treffer"]) + " %"}.get(f, m.group(0))
+
+    def mk(m):                                            # {{M:surfen|see|haie|verlust}}
+        if m.group(1) == "verlust":
+            return f'{MARKT_KARTE["haie_verlust"]} %'
+        return markt_zahl(m.group(1)) if m.group(1) in ("surfen", "see", "haie") else m.group(0)
+    text = re.sub(r"\{\{(?P<art>[VSZG]):(?P<k>\w+):(?P<feld>\w+)\}\}", karte, text)
+    text = re.sub(r"\{\{P:(\w+)\}\}", pp, text)
+    return re.sub(r"\{\{M:(\w+)\}\}", mk, text)
 
 
 def zahlen_tage(x, heute=None):
@@ -585,7 +723,7 @@ def schub_text(sb):
     return (f"⚡ Schubphase seit {pd.Timestamp(sb['tag']):%d.%m.%Y} (Tag {sb['tage'] + 1} von {SCHUB_GILT}): Zweig-Schub – "
             f"der Markt kippte in höchstens {SCHUB_FENSTER} Tagen von breitem Verkauf in breiten Kauf. Gemessen "
             f"(einstieg52/54): bei steigendem Gelände tragen Einstiege E1–E7 der Kraft mit Rang ≥ 70 in den {SCHUB_GILT} "
-            f"Tagen danach +1,84 R gegen +0,48 R ohne Schub (4 von 4, auch mit gelockerten Hürden). Vor dem steigenden "
+            f"Tagen danach {vs('schub')} ohne Schub (4 von 4, auch mit gelockerten Hürden). Vor dem steigenden "
             f"Gelände ist er kein Frühstart – das trug nur in einer einzigen Fassung an 2 Wenden.")
 
 
@@ -600,11 +738,12 @@ MARKT_MERKEN = 3600        # Sekunden: die Marktphase wird je Stunde einmal gere
 PHASEN = {"surfen": ("🏄", "Surfen – keine Haie, das Gelände steigt"),
           "see": ("🌊", "Unruhige See – Korrektur ohne Haie"),
           "haie": ("🦈", "Haie im Wasser – Bärenmarkt-Umfeld, bleib draußen")}
-PHASE_MESSUNG = {"surfen": "Einstiege E1–E7 der Kraft mit Rang ≥ 70 +0,79 R; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
-                 "see": "das Gelände steigt nicht, beide Wächter sind ruhig: Einstiege +0,73 R (fast wie bei steigendem "
+PHASE_MESSUNG = {"surfen": f"Einstiege E1–E7 der Kraft mit Rang ≥ 70 {markt_zahl('surfen')}; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
+                 "see": f"das Gelände steigt nicht, beide Wächter sind ruhig: Einstiege {markt_zahl('see')} (fast wie bei steigendem "
                         "Gelände), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage; 2024–26 sogar +0,99 "
                         "gegen +0,90 R bei steigendem Gelände (einstieg62)",
-                 "haie": "das Gelände steigt nicht und ein Wächter ist laut: Einstiege −0,16 R, 64 % mit vollem Verlust, "
+                 "haie": f"das Gelände steigt nicht und ein Wächter ist laut: Einstiege {markt_zahl('haie')}, "
+                         f"{MARKT_KARTE['haie_verlust']} % mit vollem Verlust, "
                          "S&P-Absturz ≥ 10 % in 60 Tagen an 43 % der Tage; 2024–26 gab es kein 🦈 – für die jüngste Zeit ungeprüft "
                          "(einstieg62)"}
 _MARKT = {}
@@ -712,10 +851,10 @@ def stufe(t, x, steigt):
     if fehlt:
         return "ohne", "ohne gemessenen Vorteil: " + ", ".join(fehlt)
     if set(t.get("arten") or [t["art"]]) == {"e3"}:
-        return "voll", f"Truppe Kraft, keine Haie, Rang {rang} – E3 im Mittelfeld (einstieg69/70: +1,11 gegen +0,40 R)"
+        return "voll", f"Truppe Kraft, keine Haie, Rang {rang} – E3 im Mittelfeld (einstieg69/70: {zahl(EINSTIEG_KARTE['e3']['r'])} gegen {zahl(EINSTIEG_KARTE['e3']['massstab'], True)})"
     if rang is not None and rang >= RANG_VOLL:
         return "voll", f"Truppe Kraft, keine Haie, Rang {rang}"
-    return "schwach", f"Truppe Kraft, keine Haie, Rang {rang if rang is not None else '–'} (unter 70: +0,70 statt +0,74 R)"
+    return "schwach", f"Truppe Kraft, keine Haie, Rang {rang if rang is not None else '–'} (unter 70: {vs('schwach')})"
 
 
 # ── Vorwärts-Protokoll (Micky 02.12.2026): die echte Bestätigung kommt erst mit neuen Daten. Jeder Einstieg des

@@ -20,6 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 
 from masse import JAHR_TAGE
+from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 
 KURSE_MIN = 60                  # Technik: darunter weder Base noch Kreislauf
 TRADE_FELDER = ("art", "arten", "name", "zeichen", "richtung", "einstieg", "stopp", "pivot", "risiko", "ampel", "wartet",
@@ -414,7 +415,7 @@ def heisse():
     mk = einstieg.markt()
     sb = gw.get("schub")
     zeilen = [f"{mk['zeichen']} Marktphase (Tag): {mk['name']}" if mk else "Marktphase unbekannt – keine Kurse"] + \
-             ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Gelände gemessen +1,84 gegen +0,48 R"] if sb else []) + \
+             ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Gelände gemessen {_m('schub')}"] if sb else []) + \
              ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["🐻 Short: heute kein neuer gefallener Anführer"]) + \

@@ -8,6 +8,8 @@ import pandas as pd
 
 from gestaltung import (BLAU, GELB, GRUEN, KARTE, PUNKT_KLEIN, RAND, ROT, TEXT, TEXT_2, TEXT_3, karte, punkt, seite,
                         t, zahl)
+from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
+from einstieg import VERSTAERKER_KARTE as _V, zahl as _zahl  # noqa: E402
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 
@@ -201,7 +203,7 @@ def einstieg_karten(r):
           f'Lage {ampel} {t(wort)}']
     if livermore.rueckeroberung(df):                                       # 🚩 Rückeroberung (einstieg28, 04.12.2026)
         k1.append(f'<b style="color:{GRUEN}">🚩 Rückeroberung</b> – die Front ist gefallen, eine ältere Stellung steht noch '
-                  f'darüber · mit E2, E5 oder E6 gemessen +1,28 R gegen +0,69 R')
+                  f'darüber · mit E2, E5 oder E6 gemessen {_m("rueck")}')
     if einstieg.uebernahme(df):                                        # 🤝 festgenagelt (03.12.2026)
         k1.append(f'<b style="color:{GELB}">🤝 Übernahme?</b> – Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und höchstens '
                   f'ein Drittel der üblichen): E2 Enge und die Überdehnung sagen hier nichts')
@@ -342,7 +344,7 @@ def _key_price(r):
     if not (kp and kp["nb"] and nb):
         return ""
     gleich = kp["nb"].get("trend") == nb.get("trend")
-    return (f'🔑 Key Price (Karte, kein Befehl: bestätigt +0,47 gegen +0,42 R, 3 von 4) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
+    return (f'🔑 Key Price (Karte, kein Befehl: bestätigt {_m("key_price")}, 3 von 4) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
             + ("✓ bestätigt den Trend" if gleich else "✗ bestätigt den Trend nicht – vielleicht ein Einzelfall"))
 
 
@@ -389,7 +391,7 @@ def lagebericht(r):
     be = bericht.alle(r)
     ebenen_ = "".join(_ebene_html(n, b) for n, b in be.items())
     mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Karte, kein '
-             f'Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil</div>'
+             f'Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt ({_m("lage_auf")}) und 🚩 Rückeroberung ({_zahl(_V["rueck"]["mit"], True)}) – Front, Kanten und Livermores Einstieg ohne Vorteil</div>'
              f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>')
     return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(r)) + _block(_story_html(r)))
 

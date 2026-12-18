@@ -23,6 +23,10 @@ hat oder ein Setup des Kartentischs nicht auf der Karte steht; gelb, wenn eine M
 Regel = erst hier eintragen, dann bauen.
 """
 import importlib
+from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
+from einstieg import MARKT_KARTE as _MK, POWERPLAY_KARTE as _PK, VERSTAERKER_KARTE as _V, baender as _baender, zahl as _zahl  # noqa: E402
+_pp = {"voll": _zahl(_PK["r"][_PK["voll"]], True), "nah": _zahl(_PK["r"][_PK["nah"]], True),
+       "t_voll": _PK["treffer"][_PK["voll"]], "t_ohne": _PK["treffer"][0], "median": _zahl(_PK["median"], True)}
 
 # ── Kästen ──────────────────────────────────────────────────────────────────────────────────────────────────────
 # zustand: früher der Zustand der Auktions-Maschine (entfernt 23.11.2026); heute None
@@ -272,7 +276,7 @@ BEREICHE = [
                                                 "Livermore, 20er, Zirkel und Reibung sind Zeichen), Minervini (Klumpen, Verlustbremse)",
          regel="Stopp beim Kauf = 3 ATR unter dem Kauf (Einstieg E1–E5; beim gefallenen Anführer über dem Erholungshoch; Vorgabe im Formular mit Stückzahl). Danach "
                "der Kronleuchter-Exit: Stopp 8 ATR unter dem höchsten Schluss seit dem Kauf, er steigt nur und steht im Markt "
-               "(Tief berührt = raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage), in 4 "
+               f"(Tief berührt = raus). Gemessen {_m('kronleuchter')} für Livermore + 20er-Notbremse (Median 4 Tage), in 4 "
                "von 4 Abschnitten vorn; Klimax als Ausstieg kostet in allen Paarungen Ertrag. Zeichen ohne Befehl: "
                "Livermores Regel 10b / 10e, Schluss unter dem 20er, Zirkel (✓ Jahreszeit 2 ohne 🍂 bzw. Wechsel 1 → 2, sonst ⚠) und "
                "Reibung (Mauer, 🧲 Absorption bei Shorts, Klimax). Short (gefallener Anführer): Stopp über dem Erholungshoch, raus am Schluss von Tag 5 (gemessen). Zwei eigenständige Positionen (Micky 29.11.2026), "
@@ -319,7 +323,7 @@ BEREICHE = [
                "darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn (🚀 1,61, ⚡ 1,50, Rang ≥ 90 1,48, ⭐ 1,39, "
                "Zahlen grün 1,35, 🏜️ 1,27 – jeweils gegen die übrigen). Zahlen grün ist darum raus. ▲▲▲ gibt es nur, "
                "solange nach einer Korrektur des Markts das Fenster offen ist. Mit E1–E5 (einstieg22, 03.12.2026, Kronleuchter-Exit): "
-               "in der Truppe ▲▲▲ +1,04 R gegen +0,67 ohne, in 4 von 4 Abschnitten vorn; alle Titel +1,05 gegen +0,53, 4 von 4.",
+               f"in der Truppe ▲▲▲ {_m('dreifach')} ohne, in 4 von 4 Abschnitten vorn; alle Titel +1,05 gegen +0,53, 4 von 4.",
          messung=["rueckenwind.dreifach", "zirkel.dreifach", "rueckenwind_seite.dreifach_liste",
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
@@ -341,8 +345,8 @@ BEREICHE = [
                "oder in 3 von 4 mit mindestens +0,10 R – und im neuesten Abschnitt 2024–26 vorn, wo er prüfbar ist (Housel-Regel, "
                "10.12.2026); Karte bei 3 von 4 mit kleinerem Abstand; Warnungen spiegelbildlich "
                "(einstieg27–39). Raus 05.12.2026: Volumen-Spalte (🏜️ trocken ohne Vorteil, 🧲 Absorption nur Karte), ⚡ RS-Tempo "
-               "aus der RS-Spalte (+0,57 gegen +0,49 R, 3 von 4 – Karte auf der Titelseite), 🟡 Einzelkämpfer/Vorhut und 🔴 Rückzug "
-               "in der Kraft-Spalte (einstieg33: Einzelkämpfer +0,39, Rückzug +0,44 R ohne Unterschied, Vorhut +0,34 gegen +0,45 als "
+               f"aus der RS-Spalte ({_m('rs_tempo')}, 3 von 4 – Karte auf der Titelseite), 🟡 Einzelkämpfer/Vorhut und 🔴 Rückzug "
+               f"in der Kraft-Spalte (einstieg33: Einzelkämpfer +0,39, Rückzug +0,44 R ohne Unterschied, Vorhut {_m('vorhut')} als "
                "Warnung). Bis 05.12.2026: Titel · Einstieg · ⚔️ Kraft · RS (⭐ ⚡ Pfeil) · Momentum (🚀) · 💰 Nachschub · Volumen "
                "(🏜️ 🧲) · 📅 Zahlen. Gemessen ohne Unterschied und darum raus (Long-Setups, Tag, "
                "10 Jahre, robust, E70; alle 1,23): Lage 🟢 1,23 / 🟡 1,23 · Jahreszeit 1,17–1,27 ohne Ordnung · Halt 🏰 1,25 / "
@@ -356,7 +360,7 @@ BEREICHE = [
          regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
                "nichts. Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70): VIX-Rang ab 80 1,62 · 50–80 1,25 · unter 50 1,10; "
                "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). E1–E5 mit Kronleuchter-Exit (einstieg22, "
-               "03.12.2026): alle Titel +1,12 R gegen +0,36, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
+               f"03.12.2026): alle Titel {_m('blut')}, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
          messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Kanalchart aller Ebenen (Entwurf 5)", quelle="Micky 05.12.2026: „eigentlich kann man alles anhand eines Kanals und mit "
@@ -373,9 +377,9 @@ BEREICHE = [
                "Werkzeug, Lesekarte – kein Zeichen (AVWAP ohne Edge einstieg23, Profil-Regeln höchstens Karte einstieg32). Unten Volumen "
                "und RS-Linie mit ● ⭐ und ■ 🥷. Kurs, Volumen und RS genau untereinander; Skizze unter dem Chart: Zahlen von heute (Kanal mit Lage des Kurses, 100er über/unter der 350er, Warnzone von–bis), Lage und Warnung der Liste und – seit 06.12.2026 statt einer Legende (Micky: „dann gehe alles durch“) – die Zeichen, die im Chart stehen, je Zeichen das letzte mit Datum und die Anzahl im Bild (kanalchart._im_chart; auf der Woche ✚ ↗ ◆ 10/40). Unter der Kanal-Zeile, was der Kanal für diesen Titel heißt (kanalchart._kanal_bedeutung, Micky 06.12.2026): grün E5/E1, schon drin kein Verkaufsgrund; grau Kauf trägt gemessen nicht (einstieg30: +0,11 R, 0 von 4); andere Ebenen ungemessen. Raus aus "
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
-               "E4-Linie, Flagge (die Überdehnungslinie seit 05.12.2026 abends wieder drin: 350er dünn und „überdehnt ab“ = 350er + 10 ATR 20 rot gestrichelt, nach einstieg41 – die 350er trennt als einzige Linie, Kauf ab 10 ATR +0,16 statt +0,42 R). Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
+               f"E4-Linie, Flagge (die Überdehnungslinie seit 05.12.2026 abends wieder drin: 350er dünn und „überdehnt ab“ = 350er + 10 ATR 20 rot gestrichelt, nach einstieg41 – die 350er trennt als einzige Linie, Kauf ab 10 ATR {_m('ueberdehnt')}). Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
                "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne ⭐/🥷; die Skizze "
-               "sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe +1,81 gegen +0,92 R und über alle Titel +0,97 gegen +0,72 R, je 3 von 4 (berichtigt 07.12.2026: ohne Scheinkreuzungen am Entstehungstag der 200er) – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
+               f"sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe {_m('k4h')} und über alle Titel {_m('k4h_alle')}, je 3 von 4 (berichtigt 07.12.2026: ohne Scheinkreuzungen am Entstehungstag der 200er) – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
                "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten und Zeichenleiste ist seit "
                "05.12.2026 entfernt.",
          messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._im_chart", "kanalchart._kanal_lage", "kanalchart._kanal_bedeutung", "kanalchart._skizze_ebene", "kanalchart.kerzen",
@@ -390,7 +394,7 @@ BEREICHE = [
                "↗ 50/200 · ↗ 100/350 (Kreuzung bei gleichem Tempo der letzten 5 Tage in ≤ 10 Tagen) · ↗ 10/40 W (≤ 4 Wochen); "
                "bei ↗ die Spalte „Kreuzung“ (in ≈ n Tagen bzw. Wochen); dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
                "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, kurze Linie oben, der erste Rücksetzer kam noch nicht – seit 06.12.2026 geprüft, vorher zählte auch, wer schon zurückgesetzt hatte). Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
-               "Gemessen einstieg42 (alle Titel +0,59 bis +0,70 R gegen +0,42; Truppe +0,98 bis +1,36 gegen +0,49). Nur "
+               f"Gemessen einstieg42 (alle Titel +0,59 bis {_m('k100350_tag')}; Truppe +0,98 bis {_m('k1040_nah_truppe')}). Nur "
                "Long: die Kreuzungen nach unten tragen weder als Warnung (einstieg42: +0,37 gegen +0,42 R) noch als Short "
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
          messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite.kreuz_kacheln", "rueckenwind_seite._kontext",
@@ -412,9 +416,9 @@ BEREICHE = [
                "Gelände steigt nicht, ein Wächter laut. Wächter Zinsdruck: IEF unter seiner 200er, die tiefer steht als vor 20 "
                "Tagen; Wächter Arbeitsmarkt: Erstanträge (FRED ICSA) im 4-Wochen-Schnitt ≥ 15 % über dem Tief der 52 Wochen, "
                "eine Woche später bekannt. Stufe der Einstiege: 🏄 und 🌊 wie bisher „Gelände steigt“, 🦈 = ⚪. Gemessen "
-               "(einstieg57/58): Einstiege 🏄 +0,79 R, 🌊 +0,73 R, 🦈 −0,16 R (64 % voller Verlust); S&P-Absturz ≥ 10 % in 60 "
+               f"(einstieg57/58): Einstiege 🏄 {_zahl(_MK['surfen'], True)}, 🌊 {_zahl(_MK['see'], True)}, 🦈 {_zahl(_MK['haie'], True)} ({_MK['haie_verlust']} % voller Verlust); S&P-Absturz ≥ 10 % in 60 "
                "Tagen: 🦈 43 %, 🌊 13 %; Alarm 2008 am 07.01.08, 2022 am 11.02.22. 🌅 Frühzeichen (MACD dreht unter null "
-               "oder Lowry-90-%-Tag) in 🌊: +0,72 gegen −0,13 R (einstieg56). Housel-Regel (einstieg62): 2024–26 kein 🦈 – "
+               f"oder Lowry-90-%-Tag) in 🌊: {_m('fruehzeichen')} (einstieg56). Housel-Regel (einstieg62): 2024–26 kein 🦈 – "
                "jüngst ungeprüft; 🏄 gegen 🌊 2024–26 +0,90 gegen +0,99 R (das Gelände allein trennt jüngst nicht, die "
                "Trennung trägt der Hai-Radar); 🌅 in 🌊 2024–26 +1,13 gegen +0,63 R. Kein Haifischkäfig (einstieg60: 🌅, ▲▲▲ + 🚩, "
                "RS-Linie am Hoch, 200er steigt – keiner über 0); RS-Linie am Hoch bei 🦈 sagt die Leader nach dem Wechsel "
@@ -430,7 +434,7 @@ BEREICHE = [
          "an, bevor die masse es sieht“ – gewählt: „Verstärker + Frühstart“, auf Powerplay getrennt zeigen; abends: „frühstart "
          "zurückstufen“ (einstieg54)",
          regel="Zweig-Schub im Revier: 10-Tage-EMA von Steigende ÷ (Steigende + Fallende) springt in ≤ 10 Tagen von < 0,40 "
-               "auf > 0,615; 60 Handelstage Schubphase. Verstärker: E1–E7 Kraft · Rang ≥ 70 +1,84 gegen +0,48 R (4 von 4); "
+               f"auf > 0,615; 60 Handelstage Schubphase. Verstärker: E1–E7 Kraft · Rang ≥ 70 {_m('schub')} (4 von 4); "
                "Kein Frühstart: vor dem Gelände +1,81 R nur in der Fassung 40 → 61,5 % an 2 Wenden, jede gelockerte Hürde fällt "
                "in den Bärenmarkt 2022 (einstieg54); als Verstärker tragen auch die Nachbarn. Kredit, VIX, Breite, A/D-Linie, Deemer, "
                "Lowry, Risikoappetit und MACD tragen nicht (einstieg52/53). 2024–26 +2,23 gegen +0,55 R (einstieg62).",
@@ -444,11 +448,12 @@ BEREICHE = [
          regel="Truppe = Garde oder Angriff mit Rang ≥ 70. Verstärker: ✚4h (50er über der 200er auf 4 Stunden, Kreuzung "
                "≤ 20 Handelstage), ▲▲▲, 🚩 Rückeroberung (Tag, für die Truppe im Nachtlauf gerechnet) und seit 13.12.2026 🪶 "
                "flacher Rücksetzer (Tag: seit dem Hoch des Laufs – ab dem Tief der Bewegung, Schwung ≥ 2 ATR, Lauf ≥ 4 ATR – "
-               "weniger als 15 % des Laufs abgegeben; einstieg66: E1–E7 der Truppe +2,00 gegen +0,77 R, 4 von 4, 2024–26 +2,37 "
-               "gegen +0,87, unabhängig von ▲▲▲ und 🚩; Fibonacci-Stufen tragen nicht, einstieg65). Mindestens 3 von 4 = "
-               "Powerplay (+3,65 R, 54 % mit Gewinn statt 39 %, Median +0,40 R – einstieg71; rund 5 Fälle je Woche), 2 von 4 = nähert sich (+1,92 R); alle vier sind selten (0,7 je Woche). "
+               f"weniger als 15 % des Laufs abgegeben; einstieg66: E1–E7 der Truppe {_m('flach')}, 4 von 4, 2024–26 "
+               f"{_m('flach', jung=True)}, unabhängig von ▲▲▲ und 🚩; Fibonacci-Stufen tragen nicht, einstieg65). Mindestens 3 von 4 = "
+               f"Powerplay ({_pp['voll']}, {_pp['t_voll']} % mit Gewinn statt {_pp['t_ohne']} %, Median {_pp['median']} – einstieg71; rund 5 Fälle je Woche), "
+               f"2 von 4 = nähert sich ({_pp['nah']}); alle vier sind selten (0,7 je Woche). "
                "Vorher (08.–13.12.): alle drei = Powerplay, 2 von 3 = nähert sich. einstieg51: Truppe E1–E7, 2 Jahre: 0 +1,18 · 1 +1,29 · 2 +2,15 (3 von 4) · 3 +3,29 R "
-               "(4 von 4); 10 Jahre ▲▲▲ + 🚩 +1,65 gegen +0,66 R (4 von 4). Steigt das Gelände nicht, trägt es nicht (▲▲▲ "
+               f"(4 von 4); 10 Jahre ▲▲▲ + 🚩 {_m('dreifach_rueck')} (4 von 4). Steigt das Gelände nicht, trägt es nicht (▲▲▲ "
                "+0,07, 🚩 −0,19 R); in 🌊 ohne Haie aber schon: 2024–26 ▲▲▲ +3,08 (n 39), 🚩 +1,63 (n 97) gegen +0,82 R "
                "(einstieg62); kein Frühindikator trägt (8 geprüft).",
          messung=["rueckenwind.POWERPLAY_RANG", "rueckenwind.POWERPLAY_NAH", "rueckenwind.POWERPLAY_VOLL",
@@ -466,7 +471,7 @@ BEREICHE = [
                "(einstieg62): Fall 1 – ▲▲▲, 🚩, ▲▲▲ + 🚩 addieren sich, ✚4h, Zweig-Schub, 🌅 in 🌊, E1–E7 (E3 und E5 knapp), "
                "Rang ≥ 70 (knapp), Kronleuchter 8 ATR gegen den Maßstab, 🩸 auf Marktebene. Fall 2 – das Gelände allein "
                "(🏄 +0,90 gegen 🌊 +0,99 R; ist seit 08.12. keine Bedingung mehr, die Stufe liest den Hai-Radar) und die "
-               "🤝-Sperre für E2/E5 (2024–26 mit 🤝 +0,87 gegen +0,71 R, n 327 – aufgehoben, 🤝 nur gezeigt). Fall 3 – 🦈 "
+               f"🤝-Sperre für E2/E5 (2024–26 mit 🤝 {_m('uebernahme')}, n 327 – aufgehoben, 🤝 nur gezeigt). Fall 3 – 🦈 "
                "(2024–26 keine Haie).",
          messung=[], pruefer=[], luecke="kein Prüfer – Maßstab der Messungen"),
     dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
@@ -568,7 +573,7 @@ BEREICHE = [
          regel="Woche, Tag, 4 Stunden (wie TradingView: 9:30–13:30 und 13:30–16:00 New York, aus 30 Minuten) und Stunde "
                "je eine kurze Karte aus Livermores Notizbuch auf den Kerzen der Ebene: Kerze mit Datum, Lage (🟢 Vormarsch · "
                "🟡 Gefechtspause · 🔴 Rückzug), Front und Unterkante, nächste Decke und nächster Boden. Gekennzeichnet als "
-               "„Karte, kein Befehl“ – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil (05.12.2026; vorher stand hier fälschlich „ungemessen“). Entfallen 04.12.2026: Leiter, Treppe, alte Plattform, Abpraller, Drittel und Chop, Abstand zum "
+               f"„Karte, kein Befehl“ – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt ({_m('lage_auf')}) und 🚩 Rückeroberung ({_zahl(_V['rueck']['mit'], True)}) – Front, Kanten und Livermores Einstieg ohne Vorteil (05.12.2026; vorher stand hier fälschlich „ungemessen“). Entfallen 04.12.2026: Leiter, Treppe, alte Plattform, Abpraller, Drittel und Chop, Abstand zum "
                "52-Wochen-Hoch in der Woche (eine Zahl: „Hoch“ in der Strömung, Schlusskurs), Gegenzeichen, Einigkeit im "
                "Urteil, Kante und Short-Kante unter „Beobachten“.",
          messung=["bericht.alle", "bericht.ebene", "bericht.saetze", "bericht.kurzurteil", "tiefe.vier_stunden",
@@ -604,18 +609,18 @@ BEREICHE = [
                "einstieg69/70: +1,11 gegen +0,40 R, 3 von 4, 2024–26 +1,31 R, n 72; ruhige Titel +0,42 – der Dornröschen-EP trägt nicht, einstieg68; "
                "vorher E3 EP-Gap in der Stärke, Rang ≥ 70 2024–26 nur +0,49 gegen +0,41 R) · E4 erstes 52-Wochen-Schlusshoch nach Base ≥ 120 Tage · E5 leiser Rücksetzer "
                "(1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er – seit 05.12.2026, vorher über der 50er; einstieg30: unter der "
-               "50er über der 200er in der Truppe +0,66 gegen +0,49 R, 4 von 4 –, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
+               f"50er über der 200er in der Truppe {_m('e5_unter50')}, 4 von 4 –, Volumen 3 Tage unter 70 % des 50-Tage-Schnitts) · E6 Flagge "
                "(04.12.2026: erster Schluss über dem Flaggenhoch, Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage, Rückgang "
                "≤ 25 % und ≤ ½ Stange, über der 50er, Volumen über dem 50-Tage-Schnitt; Truppe +0,45 R nach 70 T, mit "
                "Kronleuchter-Exit +0,77) · E7 Kreuzung (05.12.2026: Kauf am Tag der Kreuzung 50/200 oder 100/350 bzw. am Ende "
-               "der Kreuzungswoche 10/40, Regel wie ✚; einstieg45: +0,86 R alt, Kronleuchter Truppe +1,16, alle +0,61 gegen +0,42; "
+               f"der Kreuzungswoche 10/40, Regel wie ✚; einstieg45: +0,86 R alt, Kronleuchter Truppe +1,16, alle {_m('e7_alle')}; "
                "91–93 % setzen danach zurück, der Rücksetzer – E1 – ist nicht stärker, einstieg44). 🤝 Übernahme sperrte E2 und E5 vom 04.12. bis 10.12.2026 (einstieg24: mit 🤝 −1,57 R, ohne +0,58); Housel-Regel "
-               "(einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 – nur noch gezeigt. Stufe "
+               f"(einstieg62): 2024–26 mit 🤝 {_m('uebernahme')} (n 327) – nur noch gezeigt. Stufe "
                "(04.12.2026, einstieg24 mit Kronleuchter-Exit): 🟢 voll = Truppe Kraft (Klasse 1–2), Gelände steigt (S&P "
-               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen; einstieg48: unter 12 Fassungen mit die beste – Trennung +0,73 R, Puffer 1 % +0,77 nur durch −1…0 % mit 1 von 4, Nasdaq gleich, 50er und Breite trennen nicht), Rang ≥ 70 (70–79 +0,73 · 80–89 +0,74 · "
-               "90+ +0,74 R) · 🟡 schwächer = dasselbe mit Rang unter 70 (+0,70) · ⚪ ohne gemessenen Vorteil, mit Grund "
-               "(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ (+1,04, 4 von 4), 🪶 flacher Rücksetzer (einstieg66, +2,00 gegen +0,77 R) und 🚩 Rückeroberung (einstieg28: Front gefallen, "
-               "ältere Stellung darüber, +1,28 gegen +0,69 R, 4 von 4; trägt in E2, E5, E6), dann Enge 0,5–0,8 (+1,07 / +0,85, "
+               "500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen; einstieg48: unter 12 Fassungen mit die beste – Trennung +0,73 R, Puffer 1 % +0,77 nur durch −1…0 % mit 1 von 4, Nasdaq gleich, 50er und Breite trennen nicht), Rang ≥ 70 ("
+               f"{_baender()}) · 🟡 schwächer = dasselbe mit Rang unter 70 ({_m('schwach')}) · ⚪ ohne gemessenen Vorteil, mit Grund "
+               f"(Rang ≥ 90 ohne Kraft nur +0,56). Folge in der Stufe: ▲▲▲ ({_m('dreifach')}, 4 von 4), 🪶 flacher Rücksetzer (einstieg66, {_m('flach')}) und 🚩 Rückeroberung (einstieg28: Front gefallen, "
+               f"ältere Stellung darüber, {_m('rueck')}, 4 von 4; trägt in E2, E5, E6), dann Enge 0,5–0,8 (+1,07 / +0,85, "
                "3 von 4), Rest; Rang und E-Nummer ordnen nicht. Vorher (02.12.): voll erst ab Rang 90, gemessen mit festem "
                "Ausstieg nach 70 Tagen. Damals (02.12.) gemessen in der Spitzengruppe, Truppe Kraft, Gelände steigt (Ø R, "
                "Gewinne bei 10 R gekappt; beliebiger Tag +0,16 / +0,38): E1 +0,43 / +0,86 · E2 +0,33 / +0,83 · altes E3 +0,32 / "
@@ -630,7 +635,7 @@ BEREICHE = [
          regel="Schwankung der letzten 5 Tage höchstens 1 % des Kurses und höchstens ein Drittel der üblichen (Median des "
                "Jahres davor ohne die letzten 20 Tage), Spanne der Schlusskurse 5 Tage höchstens 3 % → 🤝 Übernahme? am "
                "Einstieg, in der Spalte Überdehnung, im Überdehnungsblock und in Karte 1. Gezeigt, nicht gefiltert (die Sperre für "
-               "E2/E5 vom 04.12. ist seit 10.12.2026 aufgehoben: 2024–26 mit 🤝 +0,87 gegen +0,71 R, einstieg62); "
+               f"E2/E5 vom 04.12. ist seit 10.12.2026 aufgehoben: 2024–26 mit 🤝 {_m('uebernahme')}, einstieg62); "
                "geprüft an SLN (Merck KGaA), SGRY (HealthSpan), PTC (Schneider), QGEN (EQT), PAG (Penske/Mitsui) und ITGR, TECH, UTZ, HZO. Nicht gemessen in R.",
          messung=["einstieg.uebernahme", "rueckenwind._uebernahme"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Überdehnung (350er + 10 ATR)", quelle="Curtis Faith, Way of the Turtle (2007): ATR Channel Breakout "
@@ -638,7 +643,7 @@ BEREICHE = [
          "Überdehnung zubewegt … ob normalisiert“)",
          regel="Abstand des Tagesschlusses zur 350-Tage-Linie in ATR 20 (Wilder). ⚠️ überdehnt ab 10 ATR: dort zu kaufen "
                "ist der schlechteste Einstieg (+0,23 statt +0,41 R nach 70 T, 3 von 4 Abschnitten; heutiges Maß einstieg41: "
-               "+0,16 statt +0,42 R), ein Short verliert "
+               f"{_m('ueberdehnt')}), ein Short verliert "
                "trotzdem (−0,24 R). ⏳ wirkt nach (bis 05.12.2026 ⚠️), bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
                "normalisiert 20 Tage ab der Berührung (Kauf dort +0,45 R); ↗ nähert sich bei 7–10 ATR (nur Hinweis, "
                "+0,52 R). ↘ an der 50er: wirkt nach und heute höchstens 1 ATR über der 50er, oder heute normalisiert "
@@ -759,6 +764,7 @@ def aktualitaet():
     import einstieg
     hier = os.path.dirname(os.path.abspath(__file__))
     aus = []
+    kopien = kopie_muster()
     dateien = dict(_quellen())
     dateien["app"] = os.path.normpath(os.path.join(hier, "..", "app.py"))
     for m, pfad in dateien.items():
@@ -767,12 +773,15 @@ def aktualitaet():
                 if isinstance(k, (ast.Module, ast.FunctionDef, ast.ClassDef)) and k.body
                 and isinstance(k.body[0], ast.Expr) and isinstance(k.body[0].value, ast.Constant)}
         eigen = {id(c) for k in baum.body if isinstance(k, ast.Assign) and any(
-            isinstance(tg, ast.Name) and tg.id == "ABGELOEST" for tg in k.targets) for c in ast.walk(k)}
+            isinstance(tg, ast.Name) and tg.id in QUELL_NAMEN for tg in k.targets) for c in ast.walk(k)}
         for n in ast.walk(baum):
             if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in doku and id(n) not in eigen:
                 for alt, neu, _ in einstieg.ABGELOEST:
                     if alt in n.value and neu not in n.value and "alt" not in n.value.lower():
                         aus.append((m, n.lineno, f"abgelöster Begriff „{alt}“ (seit {_} „{neu}“)"))
+                for k, muster in kopien:
+                    if muster.search(n.value):
+                        aus.append((m, n.lineno, f"Kopie der Zahl von „{k}“ – aus der einen Quelle holen (einstieg.vs/zahl)"))
     ordner = os.path.normpath(os.path.join(hier, "..", "oberflaeche"))
     for f in sorted(os.listdir(ordner)):
         if not f.endswith(".html"):
@@ -784,12 +793,51 @@ def aktualitaet():
                     umgebung = zeile[max(0, fund.start() - 200):fund.end() + 200]
                     if neu not in umgebung:
                         aus.append((f, nr, f"abgelöster Begriff „{alt}“ (seit {seit} „{neu}“): …{zeile[max(0, fund.start() - 40):fund.end() + 40]}…"))
-        for fund in re.findall(r"\{\{E:[^}]*\}\}", einstieg.platzhalter(text)):
+        for fund in re.findall(r"\{\{[EVSZGPM]:[^}]*\}\}", einstieg.platzhalter(text)):
             aus.append((f, 0, f"Platzhalter {fund} löst die eine Quelle nicht auf"))
+        for nr, zeile in enumerate(text.splitlines(), 1):
+            for k, muster in kopien:
+                for fund in muster.finditer(zeile):
+                    aus.append((f, nr, f"Kopie der Zahl von „{k}“ – Platzhalter verwenden: …{zeile[max(0, fund.start() - 40):fund.end() + 10]}…"))
     for k, x in einstieg.EINSTIEG_KARTE.items():
         for feld in ("kurz", "name", "regel", "r", "r_jung", "treffer", "quelle"):
             if x.get(feld) in (None, ""):
                 aus.append(("einstieg", 0, f"{k}: {feld} fehlt in EINSTIEG_KARTE"))
+    for name, karte, felder in (("VERSTAERKER_KARTE", einstieg.VERSTAERKER_KARTE, ("zeichen", "name", "regel", "mit", "ohne", "quelle")),
+                                ("STUFEN_KARTE", einstieg.STUFEN_KARTE, ("zeichen", "name", "regel", "quelle")),
+                                ("ZEICHEN_KARTE", einstieg.ZEICHEN_KARTE, ("zeichen", "name", "regel", "mit", "quelle")),
+                                ("MESSUNGEN", einstieg.MESSUNGEN, ("mit", "ohne", "wort"))):
+        for k, x in karte.items():
+            for feld in felder:
+                if x.get(feld) in (None, ""):
+                    aus.append(("einstieg", 0, f"{k}: {feld} fehlt in {name}"))
+    return aus
+
+
+QUELL_NAMEN = ("ABGELOEST", "EINSTIEG_KARTE", "VERSTAERKER_KARTE", "POWERPLAY_KARTE", "STUFEN_KARTE", "MARKT_KARTE",
+               "ZEICHEN_KARTE", "MESSUNGEN")
+
+
+def kopie_muster():
+    """Die Zahlen der einen Quelle als Suchmuster (Micky 18.12.2026): jedes gemessene Paar „+1,28 gegen +0,69“ (mit
+    oder ohne R), die Powerplay-Reihe, die Rangbänder und die Hai-Zahl. Steht eines davon außerhalb der Quelle als
+    fester Text, ist es eine Kopie, die beim nächsten Messen veraltet → rot."""
+    import re
+    import einstieg as e
+    z = lambda v: re.escape(e.zahl(v))
+    aus = []
+    for kt in e.KARTEN.values():
+        for k, x in kt.items():
+            if x.get("mit") is not None and x.get("ohne") is not None:
+                aus.append((k, re.compile(rf"{z(x['mit'])}(?: R)? {x.get('wort', 'gegen')} {z(x['ohne'])}")))
+            if x.get("mit_jung") is not None:
+                aus.append((k, re.compile(rf"{z(x['mit_jung'])}(?: R)? gegen {z(x['ohne_jung'])}")))
+    p = e.POWERPLAY_KARTE
+    aus.append(("Powerplay", re.compile(rf"{z(p['r'][3])} R")))
+    aus.append(("Powerplay", re.compile(" → ".join(str(t) for t in p["treffer"]))))
+    b0 = e.STUFEN_KARTE["voll"]["baender"][0]
+    aus.append(("Rangbänder", re.compile(rf"{re.escape(b0[0])} {z(b0[1])}")))
+    aus.append(("Marktphase 🦈", re.compile(rf"{z(e.MARKT_KARTE['haie'])} R")))
     return aus
 
 
