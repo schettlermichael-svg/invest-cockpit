@@ -769,6 +769,7 @@ def aktualitaet():
     aus = []
     kopien = kopie_muster()
     schwellen = schwellen_muster()
+    e_zahlen = {x["kurz"]: {einstieg.zahl(x["r"]), einstieg.zahl(x["r_jung"])} for x in einstieg.EINSTIEG_KARTE.values()}
     dateien = dict(_quellen())
     dateien["app"] = os.path.normpath(os.path.join(hier, "..", "app.py"))
     for m, pfad in dateien.items():
@@ -786,6 +787,11 @@ def aktualitaet():
                 for k, muster in kopien:
                     if muster.search(n.value):
                         aus.append((m, n.lineno, f"Kopie der Zahl von „{k}“ – aus der einen Quelle holen (einstieg.vs/zahl)"))
+                for fund in EINSTIEG_ZAHL.finditer(n.value):
+                    if fund.group(2) not in e_zahlen.get(fund.group(1), ()) and \
+                            not GESCHICHTE.search(n.value[max(0, fund.start() - 120):fund.start()]):
+                        aus.append((m, n.lineno, f"{fund.group(1)} mit {fund.group(2)} R – die Quelle sagt "
+                                                 f"{' oder '.join(sorted(e_zahlen.get(fund.group(1), ())))} R (einstieg.EINSTIEG_KARTE)"))
                 for k, muster in schwellen:
                     for fund in muster.finditer(n.value):
                         if not GESCHICHTE.search(n.value[max(0, fund.start() - 90):fund.start()]):
@@ -808,6 +814,12 @@ def aktualitaet():
             for k, muster in kopien:
                 for fund in muster.finditer(zeile):
                     aus.append((f, nr, f"Kopie der Zahl von „{k}“ – Platzhalter verwenden: …{zeile[max(0, fund.start() - 40):fund.end() + 10]}…"))
+            klar = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", einstieg.platzhalter(zeile)))
+            for fund in EINSTIEG_ZAHL.finditer(klar):
+                if fund.group(2) not in e_zahlen.get(fund.group(1), ()) and \
+                        not GESCHICHTE.search(klar[max(0, fund.start() - 120):fund.start()]):
+                    aus.append((f, nr, f"{fund.group(1)} mit {fund.group(2)} R – die Quelle sagt anders: "
+                                       f"…{klar[max(0, fund.start() - 40):fund.end() + 10]}…"))
             for k, muster in schwellen:
                 for fund in muster.finditer(zeile):
                     davor = re.sub(r"<[^>]+>", "", zeile[max(0, fund.start() - 300):fund.start()])[-90:]
@@ -833,7 +845,11 @@ QUELL_NAMEN = ("ABGELOEST", "SCHWELLEN_MUSTER", "EINSTIEG_KARTE", "VERSTAERKER_K
                "ZEICHEN_KARTE", "MESSUNGEN")
 
 
-GESCHICHTE = __import__("re").compile(r"\bvorher\b(?! nicht)|Vorher|damals|Damals|altes Maß|\balt\b|bis 10\.12|Rang ≥ 90|70 Tage|70 T\b|EP-Gap|02\.12\.\)")
+GESCHICHTE = __import__("re").compile(r"\bvorher\b(?! nicht)|Vorher|damals|Damals|damalig|altes Maß|\balt\b|bis 10\.12|Rang ≥ 90|70 Tage|70 T\b|EP-Gap|02\.12\.\)")
+
+
+# Eine Zahl direkt hinter einem Einstieg („E5, +0,54 R“) muss die Zahl der Quelle sein (Ø R oder 2024–26)
+EINSTIEG_ZAHL = __import__("re").compile(r"\b(E[1-7])\b(?!–E)[^\n{}()–]{0,25}?([+−-]\d,\d\d) R")
 
 
 def schwellen_muster():

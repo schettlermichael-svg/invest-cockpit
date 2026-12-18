@@ -433,14 +433,16 @@ def _im_chart(ereig, tage):
 
 def _kanal_bedeutung(gruen, ueber50, ist_tag, ebene="Tag"):
     """Was der Kanal für diesen Titel heißt – unter der Kanal-Zeile der Skizze (Micky 06.12.2026: „unter dem chart in
-    der box bei linien und kanal hätte ich gerne: was der kanal bedeutet“). Zahlen: E5 +0,54 R, E1 +0,92 R (EINSTIEGE);
+    der box bei linien und kanal hätte ich gerne: was der kanal bedeutet“). Zahlen aus einstieg.EINSTIEG_KARTE (seit 18.12.2026; vorher fest +0,54 / +0,92 R, alte 70-Tage-Messung);
     leiser Rücksetzer unter der 200er in der Truppe +0,11 R, 0 von 4 (einstieg30)."""
     if not ist_tag:                                  # 4 Stunden, Stunde: einstieg50 (2 Jahre) – Kauf im Kanal ohne Vorteil
         return ["dort landet ein normaler Rücksetzer", "Kauf hier gemessen ohne Vorteil (2 Jahre)"
                 if ebene in ("4 Stunden", "Stunde") else "auf dieser Ebene ungemessen"]
     if gruen:
-        return ["normaler Rücksetzer im Aufwärtstrend", "Kauf erst mit leisem Volumen (E5, +0,54 R)",
-                "oder als 1. Rücksetzer nach Kreuzung (E1, +0,92 R)", "schon drin: kein Grund zu verkaufen"]
+        import einstieg
+        k = einstieg.EINSTIEG_KARTE
+        return ["normaler Rücksetzer im Aufwärtstrend", f"Kauf erst mit leisem Volumen (E5, {einstieg.zahl(k['e5']['r'], True)})",
+                f"oder als 1. Rücksetzer nach Kreuzung (E1, {einstieg.zahl(k['e1']['r'], True)})", "schon drin: kein Grund zu verkaufen"]
     return ["Rücksetzer unter der 200er: kein E5", "Kauf trägt hier gemessen nicht (+0,11 R, 0 von 4)",
             *(["E1 nur als 1. Rücksetzer nach Kreuzung"] if ueber50 else []), "schon drin: der Stopp entscheidet"]
 

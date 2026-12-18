@@ -755,6 +755,9 @@ und -anzeige, Powerplay, Risiko-Ampel, Short-Frist, Gelände, Zweig-Schub, Arbei
 Textstellen, an denen sie stehen. Der Wächter `aktualitaet()` (`schwellen_muster`) sucht diese Stellen mit dem heutigen
 Wert: fest geschrieben = rot. Geschichte („vorher“, „damals“, „altes Maß“, „bis 10.12.“, alte Messungen mit Rang ≥ 90
 oder 70 Tagen) ist ausgenommen und bleibt fester Text. Regel ändern = Konstante ändern; die Texte ziehen mit.
+Dazu prüft der Wächter jede Zahl direkt hinter einem Einstieg („E5, +0,65 R“): Sie muss Ø R oder 2024–26 aus
+`EINSTIEG_KARTE` sein (`regelkarte.EINSTIEG_ZAHL`). Gefunden und behoben am 18.12.: Die Kanal-Box der Titelseite zeigte noch
+E5 +0,54 R und E1 +0,92 R aus der alten 70-Tage-Messung.
 
 ## Eine Quelle je Tatsache (12.11.2026, nach dem unabhängigen Prüf-Agenten)
 
