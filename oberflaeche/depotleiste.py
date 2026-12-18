@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.join(HIER, "..", "kern"))
 import daten  # noqa: E402
 import depot  # noqa: E402
 from gestaltung import GRUEN, KARTE, RAND, ROT, TEXT, TEXT_2, TEXT_3, ampelzeile, karte, punkt, t, zahl  # noqa: E402
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
@@ -173,7 +174,7 @@ def kronleuchter_erklaerung():
         f'<li><b>Danach</b> gilt: Stopp = höchster Schluss seit dem Kauf − {zahl(k_, 0)} ATR – sobald das höher liegt als der '
         f'Anfangsstopp.</li><li><b>Er steigt nur</b>, nie zurück: neues Hoch → Stopp rückt nach; Rücksetzer → Stopp bleibt '
         f'stehen.</li><li><b>Raus</b>, wenn der Kurs den Stopp unterschreitet – der Stopp liegt im Markt.</li>'
-        f'<li><b>Short</b> (gefallener Anführer): kein Kronleuchter-Exit – raus am Schluss von Tag 5.</li></ol>'
+        f'<li><b>Short</b> (gefallener Anführer): kein Kronleuchter-Exit – raus am Schluss von Tag {_s("short")}.</li></ol>'
         + svg +
         f'<div style="font-weight:600;margin-top:6px">Beispiel: Kauf {zahl(kauf, 0)} €, ATR {zahl(atr, 0)} €, Anfangsstopp '
         f'{zahl(anfang, 0)} €</div>'

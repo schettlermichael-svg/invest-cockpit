@@ -30,7 +30,7 @@ import pandas as pd
 
 import tiefe
 import vcp_zone
-MAX_STOPP = 0.08           # Minervini: 8 % – nur noch die Ampel des Risikos, der Stopp geht nach der ATR (29.11.2026)
+from einstieg import MAX_STOPP  # noqa: E402  Minervini 8 % – eine Quelle der Schwellen (einstieg)
 from masse import JAHR_TAGE, NOTIZBUCH_MIN   # eine Quelle
 from livermore import BESTAETIGUNG     # Kipp-Zone: 1 ATR um die Kante – eine Quelle
 
@@ -51,7 +51,8 @@ LINIE_VERGLEICH = 20       # Linie fällt: tiefer als vor 20 Tagen
 ERHOLUNG_LINIEN = (20, 50)  # die Erholung läuft an die fallende 20- oder 50-Tage-Linie (Morales: zweiter Einstieg)
 LINIE_NAH = 0.99           # die Erholung reicht bis höchstens 1 % unter die fallende 20- oder 50-Tage-Linie
 ERHOLUNG_TAGE = 10         # Erholung und Stopp: die letzten 10 Tage
-SHORT_FRIST = 5            # Haltedauer: raus am Schluss von Tag 5 (gemessen bester Ausstieg, 30.11.2026)
+from einstieg import SHORT_FRIST  # noqa: E402  raus am Schluss von Tag 5 – eine Quelle (einstieg)
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 
 SPANNE = {"Woche": pd.Timedelta(days=7), "Tag": pd.Timedelta(days=1), "4 Stunden": pd.Timedelta(hours=4),
@@ -231,7 +232,7 @@ def plan_kurz(t, zahl=None):
     if t.get("art") == "anfuehrer":
         return (f'Einstieg {z(t["einstieg"])} · Stopp {z(t["stopp"])} · {r_} · raus am Schluss {t["frist"]} '
                 + (f'(Tag {t["frist_tag"]} von {SHORT_FRIST})' if t.get("frist_tag") else "(heute Einstieg)"))
-    return f'Einstieg {z(t["einstieg"])} (Schluss) · Stopp 3 ATR {z(t["stopp"])} · {r_}'
+    return f'Einstieg {z(t["einstieg"])} (Schluss) · Stopp {_s("stopp")} ATR {z(t["stopp"])} · {r_}'
 
 
 KNOTEN_ANTEIL = 0.5        # Knoten (HVN): Gipfel mit mindestens ½ des POC-Volumens (Claude 21.11.2026, ungemessen)

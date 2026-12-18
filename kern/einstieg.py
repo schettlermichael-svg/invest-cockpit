@@ -68,6 +68,16 @@ KREUZ_PAARE = (("50/200", 50, 200, "Tag"), ("100/350", KREUZ_SCHNELL, KREUZ_LANG
 # Handelstag der Kreuzungswoche), E1 = erster Rücksetzer in den 60 Tagen danach, solange die kurze Linie oben steht
 GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen (einstieg48: beste Fassung)
 SCHUB_TIEF, SCHUB_HOCH, SCHUB_FENSTER = 0.40, 0.615, 10   # Zweig-Schub: 10-Tage-EMA Steigende ÷ (Steigende + Fallende)
+POWERPLAY_RANG = RANG_VOLL # Truppe wie in der Messung: Garde oder Angriff mit Rang ≥ 70 (einstieg51)
+POWERPLAY_VOLL = 3         # Powerplay: mindestens 3 von 4 Verstärkern (einstieg66, 13.12.2026)
+POWERPLAY_NAH = 2          # nähert sich: 2 von 4 Verstärkern (einstieg66)
+FLACH_SCHWUNG = 2.0        # 🪶 Lauf ab dem Tief der Bewegung: Schwung ≥ 2 ATR (Mickys Anker, einstieg64–66)
+FLACH_LAUF = 4.0           # 🪶 der Lauf muss ≥ 4 ATR groß sein
+FLACH_RUECK = 1.0          # 🪶 Rücksetzer erst ab 1 ATR unter dem Hoch des Laufs (darüber: am Hoch)
+FLACH_GRENZE = 15          # 🪶 flach: weniger als 15 % des Laufs abgegeben (einstieg66)
+KREUZ_ANZEIGE_TAGE = 20    # ✚ steht 20 Handelstage nach der Kreuzung (einstieg46.py, Micky 06.12.2026: „20 Tage, mit Alter“)
+MAX_STOPP = 0.08           # Minervini: 8 % – nur noch die Ampel des Risikos, der Stopp geht nach der ATR (29.11.2026)
+SHORT_FRIST = 5            # Haltedauer Short: raus am Schluss von Tag 5 (gemessen bester Ausstieg, 30.11.2026)
 SCHUB_GILT = 60            # Schubphase: 60 Handelstage nach dem Schub (einstieg52: Verstärker +1,84 gegen +0,48 R, 4 von 4)
 UEBER_ATR, UEBER_ATR_TAGE = 10.0, 20                  # überdehnt: Schluss ≥ 350er + 10 × ATR 20 nach Wilder (Faith;
 UEBER_NAH = 7.0                                       # einstieg15–19: Kauf +0,23 statt +0,41 R; einstieg41: +0,16 statt +0,42) · nähert sich ab 7 ATR
@@ -78,6 +88,122 @@ AN50_ATR = 1.0                                        # „an der 50er“: Schlu
 UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⏳", "überdehnt, wirkt nach"), "nah": ("↗", "nähert sich"),
                "normalisiert": ("✓", "normalisiert"), "normal": ("", "")}
 
+def _g(v):
+    """15 · 1,5 · 0,6 – ganze Zahl ohne Nachkomma, sonst mit Komma."""
+    return str(int(v)) if float(v).is_integer() else f"{v:g}".replace(".", ",")
+
+
+# Die Schwellen der Regeln, wie sie in den Texten stehen (Micky 18.12.2026: „Ja, Schwellen anbinden“). Jeder Text holt
+# die Zahl über schwelle(); der Wächter (regelkarte.aktualitaet) meldet eine fest geschriebene Schwelle rot.
+SCHWELLEN = {
+    "stopp": lambda: _g(KAUF_STOPP_ATR), "rang": lambda: _g(RANG_VOLL),
+    "e3_rang": lambda: f"{E3_RANG[0]}–{E3_RANG[1] - 1}",
+    "flach": lambda: _g(FLACH_GRENZE), "flach_schwung": lambda: _g(FLACH_SCHWUNG), "flach_lauf": lambda: _g(FLACH_LAUF),
+    "ueber": lambda: _g(UEBER_ATR), "ueber_nah": lambda: _g(UEBER_NAH), "an50": lambda: _g(AN50_ATR),
+    "enge": lambda: _g(ENGE_ANTEIL * 100), "leise": lambda: _g(LEISE_ANTEIL * 100), "leise_tage": lambda: _g(LEISE_TAGE),
+    "rueck": lambda: f"{_g(RUECK_VON)}–{_g(RUECK_BIS)}",
+    "gap": lambda: _g(round((GAP - 1) * 100, 6)), "gap_vol": lambda: _g(GAP_VOLUMEN), "base": lambda: _g(BASE_TAGE),
+    "kreuz_fenster": lambda: _g(KREUZ_FENSTER), "kreuz_tage": lambda: _g(KREUZ_ANZEIGE_TAGE),
+    "flagge_stange": lambda: _g(FLAGGE_STANGE * 100), "flagge_tage": lambda: f"{FLAGGE_TAGE[0]}–{FLAGGE_TAGE[1]}",
+    "flagge_tiefe": lambda: _g(FLAGGE_TIEFE * 100), "flagge_stange_tage": lambda: _g(FLAGGE_STANGE_TAGE),
+    "enge_kurz": lambda: _g(ENGE_KURZ), "enge_lang": lambda: _g(ENGE_LANG), "rueck_hoch": lambda: _g(RUECK_HOCH),
+    "gelaende_vergleich": lambda: _g(GELAENDE_VERGLEICH), "schub_tief": lambda: _g(SCHUB_TIEF * 100),
+    "schub_hoch": lambda: _g(round(SCHUB_HOCH * 100, 6)), "schub_fenster": lambda: _g(SCHUB_FENSTER),
+    "schub_gilt": lambda: _g(SCHUB_GILT), "schub_tief_q": lambda: f"{SCHUB_TIEF:.2f}".replace(".", ","),
+    "schub_hoch_q": lambda: f"{SCHUB_HOCH:g}".replace(".", ","), "arbeit": lambda: _g(round(ARBEIT_SCHWELLE * 100, 6)),
+    "ruhig": lambda: " oder ".join(f"{n} T ±{_g(x * 100)} % und Spanne ≤ {y:.2f}".replace(".", ",") for n, x, y in RUHIG),
+    "pp_voll": lambda: _g(POWERPLAY_VOLL), "pp_voll_wort": lambda: ("null", "ein", "zwei", "drei", "vier")[POWERPLAY_VOLL],
+    "pp_nah": lambda: _g(POWERPLAY_NAH), "max_stopp": lambda: _g(MAX_STOPP * 100), "short": lambda: _g(SHORT_FRIST),
+}
+
+
+# Wo eine Schwelle im Text steht ({w} = ihr Wert): der Wächter sucht diese Stellen mit dem heutigen Wert; steht er dort
+# als fester Text statt über schwelle()/{{K:…}}, ist er rot (Geschichte mit „vorher“, „damals“, „altes Maß“ ausgenommen).
+SCHWELLEN_MUSTER = (
+    ("stopp", r"Stopp:? {w} ATR"),
+    ("stopp", r"{w} ATR unter dem Kauf"),
+    ("stopp", r"Stopp-Abstand[^\d\n]{0,30}?{w} ATR"),
+    ("stopp", r"Anfangsstopp \({w} ATR\)"),
+    ("rang", r"Rang ≥ {w}"),
+    ("rang", r"ab Rang {w}"),
+    ("rang", r"Rang unter {w}"),
+    ("rang", r"ab {w} volle"),
+    ("rang", r"Rang ab {w}"),
+    ("e3_rang", r"Rang {w}"),
+    ("flach", r"{w} % des Laufs"),
+    ("flach", r"< {w} %"),
+    ("flach_schwung", r"Schwung ≥ {w} ATR"),
+    ("flach_lauf", r"Lauf ≥ {w} ATR"),
+    ("ueber", r"{w} ATR über"),
+    ("ueber", r"\+ {w} ATR"),
+    ("ueber", r"ab {w} ATR"),
+    ("ueber", r"überdehnt ab {w}\b"),
+    ("ueber_nah", r"{w}–10 ATR"),
+    ("ueber_nah", r"ab {w} ATR"),
+    ("an50", r"{w} ATR über der 50er"),
+    ("enge", r"unter {w} %"),
+    ("enge", r"{w} % der 50"),
+    ("leise", r"unter {w} % des"),
+    ("leise", r"leise unter {w}"),
+    ("leise_tage", r"{w} Tage unter 70"),
+    ("leise", r"3 Tage unter {w}"),
+    ("rueck", r"{w} ATR"),
+    ("gap", r"≥ {w} % über dem Vortag"),
+    ("gap", r"Lücke ≥ {w} %"),
+    ("gap_vol", r"{w}× Volumen"),
+    ("gap_vol", r"≥ {w}× des"),
+    ("base", r"{w} T(?:age|\.)"),
+    ("base", r"ab {w}"),
+    ("kreuz_fenster", r"{w} Tagen? nach (?:der|einer) Kreuzung"),
+    ("kreuz_fenster", r"in den (?:letzten )?{w} Tagen"),
+    ("flagge_stange", r"Stange ≥ \+?{w} %"),
+    ("flagge_tage", r"Flagge {w}"),
+    ("flagge_tiefe", r"Rückgang ≤ {w} %"),
+    ("pp_voll_wort", r"mindestens {w} der vier"),
+    ("pp_voll", r"{w} von 4 = Powerplay"),
+    ("pp_nah", r"= {w} von 4"),
+    ("pp_nah", r"{w} von 4 = nähert"),
+    ("pp_voll", r"Mindestens {w} von 4"),
+    ("max_stopp", r"bis {w} %"),
+    ("max_stopp", r"(?:über|mehr als) {w} %"),
+    ("max_stopp", r"{w} % \(Minervini"),
+    ("short", r"Tag {w}\b"),
+    ("short", r"höchstens {w} Tage"),
+    ("kreuz_tage", r"steht {w} (?:Handels)?[Tt]age"),
+    ("kreuz_tage", r"≤ {w} Handelstage"),
+    ("kreuz_tage", r"{w} Tage nach"),
+    ("flagge_stange_tage", r"% in ≤ {w} Tagen"),
+    ("kreuz_fenster", r"innerhalb {w} Tagen"),
+    ("enge_kurz", r"letzten {w} Tage \(ATR\)"),
+    ("enge_kurz", r"ATR {w} Tage unter"),
+    ("enge_lang", r"der ATR {w} Tage"),
+    ("enge_lang", r"% der {w} Tage"),
+    ("rueck_hoch", r"{w}-Tage-Hoch"),
+    ("gelaende_vergleich", r"höher (?:steht )?als vor {w} Tagen"),
+    ("schub_tief", r"von (?:< |&lt; ){w} %"),
+    ("schub_hoch", r"(?:> |&gt; ){w} %"),
+    ("schub_fenster", r"in ≤ {w} Tagen von"),
+    ("schub_gilt", r"{w} Handelstage Schubphase"),
+    ("schub_gilt", r"{w} Tage – Verstärker"),
+    ("arbeit", r"≥ {w} % über (?:dem )?Jahrestief"),
+    ("arbeit", r"≥ {w} % über dem Tief"),
+    ("kreuz_fenster", r"Kreuzung höchstens {w} Tage"),
+    ("pp_voll", r"mindestens {w} von 4 Verstärkern"),
+    ("flagge_tiefe", r"T\., ≤ {w} %"),
+    ("gap_vol", r"Volumen ≥ {w}×"),
+    ("leise_tage", r"leise: {w} Tage"),
+    ("leise", r"Tage (?:&lt;|<) {w} %"),
+    ("enge_kurz", r"{w} Tage (?:&lt;|<) 60"),
+    ("enge", r"Tage (?:&lt;|<) {w} %"),
+    ("enge_lang", r"% von {w} Tagen"),
+)
+
+
+def schwelle(k):
+    """Die Schwelle k aus SCHWELLEN als Text (z. B. schwelle("flach") → „15“)."""
+    return SCHWELLEN[k]()
+
+
 # ── Die eine Quelle der Einstiege (Micky 14.12.2026: „unsere app muss immer uptodate sein“ → „Eine Quelle für alle
 # Texte“). Name, Regel in Worten und die gemessene Zahl stehen NUR hier; Erklärung (rueckenwind_seite), Systemkarte
 # ({{E:…}}-Platzhalter), Listen und Titelseite lesen von hier. Maß für alle: Kronleuchter-Exit, Stopp 3 ATR, Kauf am
@@ -85,19 +211,19 @@ UEBER_STAND = {"über": ("⚠️", "überdehnt"), "wirkt": ("⏳", "überdehnt, 
 # E3 bei Rang 50–69 (einstieg70). Vergleich: beliebiger Tag derselben Titel +0,49 R, 2024–26 +0,62 R, 33 % mit Gewinn.
 EINSTIEG_KARTE = {
     "e1": dict(kurz="E1", name="Rücksetzer nach Kreuzung", r=1.11, r_jung=1.30, treffer=39, quelle="einstieg45",
-               regel="erster Rücksetzer in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W: Schluss 1,5–3 ATR "
-                     "unter dem 10-Tage-Hoch, über der 50er, die kurze Linie noch über der langen"),
+               regel=f"erster Rücksetzer in den {schwelle('kreuz_fenster')} Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W: Schluss {schwelle('rueck')} ATR "
+                     f"unter dem {schwelle('rueck_hoch')}-Tage-Hoch, über der 50er, die kurze Linie noch über der langen"),
     "e2": dict(kurz="E2", name="Enge", r=1.05, r_jung=1.41, treffer=39, quelle="einstieg5",
-               regel="Schwankung der letzten 5 Tage (ATR) unter 60 % der 50 Tage, Kurs über der 50er"),
+               regel=f"Schwankung der letzten {schwelle('enge_kurz')} Tage (ATR) unter {schwelle('enge')} % der {schwelle('enge_lang')} Tage, Kurs über der 50er"),
     "e3": dict(kurz="E3", name="Erwachen aus dem Mittelfeld", r=1.11, r_jung=1.31, treffer=40, quelle="einstieg68–70", massstab=0.40,
-               regel="Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts, vorher nicht ruhig; "
-                     "trägt nur bei RS-Rang 50–69 (Maßstab dort +0,40 R)"),
+               regel=f"Eröffnung ≥ {schwelle('gap')} % über dem Vortagesschluss, Volumen ≥ {schwelle('gap_vol')}× des 50-Tage-Schnitts, vorher nicht ruhig; "
+                     f"trägt nur bei RS-Rang {schwelle('e3_rang')} (Maßstab dort +0,40 R)"),
     "e4": dict(kurz="E4", name="Neues Hoch nach langer Pause", r=0.73, r_jung=0.97, treffer=34, quelle="einstieg12",
-               regel="erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her"),
+               regel=f"erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens {schwelle('base')} Tage her"),
     "e5": dict(kurz="E5", name="leiser Rücksetzer", r=0.65, r_jung=0.69, treffer=35, quelle="einstieg6/30",
-               regel="Schluss 1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er, Volumen der letzten 3 Tage unter 70 % des Schnitts"),
+               regel=f"Schluss {schwelle('rueck')} ATR unter dem {schwelle('rueck_hoch')}-Tage-Hoch, über der 200er, Volumen der letzten {schwelle('leise_tage')} Tage unter {schwelle('leise')} % des Schnitts"),
     "e6": dict(kurz="E6", name="Flagge", r=0.86, r_jung=0.87, treffer=35, quelle="einstieg24",
-               regel="Stange ≥ +25 % in ≤ 20 Tagen, Flagge 5–20 Tage mit Rückgang ≤ 25 % und ≤ ½ Stange; erster Schluss über "
+               regel=f"Stange ≥ +{schwelle('flagge_stange')} % in ≤ {schwelle('flagge_stange_tage')} Tagen, Flagge {schwelle('flagge_tage')} Tage mit Rückgang ≤ {schwelle('flagge_tiefe')} % und ≤ ½ Stange; erster Schluss über "
                      "dem Flaggenhoch, über der 50er, Volumen über dem Schnitt"),
     "e7": dict(kurz="E7", name="Kreuzung", r=1.16, r_jung=1.44, treffer=39, quelle="einstieg45",
                regel="Kauf am Tag der Kreuzung 50/200 oder 100/350 nach oben, bzw. am Ende der Kreuzungswoche 10/40"),
@@ -119,19 +245,19 @@ VERSTAERKER_KARTE = {
                   regel="die Front ist gefallen, eine ältere Stellung darüber wird zurückerobert"),
     "flach": dict(zeichen="🪶", name="flacher Rücksetzer", mit=2.00, ohne=0.77, abschnitte="4 von 4", mit_jung=2.37,
                   ohne_jung=0.87, basis="E1–E7 der Truppe", quelle="einstieg66",
-                  regel="seit dem Hoch des Laufs (ab dem Tief der Bewegung, Schwung ≥ 2 ATR) weniger als 15 % des Laufs "
+                  regel=f"seit dem Hoch des Laufs (ab dem Tief der Bewegung, Schwung ≥ {schwelle('flach_schwung')} ATR) weniger als {schwelle('flach')} % des Laufs "
                         "abgegeben – Käufer halten den Kurs (Ebene Tag, nur die Truppe)"),
     "k4h": dict(zeichen="✚4h", name="Kreuzung 50/200 auf 4 Stunden", mit=1.81, ohne=0.92, abschnitte="3 von 4",
                 basis="in der Truppe, Nov. 2024 – Nov. 2026", quelle="einstieg50",
-                regel="die 50er hat die 200er auf 4 Stunden nach oben gekreuzt (≤ 20 Handelstage)"),
+                regel=f"die 50er hat die 200er auf 4 Stunden nach oben gekreuzt (≤ {schwelle('kreuz_tage')} Handelstage)"),
 }
 POWERPLAY_KARTE = dict(r=(1.18, 1.26, 1.92, 3.65), treffer=(39, 43, 44, 54), median=0.40, zehn=(5, 18), voll=3, nah=2,
                        quelle="einstieg66/71", basis="E1–E7 der Truppe, Gelände steigt, 2 Jahre")
 STUFEN_KARTE = {
-    "voll": dict(zeichen="🟢", name="volle Stufe", regel="Truppe Kraft, keine Haie (🏄 oder 🌊), Rang ≥ 70",
+    "voll": dict(zeichen="🟢", name="volle Stufe", regel=f"Truppe Kraft, keine Haie (🏄 oder 🌊), Rang ≥ {schwelle('rang')}",
                  mit=0.79, ohne=0.49, abschnitte="4 von 4", basis="E1–E7", quelle="einstieg48",
                  baender=(("70–79", 0.73), ("80–89", 0.74), ("90+", 0.74)), baender_quelle="einstieg24"),
-    "schwach": dict(zeichen="🟡", name="schwächere Stufe", regel="Truppe Kraft, keine Haie, Rang unter 70", mit=0.70,
+    "schwach": dict(zeichen="🟡", name="schwächere Stufe", regel=f"Truppe Kraft, keine Haie, Rang unter {schwelle('rang')}", mit=0.70,
                     ohne=0.74, wort="statt", quelle="einstieg24"),
     "ohne": dict(zeichen="⚪", name="ohne gemessenen Vorteil", regel="Truppe ohne Kraft oder 🦈 Haie im Wasser",
                  quelle="einstieg57"),
@@ -142,11 +268,11 @@ ZEICHEN_KARTE = {
                        regel="Kurs festgenagelt (Schwankung 5 Tage ≤ 1 %) – Überdehnung und Enge sagen dann nichts; "
                              "wird gezeigt, nicht gesperrt"),
     "ueberdehnt": dict(zeichen="⚠️", name="überdehnt", mit=0.16, ohne=0.42, wort="statt", abschnitte="3 von 4 hinten", quelle="einstieg41",
-                       regel="Schluss ab 10 ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
+                       regel=f"Schluss ab {schwelle('ueber')} ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
     "an50": dict(zeichen="↘", name="an der 50er", mit=0.46, ohne=0.23, wort="statt", quelle="einstieg18",
-                 regel="überdehnt gewesen, heute höchstens 1 ATR über der 50er oder sie berührt – Kauf dort wieder normal"),
+                 regel=f"überdehnt gewesen, heute höchstens {schwelle('an50')} ATR über der 50er oder sie berührt – Kauf dort wieder normal"),
     "short": dict(zeichen="🐻", name="gefallener Anführer (Short)", mit=0.14, quelle="short_ab",
-                  regel="Short: gefallener Anführer, raus am Schluss von Tag 5"),
+                  regel=f"Short: gefallener Anführer, raus am Schluss von Tag {schwelle('short')}"),
 }
 # Weitere gemessene Paare, die an mehr als einer Stelle der App stehen (Lesekarten, Kreuzungen, Warnungen, Markt):
 # Schlüssel → (mit, ohne, Wort, Quelle – leer, wo der App-Text keine nennt). Gleiche Zahlen, andere Sache = eigener Schlüssel.
@@ -366,6 +492,7 @@ def platzhalter(text):
         return markt_zahl(m.group(1)) if m.group(1) in ("surfen", "see", "haie") else m.group(0)
     text = re.sub(r"\{\{(?P<art>[VSZG]):(?P<k>\w+):(?P<feld>\w+)\}\}", karte, text)
     text = re.sub(r"\{\{P:(\w+)\}\}", pp, text)
+    text = re.sub(r"\{\{K:(\w+)\}\}", lambda m: schwelle(m.group(1)) if m.group(1) in SCHWELLEN else m.group(0), text)
     return re.sub(r"\{\{M:(\w+)\}\}", mk, text)
 
 
@@ -595,7 +722,6 @@ def plan(df, arten):
     risiko, ampel, wartet, pivot} oder None. art = der stärkste (E1 vor E2 …), arten = alle, die feuern."""
     if not arten:
         return None
-    import zonen
     d = df.dropna(subset=["High", "Low", "Close"])
     kurs, a = float(d["Close"].iloc[-1]), atr_modul.wert(d)
     if not a:
@@ -605,7 +731,7 @@ def plan(df, arten):
     art = arten[0]
     return {"art": art, "arten": list(arten), "name": trade_name(arten),
             "zeichen": EINSTIEGE[art][0], "richtung": 1, "einstieg": kurs, "stopp": stopp, "risiko": risiko,
-            "ampel": "🟢" if risiko <= zonen.MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
+            "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
             "tag": f"{d.index[-1]:%Y-%m-%d}", "enge": _enge_heute(d), "rueck": _rueck(d)}
 
 
@@ -722,7 +848,7 @@ def schub_text(sb):
     """Ein Satz zur Schubphase für Lage, Einstiege, Powerplay und Morgenmeldung."""
     return (f"⚡ Schubphase seit {pd.Timestamp(sb['tag']):%d.%m.%Y} (Tag {sb['tage'] + 1} von {SCHUB_GILT}): Zweig-Schub – "
             f"der Markt kippte in höchstens {SCHUB_FENSTER} Tagen von breitem Verkauf in breiten Kauf. Gemessen "
-            f"(einstieg52/54): bei steigendem Gelände tragen Einstiege E1–E7 der Kraft mit Rang ≥ 70 in den {SCHUB_GILT} "
+            f"(einstieg52/54): bei steigendem Gelände tragen Einstiege E1–E7 der Kraft mit Rang ≥ {schwelle('rang')} in den {SCHUB_GILT} "
             f"Tagen danach {vs('schub')} ohne Schub (4 von 4, auch mit gelockerten Hürden). Vor dem steigenden "
             f"Gelände ist er kein Frühstart – das trug nur in einer einzigen Fassung an 2 Wenden.")
 
@@ -738,7 +864,7 @@ MARKT_MERKEN = 3600        # Sekunden: die Marktphase wird je Stunde einmal gere
 PHASEN = {"surfen": ("🏄", "Surfen – keine Haie, das Gelände steigt"),
           "see": ("🌊", "Unruhige See – Korrektur ohne Haie"),
           "haie": ("🦈", "Haie im Wasser – Bärenmarkt-Umfeld, bleib draußen")}
-PHASE_MESSUNG = {"surfen": f"Einstiege E1–E7 der Kraft mit Rang ≥ 70 {markt_zahl('surfen')}; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
+PHASE_MESSUNG = {"surfen": f"Einstiege E1–E7 der Kraft mit Rang ≥ {schwelle('rang')} {markt_zahl('surfen')}; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
                  "see": f"das Gelände steigt nicht, beide Wächter sind ruhig: Einstiege {markt_zahl('see')} (fast wie bei steigendem "
                         "Gelände), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage; 2024–26 sogar +0,99 "
                         "gegen +0,90 R bei steigendem Gelände (einstieg62)",

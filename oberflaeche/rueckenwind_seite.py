@@ -17,6 +17,7 @@ import einstieg  # noqa: E402  – die eine Quelle der Einstiege (ERKLAERUNG)
 
 from rueckenwind import KLASSEN, flach, klasse, laden, richtung  # noqa: E402  eine Quelle (rueckenwind)
 from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 FELD_FARBE = {"Führend": GRUEN, "Erstarkend": BLAU, "Ermüdend": GELB, "Abgehängt": ROT}
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
 KOPF_SCHRIFT = 12        # Schriftgröße der Kopfzeile
@@ -266,7 +267,7 @@ def dreifach_liste(erg):
 
 
 STUFE_NAME = {"voll": "Volle Stufe", "schwach": "Schwächer", "ohne": "Ohne gemessenen Vorteil"}
-STOPP_ERKLAERUNG = ("Abstand zum Stopp (3 ATR unter dem Kauf): 🟢 bis 8 % · 🔴 darüber (Minervini) – kein Urteil über den "
+STOPP_ERKLAERUNG = (f"Abstand zum Stopp ({_s('stopp')} ATR unter dem Kauf): 🟢 bis {_s('max_stopp')} % · 🔴 darüber (Minervini) – kein Urteil über den "
                     "Einstieg, sondern über die Positionsgröße: je weiter der Stopp, desto weniger Stück bei gleichem Risiko")
 
 
@@ -316,8 +317,8 @@ def einstiege_block(erg):
     for tk in lang:
         s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
         gruppen_[s_[0] if s_ else "ohne"].append(tk)
-    wort = {"voll": "volle Stufe – Truppe Kraft, keine Haie, Rang ≥ 70 · Reihenfolge: ▲▲▲, 🚩 und 🪶, dann Enge 0,5–0,8, dann der Rest",
-            "schwach": "schwächer – Truppe Kraft, keine Haie, Rang unter 70",
+    wort = {"voll": f"volle Stufe – Truppe Kraft, keine Haie, Rang ≥ {_s('rang')} · Reihenfolge: ▲▲▲, 🚩 und 🪶, dann Enge 0,5–0,8, dann der Rest",
+            "schwach": f"schwächer – Truppe Kraft, keine Haie, Rang unter {_s('rang')}",
             "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
 
     def tabelle(tks, short=False):
@@ -329,9 +330,10 @@ def einstiege_block(erg):
             z_.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
                       f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(ein)}</td>'
                       f'<td>{t(zonen.plan_kurz(t_, zahl))}</td></tr>')
+        kopf_plan = f"Kauf am Schluss, Stopp {_s('stopp')} ATR, Abstand"
         return (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
                 f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Einstieg</th>'
-                f'<th>Plan · {"Einstieg, Stopp, Frist" if short else "Kauf am Schluss, Stopp 3 ATR, Abstand"}</th></tr>'
+                f'<th>Plan · {"Einstieg, Stopp, Frist" if short else kopf_plan}</th></tr>'
                 f'{"".join(z_)}</table>')
     teile = []
     for k_, tks in gruppen_.items():
@@ -347,14 +349,14 @@ def einstiege_block(erg):
            f'<b style="color:{ROT}">🦈 Haie im Wasser – Einstiege ohne gemessenen Vorteil</b>')
     return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
                  f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
-                 f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp 3 ATR): E1–E7 der Truppe (Kraft, '
-                 f'Rang ≥ 70) bei steigendem Gelände {einstieg.markt_zahl("surfen")}, in der Korrektur ohne Haie 🌊 '
+                 f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp {_s("stopp")} ATR): E1–E7 der Truppe (Kraft, '
+                 f'Rang ≥ {_s("rang")}) bei steigendem Gelände {einstieg.markt_zahl("surfen")}, in der Korrektur ohne Haie 🌊 '
                  f'{einstieg.markt_zahl("see")}, bei 🦈 Haien {einstieg.markt_zahl("haie")} ({einstieg.MARKT_KARTE["quelle"]}). ▲▲▲ {_m("dreifach")}; 🚩 Rückeroberung {_m("rueck")}; 🪶 flacher Rücksetzer '
                  f'{_m("flach")} (einstieg66). 🤝 Übernahme wird gezeigt, nicht gesperrt (2024–26 {_m("uebernahme")}). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
 
-AN50_ERKLAERUNG = ("überdehnt gewesen, heute höchstens 1 ATR über der 50er oder sie berührt – Kauf dort wieder normal "
+AN50_ERKLAERUNG = (f"überdehnt gewesen, heute höchstens {_s('an50')} ATR über der 50er oder sie berührt – Kauf dort wieder normal "
                    f"(altes Maß, einstieg18: {_m('an50')})")
 
 
@@ -631,8 +633,8 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                ("◆ · 🎯", "auf deiner Watchlist bzw. deiner Trade-Liste", ""),
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
-                       "99 % aller Titel", f"ab 70 volle Stufe: {einstieg.baender()} ({einstieg.STUFEN_KARTE['voll']['baender_quelle']})")]),
-    ("Einstieg", [_karte("voll", " – E3 allein nur bei Rang 50–69"), _karte("schwach", mit_zahl=False),
+                       "99 % aller Titel", f"ab {_s('rang')} volle Stufe: {einstieg.baender()} ({einstieg.STUFEN_KARTE['voll']['baender_quelle']})")]),
+    ("Einstieg", [_karte("voll", f" – E3 allein nur bei Rang {_s('e3_rang')}"), _karte("schwach", mit_zahl=False),
                   (*_karte("ohne")[:2], f"🦈 {einstieg.markt_zahl('haie')} ({einstieg.MARKT_KARTE['quelle']})"),
                   *[(x["kurz"], f'{x["name"]}: {x["regel"]}', einstieg.einstieg_zahl(k) + f' ({x["quelle"]})')
                     for k, x in sorted(einstieg.EINSTIEG_KARTE.items())],
@@ -642,7 +644,7 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
     ("🌡️ Überdehnung", [_karte("ueberdehnt"),
                         ("⏳", "wirkt nach: war überdehnt, die 50er noch nicht berührt – auch der erste Rücksetzer ist "
                               "zu früh", ""),
-                        ("↗", "nähert sich: 7–10 ATR über der 350er – nur Hinweis", "altes Maß (einstieg15–19): +0,52 statt +0,41 R"),
+                        ("↗", f"nähert sich: {_s('ueber_nah')}–{_s('ueber')} ATR über der 350er – nur Hinweis", "altes Maß (einstieg15–19): +0,52 statt +0,41 R"),
                         ("✓", "normalisiert: nach der Überdehnung die 50er berührt (bis 20 Tage) – Kauf wieder normal",
                          "altes Maß (einstieg15–19): +0,45 statt +0,23 R"),
                         (*_karte("an50")[:2], f"altes Maß ({einstieg.ZEICHEN_KARTE['an50']['quelle']}): {_m('an50')}"),
@@ -659,23 +661,23 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                              "erstarkend), keiner schwächelnd", "+0,50 gegen +0,39 R, 3 von 4"),
                      ("🟡", "eine Stimme vorne", ""), ("🔴", "keine vorne", "")]),
     ("Lage", [("📈", "Livermores Notizbuch steht heute in der Spalte Aufwärtstrend", f"{_m('lage_auf')}, 4 von 4"),
-              ("✚ 50/200 · n T", "die 50er kreuzte vor n Handelstagen die 200er nach oben (steht 20 Tage, „heute“ am Tag "
+              ("✚ 50/200 · n T", f"die 50er kreuzte vor n Handelstagen die 200er nach oben (steht {_s('kreuz_tage')} Tage, „heute“ am Tag "
                                  "selbst)", f"am Tag {_m('k50200_tag')}; Truppe am Tag +1,25, Tage 1–20 +1,07 bis {_m('k50200_tage')}"),
               ("↗ 50/200", "die Kreuzung 50/200 naht: die 50er läuft auf die 200er zu, bei gleichem Tempo der letzten 5 Tage "
                            "kreuzt sie in höchstens 10 Tagen", f"{_m('k50200_nah')}, Truppe {_m('k50200_nah_truppe')}, 3 von 4"),
-              ("✚ 100/350 · n T", "die 100er kreuzte vor n Handelstagen die 350er nach oben (steht 20 Tage)",
+              ("✚ 100/350 · n T", f"die 100er kreuzte vor n Handelstagen die 350er nach oben (steht {_s('kreuz_tage')} Tage)",
                f"am Tag {_m('k100350_tag')}, Truppe +1,14 (4 von 4); Tage 1–20 Truppe +0,75 bis +1,05"),
               ("↗ 100/350", "die Kreuzung 100/350 naht (in höchstens 10 Tagen bei gleichem Tempo)",
                f"{_m('k100350_nah')}, Truppe {_m('k100350_nah_truppe')}, 4 von 4"),
               ("⤵", "mehr als 25 % unter dem 52-Wochen-Schlusshoch – Luft nach oben, kein Zeichen der Schwäche",
                f"{_m('tief25')}, 4 von 4"),
               ("✚ 10/40 W · n T", "Woche: die 10er kreuzte die 40er nach oben, vor n Handelstagen (Ende der "
-                                   "Kreuzungswoche; steht 20 Tage)", "+0,59 gegen +0,42 R; Truppe +1,05 bis +1,19 bis Tag 20"),
-              ("✚ 50/200 4h · n T", "4 Stunden: die 50er kreuzte die 200er nach oben, vor n Handelstagen (steht 20 Tage)",
+                                   f"Kreuzungswoche; steht {_s('kreuz_tage')} Tage)", "+0,59 gegen +0,42 R; Truppe +1,05 bis +1,19 bis Tag 20"),
+              ("✚ 50/200 4h · n T", f"4 Stunden: die 50er kreuzte die 200er nach oben, vor n Handelstagen (steht {_s('kreuz_tage')} Tage)",
                f"nur 2 Jahre (einstieg50): Truppe {_m('k4h')}, alle Titel {_m('k4h_alle')}, je 3 von 4"),
               ("↗ 10/40 W", "Woche: die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen bei gleichem Tempo",
                f"{_m('k1040_nah')}, Truppe {_m('k1040_nah_truppe')}, 3 von 4"),
-              ("◆ Enge W", "Woche: die letzte Woche ruhig – Schwankung 5 Wochen unter 60 % der 50 Wochen",
+              ("◆ Enge W", f"Woche: die letzte Woche ruhig – Schwankung 5 Wochen unter {_s('enge')} % der 50 Wochen",
                f"alle Titel {_m('enge_w')}, 3 von 4")]),
     ("⚠️ Warnung", [("🔝", "am Hoch: höchstens 3 % unter dem 52-Wochen-Schlusshoch – nicht hinterherlaufen",
                      f"{_m('am_hoch')}"),
@@ -773,10 +775,10 @@ KREUZ_ABSCHNITTE = (   # Seite Kreuzungen (Micky 05.12.2026): Feld in rueckenwin
     ("kreuz_50_200_4h", "✚ 50/200 4h – gekreuzt in den letzten 20 Tagen", "4 Stunden", "die 50er kreuzte die 200er auf "
      f"4-Stunden-Kerzen nach oben und steht noch darüber; Kauf an der Kreuzung Truppe {_m('k4h')}, alle "
      f"Titel {_m('k4h_alle')} (je 3 von 4) – nur 2 Jahre gemessen (einstieg50), kein Einstieg E1–E7"),
-    ("e1_heute", "↩ E1 · Rücksetzer nach Kreuzung – heute", "Tag", "der erste Rücksetzer (1,5–3 ATR unter dem 10-Tage-Hoch, "
-     "über der 50er) in den 60 Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W – E1 feuert heute (einstieg45: "
+    ("e1_heute", "↩ E1 · Rücksetzer nach Kreuzung – heute", "Tag", f"der erste Rücksetzer ({_s('rueck')} ATR unter dem {_s('rueck_hoch')}-Tage-Hoch, "
+     f"über der 50er) in den {_s('kreuz_fenster')} Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W – E1 feuert heute (einstieg45: "
      "Truppe +1,07 gegen +0,49 R; 91–93 % aller Kreuzungen setzen so zurück, einstieg44)"),
-    ("e1_fenster", "⏳ E1 · Fenster offen – wartet auf den Rücksetzer", "Tag", "Kreuzung in den letzten 60 Tagen, die kurze "
+    ("e1_fenster", "⏳ E1 · Fenster offen – wartet auf den Rücksetzer", "Tag", f"Kreuzung in den letzten {_s('kreuz_fenster')} Tagen, die kurze "
      "Linie steht noch oben, der erste Rücksetzer ist noch nicht gekommen – hier entsteht E1"),
     ("naht_50_200", "↗ 50/200 – die Kreuzung naht", "Tag", "die 50er läuft auf die 200er zu, Kreuzung bei gleichem Tempo "
      f"in höchstens 10 Tagen ({_m('k50200_nah')}, Truppe {_m('k50200_nah_truppe')}, 3 von 4)"),
@@ -856,12 +858,12 @@ def kreuzungen_liste(erg):
 POWER_SPALTEN = ("Titel", "Klasse", "Powerplay", "Fehlt") + SPALTEN[1:]
 POWER_BREITE = {**BREITE, "Klasse": 120, "Powerplay": 150, "Fehlt": 70}   # Layout: px
 POWER_TEXT = ("Powerplay (Micky 08.12.2026, seit 13.12.2026 mit vier Verstärkern): Titel der Truppe – Garde oder Angriff, "
-              "Rang ≥ 70 –, bei denen mindestens drei der vier Verstärker zusammenkommen: ✚4h die 50er hat die 200er auf "
-              "4 Stunden nach oben gekreuzt (≤ 20 Handelstage) · ▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung · 🪶 flacher "
-              "Rücksetzer, weniger als 15 % des Laufs abgegeben (Tag). Gemessen an E1–E7 der Truppe bei steigendem Gelände "
-              "(Kauf am Schluss, Stopp 3 ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre (einstieg66): "
+              f"Rang ≥ {_s('rang')} –, bei denen mindestens {_s('pp_voll_wort')} der vier Verstärker zusammenkommen: ✚4h die 50er hat die 200er auf "
+              f"4 Stunden nach oben gekreuzt (≤ {_s('kreuz_tage')} Handelstage) · ▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung · 🪶 flacher "
+              f"Rücksetzer, weniger als {_s('flach')} % des Laufs abgegeben (Tag). Gemessen an E1–E7 der Truppe bei steigendem Gelände "
+              f"(Kauf am Schluss, Stopp {_s('stopp')} ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre (einstieg66): "
               f"{einstieg.powerplay_reihe()} (einstieg71); 🪶 allein über 10 Jahre {_m('flach')} "
-              f"(4 von 4), ▲▲▲ und 🚩 zusammen {_m('dreifach_rueck')} (einstieg51). Nähert sich = 2 von 4. Gekauft wird mit "
+              f"(4 von 4), ▲▲▲ und 🚩 zusammen {_m('dreifach_rueck')} (einstieg51). Nähert sich = {_s('pp_nah')} von 4. Gekauft wird mit "
               "einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
 POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bärenmarkt-Wächter ist laut – dann trägt auch "
                   f"Powerplay nicht (einstieg51: ohne steigendes Gelände ▲▲▲ +0,07 R, 🚩 −0,19 R; einstieg57: 🦈 {einstieg.markt_zahl('haie')}). "
@@ -875,19 +877,19 @@ def powerplay_liste(erg):
     Je Abschnitt Einstieg heute zuerst (nach Stufe), dann Rang. → [(Name, DataFrame)]."""
     import rueckenwind
     kx = _kontext(erg)
-    voll, nah = f"⚡ Powerplay – {rueckenwind.POWERPLAY_VOLL} oder 4 Verstärker", f"Nähert sich – {rueckenwind.POWERPLAY_NAH} von 4"
+    voll, nah = f"⚡ Powerplay – {einstieg.POWERPLAY_VOLL} oder 4 Verstärker", f"Nähert sich – {einstieg.POWERPLAY_NAH} von 4"
     abschnitte = {voll: [], nah: []}
     def long_heute(tk):
         e_ = kx["ein"].get(tk, "")
         return bool(e_) and not e_.startswith("🐻")
     for tk, x in sorted(erg["titel"].items(), key=lambda p: (not long_heute(p[0]), kx["ordnung"](p))):
         p_ = rueckenwind.powerplay({**x, "rueck": x.get("rueck") or ((kx["feld"].get(tk) or {}).get("trade") or {}).get("rueck")})
-        if not p_ or len(p_["da"]) < rueckenwind.POWERPLAY_NAH:
+        if not p_ or len(p_["da"]) < einstieg.POWERPLAY_NAH:
             continue
         k = klasse(x)
         z_ = _zeile(tk, x, kx)
         z_.update({"Klasse": f"{k} · {KLASSEN[k - 1]}", "Powerplay": " · ".join(p_["da"]), "Fehlt": " ".join(p_["fehlt"])})
-        abschnitte[voll if len(p_["da"]) >= rueckenwind.POWERPLAY_VOLL else nah].append(z_)
+        abschnitte[voll if len(p_["da"]) >= einstieg.POWERPLAY_VOLL else nah].append(z_)
     return [(name, pd.DataFrame(z, columns=[c for c in POWER_SPALTEN if c != "Fehlt" or name.startswith("Nähert")]))
             for name, z in abschnitte.items()]
 

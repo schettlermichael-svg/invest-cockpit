@@ -19,6 +19,7 @@ import quadbild                                              # noqa: E402
 from gestaltung import (KARTE, RAND, TEXT, GRUEN, GELB, ROT, TEXT_2, TEXT_3, AMPEL, PUNKT_KLEIN, ampelzeile, punkt, seite,
                         t, zahl)  # noqa: E402
 from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 
 def _kachel(label, ampel, wert, pfeil, zeile, mehr="", zeile_html=""):
@@ -79,7 +80,7 @@ def _anfuehrer_karte():
             f'Ebene Tag, Schluss {datum_kurz(li["tag"])}</div>'
             f'<div style="font-size:13px;color:{TEXT_3};margin-top:6px">Liste nach Martin Luk: die 100 stärksten Titel über '
             f'22 Tage von vor 10 Tagen ({"Luks Scanner: ADR ≥ 5 %, Umsatz ≥ 50 Mio $" if li["fassung"] == "Luk" else "weite Fassung: ADR ≥ 4 %, Umsatz ≥ 10 Mio $"}). '
-            f'Gemessen (einstieg47, 10 Jahre, Einstiege E1–E7 der Kraft mit Rang ≥ 70 bei steigendem Gelände): 🟢 +1,11 R · '
+            f'Gemessen (einstieg47, 10 Jahre, Einstiege E1–E7 der Kraft mit Rang ≥ {_s("rang")} bei steigendem Gelände): 🟢 +1,11 R · '
             f'🟡 +1,02 R · 🔴 +0,69 R, je 4 von 4 (beliebiger Tag +0,43). Ohne steigendes Gelände tragen die Einstiege auch '
             f'bei 🟢 nicht – das Gelände entscheidet. Unter dem EMA 20: {t(unter) or "–"}</div></div>')   # Layout
 

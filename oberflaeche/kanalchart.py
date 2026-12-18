@@ -33,6 +33,7 @@ import pandas as pd
 
 from gestaltung import BLAU, GRUEN, LILA, RAND, ROT, TEXT_2, TEXT_3, t as t_esc, zahl
 from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 B = 1200                                   # Layout: Breite
 LINKS, PROFIL_B, ZEILE_H = 56, 150, 14     # Layout: Preisachse, Profil rechts vom Kursfeld, Zeile der Skizze
@@ -225,10 +226,10 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
               + (f' stroke-dasharray="{strich}"' if strich else "") + f'><title>{t_esc(titel)}</title></polyline>')
 
     gilt = (c > m200) if ist_tag else np.zeros(N, bool)
-    flaeche(zo, zu, gilt, GRUEN, 0.13, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Tage-Hoch, Schluss über der 200er – "  # Layout
-            "hier kann E5 kommen, wenn das Volumen 3 Tage unter 70 % des Schnitts liegt; E1, wenn der Kurs über der 50er "
-            "steht und eine Kreuzung höchstens 60 Tage zurückliegt")  # Layout
-    flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, "Kanal: Rücksetzer-Zone 1,5–3 ATR unter dem 10-Kerzen-Hoch – "  # Layout
+    flaeche(zo, zu, gilt, GRUEN, 0.13, f"Kanal: Rücksetzer-Zone {_s('rueck')} ATR unter dem {_s('rueck_hoch')}-Tage-Hoch, Schluss über der 200er – "  # Layout
+            f"hier kann E5 kommen, wenn das Volumen {_s('leise_tage')} Tage unter {_s('leise')} % des Schnitts liegt; E1, wenn der Kurs über der 50er "
+            f"steht und eine Kreuzung höchstens {_s('kreuz_fenster')} Tage zurückliegt")  # Layout
+    flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, f"Kanal: Rücksetzer-Zone {_s('rueck')} ATR unter dem 10-Kerzen-Hoch – "  # Layout
             + ("Schluss unter der 200er: hier kommt kein E5 – ein leiser Rücksetzer unter der 200er trägt gemessen nicht "
                "(Truppe +0,11 R, 0 von 4, einstieg30)" if ist_tag else "auf dieser Ebene ungemessen"))
     kurve(np.where(gilt, zo, np.nan), GRUEN, 0.8)  # Layout
@@ -264,7 +265,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     if ist_tag:                                                                      # 350er und „überdehnt ab“ (einstieg41)
         m350, ue_l = w["m2"][s0:], w["ueber_linie"][s0:]
         kurve(m350, LINIE_350, 1.2, "1 3", "350er – Maß der Überdehnung")  # Layout
-        kurve(ue_l, ROT, 1.3, "6 3", "überdehnt ab: 350er + 10 ATR 20 – darüber trägt ein Kauf kaum (einstieg41: "  # Layout
+        kurve(ue_l, ROT, 1.3, "6 3", f"überdehnt ab: 350er + {_s('ueber')} ATR 20 – darüber trägt ein Kauf kaum (einstieg41: "  # Layout
               f"{_m('ueberdehnt')}); erst an der 50er wieder normal")
     if m100 is not None:                                                             # 100er: Kreuzung 100/350 (E1, einstieg42)
         kurve(m100, LINIE_100, 1.3, titel="100er – kreuzt sie die 350er nach oben: ✚ 100/350 mit E7, danach E1")  # Layout
@@ -319,7 +320,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
         if enge_w[i]:
             ereig.append(("◆", i, "Enge der Woche"))
             A(f'<text x="{X(i):.1f}" y="{Y(h[i]) - 5:.1f}" fill="{GRUEN}" font-size="10" text-anchor="middle">◆'  # Layout
-              f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter 60 % der 50 Wochen '
+              f'<title>Woche {d.index[i]:%d.%m.%Y}: Enge der Woche – Schwankung 5 Wochen unter {_s("enge")} % der 50 Wochen '
               f'(einstieg40: alle Titel {_m("enge_w")}, 3 von 4)</title></text>')
         if naht_w[i] and not (i and naht_w[i - 1]) and m200[i] == m200[i]:          # ↗ erste Woche des Anflugs
             ereig.append(("↗", i, "10/40 nähert sich"))
@@ -341,7 +342,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
                   f'text-anchor="middle">↗ {name_}<title>{d.index[i]:%d.%m.%Y}: die {kurz_} läuft auf die {lang_} zu – '
                   f'Kreuzung bei gleichem Tempo in ≈ {kr_[f"bis_{k_}"][i]:.0f} Tagen ({KREUZ_MESSUNG["↗ " + name_]})</title></text>')
     for wert, farbe, strich, name in (((t or {}).get("einstieg"), TEXT, "6 4", "Kauf"),          # der Trade
-                                      ((t or {}).get("stopp"), ROT, "", "Stopp 3 ATR"),
+                                      ((t or {}).get("stopp"), ROT, "", f"Stopp {_s('stopp')} ATR"),
                                       ((position or {}).get("einstieg"), BLAU, "6 4", "Einstieg"),
                                       ((position or {}).get("anfang"), TEXT_3, "4 4", "Anfangsstopp"),
                                       ((position or {}).get("stopp"), ROT, "", "Stopp jetzt (Kronleuchter)")):
@@ -476,7 +477,7 @@ def _skizze(tk, c, m50, m200, zo, zu, hoch, gilt, ebene, y0, ue=None, im_chart=(
               (f"Kanal {_de(zu[-1])}–{_de(zo[-1])} · {_kanal_lage(k, zu[-1], zo[-1])}", "flaeche", GRUEN if gilt[-1] else KANAL_AUS),
               *((z_, "einzug", TEXT_2) for z_ in _kanal_bedeutung(bool(gilt[-1]), k > m50[-1], True)),
               *(((f"350er {_de(ue['m350'])} · Kurs {_de(abs(ue['atr']), 1)} ATR {'darüber' if ue['atr'] >= 0 else 'darunter'}", "strich", LINIE_350),
-                 (f"überdehnt ab {_de(ue['ab'])} (350er + 10 ATR)", "strich", ROT))
+                 (f"überdehnt ab {_de(ue['ab'])} (350er + {_s('ueber')} ATR)", "strich", ROT))
                 if ue and all(ue[k_] == ue[k_] for k_ in ("m350", "ab", "atr")) else ()),
               (f"Warnzone am Hoch: {_de(hh * (1 - rw.AM_HOCH / 100))}–{_de(hh)} (bis 3 % unter dem Hoch)", "flaeche", ROT),
               (f"25 % unter dem Hoch: {_de(hh * (1 - rw.WEIT_UNTER_HOCH / 100))}", "strich", GOLD),

@@ -10,6 +10,7 @@ from gestaltung import (BLAU, GELB, GRUEN, KARTE, PUNKT_KLEIN, RAND, ROT, TEXT, 
                         t, zahl)
 from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 from einstieg import VERSTAERKER_KARTE as _V, zahl as _zahl  # noqa: E402
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 
@@ -97,7 +98,7 @@ def _setup_html(r):
     konto = "" if depot.laden().get("konto") else " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"
     z = []
     if tr["art"] == "anfuehrer":                   # Short: gefallener Anführer, eine Position, kurz (Micky 30.11.2026)
-        z.append(f'<span title="Gemessen 30.11.2026: der Ausstieg am Schluss von Tag 5 schlägt Ausverkauf, Gegenbewegung '
+        z.append(f'<span title="Gemessen 30.11.2026: der Ausstieg am Schluss von Tag {_s("short")} schlägt Ausverkauf, Gegenbewegung '
                  f'und 20-Tage-Linie; länger halten kostet, weil die Gegenoffensive meist früher kommt.">'
                  f'<b>Position</b> Einstieg {zahl(tr["einstieg"])} · Stopp über dem Erholungshoch {zahl(tr["stopp"])}'
                  f'{_st(tr["einstieg"], tr["stopp"])} · <b>raus am Schluss {tr["frist"]}</b> '
@@ -115,11 +116,11 @@ def _setup_html(r):
             z.append(f'<span style="color:{farbe}" title="Gemessen (Truppe der damaligen Messung: Kraft, Gelände steigt, Rang ≥ 90; 70 Tage, Stopp '
                      f'3 ATR, Gewinne bei 10 R gekappt): {t(gem)} – beliebiger Tag derselben Gruppe +0,38 R">'
                      f'<b>{einstieg.STUFE[s_[0]]} {t(tr["name"])}</b> – {t(s_[1])}</span>')
-        z.append(f'<span title="Kauf am Schluss des Signaltags, Stopp 3 ATR darunter (gemessen 2–3 ATR am besten, Micky '
+        z.append(f'<span title="Kauf am Schluss des Signaltags, Stopp {_s("stopp")} ATR darunter (gemessen 2–3 ATR am besten, Micky '
                  f'02.12.2026). Stückzahl aus dem Risiko je Trade.">'
                  f'<b>Position</b> Kauf am Schluss {zahl(tr["einstieg"])}'
                  + (" (vorläufig – der Tag läuft noch)" if r.get("laufend") else "")
-                 + f' · Stopp 3 ATR {zahl(tr["stopp"])}{_st(tr["einstieg"], tr["stopp"])}</span>')
+                 + f' · Stopp {_s("stopp")} ATR {zahl(tr["stopp"])}{_st(tr["einstieg"], tr["stopp"])}</span>')
         z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + konto)
     if zirkel.dreifach(r["tk"], tr):               # Kraft, Geld und führt (gemessen 01.12.2026)
         z.append(f'<span style="color:{GRUEN}">▲▲▲ dreifacher Rückenwind – Kraft, Geld grün und führt aus der Korrektur</span>')
@@ -221,9 +222,9 @@ def einstieg_karten(r):
         elif u["stand"] == "normalisiert":
             k1.append(f'<b style="color:{GRUEN}">✓ normalisiert</b> – 50er am {u["normal_tag"]:%d.%m.} berührt · {a_u}')
         elif u["stand"] == "nah":
-            k1.append(f'↗ nähert sich der Überdehnung · {a_u} (ab 10 ATR = {zahl(u["linie"])})')
+            k1.append(f'↗ nähert sich der Überdehnung · {a_u} (ab {_s("ueber")} ATR = {zahl(u["linie"])})')
         else:
-            k1.append(f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])} <span style="color:{TEXT_3}">(überdehnt ab 10 = '
+            k1.append(f'Abstand zur 350er {einstieg.abstand_text(u["abstand"])} <span style="color:{TEXT_3}">(überdehnt ab {_s("ueber")} = '
                       f'{zahl(u["linie"])})</span>')
     z, p = (lambda v_: zahl(v_)), (lambda v_: f'{"+" if v_ >= 0 else "−"}{zahl(abs(v_), 1)} %')
     offen = einstieg.e1_wartet(ne)
@@ -240,7 +241,7 @@ def einstieg_karten(r):
                      f'{"Wochen" if k_["ebene"] == "Woche" else "Tagen"}' for k_ in naht) if naht else
           "keine Kreuzung in Sicht (" + " · ".join(f'{k_["name"]} {"oben" if k_["ueber"] else "unten"}'
                                                     for k_ in ne["kreuz"]) + ")")
-    e2 = (f'Schwankung {zahl((ne["enge"] or 0) * 100, 0)} % der 50 Tage – feuert unter {zahl(einstieg.ENGE_ANTEIL * 100, 0)} %'
+    e2 = (f'Schwankung {zahl((ne["enge"] or 0) * 100, 0)} % der {_s("enge_lang")} Tage – feuert unter {zahl(einstieg.ENGE_ANTEIL * 100, 0)} %'
           + ("" if ne["kurs"] > ne["m50"] else " (und über der 50er)"))
     sh = ne["seit_hoch"]
     neu_heute = ne["hoch52"] == ne["hoch52"] and ne["kurs"] > ne["hoch52"]          # 06.12.2026: heute selbst ein neues Hoch
@@ -248,7 +249,7 @@ def einstieg_karten(r):
             f'52W-Schlusshoch {z(ne["hoch52"])} ({p((ne["hoch52"] / ne["kurs"] - 1) * 100)} über dem Kurs), letztes Hoch vor {sh} T. – ')
            + ("Pause lang genug" if sh >= einstieg.BASE_TAGE else f'Pause erst ab {einstieg.BASE_TAGE} T.'))
           if sh is not None and ne["hoch52"] == ne["hoch52"] else "kein früheres 52W-Hoch in den Kursen")
-    e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem 10-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
+    e5 = (f'{zahl(ne["unter_h10"] or 0, 1)} ATR unter dem {_s("rueck_hoch")}-Tage-Hoch – Rücksetzer-Zone {z(ne["rueck_unten"])}–{z(ne["rueck_oben"])}, '
           f'Volumen 3 T. {zahl((ne["leise"] or 0) * 100, 0)} % (leise unter {zahl(einstieg.LEISE_ANTEIL * 100, 0)} %)'
           + ("" if ne["kurs"] > ne["m200"] else f' (und über der 200er {z(ne["m200"])})'))
     feuert = einstieg.signale(df)
@@ -272,7 +273,7 @@ def einstieg_karten(r):
     else:
         a_ = ne["atr"] or 0
         k3 = ["<b>Heute kein Einstieg.</b>",
-              f'Stopp-Abstand bei einem Kauf: 3 ATR = {z(einstieg.KAUF_STOPP_ATR * a_)} $ '
+              f'Stopp-Abstand bei einem Kauf: {_s("stopp")} ATR = {z(einstieg.KAUF_STOPP_ATR * a_)} $ '
               f'({p(-einstieg.KAUF_STOPP_ATR * a_ / ne["kurs"] * 100)})']
     k3.append((f'<span style="color:#BA7517">Kurs in der Hinterherlauf-Zone</span> (ab {z(hinter)})' if ne["kurs"] >= hinter
                else f'Nicht hinterherlaufen: ab {z(hinter)} (≤ 3 % unter dem Hoch)'))

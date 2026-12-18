@@ -145,13 +145,7 @@ def dreifach(x):
     return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" and bool(x.get("fuehrt"))
 
 
-POWERPLAY_RANG = 70        # Truppe wie in der Messung: Garde oder Angriff mit Rang ≥ 70 (einstieg51)
-POWERPLAY_VOLL = 3         # Powerplay: mindestens 3 von 4 Verstärkern (+3,65 R, rund 5 Fälle je Woche – einstieg66, 13.12.2026)
-POWERPLAY_NAH = 2          # nähert sich: 2 von 4 Verstärkern (+1,92 gegen +1,18 R ohne – einstieg66)
-FLACH_SCHWUNG = 2.0        # 🪶 Lauf ab dem Tief der Bewegung: Schwung ≥ 2 ATR (Mickys Anker, einstieg64–66)
-FLACH_LAUF = 4.0           # 🪶 der Lauf muss ≥ 4 ATR groß sein
-FLACH_RUECK = 1.0          # 🪶 Rücksetzer erst ab 1 ATR unter dem Hoch des Laufs (darüber: am Hoch)
-FLACH_GRENZE = 15          # 🪶 flach: weniger als 15 % des Laufs abgegeben (+2,00 gegen +0,77 R, 4 von 4 – einstieg66)
+from einstieg import FLACH_GRENZE, FLACH_LAUF, FLACH_RUECK, FLACH_SCHWUNG, POWERPLAY_RANG  # noqa: E402  eine Quelle (einstieg)
 
 
 def truppe_powerplay(x):
@@ -298,7 +292,7 @@ def anflug_heute(c):
     return {f"naht_{k}": (int(r[f"bis_{k}"][-1]) if r[f"naht_{k}"][-1] else None) for k in ("50_200", "100_350")}
 
 
-KREUZ_ANZEIGE_TAGE = 20       # ✚ steht 20 Handelstage nach der Kreuzung (einstieg46.py, Micky 06.12.2026: „20 Tage, mit Alter“)
+from einstieg import KREUZ_ANZEIGE_TAGE  # noqa: E402  ✚ steht 20 Handelstage – eine Quelle (einstieg)
 
 
 _GESPEICHERT = {}

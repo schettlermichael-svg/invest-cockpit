@@ -14,6 +14,7 @@
 import pandas as pd
 
 from masse import ATR_N, LAGE_MITTE, VOL_MIN_TAGE  # noqa: E402
+from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 GD20 = 20                   # Zeichen nach dem Kauf: Schluss jenseits des 20er (bis 03.12.2026 Notbremse)
 KLIMAX_VOL, KLIMAX_SPANNE, KLIMAX_TAGE = 2.0, 1.5, 15   # Klimax: Volumen 2-fach, Spanne 1,5 ATR, letzte 15 Tage
@@ -38,7 +39,7 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
     kauf_i = int(df.index.searchsorted(pd.Timestamp(kauf_tag))) if kauf_tag is not None else len(df) - 1
     kauf_i = min(kauf_i, len(df) - 1)
     tag_nr = len(df) - 1 - kauf_i
-    aus = {"stopp": anfang, "linie": None, "regel": "Anfangsstopp (3 ATR unter dem Kauf)" if lang else
+    aus = {"stopp": anfang, "linie": None, "regel": f"Anfangsstopp ({_s('stopp')} ATR unter dem Kauf)" if lang else
            "Anfangsstopp (über dem Erholungshoch)", "raus": False, "raus_grund": "", "tag_nr": tag_nr, "hoechst": None}
     if anfang is None:
         return aus

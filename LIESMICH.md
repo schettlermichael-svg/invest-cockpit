@@ -746,6 +746,16 @@ name|regel|Regel|baender|jung}}`, `{{P:reihe|voll|nah|median|treffer}}`, `{{M:su
 (1) abgelöste Begriffe, (2) unaufgelöste Platzhalter, (3) fehlende Felder der Karten und (4) jede Zahl der Karten, die
 außerhalb der Quelle als fester Text steht (`kopie_muster`). Neue Messung = Zahl in der Karte ändern, sonst nichts.
 
+**Schwellen (18.12.2026, „Ja, Schwellen anbinden“).** Die Schwellen der Regeln stehen nur als Konstanten im Code
+(`kern/einstieg.py`; dorthin verlegt aus `rueckenwind` die 🪶- und Powerplay-Schwellen und `KREUZ_ANZEIGE_TAGE`, aus
+`zonen` `MAX_STOPP` und `SHORT_FRIST` – die alten Namen bleiben dort als Import erhalten). Jeder Text holt sie mit
+`einstieg.schwelle("stopp")` (in den Modulen `_s`), die Systemkarte mit `{{K:stopp}}`. `einstieg.SCHWELLEN` nennt die
+Schwellen (Stopp, Rang, E3-Rang, Rücksetzer-Zone, Enge, leise, Lücke, Base, Flagge, 🪶, Überdehnung, ↘, Kreuzungsfenster
+und -anzeige, Powerplay, Risiko-Ampel, Short-Frist, Gelände, Zweig-Schub, Arbeitsmarkt, „ruhig“), `SCHWELLEN_MUSTER` die
+Textstellen, an denen sie stehen. Der Wächter `aktualitaet()` (`schwellen_muster`) sucht diese Stellen mit dem heutigen
+Wert: fest geschrieben = rot. Geschichte („vorher“, „damals“, „altes Maß“, „bis 10.12.“, alte Messungen mit Rang ≥ 90
+oder 70 Tagen) ist ausgenommen und bleibt fester Text. Regel ändern = Konstante ändern; die Texte ziehen mit.
+
 ## Eine Quelle je Tatsache (12.11.2026, nach dem unabhängigen Prüf-Agenten)
 
 | Tatsache | eine Quelle | vorher daneben |
