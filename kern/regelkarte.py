@@ -641,6 +641,16 @@ BEREICHE = [
                f"E2/E5 vom 04.12. ist seit 10.12.2026 aufgehoben: 2024–26 mit 🤝 {_m('uebernahme')}, einstieg62); "
                "geprüft an SLN (Merck KGaA), SGRY (HealthSpan), PTC (Schneider), QGEN (EQT), PAG (Penske/Mitsui) und ITGR, TECH, UTZ, HZO. Nicht gemessen in R.",
          messung=["einstieg.uebernahme", "rueckenwind._uebernahme"], pruefer=[], luecke="kein Prüfer"),
+    dict(name="🤝 Übernahme bestätigt (SEC)", quelle="Micky 20.12.2026 („übernahmen können ja nicht gehandelt werden. die "
+         "enge entsteht hier ja, weil der kurs eingefroren ist“)",
+         regel="Nur für festgenagelte Titel (🤝 Übernahme?) fragt der Nachtlauf einmal am Tag die SEC: hat das Zielunternehmen "
+               "in den letzten 270 Tagen ein Übernahmeangebot (SC 14D9, SC 14D9C, SC TO-C, SC TO-T) oder eine Fusion zur "
+               "Abstimmung (PREM14A, DEFM14A, PREM14C, DEFM14C) eingereicht → „🤝 Übernahme bestätigt – nicht handelbar“: kein "
+               "Einstieg, der Titel fehlt in Powerplay, Einstiegen und Kreuzungen; in den Truppen steht er in einem eigenen "
+               "Abschnitt, in der Watchlist grau mit Grund, auf der Titelseite rot in Karte 1. Ohne SEC-Beleg bleibt 🤝 nur "
+               "ein Zeichen (2024–26 festgenagelt ohne Beleg besser als ohne 🤝). Keine Messung: der Kurs hängt am Angebotspreis.",
+         messung=["quellen.sec_uebernahme", "rueckenwind._uebernahme_sec", "rueckenwind_seite.uebernahme_text"], pruefer=[],
+         luecke="kein Prüfer"),
     dict(name=f"Überdehnung (350er + {_s('ueber')} ATR)", quelle="Curtis Faith, Way of the Turtle (2007): ATR Channel Breakout "
          "350er + 7 ATR 20; gemessen einstieg15–19 (Micky 03.12.2026: „ständig den Überblick … wer sich auf eine "
          "Überdehnung zubewegt … ob normalisiert“)",

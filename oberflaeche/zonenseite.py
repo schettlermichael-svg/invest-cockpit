@@ -179,6 +179,7 @@ def einstieg_karten(r):
     import livermore
     import rs as rs_mod
     import rueckenwind
+    import rueckenwind_seite
     df = r["ebenen"]["Tag"]["df"] if r["ebenen"].get("Tag") else r["df"]
     ne = einstieg.naehe(df)
     if not ne:
@@ -207,7 +208,10 @@ def einstieg_karten(r):
     if livermore.rueckeroberung(df):                                       # 🚩 Rückeroberung (einstieg28, 04.12.2026)
         k1.append(f'<b style="color:{GRUEN}">🚩 Rückeroberung</b> – die Front ist gefallen, eine ältere Stellung steht noch '
                   f'darüber · mit E2, E5 oder E6 gemessen {_m("rueck")}')
-    if einstieg.uebernahme(df):                                        # 🤝 festgenagelt (03.12.2026)
+    if rueckenwind_seite.uebernahme_text(x):                          # 🤝 bestätigt (SEC, 20.12.2026)
+        k1.append(f'<b style="color:{ROT}">{t(rueckenwind_seite.uebernahme_text(x))}</b> – der Kurs hängt am Angebotspreis; '
+                  f'jeder Einstieg hier ist ein Fehlsignal, der Titel fehlt in allen Listen')
+    elif einstieg.uebernahme(df):                                      # 🤝 festgenagelt (03.12.2026)
         k1.append(f'<b style="color:{GELB}">🤝 Übernahme?</b> – Kurs festgenagelt (Schwankung 5 Tage ≤ 1 % und höchstens '
                   f'ein Drittel der üblichen): E2 Enge und die Überdehnung sagen hier nichts')
     u = einstieg.ueberdehnung(df, ne["w"])                              # Überdehnung (03.12.2026)

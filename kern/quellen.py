@@ -79,6 +79,45 @@ def sec_quartale(ticker):
                          "nettogewinn": _sec_reihe(fakten, ("NetIncomeLoss",))}).dropna(how="all")
 
 
+# 🤝 Übernahme bestätigt (Micky 20.12.2026: „übernahmen können ja nicht gehandelt werden. die enge entsteht hier ja, weil
+# der kurs eingefroren ist“): Pflichtunterlagen des Zielunternehmens bei der SEC – Übernahmeangebot (SC 14D9, SC 14D9C,
+# SC TO-C, SC TO-T) oder Fusion mit Abstimmung (PREM14A, DEFM14A, PREM14C, DEFM14C).
+UEBERNAHME_FORMEN = ("SC 14D9", "SC 14D9/A", "SC 14D9C", "SC TO-C", "SC TO-T", "SC TO-T/A",
+                     "PREM14A", "DEFM14A", "PREM14C", "DEFM14C")
+UEBERNAHME_FENSTER = 270          # Tage: so alt darf der jüngste Eintrag höchstens sein (Abschluss dauert Monate)
+_CIK = {}
+
+
+def _cik(ticker):
+    if not _CIK:
+        _CIK.update({v["ticker"]: v["cik_str"] for v in _sec("https://www.sec.gov/files/company_tickers.json").values()})
+    return _CIK.get(ticker.upper())
+
+
+def sec_uebernahme(ticker, netz=True):
+    """Bestätigte Übernahme laut SEC → {"form", "datum"} oder None; je Titel einmal am Tag gefragt (daten/fundament),
+    ohne Netz gilt der letzte gespeicherte Stand."""
+    pfad = os.path.join(SPEICHER, f"uebernahme_{ticker.upper()}.json")
+    alt = json_lesen(pfad, None) if os.path.exists(pfad) else None
+    if alt is not None and (not netz or time.time() - alt.get("zeit", 0) < 24 * 3600):
+        return alt.get("treffer")
+    if not netz:
+        return None
+    try:
+        cik = _cik(ticker)
+        if cik is None:
+            return None
+        neu = _sec(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")["filings"]["recent"]
+    except Exception:  # noqa: BLE001 – SEC nicht erreichbar: letzter Stand
+        return (alt or {}).get("treffer")
+    grenze = (pd.Timestamp.now() - pd.Timedelta(days=UEBERNAHME_FENSTER)).strftime("%Y-%m-%d")
+    treffer = next(({"form": f, "datum": d} for f, d in zip(neu["form"], neu["filingDate"])
+                    if f in UEBERNAHME_FORMEN and d >= grenze), None)
+    os.makedirs(SPEICHER, exist_ok=True)
+    json_schreiben(pfad, {"zeit": time.time(), "treffer": treffer})
+    return treffer
+
+
 def yahoo(ticker):
     import yfinance as yf
     t = yf.Ticker(ticker)

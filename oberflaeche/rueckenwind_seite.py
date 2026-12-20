@@ -83,6 +83,15 @@ def _wochenfeld(punkt):
     return sektoren.feld(punkt[0], punkt[1])
 
 
+def uebernahme_text(x):
+    """„🤝 Übernahme bestätigt (SC 14D9, 12.11.2026) – nicht handelbar“ oder "" (Micky 20.12.2026)."""
+    u = (x or {}).get("uebernahme_sec")
+    if not u:
+        return ""
+    d = pd.Timestamp(u["datum"]).strftime("%d.%m.%Y")
+    return f'🤝 Übernahme bestätigt ({u["form"]} vom {d}, SEC) – nicht handelbar'
+
+
 def einstiege_kurz():
     """Einstieg jedes Titels als Zeichen für die Liste (Micky 05.12.2026: nur Zeichen) → {Ticker: „🟢 E2 🚩“}: Stufe,
     alle Einstiege des Tages (E1 E5), 🚩 Rückeroberung, 🪶 flacher Rücksetzer; Short „🐻“. Den Wortlaut mit Name, Überdehnung und Zahlen hat setups()."""
@@ -93,7 +102,7 @@ def einstiege_kurz():
     aus = {}
     for tk, f in zirkel.feld().items():
         t_ = f.get("trade")
-        if not t_:
+        if not t_ or uebernahme_text(rw.get(tk)):     # 🤝 bestätigt: kein Einstieg (20.12.2026)
             continue
         if t_.get("art") == "anfuehrer":              # Short: gefallener Anführer (alte Läufe mit alten Setups: nichts)
             aus[tk] = t_.get("zeichen") or "🐻"
@@ -117,7 +126,7 @@ def setups():
     steigt = einstieg.frei()
     return {tk: " · ".join(x for x in (zirkel.einstieg_wort(tk, f["trade"], rw, steigt), zirkel.dreifach(tk, f["trade"], rw))
                            if x)
-            for tk, f in zirkel.feld().items() if f.get("trade")}
+            for tk, f in zirkel.feld().items() if f.get("trade") and not uebernahme_text(rw.get(tk))}
 
 
 def _mitglieder(erg, art, g, setup, drei):
@@ -352,7 +361,7 @@ def einstiege_block(erg):
                  f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp {_s("stopp")} ATR): E1–E7 der Truppe (Kraft, '
                  f'Rang ≥ {_s("rang")}) bei steigendem Gelände {einstieg.markt_zahl("surfen")}, in der Korrektur ohne Haie 🌊 '
                  f'{einstieg.markt_zahl("see")}, bei 🦈 Haien {einstieg.markt_zahl("haie")} ({einstieg.MARKT_KARTE["quelle"]}). ▲▲▲ {_m("dreifach")}; 🚩 Rückeroberung {_m("rueck")}; 🪶 flacher Rücksetzer '
-                 f'{_m("flach")} (einstieg66). 🤝 Übernahme wird gezeigt, nicht gesperrt (2024–26 {_m("uebernahme")}). Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
+                 f'{_m("flach")} (einstieg66). 🤝 Übernahme? wird gezeigt, nicht gesperrt (2024–26 {_m("uebernahme")}); 🤝 bestätigt (SEC-Beleg) fällt aus den Listen – nicht handelbar. Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
                  + "".join(teile), oben=8, unten=0)   # Layout
 
 
@@ -727,7 +736,8 @@ def _kontext(erg):
         return (klasse(x) or len(KLASSEN) + 1, folge.get(ein.get(tk, "").split(" ")[0], len(folge)),
                 tk not in drei_, -(x.get("rang") or 0))
     return {"wl": watchlists.laden(), "kreis": zeichen.laden(), "feld": zirkel.feld(), "ein": ein, "drei": drei_,
-            "ordnung": ordnung, "stand": erg["stand"]}
+            "ordnung": ordnung, "stand": erg["stand"],
+            "uebern": {tk: uebernahme_text(x) for tk, x in erg["titel"].items() if uebernahme_text(x)}}
 
 
 def _zeile(tk, x, kx):
@@ -750,9 +760,12 @@ def liste(erg, nur=None):
     kx = _kontext(erg)
     wl, drei_ = kx["wl"], kx["drei"]
     abschnitte = {f"{i} · {n}": [] for i, n in enumerate(KLASSEN, 1)}
-    abschnitte["ohne Klasse"], abschnitte["ohne Daten"] = [], []
+    abschnitte["ohne Klasse"], abschnitte["🤝 Übernahme bestätigt"], abschnitte["ohne Daten"] = [], [], []
     for tk, x in sorted(erg["titel"].items(), key=kx["ordnung"]):
         if (nur == "▲▲▲" and tk not in drei_) or (nur and nur != "▲▲▲" and tk not in wl[nur]):
+            continue
+        if tk in kx["uebern"]:                  # 🤝 bestätigt: eigener Abschnitt, grau mit Grund (20.12.2026)
+            abschnitte["🤝 Übernahme bestätigt"].append({"Titel": _link(tk, tk + _marke(tk, wl)), "Einstieg": kx["uebern"][tk]})
             continue
         k = klasse(x)
         abschnitte[f"{k} · {KLASSEN[k - 1]}" if k else "ohne Klasse"].append(_zeile(tk, x, kx))
@@ -842,7 +855,7 @@ def kreuzungen_liste(erg):
             o_ = kx["ordnung"](p)
             return (o_[0], frisch) + tuple(o_[1:])
         for tk, x in sorted(erg["titel"].items(), key=folge):
-            if not wert(tk, x, feld_):
+            if not wert(tk, x, feld_) or tk in kx["uebern"]:   # 🤝 bestätigt: nicht handelbar
                 continue
             k = klasse(x)
             z_ = _zeile(tk, x, kx)
@@ -884,7 +897,7 @@ def powerplay_liste(erg):
         return bool(e_) and not e_.startswith("🐻")
     for tk, x in sorted(erg["titel"].items(), key=lambda p: (not long_heute(p[0]), kx["ordnung"](p))):
         p_ = rueckenwind.powerplay({**x, "rueck": x.get("rueck") or ((kx["feld"].get(tk) or {}).get("trade") or {}).get("rueck")})
-        if not p_ or len(p_["da"]) < einstieg.POWERPLAY_NAH:
+        if not p_ or len(p_["da"]) < einstieg.POWERPLAY_NAH or tk in kx["uebern"]:   # 🤝 bestätigt: nicht handelbar
             continue
         k = klasse(x)
         z_ = _zeile(tk, x, kx)
@@ -940,6 +953,9 @@ def watchlist_liste(erg, name):
     drin = set(watchlists.liste(name))
     zeilen = []
     for tk, x in sorted(((t_, x) for t_, x in erg["titel"].items() if t_ in drin), key=kx["ordnung"]):
+        if tk in kx["uebern"]:                      # 🤝 bestätigt: bleibt in deiner Liste, grau mit Grund
+            zeilen.append({"Titel": _link(tk, tk + _marke(tk, kx["wl"])), "Einstieg": kx["uebern"][tk]})
+            continue
         k = klasse(x)
         z_ = _zeile(tk, x, kx)
         z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""

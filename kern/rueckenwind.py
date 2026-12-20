@@ -562,6 +562,15 @@ def _uebernahme(tk, B):
         return False
 
 
+def _uebernahme_sec(tk, netz):
+    """🤝 Übernahme bestätigt: nur für festgenagelte Titel bei der SEC nachgesehen (quellen.sec_uebernahme)."""
+    try:
+        import quellen
+        return quellen.sec_uebernahme(tk, netz)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 WOCHE_KURZ, WOCHE_LANG = 10, 40   # ✚ 10/40 der Woche (einstieg40.py); wie lange ✚ steht: KREUZ_ANZEIGE_TAGE
 
 
@@ -716,6 +725,7 @@ def rechnen(netz=False):
         x.update(kreuz_lage(tf))                 # ✚ mit Alter, E1-Fenster
         x["kreuz_50_200_4h"] = _kreuz_4h(tk, tf)  # ✚ 50/200 auf 4 Stunden (einstieg50)
         x["uebernahme"] = _uebernahme(tk, B)
+        x["uebernahme_sec"] = _uebernahme_sec(tk, netz) if x["uebernahme"] else None   # 🤝 bestätigt (20.12.2026)
         titel[tk] = x
     werte = [x["rs_tempo"] for t_, x in titel.items() if t_ in rv.index and x.get("rs_tempo") is not None]
     grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None
