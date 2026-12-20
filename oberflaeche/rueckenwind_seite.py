@@ -894,6 +894,17 @@ def powerplay_liste(erg):
             for name, z in abschnitte.items()]
 
 
+def einstieg_heute(df):
+    """Wer heute einen Einstieg hat, mit Ampel und 🤝 (Micky 20.12.2026: die bloße Zahl führte in die Irre – „das eine
+    ist eine übernahme, dann bleibt ja nur noch dieser titel“) → „INSM ⚪ 🤝 · …“ oder „keiner“."""
+    if not len(df):
+        return "keiner"
+    heute = df[df["Einstieg"].astype(str).str.match(r"^[🟢🟡⚪]")]
+    return " · ".join(f'{ticker_aus_link(z["Titel"])} {str(z["Einstieg"])[0]}'
+                      + (" 🤝" if any("🤝" in str(v) for v in z.values) else "")
+                      for _, z in heute.iterrows()) or "keiner"
+
+
 def powerplay_kopf(teile):
     """Kacheln (Zahl je Abschnitt, davon mit Einstieg heute), die Erklärung und – wenn das Gelände nicht steigt – der
     Hinweis."""
@@ -902,8 +913,7 @@ def powerplay_kopf(teile):
         f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;min-width:200px">'
         f'<div style="color:{TEXT_2};font-size:13px">{t(name)}</div>'
         f'<div style="color:{GRUEN if len(df) else TEXT_3};font-size:26px;font-weight:600">{len(df)}</div>'
-        f'<div style="color:{TEXT_3};font-size:12px">davon Einstieg heute '
-        f'{int(df["Einstieg"].astype(str).str.match(r"^[🟢🟡⚪]").sum()) if len(df) else 0}</div></div>'   # Layout
+        f'<div style="color:{TEXT_3};font-size:12px">Einstieg heute: {einstieg_heute(df)}</div></div>'   # Layout
         for name, df in teile)
     hinweis = "" if einstieg.frei() is not False else \
         f'<p style="color:{TEXT};font-size:14px;margin:10px 0 0;border-left:3px solid {ROT};padding-left:10px">{t(POWER_GELAENDE)}</p>'
