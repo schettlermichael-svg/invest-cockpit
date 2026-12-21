@@ -54,15 +54,15 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .stButton button[kind="secondary"], .stLinkButton a {{background:transparent; color:{gestaltung.PETROL};
   border:1px solid {RAND}}}
 /* Seitenwahl: alle Seiten in einer Reihe (Micky 16.11.2026) – auf schmalem Schirm seitlich schieben statt umbrechen */
-.st-key-ansicht {{max-width:1392px; width:100%; box-sizing:border-box; margin:0 auto; padding:0 24px}}
+.st-key-ansicht {{max-width:1440px; width:100%; box-sizing:border-box; margin:0 auto; padding:0 24px}}
 .st-key-ansicht div[role="radiogroup"] {{flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:thin}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 /* Bündig mit den Karten (21.12.2026): jedes Bedienelement der obersten Ebene (Schalter, Klappen, Hinweiszeilen,
-   Umschalter der Seite Kandidaten) bekommt dieselbe Breite 1392 px und 24 px Rand wie die Karten aus gestaltung.seite */
+   Umschalter der Seite Kandidaten) sitzt wie der Inhalt aus gestaltung.seite: 1392 px plus je 24 px Rand (1440 px mit Rand) */
 .block-container > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:not(:has(.ic)),
 .block-container > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:has(> [data-testid="stExpander"]),
 .block-container > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:has(> .st-key-kandidaten_wahl)
-{{max-width:1392px; width:100%; box-sizing:border-box; margin-left:auto !important; margin-right:auto !important;
+{{max-width:1440px; width:100%; box-sizing:border-box; margin-left:auto !important; margin-right:auto !important;
   padding-left:24px; padding-right:24px}}
 </style>""", unsafe_allow_html=True)
 
