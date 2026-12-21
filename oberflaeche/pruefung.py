@@ -45,7 +45,7 @@ def pruefen(erg, fortschritt=None):
     import rueckenwind_seite as rw
     import zonenseite
     teile = rw.kreuzungen_liste(erg)
-    auftraege = [(rw.ticker_aus_link(z["Titel"]), name, feld_, ebene, z.get("Kreuzung", ""))
+    auftraege = [(rw.ticker_aus_link(z["Titel"]), name, feld_, ebene, z.get("Grund", ""))
                  for (feld_, _, _, _), (name, ebene, _, df) in zip(rw.KREUZ_ABSCHNITTE, teile)
                  for z in df.to_dict("records")]
     auftraege.sort()                                            # nach Titel: je Titel einmal rechnen (steht oft mehrfach)

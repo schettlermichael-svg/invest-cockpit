@@ -235,7 +235,6 @@ def watchlists_verwalten():
 
 sys.path.insert(0, os.path.join(HIER, "werkzeuge"))
 import nachtlauf  # noqa: E402
-from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 
 
 @st.cache_resource(show_spinner=False)
@@ -437,71 +436,58 @@ def _seitenkopf(titel, frage, erg):
         f'<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;'
         f'border-bottom:1px solid {gestaltung.RAND};padding-bottom:12px">'
         f'<h1 style="margin:0;font-size:32px;font-weight:600">{titel} · {frage}</h1>'
-        f'<span style="color:{gestaltung.TEXT_2};font-size:14px">Stand {erg["stand"][8:10]}.{erg["stand"][5:7]}.{erg["stand"][:4]} · Ebene Tag</span>'
+        f'<span style="color:{gestaltung.TEXT_2};font-size:14px">Stand {erg["stand"][8:10]}.{erg["stand"][5:7]}.{erg["stand"][:4]}</span>'
         f'</div>', oben=8, unten=0), unsafe_allow_html=True)   # Layout
 
 
-def einstiege_zeigen():
-    """Seite „Einstiege“ (Micky 03.12.2026): wo greife ich heute an? Alle E1–E5 nach Stufe, Short, an der 50er, Protokoll."""
+def _spalten(df):
+    """Spalten der Tabellen auf der Seite Kandidaten: in allen Ansichten dieselben, mit denselben Breiten (21.12.2026)."""
     import rueckenwind_seite as rw
-    erg = _rueckenwind_stand()
-    if not erg:
-        return
-    _seitenkopf("Einstiege", "Wo greife ich heute an?", erg)
-    st.markdown(rw.markt_banner() + rw.schub_banner(), unsafe_allow_html=True)
-    st.markdown(rw.einstiege_block(erg), unsafe_allow_html=True)
-    st.markdown(rw.an50_block(erg), unsafe_allow_html=True)
+    sp = {n: st.column_config.TextColumn(n, width=rw.BREITE[n], help=rw.SPALTEN_HILFE.get(n)) for n in df.columns}
+    sp["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.BREITE["Titel"])
+    sp["Rang"] = st.column_config.NumberColumn("Rang", width=rw.BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"], format="%d")
+    return sp
+
+
+def _abschnitt(name, df, schluessel, offen=True, weg_von=None, leer="heute keiner"):
+    """Ein Abschnitt einer Ansicht: Klappe mit Zahl, darin die Tabelle mit Häkchen."""
+    import rueckenwind_seite as rw
+    with st.expander(name, expanded=offen):
+        if len(df):
+            _tabelle(df, _spalten(df), schluessel, min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
+                     weg_von=weg_von)
+        else:
+            st.caption(leer)
+
+
+def einstiege_zeigen(erg):
+    """Ansicht Einstiege (Micky 03.12.2026: wo greife ich heute an?): alle E1–E7 nach Stufe, Short, an der 50er – seit
+    21.12.2026 dieselbe Tabelle wie alle Ansichten (Spalte Grund = Plan), dazu das Vorwärts-Protokoll."""
+    import rueckenwind_seite as rw
+    for name, erkl, offen, df in rw.einstiege_liste(erg):
+        _abschnitt(f"{name} ({len(df)}) · {erkl}", df, f"ein_{name}", offen=offen, leer="keiner")
     with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
         st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
 
 
-def powerplay_zeigen():
-    """Seite „Powerplay“ (Micky 08.12.2026, einstieg51; seit 13.12.2026 vier Verstärker, einstieg66): die Titel der Truppe
-    mit mindestens 3 von 4 Verstärkern (✚4h, ▲▲▲, 🚩, 🪶) und die, die sich nähern (2 von 4)."""
+def powerplay_zeigen(erg):
+    """Ansicht Powerplay (Micky 08.12.2026, einstieg51; seit 13.12.2026 vier Verstärker, einstieg66): die Titel der Truppe
+    mit mindestens 3 von 4 Verstärkern (✚4h, ▲▲▲, 🚩, 🪶) und darunter, immer offen, die, die sich nähern (2 von 4,
+    Micky 21.12.2026)."""
     import rueckenwind_seite as rw
-    erg = _rueckenwind_stand()
-    if not erg:
-        return
-    _seitenkopf("Powerplay", "Wo kommt alles zusammen?", erg)
     teile = rw.powerplay_liste(erg)
     st.markdown(rw.powerplay_kopf(teile), unsafe_allow_html=True)
-    spalten = {n: st.column_config.TextColumn(n, width=rw.POWER_BREITE[n], help=rw.SPALTEN_HILFE.get(n))
-               for n in rw.POWER_SPALTEN}
-    spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.POWER_BREITE["Titel"])
-    spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.POWER_BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
-                                                    format="%d")
     for name, df in teile:
-        with st.expander(f"{name} ({len(df)})", expanded=True):
-            if len(df):
-                _tabelle(df, {k: v for k, v in spalten.items() if k in df.columns}, f"pp_{name}",
-                         min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
-            else:
-                st.caption("heute keiner")
-    with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
-        st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)
+        _abschnitt(f"{name} ({len(df)})", df, f"pp_{name}")
 
 
-def truppen_zeigen():
-    """Seite „Truppen“ (Micky 03.12.2026, neu geordnet 05.12.2026): wer hat Kraft und Nachschub? Kacheln, dann nur die
-    Schlachtordnung (Garde bis Rückzug) mit Zeichen in jeder Spalte, ▲▲▲ als Auswahl und die Zeichenerklärung."""
+def truppen_zeigen(erg):
+    """Ansicht Truppen (Micky 03.12.2026, neu geordnet 05.12.2026): wer hat Kraft und Nachschub? Kacheln, dann die
+    Schlachtordnung (Garde bis Rückzug) mit Zeichen in jeder Spalte, ▲▲▲ als Auswahl."""
     import rueckenwind as rw_kern
     import rueckenwind_seite as rw
-    erg = _rueckenwind_stand()
-    if not erg:
-        return
-    _seitenkopf("Truppen", "Wer hat Kraft und Nachschub?", erg)
     with st.container(key="rueckenwind"):
-        st.markdown(rw.kopf(erg, titel=False), unsafe_allow_html=True)
-        st.markdown(gestaltung.seite("<h3 style='margin:0'>Alle Titel in der Schlachtordnung</h3>"
-                                     f"<p style='color:{gestaltung.TEXT_2};font-size:14px;margin:6px 0 0'>Schlachtordnung aus "
-                                     f"Front (Truppe vorne: ⭐, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ {_s('rang')}) und Nachschub (💰 Geld der Branche), "
-                                     "gemessen 30.11.2026: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS-Linie "
-                                     "steigt mit 💰 grün · 3 🐺 Einzelkämpfer = vorne, 💰 rot · 4 Vorhut = RS-Linie steigt, 💰 gelb "
-                                     "oder rot · 5 Rückzug = Linie dreht nach unten oder fällt. In der Klasse: wer heute einen "
-                                     "Einstieg hat (nach Stufe), dann ▲▲▲, dann Rang. Alle Titel, nichts gefiltert. Jede Spalte zeigt "
-                                     "nur Zeichen, leer heißt nichts – die Zeichenerklärung steht darunter; Sektor, Branche, "
-                                     "Thema und die Zahlen im Einzelnen stehen auf der Titelseite – Titel anklicken."
-                                     "</p>", oben=8, unten=0), unsafe_allow_html=True)
+        st.markdown(rw.kopf(erg), unsafe_allow_html=True)
         w1_, w2_ = st.columns([8, 2])               # Layout
         with w1_:
             wl_ = st.radio("Titel", ["Alle", "Watchlist ◆", "Trade 🎯", "▲▲▲"], horizontal=True, key="rw_auswahl")
@@ -512,72 +498,36 @@ def truppen_zeigen():
                 with st.spinner("Rechne den Rückenwind aller Titel neu …"):
                     rw_kern.rechnen(netz=False)
                 st.rerun()
-        with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
-            st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)   # Micky 05.12.2026
-        teile = rw.liste(erg, nur=None if wl_ == "Alle" else wl_.split()[0])
-        spalten = {n: st.column_config.TextColumn(n, width=rw.BREITE[n], help=rw.SPALTEN_HILFE.get(n))
-                   for n in rw.SPALTEN}
-        spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
-                                                        format="%d")
-        spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.BREITE["Titel"])
-        for name, df in teile.items():   # je Klasse ein Abschnitt (Micky 23.11.2026), Garde und Angriff offen
-            with st.expander(f"{name} ({len(df)})", expanded=name in rw.ANGRIFF_OFFEN):
-                _tabelle(df, spalten, f"trp_{name}_{wl_}",
-                         min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
+        for name, df in rw.liste(erg, nur=None if wl_ == "Alle" else wl_.split()[0]).items():   # je Klasse ein Abschnitt
+            _abschnitt(f"{name} ({len(df)})", df, f"trp_{name}_{wl_}", offen=name in rw.ANGRIFF_OFFEN)
 
 
-def kreuzungen_zeigen():
-    """Seite „Kreuzungen“ (Micky 05.12.2026): wo kreuzen die Linien nach oben, und wo nähern sie sich? Kacheln je
-    Kreuzung, dann je Kreuzung eine Tabelle mit denselben Zeichen wie auf der Seite Kandidaten · Truppen. Nur Long, nur Gemessenes
-    (einstieg31/40/42); die Kreuzungen nach unten tragen weder als Warnung noch als Short (einstieg42/43)."""
+def kreuzungen_zeigen(erg):
+    """Ansicht Kreuzungen (Micky 05.12.2026): wo kreuzen die Linien nach oben, und wo nähern sie sich? Je Kreuzung eine
+    Klappe – seit 21.12.2026 zugeklappt, die Kopfzeile nennt die Zahl und davon die Truppe (nichts gefiltert). Nur
+    Long, nur Gemessenes (einstieg31/40/42); die Kreuzungen nach unten tragen weder als Warnung noch als Short."""
+    import rueckenwind as rw_kern
     import rueckenwind_seite as rw
-    erg = _rueckenwind_stand()
-    if not erg:
-        return
-    _seitenkopf("Kreuzungen", "Wo kreuzen die Linien?", erg)
-    teile = rw.kreuzungen_liste(erg)
-    st.markdown(rw.kreuz_kacheln(teile), unsafe_allow_html=True)
-    with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
-        st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)
-    spalten = {n: st.column_config.TextColumn(n, width=rw.KREUZ_BREITE[n], help=rw.SPALTEN_HILFE.get(n))
-               for n in rw.KREUZ_SPALTEN}
-    spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.KREUZ_BREITE["Titel"])
-    spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.KREUZ_BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
-                                                    format="%d")
-    for name, ebene, erkl, df in teile:
-        with st.expander(f"{name} ({len(df)}) · {ebene}", expanded=bool(len(df))):
+    truppe = [f"{i} · {rw.KLASSEN[i - 1]}" for i in rw_kern.ANGRIFF_KLASSEN]
+    for name, ebene, erkl, df in rw.kreuzungen_liste(erg):
+        n_t = int(df["Klasse"].isin(truppe).sum()) if len(df) else 0
+        with st.expander(f"{name} ({len(df)} · davon Truppe {n_t}) · {ebene}", expanded=False):
             st.caption(erkl)
             if len(df):
-                _tabelle(df, {k: v for k, v in spalten.items() if k in df.columns}, f"krz_{name}",
-                         min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
+                _tabelle(df, _spalten(df), f"krz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
             else:
                 st.caption("heute keiner")
 
 
-def watchlist_zeigen():
-    """Seite „Watchlist“ (Micky 05.12.2026): die beiden Listen Watchlist ◆ und Trade 🎯 mit denselben Zeichen wie die
-    Seite Kandidaten · Truppen, dazu die Klasse; einfügen, mit Häkchen herausnehmen; Abgleich mit TradingView täglich 5:37 Uhr."""
+def watchlist_zeigen(erg):
+    """Ansicht Watchlist (Micky 05.12.2026): die beiden Listen Watchlist ◆ und Trade 🎯 mit denselben Spalten wie alle
+    Ansichten; einfügen, mit Häkchen herausnehmen; Abgleich mit TradingView täglich 5:37 Uhr."""
     import rueckenwind_seite as rw
-    erg = _rueckenwind_stand()
-    if not erg:
-        return
-    _seitenkopf("Watchlist", "Was beobachte ich?", erg)
     st.markdown(rw.abgleich_zeile(), unsafe_allow_html=True)
-    spalten = {n: st.column_config.TextColumn(n, width=rw.KREUZ_BREITE[n], help=rw.SPALTEN_HILFE.get(n))
-               for n in rw.WATCH_SPALTEN}
-    spalten["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.KREUZ_BREITE["Titel"])
-    spalten["Rang"] = st.column_config.NumberColumn("Rang", width=rw.KREUZ_BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"],
-                                                    format="%d")
-    with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt und wie es gemessen abschneidet"):
-        st.markdown(rw.erklaerung_html(), unsafe_allow_html=True)
     for name in watchlists.LISTEN:
         df = rw.watchlist_liste(erg, name)
-        with st.expander(f"{watchlists.ZEICHEN[name]} {name} ({len(df)})", expanded=True):
-            if len(df):
-                _tabelle(df, spalten, f"wlz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
-                         weg_von=name)
-            else:
-                st.caption("noch leer – Titel auf den Ansichten Truppen und Kreuzungen der Seite Kandidaten ankreuzen oder unten einfügen")
+        _abschnitt(f"{watchlists.ZEICHEN[name]} {name} ({len(df)})", df, f"wlz_{name}", weg_von=name,
+                   leer="noch leer – Titel in den anderen Ansichten ankreuzen oder unten einfügen")
     watchlists_verwalten()
 
 
@@ -660,15 +610,26 @@ if ansicht == "Lage":                          # Hai-Radar und Anführer, darunt
     except Exception as e:  # noqa: BLE001
         _fehler(e)
 elif ansicht == "Kandidaten":                  # eine Seite, fünf Ansichten (Micky 21.12.2026)
-    with st.container(key="kandidaten_wahl"):
-        wahl = st.segmented_control("Ansicht", KANDIDATEN, key="kandidaten",
-                                    default=None if "kandidaten" in st.session_state else "Powerplay",
-                                    label_visibility="collapsed") or "Powerplay"
-    try:
-        {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen,
-         "Kreuzungen": kreuzungen_zeigen, "Watchlist": watchlist_zeigen}[wahl]()
-    except Exception as e:  # noqa: BLE001
-        _fehler(e)
+    import rueckenwind_seite as rw_s
+    erg_k = _rueckenwind_stand()
+    if erg_k:
+        try:                                   # Runde 2 (21.12.2026): ein Kopf, eine Marktphase, Zahlen im Umschalter
+            _seitenkopf("Kandidaten", "Wen greife ich an?", erg_k)
+            st.markdown(rw_s.markt_banner() + rw_s.schub_banner(), unsafe_allow_html=True)
+            zahl_k = rw_s.zaehler(erg_k)
+            with st.container(key="kandidaten_wahl"):
+                wahl = st.segmented_control("Ansicht", KANDIDATEN, key="kandidaten",
+                                            default=None if "kandidaten" in st.session_state else "Powerplay",
+                                            format_func=lambda v: f"{v} {zahl_k.get(v, '')}".strip(),
+                                            label_visibility="collapsed") or "Powerplay"
+            st.markdown(rw_s.ansicht_zeile(wahl), unsafe_allow_html=True)
+            {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen,
+             "Kreuzungen": kreuzungen_zeigen, "Watchlist": watchlist_zeigen}[wahl](erg_k)
+            with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt, wie es gemessen abschneidet und wie die "
+                             "Ansichten zu lesen sind"):
+                st.markdown(rw_s.erklaerung_html() + rw_s.ansichten_html(), unsafe_allow_html=True)
+        except Exception as e:  # noqa: BLE001
+            _fehler(e)
 elif ansicht == "Depot":                       # Depot (16.11.2026): Konto, Positionen, Chart der Position
     try:
         depot_zeigen()

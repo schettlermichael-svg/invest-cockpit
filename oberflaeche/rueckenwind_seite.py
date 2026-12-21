@@ -20,7 +20,6 @@ from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen 
 from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 FELD_FARBE = {"Führend": GRUEN, "Erstarkend": BLAU, "Ermüdend": GELB, "Abgehängt": ROT}
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
-KOPF_SCHRIFT = 12        # Schriftgröße der Kopfzeile
 KOPF_ABSTAND = 8         # Abstand der Kopfzeile
 KARTE_RAND = 8           # Rand der Wetterkarte
 TERMIN_TAGE_ZEIGEN = 60  # „in n T.“ zeigen bis 60 Tage
@@ -39,32 +38,25 @@ PUNKT = {"grün": "🟢", "gelb": "🟡", "rot": "🔴", "grau": "⚪"}
 
 
 
-def kopf(erg, titel=True):
-    """Kopf der Seite Kandidaten · Truppen: Stand, Zähler je Klasse der Schlachtordnung und dreifacher Rückenwind (die Kacheln
-    Überdehnt und An der 50er seit 05.12.2026 raus – die Überdehnung steht als Zeichen in der Liste).
-    titel=False: ohne eigene Überschrift (die Seite setzt sie selbst)."""
+def kopf(erg):
+    """Kacheln der Ansicht Truppen: Zähler je Klasse der Schlachtordnung und dreifacher Rückenwind, darunter die Branchen
+    nach Feld (Titel und Stand stehen seit 21.12.2026 einmal im Kopf der Seite Kandidaten)."""
     from collections import Counter
     n = Counter(klasse(x) for x in erg["titel"].values())
     drei = len(dreifach_liste(erg))
     felder = Counter(g["feld"] for g in erg["gruppen"] if g["art"] == "Branche")
     return seite(
-        '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">'
-        + (f'<h1 style="margin:0;font-size:30px;color:{TEXT}">Rückenwind</h1>' if titel else '<span></span>')
-        + f'<div style="color:{TEXT_2};font-size:14px">Stand {pd.Timestamp(erg["stand"]):%d.%m.%Y} · '
-        f'{len(erg["titel"])} Titel gerechnet'
-        + (f' · {len(erg.get("ohne_daten") or [])} ohne Daten' if erg.get("ohne_daten") else "")
-        + '</div></div>'
-        f'<p style="color:{TEXT_2};font-size:15px;margin:8px 0 14px">Wer hat Kraft und Nachschub? Schlachtordnung aus '
-        f'Front (RS) und Nachschub (Geld der Branche), dazu ▲▲▲. Alle Titel, nichts gefiltert.</p>'
-        f'<div style="display:flex;flex-wrap:wrap;gap:12px">'
+        '<div style="display:flex;flex-wrap:wrap;gap:12px">'
         + "".join(f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;'
                   f'min-width:150px"><div style="color:{TEXT_2};font-size:13px">{k}</div>'
                   f'<div style="color:{f};font-size:26px;font-weight:600">{v}</div></div>'
                   for k, v, f in (("Dreifacher Rückenwind", drei, GRUEN),
                                   *((f"{i} · {name}", n.get(i, 0), KLASSEN_FARBE[i - 1])
                                     for i, name in enumerate(KLASSEN, 1))))
-        + f'</div><p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">Branchen: '
-        + " · ".join(f"{FELD_TEXT[k].split(' · ')[0]} {felder.get(k, 0)}" for k in FELD_TEXT) + '</p>', oben=KOPF_SCHRIFT, unten=KOPF_ABSTAND)
+        + f'</div><p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">{len(erg["titel"])} Titel gerechnet'
+        + (f' · {len(erg.get("ohne_daten") or [])} ohne Daten' if erg.get("ohne_daten") else "")
+        + ' · Branchen: ' + " · ".join(f"{FELD_TEXT[k].split(' · ')[0]} {felder.get(k, 0)}" for k in FELD_TEXT) + '</p>',
+        oben=KOPF_ABSTAND, unten=KOPF_ABSTAND)
 
 
 def _name(g):
@@ -302,97 +294,71 @@ def schub_banner():
                  f'background:{KARTE}">{t(einstieg.schub_text(sb))}</p>', oben=8, unten=0)   # Layout
 
 
-def einstiege_block(erg):
-    """Seite Kandidaten · Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E7 am letzten Schluss über alle
-    Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py,
-    04.12.2026; dieselbe Folge wie die Morgenmeldung); je Titel Klasse, Einstieg mit Überdehnung, Plan mit erklärter Stopp-Ampel. Dann Short: gefallene
-    Anführer. Nichts gefiltert. Ebene Tag."""
-    import einstieg
-    import watchlists
-    import zirkel
-    import zonen
-    feld, wl = zirkel.feld(), watchlists.laden()
-    rw, steigt = (erg or {}).get("titel") or {}, einstieg.frei()
-
-    def folge(tk):
-        t_ = feld[tk]["trade"]
-        s_ = zirkel.stufe(tk, t_, rw, steigt)
-        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), einstieg.folge_gruppe(t_, rw.get(tk)),
-                klasse(rw.get(tk) or {}) or len(KLASSEN) + 1)
-    lang = sorted((tk for tk, f in feld.items() if (f.get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
-    kurz = sorted((tk for tk, f in feld.items() if (f.get("trade") or {}).get("art") == "anfuehrer"),
-                  key=lambda tk: (-(klasse(rw.get(tk) or {}) or 0), (rw.get(tk) or {}).get("rang") or 0))
-    gruppen_ = {k_: [] for k_ in einstieg.STUFE}
-    for tk in lang:
-        s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
-        gruppen_[s_[0] if s_ else "ohne"].append(tk)
-    wort = {"voll": f"volle Stufe – Truppe Kraft, keine Haie, Rang ≥ {_s('rang')} · Reihenfolge: ▲▲▲, 🚩 und 🪶, dann Enge 0,5–0,8, dann der Rest",
-            "schwach": f"schwächer – Truppe Kraft, keine Haie, Rang unter {_s('rang')}",
-            "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
-
-    def tabelle(tks, short=False):
-        z_ = []
-        for tk in tks:
-            t_, x = feld[tk]["trade"], rw.get(tk) or {}
-            k = klasse(x)
-            ein = zirkel.einstieg_wort(tk, t_, rw, steigt) + (" · ▲▲▲" if zirkel.dreifach(tk, t_, rw) else "")
-            z_.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}</td>'
-                      f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{t(ein)}</td>'
-                      f'<td>{t(zonen.plan_kurz(t_, zahl))}</td></tr>')
-        kopf_plan = f"Kauf am Schluss, Stopp {_s('stopp')} ATR, Abstand"
-        return (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
-                f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Einstieg</th>'
-                f'<th>Plan · {"Einstieg, Stopp, Frist" if short else kopf_plan}</th></tr>'
-                f'{"".join(z_)}</table>')
-    teile = []
-    for k_, tks in gruppen_.items():
-        teile.append(f'<details{" open" if k_ != "ohne" else ""}><summary style="cursor:pointer;font-size:16px;'
-                     f'font-weight:600;padding:6px 0">{einstieg.STUFE[k_]} {STUFE_NAME[k_]} '
-                     f'({len(tks)}) <span style="font-weight:400;font-size:13px;color:{TEXT_3}">{t(wort[k_])}</span></summary>'
-                     + (tabelle(tks) if tks else f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
-    teile.append(f'<details open><summary style="cursor:pointer;font-size:16px;font-weight:600;padding:6px 0">🐻 Short · '
-                 f'gefallener Anführer ({len(kurz)}) <span style="font-weight:400;font-size:13px;color:{TEXT_3}">kurz und '
-                 f'gezielt: höchstens {zonen.SHORT_FRIST} Tage</span></summary>'
-                 + (tabelle(kurz, True) if kurz else f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>')
-    gel = (f'<b style="color:{GRUEN}">Keine Haie – Einstiege tragen</b>' if steigt else
-           f'<b style="color:{ROT}">🦈 Haie im Wasser – Einstiege ohne gemessenen Vorteil</b>')
-    return seite(f'<h3 style="margin:0">🎯 Einstiege heute · {len(lang)} long · {len(kurz)} short</h3>'
-                 f'<p style="color:{TEXT_2};font-size:14px;margin:6px 0 4px">{gel} · alle Titel, Ebene Tag, am letzten '
-                 f'Schluss. Gemessen mit dem Kronleuchter-Exit (Ausstieg der App, Stopp {_s("stopp")} ATR): E1–E7 der Truppe (Kraft, '
-                 f'Rang ≥ {_s("rang")}) bei steigendem Gelände {einstieg.markt_zahl("surfen")}, in der Korrektur ohne Haie 🌊 '
-                 f'{einstieg.markt_zahl("see")}, bei 🦈 Haien {einstieg.markt_zahl("haie")} ({einstieg.MARKT_KARTE["quelle"]}). ▲▲▲ {_m("dreifach")}; 🚩 Rückeroberung {_m("rueck")}; 🪶 flacher Rücksetzer '
-                 f'{_m("flach")} (einstieg66). 🤝 Übernahme? wird gezeigt, nicht gesperrt (2024–26 {_m("uebernahme")}); 🤝 bestätigt (SEC-Beleg) fällt aus den Listen – nicht handelbar. Zusatz ⚠️ überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal.</p><p style="color:{TEXT_3};font-size:13px;margin:0 0 8px">{t(STOPP_ERKLAERUNG)}</p>'
-                 + "".join(teile), oben=8, unten=0)   # Layout
+def einstiege_text():
+    """Was die Ansicht Einstiege zeigt und wie es gemessen ist (seit 21.12.2026 in der Klappe der Seite Kandidaten)."""
+    return (f"Alle Einstiege E1–E7 am letzten Schluss über alle Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲, 🚩 und 🪶 zuerst, dann "
+            f"Enge 0,5–0,8, dann der Rest, je nach Klasse – dieselbe Folge wie die Morgenmeldung. Ebene Tag. Gemessen mit dem "
+            f"Kronleuchter-Exit (Ausstieg der App, Stopp {_s('stopp')} ATR): E1–E7 der Truppe (Kraft, Rang ≥ {_s('rang')}) bei "
+            f"steigendem Gelände {einstieg.markt_zahl('surfen')}, in der Korrektur ohne Haie 🌊 {einstieg.markt_zahl('see')}, "
+            f"bei 🦈 Haien {einstieg.markt_zahl('haie')} ({einstieg.MARKT_KARTE['quelle']}). ▲▲▲ {_m('dreifach')}; 🚩 Rückeroberung "
+            f"{_m('rueck')}; 🪶 flacher Rücksetzer {_m('flach')} (einstieg66). 🤝 Übernahme? wird gezeigt, nicht gesperrt "
+            f"(2024–26 {_m('uebernahme')}); 🤝 bestätigt (SEC-Beleg) fällt aus den Listen – nicht handelbar. Zusatz ⚠️ "
+            f"überdehnt: E5 danach schwächer; ↘ an der 50er: Kauf wieder normal. {STOPP_ERKLAERUNG}. "
+            f"↘ An der 50er: {AN50_ERKLAERUNG}.")
 
 
 AN50_ERKLAERUNG = (f"überdehnt gewesen, heute höchstens {_s('an50')} ATR über der 50er oder sie berührt – Kauf dort wieder normal "
                    f"(altes Maß, einstieg18: {_m('an50')})")
 
 
-def an50_block(erg):
-    """„↘ An der 50er – heute“ auf der Seite Kandidaten · Einstiege (Micky 03.12.2026; bis 05.12.2026 Teil des Überdehnungs-Blocks
-    der Seite Kandidaten · Truppen, der dort durch das Zeichen in der Liste ersetzt ist): Titel, die überdehnt waren und heute an der
-    50er stehen – Kauf dort wieder normal. Ebene Tag."""
-    import einstieg
-    import watchlists
-    wl, titel_ = watchlists.laden(), (erg or {}).get("titel") or {}
-    liste_ = sorted(((tk, x) for tk, x in titel_.items() if (x.get("ueberdehnung") or {}).get("an50")),
-                    key=lambda p: (klasse(p[1]) or len(KLASSEN) + 1, -p[1]["ueberdehnung"]["abstand"]))
+def einstiege_liste(erg):
+    """Ansicht Einstiege der Seite Kandidaten (Micky 03.12.2026: „wo greife ich heute an?“; seit 21.12.2026 dieselbe
+    Tabelle wie alle Ansichten, Spalte Grund = der Plan): ALLE Einstiege E1–E7 am letzten Schluss, nach Stufe 🟢 🟡 ⚪,
+    darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py, dieselbe Folge wie die
+    Morgenmeldung); dann Short (gefallene Anführer) und ↘ an der 50er. Nichts gefiltert außer 🤝 bestätigt (nicht
+    handelbar). Ebene Tag. → [(Name, Erklärung, offen, DataFrame)]."""
+    import zirkel
+    import zonen
+    kx = _kontext(erg)
+    feld, rw, steigt = kx["feld"], erg.get("titel") or {}, einstieg.frei()
+
+    def folge(tk):
+        t_ = feld[tk]["trade"]
+        s_ = zirkel.stufe(tk, t_, rw, steigt)
+        return (einstieg.STUFE_FOLGE[s_[0]] if s_ else len(einstieg.STUFE_FOLGE), einstieg.folge_gruppe(t_, rw.get(tk)),
+                klasse(rw.get(tk) or {}) or len(KLASSEN) + 1)
+
+    def zeile(tk):
+        t_ = feld[tk]["trade"]
+        plan = zonen.plan_kurz(t_, zahl)
+        if tk not in rw:                                     # ohne Rückenwind-Rechnung: nur Einstieg und Plan
+            return {"Titel": _link(tk, tk + _marke(tk, kx["wl"])), "Einstieg": kx["ein"].get(tk, ""), "Grund": plan}
+        return {**_zeile(tk, rw[tk], kx), "Grund": plan}
+    handelbar = [tk for tk, f in feld.items() if tk not in kx["uebern"]]
+    lang = sorted((tk for tk in handelbar if (feld[tk].get("trade") or {}).get("art") in einstieg.EINSTIEGE), key=folge)
+    kurz = sorted((tk for tk in handelbar if (feld[tk].get("trade") or {}).get("art") == "anfuehrer"),
+                  key=lambda tk: (-(klasse(rw.get(tk) or {}) or 0), (rw.get(tk) or {}).get("rang") or 0))
+    gruppen_ = {k_: [] for k_ in einstieg.STUFE}
+    for tk in lang:
+        s_ = zirkel.stufe(tk, feld[tk]["trade"], rw, steigt)
+        gruppen_[s_[0] if s_ else "ohne"].append(tk)
+    wort = {"voll": f"Truppe Kraft, keine Haie, Rang ≥ {_s('rang')} · ▲▲▲, 🚩 und 🪶 zuerst, dann Enge 0,5–0,8, dann der Rest",
+            "schwach": f"Truppe Kraft, keine Haie, Rang unter {_s('rang')}",
+            "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
+    aus = [(f"{einstieg.STUFE[k_]} {STUFE_NAME[k_]}", wort[k_], k_ != "ohne", _tabelle_df([zeile(tk) for tk in tks]))
+           for k_, tks in gruppen_.items()]
+    aus.append(("🐻 Short · gefallener Anführer", f"kurz und gezielt: höchstens {zonen.SHORT_FRIST} Tage", True,
+                _tabelle_df([zeile(tk) for tk in kurz])))
+    an50 = sorted(((tk, x) for tk, x in rw.items() if (x.get("ueberdehnung") or {}).get("an50") and tk not in kx["uebern"]),
+                  key=lambda p: (klasse(p[1]) or len(KLASSEN) + 1, -p[1]["ueberdehnung"]["abstand"]))
     zeilen = []
-    for tk, x in liste_:
-        u, k = x["ueberdehnung"], klasse(x)
+    for tk, x in an50:
+        u = x["ueberdehnung"]
         datum = "50er heute berührt" if u.get("heute") else f'überdehnt seit {pd.Timestamp(u["seit"]):%d.%m.}'
-        zeilen.append(f'<tr><td><a href="?seite=Titelseite&t={tk}" target="_blank">{tk}</a>{t(_marke(tk, wl))}'
-                      f'{" 🤝" if x.get("uebernahme") else ""}</td>'
-                      f'<td>{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</td><td>{einstieg.abstand_text(u["abstand"])}</td>'
-                      f'<td>{datum}</td><td>überdehnt ab {zahl(u["linie"])} · 50er {zahl(u["m50"])}</td></tr>')
-    return seite(f'<details open><summary style="cursor:pointer;font-size:16px;font-weight:600;padding:6px 0">↘ An der '
-                 f'50er – heute ({len(liste_)}) <span style="font-weight:400;font-size:13px;color:{TEXT_3}">'
-                 f'{AN50_ERKLAERUNG}</span></summary>'
-                 + (f'<table style="width:100%;border-collapse:collapse;font-size:13px;color:{TEXT_2}">'
-                    f'<tr style="color:{TEXT_3};text-align:left"><th>Titel</th><th>Klasse</th><th>Abstand zur 350er</th>'
-                    f'<th></th><th>Linien</th></tr>{"".join(zeilen)}</table>' if zeilen else
-                    f'<p style="color:{TEXT_3};font-size:13px;margin:0">keiner</p>') + '</details>', oben=8, unten=0)   # Layout
+        zeilen.append({**_zeile(tk, x, kx), "Grund": f'{datum} · {einstieg.abstand_text(u["abstand"])} über der 350er · '
+                                                      f'überdehnt ab {zahl(u["linie"])} · 50er {zahl(u["m50"])}'})
+    aus.append(("↘ An der 50er – heute", AN50_ERKLAERUNG, True, _tabelle_df(zeilen)))
+    return aus
 
 
 def protokoll_block():
@@ -619,9 +585,10 @@ TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und Angriff aufgeklappt
-BREITE = {"Titel": 130, "Rang": 55, "Einstieg": 90, "🌡️ Überdehnung": 110, "RS": 90, "🚀 Momentum": 95,
-          "💰 Nachschub": 100, "Lage": 260, "⚠️ Warnung": 140, "📅 Zahlen": 105}   # Layout: px
-SPALTEN = tuple(BREITE)
+BREITE = {"Titel": 130, "Klasse": 120, "Grund": 230, "Rang": 55, "Einstieg": 90, "🌡️ Überdehnung": 110, "RS": 90,
+          "🚀 Momentum": 95, "💰 Nachschub": 100, "Lage": 260, "⚠️ Warnung": 140, "📅 Zahlen": 105}   # Layout: px
+SPALTEN = tuple(BREITE)   # Seite Kandidaten (Micky 21.12.2026, Runde 2): in allen Ansichten dieselben Spalten, gleiche Folge
+SPALTEN_OHNE_GRUND = tuple(c for c in SPALTEN if c != "Grund")   # Truppen und Watchlist: Klasse und ◆/🎯 reichen
 # Micky 05.12.2026: Seite Kandidaten · Truppen nur noch Kacheln und Schlachtordnung; jede Spalte ein fester Satz Zeichen, leer =
 # nichts (kein „–“), Zahlen nur im Rang (und das Datum bei 📅); ⚔️ Kraft raus (folgt aus der Klasse), ▲▲▲-Tabelle und
 # Überdehnungs-Block raus (▲▲▲ als Auswahl, Überdehnung als Zeichen). Reihenfolge in der Klasse: Einstieg heute (nach
@@ -641,6 +608,13 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
     ("Titel", [_karte("dreifach"),
                ("◆ · 🎯", "auf deiner Watchlist bzw. deiner Trade-Liste", ""),
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
+    ("Klasse", [("1 · Garde … 5 · Rückzug", "Klasse der Schlachtordnung aus Front (RS) und Nachschub (💰): 1 Garde · "
+                 "2 Angriff (beide die Truppe) · 3 Einzelkämpfer · 4 Vorhut · 5 Rückzug", "")]),
+    ("Grund", [("✚4h · ▲▲▲ · 🚩 · 🪶", "Powerplay: die Verstärker, die da sind – „fehlt“ nennt die, die noch kommen müssen", ""),
+               ("Einstieg … · Stopp … · 🟢 %", f"Einstiege: der Plan – Kauf am Schluss, Stopp {_s('stopp')} ATR darunter, "
+                                              "Abstand zum Stopp in Prozent", ""),
+               ("vor n T · in ≈ n T", "Kreuzungen: wann die Linien gekreuzt haben oder wann sie bei gleichem Tempo "
+                                      "kreuzen (T Handelstage, W Wochen)", "")]),
     ("Rang", [("1–99", "RS-Rang im Revier nach IBD (letztes Quartal 40 %, die drei davor je 20 %): 99 = stärker als "
                        "99 % aller Titel", f"ab {_s('rang')} volle Stufe: {einstieg.baender()} ({einstieg.STUFEN_KARTE['voll']['baender_quelle']})")]),
     ("Einstieg", [_karte("voll", f" – E3 allein nur bei Rang {_s('e3_rang')}"), _karte("schwach", mit_zahl=False),
@@ -740,13 +714,22 @@ def _kontext(erg):
             "uebern": {tk: uebernahme_text(x) for tk, x in erg["titel"].items() if uebernahme_text(x)}}
 
 
+def _klasse_text(x):
+    k = klasse(x)
+    return f"{k} · {KLASSEN[k - 1]}" if k else ""
+
+
+def _tabelle_df(zeilen, spalten=SPALTEN):
+    return pd.DataFrame(zeilen, columns=spalten).fillna({c: "" for c in spalten if c != "Rang"})
+
+
 def _zeile(tk, x, kx):
     """Eine Zeile der Schlachtordnung: jede Spalte ein fester Satz Zeichen (ERKLAERUNG), leer = nichts."""
     termin, warn = _termin(x, kx["stand"])
     drei = " ▲▲▲" if tk in kx["drei"] else ""
     k_ = _kreis(tk, kx["kreis"])
     return {"Titel": _link(tk, tk + _marke(tk, kx["wl"]) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
-            "Rang": x.get("rang"), "Einstieg": kx["ein"].get(tk, ""), "🌡️ Überdehnung": _ueber_zeichen(x),
+            "Klasse": _klasse_text(x), "Rang": x.get("rang"), "Einstieg": kx["ein"].get(tk, ""), "🌡️ Überdehnung": _ueber_zeichen(x),
             "RS": _rs(x, k_), "🚀 Momentum": _momentum_zeichen(x), "💰 Nachschub": PUNKT[x["geld_ampel"]],
             "Lage": _lage_zeichen(x, kx["feld"].get(tk) or {}), "⚠️ Warnung": _warnung(x, k_, vorhut=False),
             "📅 Zahlen": (f'📅 {termin.split(" ")[0]}' + (" ⚠️" if "Lückenrisiko" in termin else "") if warn else "")}
@@ -773,8 +756,7 @@ def liste(erg, nur=None):
         if nur and (nur == "▲▲▲" or o["tk"] not in wl[nur]):
             continue
         abschnitte["ohne Daten"].append({"Titel": _link(o["tk"], o["tk"] + _marke(o["tk"], wl)), "Einstieg": o["grund"]})
-    return {n: pd.DataFrame(r, columns=SPALTEN).fillna({c: "" for c in SPALTEN if c != "Rang"})
-            for n, r in abschnitte.items() if r}
+    return {n: _tabelle_df(r, SPALTEN_OHNE_GRUND) for n, r in abschnitte.items() if r}
 
 
 KREUZ_ABSCHNITTE = (   # Seite Kandidaten · Kreuzungen (Micky 05.12.2026): Feld in rueckenwind, Name, Ebene, Erklärung mit Messung
@@ -799,24 +781,23 @@ KREUZ_ABSCHNITTE = (   # Seite Kandidaten · Kreuzungen (Micky 05.12.2026): Feld
      f"10 Tagen ({_m('k100350_nah')}, Truppe {_m('k100350_nah_truppe')}, 4 von 4)"),
     ("naht_10_40", "↗ 10/40 W – die Kreuzung naht", "Woche", "die 10er läuft auf die 40er zu, Kreuzung in höchstens 4 Wochen "
      f"({_m('k1040_nah')}, Truppe {_m('k1040_nah_truppe')}, 3 von 4)"))
-KREUZ_SPALTEN = ("Titel", "Klasse", "Kreuzung") + SPALTEN[1:]
-KREUZ_BREITE = {**BREITE, "Klasse": 120, "Kreuzung": 130}   # Layout: px
+KREUZ_TEXT = ("Nur Kreuzungen nach oben und ihr Anflug – gemessen und tragend. Die Kreuzungen nach unten tragen weder als "
+              "Warnung für Long (einstieg42) noch als Short (einstieg43: alle −0,13 bis −0,21 R nach 20 Tagen).")
 
 
-def kreuz_kacheln(teile):
-    """Kacheln der Seite Kandidaten · Kreuzungen: je Kreuzung die Zahl der Titel heute, davon in der Truppe (Garde, Angriff)."""
-    import rueckenwind
-    kacheln = []
-    for name, ebene, _, df in teile:
-        truppe = int(df["Klasse"].isin([f"{i} · {KLASSEN[i - 1]}" for i in rueckenwind.ANGRIFF_KLASSEN]).sum()) if len(df) else 0
-        kacheln.append(f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;'
-                       f'min-width:170px"><div style="color:{TEXT_2};font-size:13px">{t(name.split(" – ")[0])} · {ebene}</div>'
-                       f'<div style="color:{GRUEN if len(df) else TEXT_3};font-size:26px;font-weight:600">{len(df)}</div>'
-                       f'<div style="color:{TEXT_3};font-size:12px">davon Truppe {truppe}</div></div>')   # Layout
-    return seite('<div style="display:flex;flex-wrap:wrap;gap:12px">' + "".join(kacheln) + '</div>'
-                 f'<p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">Nur Kreuzungen nach oben und ihr Anflug – '
-                 f'gemessen und tragend. Die Kreuzungen nach unten tragen weder als Warnung für Long (einstieg42) noch als '
-                 f'Short (einstieg43: alle −0,13 bis −0,21 R nach 20 Tagen).</p>', oben=8, unten=0)   # Layout
+def _e1_heute(feld):
+    return {tk for tk, f in feld.items() if "e1" in ((f.get("trade") or {}).get("arten") or [])}
+
+
+def _in_kreuzung(tk, x, feld_, e1_heute):
+    """Steht der Titel im Abschnitt feld_ der Ansicht Kreuzungen?"""
+    if feld_ == "e1_heute":
+        return tk in e1_heute
+    if feld_ == "e1_fenster":                                  # wartet noch: offen, E1 feuert heute nicht
+        return x.get("e1_fenster") if tk not in e1_heute else None
+    if feld_.startswith("kreuz"):                              # Alter 0 heißt heute – nicht „leer“
+        return _alter(x.get(feld_)) is not None
+    return x.get(feld_)
 
 
 def kreuzungen_liste(erg):
@@ -825,16 +806,7 @@ def kreuzungen_liste(erg):
     auf der Seite Kandidaten · Truppen. Nur Long – die Kreuzungen nach unten tragen weder als Warnung (einstieg42) noch als Short
     (einstieg43). → [(Name, Ebene, Erklärung, DataFrame)]."""
     kx = _kontext(erg)
-    e1_heute = {tk for tk, f in kx["feld"].items() if "e1" in ((f.get("trade") or {}).get("arten") or [])}
-
-    def wert(tk, x, feld_):
-        if feld_ == "e1_heute":
-            return tk in e1_heute
-        if feld_ == "e1_fenster":                                  # wartet noch: offen, E1 feuert heute nicht
-            return x.get("e1_fenster") if tk not in e1_heute else None
-        if feld_.startswith("kreuz"):                              # Alter 0 heißt heute – nicht „leer“
-            return _alter(x.get(feld_)) is not None
-        return x.get(feld_)
+    e1_heute = _e1_heute(kx["feld"])
 
     def kreuzung(tk, x, feld_, ebene):
         v = x.get(feld_)
@@ -855,21 +827,13 @@ def kreuzungen_liste(erg):
             o_ = kx["ordnung"](p)
             return (o_[0], frisch) + tuple(o_[1:])
         for tk, x in sorted(erg["titel"].items(), key=folge):
-            if not wert(tk, x, feld_) or tk in kx["uebern"]:   # 🤝 bestätigt: nicht handelbar
+            if not _in_kreuzung(tk, x, feld_, e1_heute) or tk in kx["uebern"]:   # 🤝 bestätigt: nicht handelbar
                 continue
-            k = klasse(x)
-            z_ = _zeile(tk, x, kx)
-            z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""
-            z_["Kreuzung"] = kreuzung(tk, x, feld_, ebene)
-            zeilen.append(z_)
-        mit = feld_.startswith(("naht", "kreuz")) or feld_ == "e1_fenster"
-        spalten = [c for c in KREUZ_SPALTEN if c != "Kreuzung" or mit]
-        aus.append((name, ebene, erkl, pd.DataFrame(zeilen, columns=spalten)))
+            zeilen.append({**_zeile(tk, x, kx), "Grund": kreuzung(tk, x, feld_, ebene)})
+        aus.append((name, ebene, erkl, _tabelle_df(zeilen)))
     return aus
 
 
-POWER_SPALTEN = ("Titel", "Klasse", "Powerplay", "Fehlt") + SPALTEN[1:]
-POWER_BREITE = {**BREITE, "Klasse": 120, "Powerplay": 150, "Fehlt": 70}   # Layout: px
 POWER_TEXT = ("Powerplay (Micky 08.12.2026, seit 13.12.2026 mit vier Verstärkern): Titel der Truppe – Garde oder Angriff, "
               f"Rang ≥ {_s('rang')} –, bei denen mindestens {_s('pp_voll_wort')} der vier Verstärker zusammenkommen: ✚4h die 50er hat die 200er auf "
               f"4 Stunden nach oben gekreuzt (≤ {_s('kreuz_tage')} Handelstage) · ▲▲▲ dreifacher Rückenwind · 🚩 Rückeroberung · 🪶 flacher "
@@ -878,11 +842,6 @@ POWER_TEXT = ("Powerplay (Micky 08.12.2026, seit 13.12.2026 mit vier Verstärker
               f"{einstieg.powerplay_reihe()} (einstieg71); 🪶 allein über 10 Jahre {_m('flach')} "
               f"(4 von 4), ▲▲▲ und 🚩 zusammen {_m('dreifach_rueck')} (einstieg51). Nähert sich = {_s('pp_nah')} von 4. Gekauft wird mit "
               "einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
-POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bärenmarkt-Wächter ist laut – dann trägt auch "
-                  f"Powerplay nicht (einstieg51: ohne steigendes Gelände ▲▲▲ +0,07 R, 🚩 −0,19 R; einstieg57: 🦈 {einstieg.markt_zahl('haie')}). "
-                  "Die Titel stehen zur Beobachtung da.")
-
-
 def powerplay_liste(erg):
     """Seite Kandidaten · Powerplay (Micky 08.12.2026: „eine eigene seite nur für dieses setup … da kommen nur die titel drauf, die
     diese kriterien erfüllen oder sich diesen kriterien annähern“): seit 13.12.2026 mindestens 3 von 4 Verstärkern ·
@@ -899,12 +858,9 @@ def powerplay_liste(erg):
         p_ = rueckenwind.powerplay({**x, "rueck": x.get("rueck") or ((kx["feld"].get(tk) or {}).get("trade") or {}).get("rueck")})
         if not p_ or len(p_["da"]) < einstieg.POWERPLAY_NAH or tk in kx["uebern"]:   # 🤝 bestätigt: nicht handelbar
             continue
-        k = klasse(x)
-        z_ = _zeile(tk, x, kx)
-        z_.update({"Klasse": f"{k} · {KLASSEN[k - 1]}", "Powerplay": " · ".join(p_["da"]), "Fehlt": " ".join(p_["fehlt"])})
-        abschnitte[voll if len(p_["da"]) >= einstieg.POWERPLAY_VOLL else nah].append(z_)
-    return [(name, pd.DataFrame(z, columns=[c for c in POWER_SPALTEN if c != "Fehlt" or name.startswith("Nähert")]))
-            for name, z in abschnitte.items()]
+        grund = " · ".join(p_["da"]) + (f' · fehlt {" ".join(p_["fehlt"])}' if p_["fehlt"] else "")
+        abschnitte[voll if len(p_["da"]) >= einstieg.POWERPLAY_VOLL else nah].append({**_zeile(tk, x, kx), "Grund": grund})
+    return [(name, _tabelle_df(z)) for name, z in abschnitte.items()]
 
 
 def einstieg_heute(df):
@@ -919,22 +875,17 @@ def einstieg_heute(df):
 
 
 def powerplay_kopf(teile):
-    """Kacheln (Zahl je Abschnitt, davon mit Einstieg heute), die Erklärung und – wenn das Gelände nicht steigt – der
-    Hinweis."""
-    import einstieg
+    """Kacheln: Zahl je Abschnitt und wer davon heute einen Einstieg hat (Marktphase und Erklärung seit 21.12.2026 einmal
+    für die ganze Seite Kandidaten: oben das Banner, unten die Klappe)."""
     kacheln = "".join(
         f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:12px 16px;min-width:200px">'
         f'<div style="color:{TEXT_2};font-size:13px">{t(name)}</div>'
         f'<div style="color:{GRUEN if len(df) else TEXT_3};font-size:26px;font-weight:600">{len(df)}</div>'
         f'<div style="color:{TEXT_3};font-size:12px">Einstieg heute: {einstieg_heute(df)}</div></div>'   # Layout
         for name, df in teile)
-    hinweis = "" if einstieg.frei() is not False else \
-        f'<p style="color:{TEXT};font-size:14px;margin:10px 0 0;border-left:3px solid {ROT};padding-left:10px">{t(POWER_GELAENDE)}</p>'
-    return markt_banner() + schub_banner() + seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>{hinweis}'
-                 f'<p style="color:{TEXT_3};font-size:13px;margin:10px 0 0">{t(POWER_TEXT)}</p>', oben=12, unten=4)   # Layout
+    return seite(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{kacheln}</div>', oben=8, unten=4)   # Layout
 
 
-WATCH_SPALTEN = ("Titel", "Klasse") + SPALTEN[1:]
 ABGLEICH_STAND = os.path.join(HIER, "..", "daten", "nachtlauf", "von_tv_stand.txt")
 
 
@@ -956,15 +907,12 @@ def watchlist_liste(erg, name):
         if tk in kx["uebern"]:                      # 🤝 bestätigt: bleibt in deiner Liste, grau mit Grund
             zeilen.append({"Titel": _link(tk, tk + _marke(tk, kx["wl"])), "Einstieg": kx["uebern"][tk]})
             continue
-        k = klasse(x)
-        z_ = _zeile(tk, x, kx)
-        z_["Klasse"] = f"{k} · {KLASSEN[k - 1]}" if k else ""
-        zeilen.append(z_)
+        zeilen.append(_zeile(tk, x, kx))
     gruende = {o["tk"]: o["grund"] for o in erg.get("ohne_daten") or []}
     for tk in sorted(drin - set(erg["titel"])):
         zeilen.append({"Titel": _link(tk, tk + _marke(tk, kx["wl"])),
                        "Einstieg": gruende.get(tk, "noch nicht gerechnet – kommt mit dem nächsten Nachtlauf")})
-    return pd.DataFrame(zeilen, columns=WATCH_SPALTEN).fillna({c: "" for c in WATCH_SPALTEN if c != "Rang"})
+    return _tabelle_df(zeilen, SPALTEN_OHNE_GRUND)
 
 
 def abgleich_zeile():
@@ -974,3 +922,63 @@ def abgleich_zeile():
                  f'Richtungen, täglich um 5:37 Uhr (Listen „Watchlist“ und „Trade“). Hinzufügen gewinnt, wenn eine Seite '
                  f'hinzufügt und die andere entfernt.' + (f' Zuletzt Änderungen aus TradingView übernommen: {t(zuletzt)}.'
                                                           if zuletzt else '') + '</p>', oben=0, unten=0)   # Layout
+
+
+TRUPPEN_TEXT = (f"Schlachtordnung aus Front (Truppe vorne: ⭐, ⚡ RS-Tempo, 🚀 oder RS-Rang ≥ {_s('rang')}) und Nachschub (💰 Geld der "
+                "Branche), gemessen 30.11.2026: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS-Linie steigt mit "
+                "💰 grün · 3 🐺 Einzelkämpfer = vorne, 💰 rot · 4 Vorhut = RS-Linie steigt, 💰 gelb oder rot · 5 Rückzug = Linie "
+                "dreht nach unten oder fällt. In der Klasse: wer heute einen Einstieg hat (nach Stufe), dann ▲▲▲, dann Rang. Alle "
+                "Titel, nichts gefiltert. Sektor, Branche, Thema und die Zahlen im Einzelnen stehen auf der Titelseite – Titel "
+                "anklicken.")
+ANSICHTEN = (   # Seite Kandidaten (Micky 21.12.2026): Ansicht → (Frage, Zeitebenen)
+    ("Powerplay", "Wo kommt alles zusammen?", "Tag, 4 Stunden"),
+    ("Einstiege", "Wo greife ich heute an?", "Tag"),
+    ("Kreuzungen", "Wo kreuzen die Linien?", "Woche, Tag, 4 Stunden"),
+    ("Truppen", "Wer hat Kraft und Nachschub?", "Woche, Tag"),
+    ("Watchlist", "Was beobachte ich?", "Tag"))
+
+
+def ansicht_zeile(name):
+    """Die eine Zeile unter dem Umschalter: Frage der Ansicht und ihre Zeitebenen."""
+    frage, ebenen = next((f, e) for n, f, e in ANSICHTEN if n == name)
+    return seite(f'<p style="margin:0;font-size:18px;color:{TEXT}">{t(frage)} '
+                 f'<span style="color:{TEXT_3};font-size:14px">· Ebene {t(ebenen)}</span></p>', oben=4, unten=0)   # Layout
+
+
+def ansichten_html():
+    """Wie die Ansichten zu lesen und gemessen sind – vorher je Ansicht als langer Text über der Tabelle, seit 21.12.2026
+    einmal in der Klappe unter der Zeichenerklärung (Micky: „die langen Erklärtexte wandern mit in diese Klappe“)."""
+    texte = {"Powerplay": POWER_TEXT, "Einstiege": einstiege_text(), "Kreuzungen": KREUZ_TEXT, "Truppen": TRUPPEN_TEXT,
+             "Watchlist": "Deine Listen „Watchlist“ ◆ und „Trade“ 🎯 mit denselben Zeichen wie alle Ansichten; Titel mit "
+                          "Häkchen herausnehmen; Abgleich mit TradingView täglich um 5:37 Uhr."}
+    return (f'<div style="font-weight:600;color:{TEXT};font-size:14px;margin:16px 0 4px">So lesen sich die Ansichten</div>'
+            + "".join(f'<div style="display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0;border-top:1px solid '
+                      f'{RAND};font-size:13px;color:{TEXT_2}"><span style="color:{TEXT}">{t(n)}<br><span style="color:'
+                      f'{TEXT_3}">Ebene {t(e)}</span></span><span>{t(texte[n])}</span></div>' for n, _, e in ANSICHTEN))
+
+
+def zaehler(erg):
+    """Zahlen für den Umschalter der Seite Kandidaten (Micky 21.12.2026: schon vor dem Klick sehen, wo heute etwas los
+    ist) → {Ansicht: „2 · 24“ …}; dieselben Regeln wie die Listen, ohne Tabellen zu bauen."""
+    import rueckenwind
+    import watchlists
+    import zirkel
+    feld, titel_ = zirkel.feld(), erg.get("titel") or {}
+    uebern = {tk for tk, x in titel_.items() if uebernahme_text(x)}
+    voll = nah = 0
+    for tk, x in titel_.items():
+        if tk in uebern:
+            continue
+        p_ = rueckenwind.powerplay({**x, "rueck": x.get("rueck") or ((feld.get(tk) or {}).get("trade") or {}).get("rueck")})
+        if p_ and len(p_["da"]) >= einstieg.POWERPLAY_VOLL:
+            voll += 1
+        elif p_ and len(p_["da"]) >= einstieg.POWERPLAY_NAH:
+            nah += 1
+    arten = [(f.get("trade") or {}).get("art") for tk, f in feld.items() if tk not in uebern]
+    lang, kurz = sum(a_ in einstieg.EINSTIEGE for a_ in arten), sum(a_ == "anfuehrer" for a_ in arten)
+    e1 = _e1_heute(feld)
+    kreuz = {tk for tk, x in titel_.items() if tk not in uebern
+             and any(_in_kreuzung(tk, x, f_, e1) for f_, *_ in KREUZ_ABSCHNITTE)}
+    wl = watchlists.laden()
+    return {"Powerplay": f"{voll} · {nah}", "Einstiege": f"{lang} · 🐻 {kurz}", "Kreuzungen": str(len(kreuz)),
+            "Truppen": "", "Watchlist": " · ".join(f"{watchlists.ZEICHEN[n]} {len(wl[n])}" for n in watchlists.LISTEN)}

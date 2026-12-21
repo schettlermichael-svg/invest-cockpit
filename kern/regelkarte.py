@@ -326,7 +326,7 @@ BEREICHE = [
          regel="Seite Kandidaten · Truppen neu geordnet (Micky 05.12.2026 abends: „man kann sich hier wirklich schlecht orientieren“): "
                "Kacheln (▲▲▲, Garde bis Rückzug, Branchen), dann nur die Schlachtordnung; ▲▲▲ als Auswahl neben Alle, "
                "Watchlist, Trade; die ▲▲▲-Tabelle, der Überdehnungs-Block (5 Tabellen) und die Kacheln Überdehnt und An der "
-               "50er raus (↘ an der 50er bleibt auf der Seite Kandidaten · Einstiege, an50_block). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
+               "50er raus (↘ an der 50er bleibt in der Ansicht Einstiege der Seite Kandidaten, rueckenwind_seite.einstiege_liste). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
                "(einzige Zahl) · Einstieg (🟢/🟡/⚪ E1–E6, 🚩, 🐻) · 🌡️ (⚠️ überdehnt · ⏳ wirkt nach · ↗ · ✓ · ↘ · 🤝) · RS "
                "(⭐ 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ↗ 50/200 ✚ 100/350 ↗ 100/350 ⤵ ✚ 10/40 W ↗ 10/40 W ◆ Enge W; "
                "Kreuzungen und Anflug seit 05.12.2026 abends nach einstieg42 – die Kreuzungen nach unten tragen nicht und "
@@ -380,6 +380,21 @@ BEREICHE = [
          messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._im_chart", "kanalchart._kanal_lage", "kanalchart._kanal_bedeutung", "kanalchart._skizze_ebene", "kanalchart.kerzen",
                   "kanalchart.nummer", "kanalchart.zeitpunkt", "kanalchart._pos", "avwap.linie", "zonenseite.anker_laden",
                   "zonenseite.anker_setzen"], pruefer=[], luecke="kein Prüfer – Anzeige"),
+    dict(name="Seite Kandidaten – eine Tabelle für alle Ansichten", quelle="Micky 21.12.2026 (Runde 2 des Entrümpelns, "
+         "Skizze freigegeben: „Aa“, „Ba“, Annäherungen „a“)",
+         regel="Ein Kopf „Kandidaten · Wen greife ich an?“ mit Stand, darunter einmal die Marktphase (und ⚡ Schub) für alle "
+               "Ansichten; der Umschalter nennt die Zahlen (Powerplay voll · nähert sich, Einstiege long · 🐻 short, "
+               "Kreuzungen = verschiedene Titel, Watchlist ◆ · 🎯); je Ansicht eine Zeile mit Frage und Zeitebenen. In allen "
+               "fünf Ansichten dieselben Spalten in derselben Folge und Breite: Titel · Klasse · Grund · Rang · Einstieg · 🌡️ · "
+               "RS · 🚀 · 💰 · Lage · ⚠️ · 📅; Grund = warum der Titel hier steht (Powerplay: Verstärker · fehlt; Einstiege: der "
+               "Plan; Kreuzungen: Alter oder Anflug), bei Truppen und Watchlist ohne Grund. Einstiege ist dieselbe Tabelle mit "
+               "Häkchen (vorher eigene Tabelle ohne Häkchen), 🤝 bestätigt fällt auch dort heraus. Powerplay: „Nähert sich“ "
+               "immer offen. Kreuzungen: Abschnitte zugeklappt, nichts gefiltert. Eine Zeichenerklärung ganz unten, darin die "
+               "langen Erklärtexte der Ansichten.",
+         messung=["rueckenwind_seite.zaehler", "rueckenwind_seite.ansicht_zeile", "rueckenwind_seite.ansichten_html",
+                  "rueckenwind_seite._tabelle_df", "rueckenwind_seite._klasse_text", "rueckenwind_seite.einstiege_liste",
+                  "rueckenwind_seite._in_kreuzung", "rueckenwind_seite._e1_heute", "rueckenwind_seite.einstiege_text"],
+         pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Seite Kandidaten · Kreuzungen", quelle="Micky 05.12.2026: „dann möchte ich in unserer app eine eigene seite nur mit den "
          "kreuzungen haben … es sollen auch die titel aufgelistet sein, wo sich die linien zum kreuzen nähern“; „was nicht "
          "trägt kommt nicht rein“",
@@ -387,12 +402,12 @@ BEREICHE = [
                "der Kreuzung mit Alter („heute“, „vor 7 T“), frischeste oben (einstieg46, Micky 06.12.2026: Kauf an den Tagen "
                "1–20 trägt in der Truppe +0,75 bis +1,21 R; vorher nur am Tag selbst bzw. 4 Wochen) · "
                "↗ 50/200 · ↗ 100/350 (Kreuzung bei gleichem Tempo der letzten 5 Tage in ≤ 10 Tagen) · ↗ 10/40 W (≤ 4 Wochen); "
-               "bei ↗ die Spalte „Kreuzung“ (in ≈ n Tagen bzw. Wochen); dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
+               "in der Spalte Grund das Alter bzw. bei ↗ „in ≈ n Tagen bzw. Wochen“ (bis 21.12.2026 Spalte „Kreuzung“); die Abschnitte seit 21.12.2026 zugeklappt, die Kopfzeile nennt Zahl und davon die Truppe; dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
                "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, kurze Linie oben, der erste Rücksetzer kam noch nicht – seit 06.12.2026 geprüft, vorher zählte auch, wer schon zurückgesetzt hatte). Alle Titel, Truppe zuerst, sonst wie die Seite Kandidaten · Truppen (dieselben Zeichen). "
                f"Gemessen einstieg42 (alle Titel +0,59 bis {_m('k100350_tag')}; Truppe +0,98 bis {_m('k1040_nah_truppe')}). Nur "
                "Long: die Kreuzungen nach unten tragen weder als Warnung (einstieg42: +0,37 gegen +0,42 R) noch als Short "
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
-         messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite.kreuz_kacheln", "rueckenwind_seite._kontext",
+         messung=["rueckenwind_seite.kreuzungen_liste", "rueckenwind_seite._kontext",
                   "rueckenwind_seite._zeile"], pruefer=[], luecke="kein Prüfer – Anzeige"),
     dict(name="Prüfung Liste gegen Chart", quelle="Micky 07.12.2026: „kontrolliere jeden titel der dort aufgelistet ist und "
          "gleiche ihn mit dem chart ab“; 08.12.2026: „bei jedem titel prüfen, ob die jeweiligen Angaben dahinter stimmen. "
@@ -652,7 +667,7 @@ BEREICHE = [
                "Watchlist, Trade einzeln, die übrigen als Zahl); im Einstieg sonst „· ⚠️ überdehnt“. Die klassischen Zeichen (Climax-Tag, RSI 80, +25 % in 15 Tagen, 25 % über der 50er, "
                "Bollinger) tragen als Warnung nicht.",
          messung=["einstieg.ueberdehnung", "einstieg.ueberdehnung_wort", "rueckenwind._ueberdehnung",
-                  "rueckenwind_seite.an50_block", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
+                  "rueckenwind_seite.einstiege_liste", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Front, Boden, Unterkante behalten“)",
          regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Gelände, Truppe, Rang, Lage) · 2 Wie nah ist ein "
