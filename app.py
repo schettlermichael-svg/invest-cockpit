@@ -39,10 +39,11 @@ header[data-testid="stHeader"], footer, #MainMenu, [data-testid="stToolbar"],
 .stApp {{background:linear-gradient(180deg, {gestaltung.SAND} 0, {SEITE} 220px) no-repeat, {SEITE}; color:{TEXT};
   font-family:'DM Sans',system-ui,sans-serif}}
 .block-container {{max-width:1440px; padding:16px 0 0 0 !important}}
-div[data-testid="stHorizontalBlock"] {{max-width:1392px; margin:0 auto; padding:0 24px; align-items:end}}
+div[data-testid="stHorizontalBlock"] {{max-width:1440px; box-sizing:border-box; margin:0 auto; padding:0 24px; align-items:end}}
 div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] {{padding:0; max-width:none; align-items:center}}
-[class*="st-key-rueckenwind"] [data-testid="stExpander"], [class*="st-key-rueckenwind"] [data-testid="stHorizontalBlock"],
-[class*="st-key-rueckenwind"] [data-testid="stRadio"] {{max-width:1392px; margin:0 auto; padding:0 24px}}
+[class*="st-key-rueckenwind"] [data-testid="stExpander"] {{max-width:1440px; width:100%; box-sizing:border-box; margin:0 auto;
+  padding:0 24px}}
+.st-key-kandidaten_wahl {{margin-top:8px}}
 .stTextInput input, .stSelectbox div[data-baseweb="select"] > div {{background:{KARTE}; color:{TEXT};
   border:1px solid {RAND}; border-radius:10px; min-height:44px; font-size:16px}}
 .stTextInput label, .stRadio label p {{color:{TEXT_2} !important; font-size:14px}}

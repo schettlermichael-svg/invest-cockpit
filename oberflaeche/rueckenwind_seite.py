@@ -345,7 +345,8 @@ def einstiege_liste(erg):
     wort = {"voll": f"Truppe Kraft, keine Haie, Rang ≥ {_s('rang')} · ▲▲▲, 🚩 und 🪶 zuerst, dann Enge 0,5–0,8, dann der Rest",
             "schwach": f"Truppe Kraft, keine Haie, Rang unter {_s('rang')}",
             "ohne": "ohne gemessenen Vorteil – Grund am Einstieg"}
-    aus = [(f"{einstieg.STUFE[k_]} {STUFE_NAME[k_]}", wort[k_], k_ != "ohne", _tabelle_df([zeile(tk) for tk in tks]))
+    alle_ohne = not any(tks for k_, tks in gruppen_.items() if k_ != "ohne")   # z. B. bei 🦈: dann ⚪ offen, sonst sieht man nichts
+    aus = [(f"{einstieg.STUFE[k_]} {STUFE_NAME[k_]}", wort[k_], k_ != "ohne" or alle_ohne, _tabelle_df([zeile(tk) for tk in tks]))
            for k_, tks in gruppen_.items()]
     aus.append(("🐻 Short · gefallener Anführer", f"kurz und gezielt: höchstens {zonen.SHORT_FRIST} Tage", True,
                 _tabelle_df([zeile(tk) for tk in kurz])))
