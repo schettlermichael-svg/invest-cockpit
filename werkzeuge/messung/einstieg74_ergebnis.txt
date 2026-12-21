@@ -1,0 +1,11 @@
+RS-Momentum im Pine-Script (einstieg74.py, 21.12.2026, Micky: „ist RS Momentum auch mit drin?“ → „ja bitte“ = erst
+
+Stichtage 89 · Titel je Tag Ø 1808 · „vorne“ Ø 33% des Reviers
+Anteil an „vorne“: Rang ≥ 70 90% · ⚡ 29% · ⭐ 1% · 🚀 13%
+⚡-Schwelle (RS-Tempo 4 W, 90 %-Quantil): Median 12.5 % · 10–90 %: 8.8–18.1 %
+
+                                Pine-Regel fängt von „vorne“ davon wirklich vorne schwache Tage (10 %) Anteil des Reviers
+                            RS-Wert ≥ 15 %               87%                  80%                  65%                36%
+                     RS-Wert ≥ 15 % oder ⭐               88%                  80%                  67%                36%
+RS-Wert ≥ 15 % oder ⭐ oder RS-Tempo ≥ 12 %               95%                  79%                  83%                40%
+RS-Wert ≥ 15 % oder ⭐ oder RS-Linie steigt               98%                  54%                  92%                60%

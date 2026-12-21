@@ -1,0 +1,17 @@
+RS-Rang im Pine-Script ersetzbar? (einstieg73.py, 21.12.2026, Micky: „warum ist der rs rang nicht im code?“ – gewählt:
+
+Tage: 89 · Titel je Tag Ø 1808
+
+--- Schwelle des RS-Werts für Rang 70 (Wert des schwächsten Titels mit Rang ≥ 70) ---
+Median +20.0% · 10 %-Quantil +9.9% · 90 %-Quantil +27.7% · kleinster +3.7% · größter +30.1%
+je Quartal: 2024Q4: +24.5% · 2025Q1: +17.6% · 2025Q2: +9.2% · 2025Q3: +19.9% · 2025Q4: +19.7% · 2026Q1: +25.8% · 2026Q2: +24.3% · 2026Q3: +23.5% · 2026Q4: +14.1%
+
+--- Treffer gegen App-Rang ≥ 70 (Erfassung = Anteil der Rang-70-Titel, die die Regel fängt; Reinheit = Anteil der gefangenen Titel mit Rang ≥ 70) ---
+                           Regel Erfassung Reinheit Erfassung an schlechten Tagen (10 %)
+Perf 6M > 20 % (heute im Script)       76%      78%                                  44%
+       Perf 6M > 10 % (Prompt A)       89%      62%                                  69%
+                   RS-Wert ≥ 10%       98%      66%                                  99%
+                   RS-Wert ≥ 15%       95%      79%                                  75%
+                   RS-Wert ≥ 20%       88%      91%                                  57%
+                   RS-Wert ≥ 25%       77%      98%                                  42%
+                   RS-Wert ≥ 30%       65%     100%                                  32%
