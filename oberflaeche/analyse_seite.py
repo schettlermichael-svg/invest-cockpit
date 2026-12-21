@@ -271,7 +271,7 @@ def _profil_tag(r):
 
 
 def seite_analyse(tk):
-    """HTML der Seite Analyse für einen Titel."""
+    """HTML der Tiefenanalyse eines Titels (seit 21.12.2026 aufklappbar unter der Titelseite, vorher Seite Analyse)."""
     import tiefe
     import titel
     import zeichen

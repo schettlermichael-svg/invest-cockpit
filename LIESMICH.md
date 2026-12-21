@@ -23,10 +23,10 @@ und Deutung – entscheiden tust du.
   - SIC-13 (Mickys Raster) und Fonds-Fußabdruck: am 11.11.2026 entfernt (`_to_delete/sic13_2026-11-11`); TradingView-Kennzahlen je Titel liest `tv_kennzahlen.zeile()` aus `daten/tv/revier.csv`
   - `namen_de.py` – deutsche Namen der Sektoren und Branchen; deutsche Unternehmensbeschreibungen aus `daten/steckbrief_de/beschreibungen.json` (von Claude aus Yahoos englischem Text übertragen, 03.11.2026 für alle 1.884 Titel; neue Titel ergänzt der Nachtlauf)
   - später: `risiko.py`
-- `oberflaeche/` – alles Sichtbare als HTML/SVG nach der Designvorlage: `gestaltung.py` (Farben, Bausteine), `zonenchart.py` (der eine Chart – Titelseite und Depot; `chart.py` am 26.11.2026 entfernt), `titel.py` (Titelseite), `uebersicht.py` (Lage am Abend), `frontkarte.py` (Rotationsbild der Sektoren und Themen-Gruppen), `uebergaenge.py` (Tafel „Übergänge“: Quad-Türen, Sektoren und Themen-Gruppen an der Tür, Haken, Breite je Gruppe), `rudelkarte.py` (Rudel und Kursverwandte auf der Titelseite), `stimmung.py` (Stimmungskurve)
+- `oberflaeche/` – alles Sichtbare als HTML/SVG nach der Designvorlage: `gestaltung.py` (Farben, Bausteine), `zonenchart.py` (der eine Chart – Titelseite und Depot; `chart.py` am 26.11.2026 entfernt), `titel.py` (Titelseite), `uebersicht.py` (Seite Lage: Hai-Radar und Anführer), `uebergaenge.py` (Tafel „Übergänge“: Quad-Türen, Sektoren und Themen-Gruppen an der Tür, Haken, Breite je Gruppe), `rudelkarte.py` (Rudel und Kursverwandte auf der Titelseite), `stimmung.py` (Stimmungskurve)
 - `kern/daten.py` – Kurse und Steckbrief von Yahoo, Speicher in `daten/kurse/`
 - `daten/` – Kursspeicher der App, je Titel eine Datei, wird nur ergänzt
-- `einstellungen/` – Watchlists, Revier, eigene Einstellungen; optional `sec_kontakt.txt` (Absender für die SEC); `fred_schluessel.txt` (FRED-Schlüssel); `breite.txt` (515 große US-Werte für die Marktbreite), `revier.csv` (Revier: Ticker, Sektor, Branche, Sektor-ETF, Börsenwert, Umsatz), `massive_schluessel.txt` (Massive-Schlüssel)
+- `einstellungen/` – Watchlists, Revier, eigene Einstellungen; optional `sec_kontakt.txt` (Absender für die SEC); `fred_schluessel.txt` (FRED-Schlüssel); `revier.csv` (Revier: Ticker, Sektor, Branche, Sektor-ETF, Börsenwert, Umsatz), `massive_schluessel.txt` (Massive-Schlüssel)
 - `werkzeuge/` – Hilfsprogramme: `nachtlauf.py` (Frühlauf, Kartentisch-Knopf, Schrank), `tpo_laden.py` (30-Minuten-Kerzen), `revier_bauen.py` (Revier neu bauen: NASDAQ-Liste + Umsatz von Massive, eine Aktiengattung je Firma), `branchen_nachtragen.py` (Sektoren von Yahoo nachtragen), `server/` (Einrichtung, Aktualisierung, Sicherung und Timer des Servers). Die früheren Prüfwerkzeuge (vorschau, fundament_test, lage_test, sektoren_test, daten_test, markt_test, historie_laden, rudel_test) gibt es nicht mehr; ihre Ergebnisse stehen in den Abschnitten unten.
 - `pruefgalerie/oneil/` – O'Neil: Regelkatalog (nur Notizen), Chartkatalog der 286 Buchcharts, Abgleich mit der App
 - `werkzeuge/digitalisierung/` – liest O'Neils Wochencharts aus den Buchfotos in Kurse (`digitalisieren.py`), Stapellauf über den Chartkatalog (`batch.py`), Gegenprobe mit TradingView (`vergleich.py`: Apple, Cisco, Amazon, VeriSign – Abweichung im Median 0,1–0,6 %, Daten wochengenau), Galeriegruppe OD bauen (`galerie_bauen.py`)
@@ -2415,3 +2415,11 @@ Alle Messungen robust nachgerechnet (Läufe bei 15 ATR gekappt, ohne Corona-Tief
   ≈ 5 Handelstage), am Einstieg „· 📅 Zahlen in n T – Lückenrisiko“ (Liste Einstiege, Morgenmeldung, Titelseite),
   Karte 3 · Plan mit dem Text der Messung, Depot „Nach dem Kauf“ gelb, Truppen-Spalte 📅 mit ⚠️.
   `gestaltung.termin_ampel` (rot/gelb/grün) entfernt.
+
+## Sechs Seiten (21.12.2026, Micky: „die App entrümpeln … ganz klar und übersichtlich“)
+Lage (Hai-Radar mit 🩸, Anführer, darunter „Wohin fließt das Geld?“) · Kandidaten (eine Seite, Ansichten Powerplay ·
+Einstiege · Kreuzungen · Truppen · Watchlist) · Titelseite (Chart und Karten, darunter „🔬 Tiefenanalyse zeigen“ – rechnet
+nur auf Wunsch) · Depot · Performance · System. Alte Lesezeichen (?seite=Powerplay, Strömung, Analyse …) führen über
+`ALTE_SEITEN` in app.py auf die neue Seite. Entfernt: Markt (Notizbuch), Moral der Truppe und Wirtschaftswetter auf der
+Lage (Beschreibung ohne Vorteil) samt Pendel, Quadrant, Marktbreite der 515 Werte (`lage.py` hat nur noch `angst()`),
+`quadbild.py`, `frontkarte.py`, `handbuch.py` (Zirkel-Text).

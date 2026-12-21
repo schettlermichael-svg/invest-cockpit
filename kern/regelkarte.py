@@ -61,7 +61,7 @@ KAESTEN = {
              fuehrt="Micky (Zirkel), Weinstein (Phasen)", zeichen="🌱/🍂",
              messung=["zirkel.indizes", "zeichen.zirkel_index"], stand="gemessen", pruefer=["Markt-Ampel"]),
         dict(name="Markt-Ampel", zustand=None,
-             regel="Lagebild in drei Schichten (Micky 26.11.2026; Livermore las den Markt an den Führern, nie am "
+             regel="Seit 21.12.2026 nicht mehr auf der Seite Lage (Micky: „die App entrümpeln“ – Beschreibung ohne gemessenen Vorteil); wird im Nachtlauf weiter gerechnet. Lagebild in drei Schichten (Micky 26.11.2026; Livermore las den Markt an den Führern, nie am "
                    "Index – How to Trade in Stocks, Kap. I und III; Weinstein: vom Wald zu den Bäumen). Spitze = Garde "
                    "und Angriff, Heer = alle Titel des Laufs, je im Notizbuch nach der Spalte von heute (dieselbe Sprache "
                    "wie der Lagebericht: Aufwärtstrend = Vormarsch, Rally und Reaktion = Gefechtspause, Abwärtstrend = "
@@ -73,11 +73,8 @@ KAESTEN = {
                       "zirkel.heer", "zirkel.spalte"],
              stand="gemessen", pruefer=["Markt-Ampel"]),
         dict(name="Hochs gegen Tiefs", zustand=None,
-             regel="Neue 52-Wochen-Hochs gegen Tiefs im Revier – Zeichen unter der Ampel, ohne Urteil.",
+             regel="Seit 21.12.2026 nicht mehr auf der Seite Lage (Micky: „die App entrümpeln“ – Beschreibung ohne gemessenen Vorteil); wird im Nachtlauf weiter gerechnet. Neue 52-Wochen-Hochs gegen Tiefs im Revier – Zeichen unter der Ampel, ohne Urteil.",
              fuehrt="O'Neil (Zeichen)", zeichen="", messung=["zirkel.rechnen"], stand="gemessen", pruefer=["Markt-Ampel"]),
-        dict(name="Folgen die Schwestern", zustand=None,
-             regel="Die Breite (Anteil der Titel über dem GD50) – trägt die Truppe den Markt?", fuehrt="Breite", zeichen="",
-             messung=["lage.pendel"], stand="gemessen", pruefer=["Folgen die Schwestern (Breite)"]),
     ],
 }
 
@@ -267,10 +264,6 @@ ZEICHEN = [
 # Regeln außerhalb der drei Bilder und der Setups: Rückenwind, Depot und Risiko, Termine, Stopps, Kartentisch,
 # Erkennung, Rudel. pruefer leer = noch kein Prüfer sieht den Bereich (gelb, Micky entscheidet).
 BEREICHE = [
-    dict(name="Wirtschaftswetter (Quad)", quelle="Dalio (Quad aus Wachstum und Inflation)",
-         regel="Wachstum und Inflation steigen oder fallen nach ihren Instrumenten (Punkte- und Raten-Schwellen); die "
-               "amtlichen Zahlen bestätigen den Quad oder zeigen einen möglichen Wechsel.",
-         messung=["lage.quadrant"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Rotation der Sektoren", quelle="Rotation der Sektoren (RS-Stärke und Schwung gegen den S&P 500)",
          regel="Elf Sektor-ETFs als Rotationsbild über 26 Wochen; Feld aus RS-Stärke und Schwung.",
          messung=["sektoren.rotation"], pruefer=["Feld (Rotation)"]),
@@ -330,10 +323,10 @@ BEREICHE = [
                   "rueckenwind_seite.titel_karten"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Spalten der Rückenwind-Liste", quelle="Micky 01.12.2026: nur Zeichen, die tragen und einen Unterschied "
          "machen, einheitlich; neu 05.12.2026 nach dem heutigen Maß (Entscheidung im Konzept-Doc)",
-         regel="Seite Truppen neu geordnet (Micky 05.12.2026 abends: „man kann sich hier wirklich schlecht orientieren“): "
+         regel="Seite Kandidaten · Truppen neu geordnet (Micky 05.12.2026 abends: „man kann sich hier wirklich schlecht orientieren“): "
                "Kacheln (▲▲▲, Garde bis Rückzug, Branchen), dann nur die Schlachtordnung; ▲▲▲ als Auswahl neben Alle, "
                "Watchlist, Trade; die ▲▲▲-Tabelle, der Überdehnungs-Block (5 Tabellen) und die Kacheln Überdehnt und An der "
-               "50er raus (↘ an der 50er bleibt auf der Seite Einstiege, an50_block). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
+               "50er raus (↘ an der 50er bleibt auf der Seite Kandidaten · Einstiege, an50_block). Spalten: Titel (▲▲▲ ◆ 🎯) · Rang "
                "(einzige Zahl) · Einstieg (🟢/🟡/⚪ E1–E6, 🚩, 🐻) · 🌡️ (⚠️ überdehnt · ⏳ wirkt nach · ↗ · ✓ · ↘ · 🤝) · RS "
                "(⭐ 🥷 Pfeil, ohne %) · 🚀 · 💰 · Lage (📈 ✚ 50/200 ↗ 50/200 ✚ 100/350 ↗ 100/350 ⤵ ✚ 10/40 W ↗ 10/40 W ◆ Enge W; "
                "Kreuzungen und Anflug seit 05.12.2026 abends nach einstieg42 – die Kreuzungen nach unten tragen nicht und "
@@ -359,12 +352,12 @@ BEREICHE = [
                   "rueckenwind_seite.erklaerung_html", "rueckenwind_seite.erklaerung_karten"], pruefer=[],
          luecke="kein Prüfer"),
     dict(name="🩸 Blut auf den Straßen", quelle="Rothschild, Marks (gierig, wenn andere ängstlich sind); Micky 01.12.2026",
-         regel="Zeichen statt Ampel: steht in der Kachel Markt, wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
+         regel="Zeichen statt Ampel: steht seit 21.12.2026 in der Karte Hai-Radar der Seite Lage (vorher Kachel Markt), wenn der VIX-Rang in 10 Jahren ab 80 von 100 liegt, sonst "
                "nichts. Gemessen (Long-Setups, Tag, 10 Jahre, robust, E70): VIX-Rang ab 80 1,62 · 50–80 1,25 · unter 50 1,10; "
                "in 3 von 4 Zeitabschnitten vorn, 2022 nicht (die Angst hielt monatelang an). E1–E5 mit Kronleuchter-Exit (einstieg22, "
                f"03.12.2026): alle Titel {_m('blut')}, 3 von 4; Truppe +1,48 gegen +0,62, nur 1 von 4. Wirkt auf den ganzen Markt "
                "(Zufall 1,71 gegen 1,10), nicht auf einzelne Titel; 🧲 Absorption trägt bei Angst nicht stärker als sonst.",
-         messung=["uebersicht.blut"], pruefer=[], luecke="kein Prüfer"),
+         messung=["uebersicht.blut", "lage.angst"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Kanalchart aller Ebenen (Entwurf 5)", quelle="Micky 05.12.2026: „eigentlich kann man alles anhand eines Kanals und mit "
          "gleitenden Durchschnitten darstellen“ – Entwurf 5 freigegeben, „zeige bitte trotzdem immer einen Kanal an“; Option 1: "
          "Woche, 4 Stunden und Stunde genauso; „ich möchte das volumenprofil selbst verankern können. ebenso den avwap. "
@@ -381,13 +374,13 @@ BEREICHE = [
                "dem Tag: Spanne, Front, Pivotal Points, Schluchten, Wendepunkte, Zeichenleiste (🏜️), Halt, Gelände-Streifen, "
                f"E4-Linie, Flagge (die Überdehnungslinie seit 05.12.2026 abends wieder drin: 350er dünn und „überdehnt ab“ = 350er + {_s('ueber')} ATR 20 rot gestrichelt, nach einstieg41 – die 350er trennt als einzige Linie, Kauf ab {_s('ueber')} ATR {_m('ueberdehnt')}). Woche (2 Jahre, 10er/40er), 4 Stunden (60 Handelstage) und Stunde "
                "(20 Handelstage, je 50/200 Kerzen) dasselbe Bild mit grauem Kanal, ohne Einstiege und ohne ⭐/🥷; die Skizze "
-               f"sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe {_m('k4h')} und über alle Titel {_m('k4h_alle')}, je 3 von 4 (berichtigt 07.12.2026: ohne Scheinkreuzungen am Entstehungstag der 200er) – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
+               f"sagt, was auf der Ebene gemessen ist (Woche einstieg40; 4 Stunden und Stunde einstieg50 über nur 2 Jahre: ✚ 50/200 auf 4 Stunden trägt in der Truppe {_m('k4h')} und über alle Titel {_m('k4h_alle')}, je 3 von 4 (berichtigt 07.12.2026: ohne Scheinkreuzungen am Entstehungstag der 200er) – Marke im 4-Std.-Chart und Zeichen „✚ 50/200 4h · n T“ in Liste und Seite Kandidaten · Kreuzungen, rueckenwind._kreuz_4h; Kanal, ✚ auf der Stunde und Timing ohne Vorteil). "
                "Der alte Zonenchart (zonenchart.py) mit Spanne, Front, Pivotal Points, Schluchten und Zeichenleiste ist seit "
                "05.12.2026 entfernt.",
          messung=["kanalchart.bild", "kanalchart._skizze", "kanalchart._im_chart", "kanalchart._kanal_lage", "kanalchart._kanal_bedeutung", "kanalchart._skizze_ebene", "kanalchart.kerzen",
                   "kanalchart.nummer", "kanalchart.zeitpunkt", "kanalchart._pos", "avwap.linie", "zonenseite.anker_laden",
                   "zonenseite.anker_setzen"], pruefer=[], luecke="kein Prüfer – Anzeige"),
-    dict(name="Seite Kreuzungen", quelle="Micky 05.12.2026: „dann möchte ich in unserer app eine eigene seite nur mit den "
+    dict(name="Seite Kandidaten · Kreuzungen", quelle="Micky 05.12.2026: „dann möchte ich in unserer app eine eigene seite nur mit den "
          "kreuzungen haben … es sollen auch die titel aufgelistet sein, wo sich die linien zum kreuzen nähern“; „was nicht "
          "trägt kommt nicht rein“",
          regel="Ebene Tag und Woche. Je Kreuzung ein Abschnitt: ✚ 50/200 · ✚ 100/350 · ✚ 10/40 W, je 20 Handelstage nach "
@@ -395,7 +388,7 @@ BEREICHE = [
                "1–20 trägt in der Truppe +0,75 bis +1,21 R; vorher nur am Tag selbst bzw. 4 Wochen) · "
                "↗ 50/200 · ↗ 100/350 (Kreuzung bei gleichem Tempo der letzten 5 Tage in ≤ 10 Tagen) · ↗ 10/40 W (≤ 4 Wochen); "
                "bei ↗ die Spalte „Kreuzung“ (in ≈ n Tagen bzw. Wochen); dazu ↩ E1 heute (erster Rücksetzer nach einer der drei "
-               "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, kurze Linie oben, der erste Rücksetzer kam noch nicht – seit 06.12.2026 geprüft, vorher zählte auch, wer schon zurückgesetzt hatte). Alle Titel, Truppe zuerst, sonst wie die Seite Truppen (dieselben Zeichen). "
+               "Kreuzungen) und ⏳ E1-Fenster offen (Kreuzung vor ≤ 60 Tagen, kurze Linie oben, der erste Rücksetzer kam noch nicht – seit 06.12.2026 geprüft, vorher zählte auch, wer schon zurückgesetzt hatte). Alle Titel, Truppe zuerst, sonst wie die Seite Kandidaten · Truppen (dieselben Zeichen). "
                f"Gemessen einstieg42 (alle Titel +0,59 bis {_m('k100350_tag')}; Truppe +0,98 bis {_m('k1040_nah_truppe')}). Nur "
                "Long: die Kreuzungen nach unten tragen weder als Warnung (einstieg42: +0,37 gegen +0,42 R) noch als Short "
                "(einstieg43: −0,13 bis −0,21 R nach 20 Tagen, in keiner Sicht vorn).",
@@ -404,7 +397,7 @@ BEREICHE = [
     dict(name="Prüfung Liste gegen Chart", quelle="Micky 07.12.2026: „kontrolliere jeden titel der dort aufgelistet ist und "
          "gleiche ihn mit dem chart ab“; 08.12.2026: „bei jedem titel prüfen, ob die jeweiligen Angaben dahinter stimmen. "
          "Sei es in der liste oder im chart“",
-         regel="Seite System, zwei Knöpfe. 1 · Seite Kreuzungen: jeder Titel jedes Abschnitts gegen die Marken seines Charts "
+         regel="Seite System, zwei Knöpfe. 1 · Seite Kandidaten · Kreuzungen: jeder Titel jedes Abschnitts gegen die Marken seines Charts "
                "(✚ mit Alter, ↗, ⏳/↩ E1). 2 · Alle Titel: die Listenzeile (Einstieg, Lage, Warnung, Überdehnung, RS) gegen "
                "Chart-Marken und Skizze (▲ am letzten Tag, ✚/↗, % unter dem Hoch für ⤵ und 🔝, ATR über der 350er für ⚠️, ● und ■ "
                "am letzten Tag), dazu die Skizze in sich (Kurs zu 50er/200er, Kanal-Lage, Warnzone). Gefunden und berichtigt "
@@ -443,7 +436,7 @@ BEREICHE = [
          messung=["einstieg.SCHUB_TIEF", "einstieg.SCHUB_HOCH", "einstieg.SCHUB_FENSTER", "einstieg.SCHUB_GILT",
                   "einstieg.schub_stand", "einstieg.schub", "einstieg.schub_text", "einstieg.gelaende",
                   "rueckenwind_seite.schub_banner"], pruefer=[], luecke="kein Prüfer – Anzeige und Stufe"),
-    dict(name="Seite Powerplay", quelle="Micky 08.12.2026: „ich möchte eine eigene seite nur für dieses setup haben. damit "
+    dict(name="Seite Kandidaten · Powerplay", quelle="Micky 08.12.2026: „ich möchte eine eigene seite nur für dieses setup haben. damit "
          "es ganz klar hervorsticht. die seite soll Powerplay heißen. da kommen nur die titel drauf, die diese kriterien "
          "erfüllen oder sich diesen kriterien annähern“ – nähert sich = 2 von 3, Einstieg heute oben, ⚪ mit Hinweis, ganz "
          "oben im Menü",
@@ -476,12 +469,12 @@ BEREICHE = [
                f"🤝-Sperre für E2/E5 (2024–26 mit 🤝 {_m('uebernahme')}, n 327 – aufgehoben, 🤝 nur gezeigt). Fall 3 – 🦈 "
                "(2024–26 keine Haie).",
          messung=[], pruefer=[], luecke="kein Prüfer – Maßstab der Messungen"),
-    dict(name="Seite Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
+    dict(name="Seite Kandidaten · Watchlist", quelle="Micky 05.12.2026: „ich möchte noch eine eigene seite watchlist haben. hier "
          "möchte ich titel aus truppen übertragen können, auch aus kreuzungen. und diese soll sich mit trading view "
          "synchronisieren“ – Abgleich einmal täglich wie bisher, Häkchen und zwei Knöpfe, Spalten wie Truppen plus Klasse",
          regel="Reiter Watchlist nach Kreuzungen: je Liste (Watchlist ◆, Trade 🎯) eine Tabelle mit denselben Zeichen wie die "
-               "Seite Truppen und der Klasse, in derselben Reihenfolge; Titel ohne Rechnung grau mit Grund. Einfügen (auch "
-               "ganze Listen) und mit Häkchen herausnehmen. Auf den Seiten Truppen und Kreuzungen Häkchen je Zeile, dann "
+               "Seite Kandidaten · Truppen und der Klasse, in derselben Reihenfolge; Titel ohne Rechnung grau mit Grund. Einfügen (auch "
+               "ganze Listen) und mit Häkchen herausnehmen. Auf den Ansichten Truppen und Kreuzungen der Seite Kandidaten Häkchen je Zeile, dann "
                "„Auf Watchlist ◆“ oder „Auf Trade 🎯“. Abgleich mit TradingView in beide Richtungen täglich um 5:37 Uhr "
                "(geplante Aufgabe, Hinzufügen gewinnt); der Server übernimmt die Änderungen alle 10 Minuten.",
          messung=["rueckenwind_seite.watchlist_liste", "rueckenwind_seite.ticker_aus_link", "rueckenwind_seite.abgleich_zeile",
@@ -500,11 +493,6 @@ BEREICHE = [
                "und bestimmt nur noch das Fenster der Korrektur.",
          messung=["anfuehrer.zustand", "anfuehrer.feedback", "uebersicht._anfuehrer_karte"], pruefer=[],
          luecke="kein Prüfer"),
-    dict(name="Pendel der Übersicht", quelle="Marks (Pendel)",
-         regel="Kreditrisiko: Rang ab 60 von 100 grün, ab 30 gelb (der Angstindex steht seit 01.12.2026 als 🩸 da). Marktbreite: ab 60 % über "
-               "GD200 grün, ab 40 % gelb. Die Levy-Zeile (S&P 500 zum 26-Wochen-Schnitt) ist seit 03.12.2026 entfernt: "
-               "gemessen ohne Wirkung (einstieg21.py: gelb ab 1,10 nicht schlechter als grün).",
-         messung=["uebersicht._pendel_instrumente"], pruefer=[], luecke="kein Prüfer – die Seite Übersicht"),
     dict(name="Tiefenanalyse: Struktur nach Livermore, Gelände nach Dalton",
          quelle="Livermore (Market Key), Dalton (Mind Over Markets), Titel-Analyse; auf Livermore umgestellt Micky 26.11.2026",
          regel="Struktur aus derselben Fährte wie Titelseite und Chart (zonenseite.rechnen): Lage nach Livermores Spalte, "
@@ -660,7 +648,7 @@ BEREICHE = [
                "trotzdem (−0,24 R). ⏳ wirkt nach (bis 05.12.2026 ⚠️), bis der Kurs die 50er berührt (auch E5 danach schwächer); ✓ "
                f"normalisiert 20 Tage ab der Berührung (Kauf dort +0,45 R); ↗ nähert sich bei {_s('ueber_nah')}–10 ATR (nur Hinweis, "
                f"+0,52 R). ↘ an der 50er: wirkt nach und heute höchstens {_s('an50')} ATR über der 50er, oder heute normalisiert "
-               "(+0,46 R) – eigene Gruppe auf der Seite Einstiege, Zeichen in der Liste, im Einstieg „· ↘ an der 50er“ und in der Morgenmeldung (Garde, Angriff, "
+               "(+0,46 R) – eigene Gruppe auf der Seite Kandidaten · Einstiege, Zeichen in der Liste, im Einstieg „· ↘ an der 50er“ und in der Morgenmeldung (Garde, Angriff, "
                "Watchlist, Trade einzeln, die übrigen als Zahl); im Einstieg sonst „· ⚠️ überdehnt“. Die klassischen Zeichen (Climax-Tag, RSI 80, +25 % in 15 Tagen, 25 % über der 50er, "
                "Bollinger) tragen als Warnung nicht.",
          messung=["einstieg.ueberdehnung", "einstieg.ueberdehnung_wort", "rueckenwind._ueberdehnung",
@@ -680,7 +668,7 @@ BEREICHE = [
          regel="Jeder Einstieg E1–E5 und jeder gefallene Anführer des Nachtlaufs wird am Signaltag mit Kurs, Stopp, "
                "Stufe, Klasse, Rang und Gelände abgelegt (daten/einstiege, nur Mac und Server) und nach 20 und 70 "
                "Handelstagen gerechnet wie in der Messung (Ausstieg am Stopp oder am Schluss nach N Tagen, Gewinne bei "
-               "10 R gekappt); die Seite Einstiege zeigt je Einstieg und Stufe Ø R, Treffer und den gemessenen Wert.",
+               "10 R gekappt); die Seite Kandidaten · Einstiege zeigt je Einstieg und Stufe Ø R, Treffer und den gemessenen Wert.",
          messung=["einstieg.protokollieren", "einstieg.protokoll_auswerten", "einstieg._r", "rueckenwind_seite.protokoll_block"],
          pruefer=[], luecke="kein Prüfer"),
     dict(name="Short: gefallener Anführer", quelle="O'Neil/Morales (How to Make Money Selling Stocks Short; Short-Selling with "
@@ -706,9 +694,6 @@ BEREICHE = [
          messung=["zirkel.rechnen", "zirkel.liste", "zirkel.feld", "zirkel.barometer", "rueckenwind_seite.setups"],
          pruefer=[],
          luecke="kein Prüfer"),
-    dict(name="Rotationskarte (Pfeile)", quelle="Rotation der Sektoren (Feld × Schwung)",
-         regel="Pfeil = Bewegung der letzten 5 Wochen; unter 0,5 Punkten gilt eine Achse als unverändert.",
-         messung=["frontkarte.richtung"], pruefer=["Feld (Rotation)"]),
     dict(name="Rudel und Kursverwandte", quelle="eigene Messung (Gleichlauf nach Abzug des Marktes)",
          regel="Kursverwandte: die 5 Titel mit dem engsten Gleichlauf – eng ab 0,50, mittel ab 0,35; Themen-Gruppen ab "
                "0,40 und 5 Titeln.",

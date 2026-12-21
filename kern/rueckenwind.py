@@ -217,7 +217,7 @@ def flach(x):
 
 
 def powerplay(x):
-    """Die Verstärker eines Titels der Truppe (Micky 08.12.2026, Seite Powerplay; seit 13.12.2026 vier mit 🪶 flach).
+    """Die Verstärker eines Titels der Truppe (Micky 08.12.2026, Seite Kandidaten · Powerplay; seit 13.12.2026 vier mit 🪶 flach).
     Sie addieren sich – Truppe E1–E7, Gelände steigt, 2 Jahre (einstieg66): 0 +1,18 · 1 +1,26 · 2 +1,92 · 3 von 4 und mehr
     +3,65 R; vorher drei (einstieg51): 0 +1,18 · 1 +1,29 · 2 +2,15 · 3 +3,29 R. → {"da": [Zeichen], "fehlt": [Zeichen]}
     oder None außerhalb der Truppe. ✚4h = 50er über der 200er auf 4 Stunden, Kreuzung ≤ 20 Handelstage alt."""

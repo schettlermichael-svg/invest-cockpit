@@ -7,7 +7,6 @@ WOCHE = 5                  # Handelstage je Woche
 MONAT_TAGE = 21            # Handelstage je Monat (4 Wochen)
 JAHR_TAGE = 252            # Handelstage je Jahr (52 Wochen)
 JAHR_WOCHEN = 52           # Wochen je Jahr
-QUARTALE_JAHR = 4          # Quartale je Jahr (Vorjahresquartal, Summe der letzten 4 Quartale)
 GD200_TAGE = 200           # GD200
 ATR_N = 14                 # ATR über 14 Tage (die eine ATR: atr.reihe)
 SCHWUNG = 2.0              # ein Schwung = 2 × ATR (Livermores ~6 Punkte): Wendepunkte und Notizbuch

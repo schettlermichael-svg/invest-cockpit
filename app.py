@@ -59,19 +59,28 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 .st-key-ansicht div[role="radiogroup"] label {{white-space:nowrap; flex:0 0 auto}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Lage", "Powerplay", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung", "Titelseite", "Analyse", "Depot", "Performance", "System"]
+ansicht_liste = ["Lage", "Kandidaten", "Titelseite", "Depot", "Performance", "System"]
+# Micky 21.12.2026: „die app entrümpeln … ganz klar und übersichtlich, so dass diese fast intuitiv verstanden und bedient
+# werden kann“ – sechs Seiten statt zwölf, je eine Frage: Lage (darf ich angreifen? mit der Strömung), Kandidaten (wen
+# greife ich an? Powerplay · Einstiege · Kreuzungen · Truppen · Watchlist), Titelseite (wie greife ich an? mit der
+# Tiefenanalyse zum Aufklappen), Depot, Performance (bleibt eigene Seite, Micky gewählt), System.
+KANDIDATEN = ["Powerplay", "Einstiege", "Kreuzungen", "Truppen", "Watchlist"]   # Ansichten der Seite Kandidaten
 # Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
 # jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
 # abgebaut, die Seite Setups am 21.11.2026 (Micky: Auswahl und Chart statt Setup-Listen)
 # System (Micky 27.11.2026): die ganze Karte unseres Systems (oberflaeche/systemkarte.html)
-ALTE_SEITEN = {"Übersicht": "Lage", "Konferenzraum": "Lage", "Setups": "Einstiege", "Rückenwind": "Einstiege"}   # alte Lesezeichen
+ALTE_SEITEN = {"Übersicht": "Lage", "Konferenzraum": "Lage", "Setups": "Kandidaten", "Rückenwind": "Kandidaten",
+               "Strömung": "Lage", "Analyse": "Titelseite", **{k: "Kandidaten" for k in KANDIDATEN}}   # alte Lesezeichen
 START = "Lage"                                   # die erste Seite (Micky 09.12.2026: Lage zuerst, dann Powerplay)
 # Startwerte einmal aus der Adresszeile übernehmen; danach führt Streamlit den Zustand selbst.
 # (Ein index= aus der Adresszeile bei jedem Lauf legte das Bedienelement neu an – dann brauchte
 # ein Wechsel zwei Klicks.)
 if "ansicht" not in st.session_state:
-    seite = ALTE_SEITEN.get(st.query_params.get("seite", START), st.query_params.get("seite", START))
+    alt_ = st.query_params.get("seite", START)
+    if alt_ in KANDIDATEN:                       # altes Lesezeichen einer Liste: gleich die richtige Ansicht
+        st.session_state.kandidaten = alt_
+    seite = ALTE_SEITEN.get(alt_, alt_)
     st.session_state.ansicht = seite if seite in ansicht_liste else START
     st.session_state.titel_tk = st.query_params.get("t", "HWM")
 if "titel_tk" not in st.session_state:          # offene Sitzungen von vor dem 16.11.2026
@@ -79,7 +88,7 @@ if "titel_tk" not in st.session_state:          # offene Sitzungen von vor dem 1
 st.markdown(gestaltung.seite(gestaltung.marke(os.path.join(BILD, "logo.png")), oben=20, unten=16),
             unsafe_allow_html=True)                                      # Logo und Name (Micky 27.11.2026)
 ansicht = st.radio("Ansicht", ansicht_liste, horizontal=True, key="ansicht")      # alle Seiten nebeneinander
-if ansicht in ("Titelseite", "Analyse"):        # das Titelfeld gehört zur Titelseite (Micky 16.11.2026) – der gewählte
+if ansicht == "Titelseite":                     # das Titelfeld gehört zur Titelseite (Micky 16.11.2026) – der gewählte
     if "ticker" not in st.session_state:        # Titel bleibt erhalten, während eine andere Seite offen ist
         st.session_state.ticker = st.session_state.titel_tk
     feld, _ = st.columns([2, 10])
@@ -201,7 +210,7 @@ def _tabelle(df, spalten, schluessel, hoehe, weg_von=None):
 
 
 def watchlists_verwalten():
-    """Seite Watchlist: Ticker einfügen (auch ganze Listen) je Liste (Watchlist ◆ und Trade 🎯, wie in TradingView).
+    """Seite Kandidaten · Watchlist: Ticker einfügen (auch ganze Listen) je Liste (Watchlist ◆ und Trade 🎯, wie in TradingView).
     Herausnehmen über die Häkchen der Tabelle. Ein Titel auf keiner Liste mehr gilt als gelöscht (ohne Revier fällt er aus
     dem Abendlauf). Änderungen gehen täglich um 5:37 Uhr nach TradingView und zurück (geplante Aufgabe)."""
     w = watchlists.laden()
@@ -512,7 +521,7 @@ def truppen_zeigen():
 
 def kreuzungen_zeigen():
     """Seite „Kreuzungen“ (Micky 05.12.2026): wo kreuzen die Linien nach oben, und wo nähern sie sich? Kacheln je
-    Kreuzung, dann je Kreuzung eine Tabelle mit denselben Zeichen wie auf der Seite Truppen. Nur Long, nur Gemessenes
+    Kreuzung, dann je Kreuzung eine Tabelle mit denselben Zeichen wie auf der Seite Kandidaten · Truppen. Nur Long, nur Gemessenes
     (einstieg31/40/42); die Kreuzungen nach unten tragen weder als Warnung noch als Short (einstieg42/43)."""
     import rueckenwind_seite as rw
     erg = _rueckenwind_stand()
@@ -540,7 +549,7 @@ def kreuzungen_zeigen():
 
 def watchlist_zeigen():
     """Seite „Watchlist“ (Micky 05.12.2026): die beiden Listen Watchlist ◆ und Trade 🎯 mit denselben Zeichen wie die
-    Seite Truppen, dazu die Klasse; einfügen, mit Häkchen herausnehmen; Abgleich mit TradingView täglich 5:37 Uhr."""
+    Seite Kandidaten · Truppen, dazu die Klasse; einfügen, mit Häkchen herausnehmen; Abgleich mit TradingView täglich 5:37 Uhr."""
     import rueckenwind_seite as rw
     erg = _rueckenwind_stand()
     if not erg:
@@ -561,26 +570,25 @@ def watchlist_zeigen():
                 _tabelle(df, spalten, f"wlz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND),
                          weg_von=name)
             else:
-                st.caption("noch leer – Titel auf den Seiten Truppen und Kreuzungen ankreuzen oder unten einfügen")
+                st.caption("noch leer – Titel auf den Ansichten Truppen und Kreuzungen der Seite Kandidaten ankreuzen oder unten einfügen")
     watchlists_verwalten()
 
 
 def stroemung_zeigen():
-    """Seite „Strömung“ (Micky 03.12.2026): wohin fließt das Geld? Wetterkarte, Gruppen nach Geldfluss; der Zirkel
-    (Jahreszeit) nur als Beschreibung."""
+    """Abschnitt „Wohin fließt das Geld?“ auf der Seite Lage (Micky 03.12.2026 eigene Seite Strömung, seit 21.12.2026 unter
+    Hai-Radar und Anführer): Wetterkarte und Gruppen nach Geldfluss. Ebene Woche und Tag (RS und Geld der Gruppe)."""
     import rueckenwind_seite as rw
     erg = _rueckenwind_stand()
     if not erg:
         return
-    _seitenkopf("Strömung", "Wohin fließt das Geld?", erg)
-    art = st.radio("Ebene", ["Sektor", "Branche", "Thema"], horizontal=True, key="rw_ebene", index=1)
+    st.markdown(gestaltung.seite(
+        f'<h2 style="margin:0;font-size:24px;font-weight:600;border-bottom:1px solid {gestaltung.RAND};padding-bottom:8px">'
+        f'Wohin fließt das Geld?</h2>', oben=8, unten=0), unsafe_allow_html=True)   # Layout
+    art = st.radio("Gruppe", ["Sektor", "Branche", "Thema"], horizontal=True, key="rw_ebene", index=1)
     st.markdown(rw.wetterkarte(erg, art), unsafe_allow_html=True)
     with st.expander(f"Alle {'Sektoren' if art == 'Sektor' else 'Branchen' if art == 'Branche' else 'Themen'} "
                      f"nach Geldfluss"):
         st.dataframe(rw.gruppen(erg, art), hide_index=True, use_container_width=True)
-    import handbuch
-    with st.expander("📖 Der Zirkel (Jahreszeit) – Beschreibung, nicht gemessen"):
-        st.markdown(handbuch.TEXT)
 
 
 def verbindungen_zeigen():
@@ -638,13 +646,20 @@ def datenstand_zeigen():
                 unsafe_allow_html=True)
 
 
-if ansicht == "Lage":                          # vier Seiten statt Rückenwind (Micky 03.12.2026)
+if ansicht == "Lage":                          # Hai-Radar und Anführer, darunter die Strömung (21.12.2026)
     zeigen("uebersicht")
-elif ansicht in ("Powerplay", "Einstiege", "Truppen", "Kreuzungen", "Watchlist", "Strömung"):
     try:
-        {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen, "Kreuzungen": kreuzungen_zeigen,
-         "Watchlist": watchlist_zeigen,
-         "Strömung": stroemung_zeigen}[ansicht]()
+        stroemung_zeigen()
+    except Exception as e:  # noqa: BLE001
+        _fehler(e)
+elif ansicht == "Kandidaten":                  # eine Seite, fünf Ansichten (Micky 21.12.2026)
+    with st.container(key="kandidaten_wahl"):
+        wahl = st.segmented_control("Ansicht", KANDIDATEN, key="kandidaten",
+                                    default=None if "kandidaten" in st.session_state else "Powerplay",
+                                    label_visibility="collapsed") or "Powerplay"
+    try:
+        {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen,
+         "Kreuzungen": kreuzungen_zeigen, "Watchlist": watchlist_zeigen}[wahl]()
     except Exception as e:  # noqa: BLE001
         _fehler(e)
 elif ansicht == "Depot":                       # Depot (16.11.2026): Konto, Positionen, Chart der Position
@@ -668,8 +683,8 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
     st.markdown(gestaltung.seite(gestaltung.karte(depotleiste.kronleuchter_erklaerung()), oben=0, unten=12),
                 unsafe_allow_html=True)                # Kronleuchter-Exit erklärt (Micky 04.12.2026)
     verbindungen_zeigen()                      # Handy (vorher unten auf Rückenwind)
-    with st.expander("🔎 Prüfung: Seite Kreuzungen gegen den Chart"):   # Micky 07.12.2026
-        st.caption("Zeichnet für jeden Titel der Seite Kreuzungen den Chart wie auf der Titelseite und vergleicht dessen "
+    with st.expander("🔎 Prüfung: Seite Kandidaten · Kreuzungen gegen den Chart"):   # Micky 07.12.2026
+        st.caption("Zeichnet für jeden Titel der Seite Kandidaten · Kreuzungen den Chart wie auf der Titelseite und vergleicht dessen "
                    "Marken (✚ mit Datum, ↗, ▲ E1) mit der Angabe der Liste. Dauert einige Minuten.")
         if st.button("Prüfung starten", key="pruefung_kreuzungen"):
             import pruefung
@@ -701,15 +716,6 @@ elif ansicht == "System":                      # die ganze Karte unseres Systems
             if len(abw):
                 st.dataframe(abw.groupby("Spalte").size().rename("Anzahl"), use_container_width=True)
                 st.dataframe(abw, use_container_width=True, hide_index=True)
-elif ansicht == "Analyse" and ticker:         # Tiefenanalyse (Micky 21.11.2026, aus der App Titel-Analyse)
-    datenstand_zeigen()
-    try:
-        t0 = time.time()
-        with st.spinner("Lade und rechne …"):
-            st.markdown(_gebaut("analyse", _codestand(), ticker), unsafe_allow_html=True)
-        _QUELLE["text"] = "frisch gerechnet" if time.time() - t0 > 0.5 else "aus dem Zwischenspeicher"
-    except Exception as e:  # noqa: BLE001
-        _fehler(e)
 elif ticker:                                  # Titelseite des schlanken Cockpits (Micky 21.11.2026): Zonen, Phasen
     datenstand_zeigen()                       # und Strömung auf drei Ebenen, darunter der Zonenchart
     lauf = st.session_state.get("laufend")
@@ -767,6 +773,13 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
                 st.dataframe(nb_tab, hide_index=True, use_container_width=True)
     except Exception as e:  # noqa: BLE001
         _fehler(e)
+    if st.toggle("🔬 Tiefenanalyse zeigen (Geschäft, Zahlen, Bewertung – eigene Rechnung, dauert etwas)",
+                 key=f"tiefe_{ticker}"):          # vorher eigene Seite Analyse (Micky 21.11.2026), seit 21.12.2026 hier
+        try:
+            with st.spinner("Lade und rechne die Tiefenanalyse …"):
+                st.markdown(_gebaut("analyse", _codestand(), ticker), unsafe_allow_html=True)
+        except Exception as e:  # noqa: BLE001
+            _fehler(e)
 
 
 st.caption(f"⏱ Seite in {time.time() - _T0:.1f} s" + (f" · {_QUELLE['text']}" if _QUELLE["text"] else ""))

@@ -1,4 +1,4 @@
-"""Bausteine der Seiten Einstiege, Truppen und Strömung (bis 03.12.2026 eine Seite „Rückenwind“; Modul rueckenwind_seite, Rechnung in kern/rueckenwind.py) (Konzept: KONZEPT_RUECKENWIND.md, 09.11.2026) – nur dieses Setup, getrennt von den Systemen.
+"""Bausteine der Seite Kandidaten (Powerplay, Einstiege, Kreuzungen, Truppen, Watchlist) und des Abschnitts Strömung der Seite Lage (bis 03.12.2026 eine Seite „Rückenwind“; Modul rueckenwind_seite, Rechnung in kern/rueckenwind.py) (Konzept: KONZEPT_RUECKENWIND.md, 09.11.2026) – nur dieses Setup, getrennt von den Systemen.
 
 Bausteine für app.py: kopf (Lage in Zahlen), wetterkarte (Feld je Gruppe in den letzten 5 Wochen, seit 10.11.2026),
 gruppen (Tabelle nach Geldfluss), liste (alle Titel in der Rangfolge des Rückenwinds, 21.11.2026).
@@ -40,7 +40,7 @@ PUNKT = {"grün": "🟢", "gelb": "🟡", "rot": "🔴", "grau": "⚪"}
 
 
 def kopf(erg, titel=True):
-    """Kopf der Seite Truppen: Stand, Zähler je Klasse der Schlachtordnung und dreifacher Rückenwind (die Kacheln
+    """Kopf der Seite Kandidaten · Truppen: Stand, Zähler je Klasse der Schlachtordnung und dreifacher Rückenwind (die Kacheln
     Überdehnt und An der 50er seit 05.12.2026 raus – die Überdehnung steht als Zeichen in der Liste).
     titel=False: ohne eigene Überschrift (die Seite setzt sie selbst)."""
     from collections import Counter
@@ -303,7 +303,7 @@ def schub_banner():
 
 
 def einstiege_block(erg):
-    """Seite Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E7 am letzten Schluss über alle
+    """Seite Kandidaten · Einstiege (Micky 03.12.2026: „wo greife ich heute an?“): ALLE Einstiege E1–E7 am letzten Schluss über alle
     Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py,
     04.12.2026; dieselbe Folge wie die Morgenmeldung); je Titel Klasse, Einstieg mit Überdehnung, Plan mit erklärter Stopp-Ampel. Dann Short: gefallene
     Anführer. Nichts gefiltert. Ebene Tag."""
@@ -370,8 +370,8 @@ AN50_ERKLAERUNG = (f"überdehnt gewesen, heute höchstens {_s('an50')} ATR über
 
 
 def an50_block(erg):
-    """„↘ An der 50er – heute“ auf der Seite Einstiege (Micky 03.12.2026; bis 05.12.2026 Teil des Überdehnungs-Blocks
-    der Seite Truppen, der dort durch das Zeichen in der Liste ersetzt ist): Titel, die überdehnt waren und heute an der
+    """„↘ An der 50er – heute“ auf der Seite Kandidaten · Einstiege (Micky 03.12.2026; bis 05.12.2026 Teil des Überdehnungs-Blocks
+    der Seite Kandidaten · Truppen, der dort durch das Zeichen in der Liste ersetzt ist): Titel, die überdehnt waren und heute an der
     50er stehen – Kauf dort wieder normal. Ebene Tag."""
     import einstieg
     import watchlists
@@ -622,7 +622,7 @@ ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Garde und 
 BREITE = {"Titel": 130, "Rang": 55, "Einstieg": 90, "🌡️ Überdehnung": 110, "RS": 90, "🚀 Momentum": 95,
           "💰 Nachschub": 100, "Lage": 260, "⚠️ Warnung": 140, "📅 Zahlen": 105}   # Layout: px
 SPALTEN = tuple(BREITE)
-# Micky 05.12.2026: Seite Truppen nur noch Kacheln und Schlachtordnung; jede Spalte ein fester Satz Zeichen, leer =
+# Micky 05.12.2026: Seite Kandidaten · Truppen nur noch Kacheln und Schlachtordnung; jede Spalte ein fester Satz Zeichen, leer =
 # nichts (kein „–“), Zahlen nur im Rang (und das Datum bei 📅); ⚔️ Kraft raus (folgt aus der Klasse), ▲▲▲-Tabelle und
 # Überdehnungs-Block raus (▲▲▲ als Auswahl, Überdehnung als Zeichen). Reihenfolge in der Klasse: Einstieg heute (nach
 # Stufe), dann ▲▲▲, dann Rang. Zeichenerklärung aus ERKLAERUNG – eine Quelle für Erklärung, Spaltenhilfe und Systemkarte.
@@ -777,7 +777,7 @@ def liste(erg, nur=None):
             for n, r in abschnitte.items() if r}
 
 
-KREUZ_ABSCHNITTE = (   # Seite Kreuzungen (Micky 05.12.2026): Feld in rueckenwind, Name, Ebene, Erklärung mit Messung
+KREUZ_ABSCHNITTE = (   # Seite Kandidaten · Kreuzungen (Micky 05.12.2026): Feld in rueckenwind, Name, Ebene, Erklärung mit Messung
     ("kreuz_50_200", "✚ 50/200 – gekreuzt in den letzten 20 Tagen", "Tag", "die 50er kreuzte die 200er nach oben und "
      f"steht noch darüber; Kauf am Tag der Kreuzung Truppe +1,25 R, an den Tagen 1–20 danach +1,07 bis {_m('k50200_tage')} "
      "(einstieg46, je 3 von 4)"),
@@ -804,7 +804,7 @@ KREUZ_BREITE = {**BREITE, "Klasse": 120, "Kreuzung": 130}   # Layout: px
 
 
 def kreuz_kacheln(teile):
-    """Kacheln der Seite Kreuzungen: je Kreuzung die Zahl der Titel heute, davon in der Truppe (Garde, Angriff)."""
+    """Kacheln der Seite Kandidaten · Kreuzungen: je Kreuzung die Zahl der Titel heute, davon in der Truppe (Garde, Angriff)."""
     import rueckenwind
     kacheln = []
     for name, ebene, _, df in teile:
@@ -820,9 +820,9 @@ def kreuz_kacheln(teile):
 
 
 def kreuzungen_liste(erg):
-    """Seite Kreuzungen (Micky 05.12.2026: „eine eigene seite nur mit den kreuzungen … auch die titel, wo sich die
+    """Seite Kandidaten · Kreuzungen (Micky 05.12.2026: „eine eigene seite nur mit den kreuzungen … auch die titel, wo sich die
     linien zum kreuzen nähern“): je Kreuzung ein Abschnitt, alle Titel, die Truppe (Garde, Angriff) zuerst, dann wie
-    auf der Seite Truppen. Nur Long – die Kreuzungen nach unten tragen weder als Warnung (einstieg42) noch als Short
+    auf der Seite Kandidaten · Truppen. Nur Long – die Kreuzungen nach unten tragen weder als Warnung (einstieg42) noch als Short
     (einstieg43). → [(Name, Ebene, Erklärung, DataFrame)]."""
     kx = _kontext(erg)
     e1_heute = {tk for tk, f in kx["feld"].items() if "e1" in ((f.get("trade") or {}).get("arten") or [])}
@@ -884,7 +884,7 @@ POWER_GELAENDE = ("🦈 Haie im Wasser: das Gelände steigt nicht und ein Bären
 
 
 def powerplay_liste(erg):
-    """Seite Powerplay (Micky 08.12.2026: „eine eigene seite nur für dieses setup … da kommen nur die titel drauf, die
+    """Seite Kandidaten · Powerplay (Micky 08.12.2026: „eine eigene seite nur für dieses setup … da kommen nur die titel drauf, die
     diese kriterien erfüllen oder sich diesen kriterien annähern“): seit 13.12.2026 mindestens 3 von 4 Verstärkern ·
     nähert sich = 2 von 4.
     Je Abschnitt Einstieg heute zuerst (nach Stufe), dann Rang. → [(Name, DataFrame)]."""
@@ -946,7 +946,7 @@ def ticker_aus_link(link):
 
 
 def watchlist_liste(erg, name):
-    """Seite Watchlist (Micky 05.12.2026): die Titel einer Liste mit denselben Zeichen wie die Seite Truppen und der
+    """Seite Kandidaten · Watchlist (Micky 05.12.2026): die Titel einer Liste mit denselben Zeichen wie die Seite Kandidaten · Truppen und der
     Klasse, in derselben Reihenfolge; Titel ohne Rechnung (zu jung, ohne Kurse) grau mit Grund."""
     import watchlists
     kx = _kontext(erg)

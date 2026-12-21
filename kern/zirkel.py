@@ -375,7 +375,7 @@ def heisse():
     Klasse (einstieg24.py, 04.12.2026); Short =
     gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
     Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). Seit 04.12.2026 ohne Grenze (Micky: „warum nur 10?“ – vorher 5 + 5):
-    alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Einstiege; Short seit
+    alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Kandidaten · Einstiege; Short seit
     09.12.2026 nur „heute Einstieg“ einzeln (Micky), die laufenden (Tag 1–4 von 5) als Zahl.
     → (Text, Anzahl)."""
     import daten
@@ -417,9 +417,9 @@ def heisse():
     zeilen = [f"{mk['zeichen']} Marktphase (Tag): {mk['name']}" if mk else "Marktphase unbekannt – keine Kurse"] + \
              ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Gelände gemessen {_m('schub')}"] if sb else []) + \
              ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
-             ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Einstiege"] if ohne else []) + \
+             ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Kandidaten · Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["🐻 Short: heute kein neuer gefallener Anführer"]) + \
-             ([f"🐻 + {laufen} Short aus den Vortagen (Tag 1–{zonen.SHORT_FRIST - 1} von {zonen.SHORT_FRIST}) – Seite Einstiege"]
+             ([f"🐻 + {laufen} Short aus den Vortagen (Tag 1–{zonen.SHORT_FRIST - 1} von {zonen.SHORT_FRIST}) – Seite Kandidaten · Einstiege"]
               if laufen else [])
     zeilen += ueberdehnung_meldung(rw)
     return "\n".join(zeilen), len(alle_lang) + len(alle_kurz)
@@ -451,5 +451,5 @@ def ueberdehnung_meldung(rw=None):
                       + (" · ◆/🎯" if tk in eigen else ""))
     rest = len(treffer) - len(einzeln)
     if rest:
-        zeilen.append(f"+ {rest} weitere – Seite Einstiege (↘ An der 50er)")   # 06.12.2026: Block auf Truppen gibt es nicht mehr
+        zeilen.append(f"+ {rest} weitere – Seite Kandidaten · Einstiege (↘ An der 50er)")   # 06.12.2026: Block auf Truppen gibt es nicht mehr
     return zeilen

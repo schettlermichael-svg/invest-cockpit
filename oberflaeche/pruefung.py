@@ -1,7 +1,7 @@
-"""Prüfung der Seite Kreuzungen gegen den Chart (Micky 07.12.2026: „kontrolliere jeden titel der dort aufgelistet ist und
+"""Prüfung der Seite Kandidaten · Kreuzungen gegen den Chart (Micky 07.12.2026: „kontrolliere jeden titel der dort aufgelistet ist und
 gleiche ihn mit dem chart ab. Stimmen die Angaben mit dem chart überein“).
 
-Für jeden Titel jedes Abschnitts der Seite Kreuzungen wird der Chart gezeichnet wie auf der Titelseite (zonenseite.chart,
+Für jeden Titel jedes Abschnitts der Seite Kandidaten · Kreuzungen wird der Chart gezeichnet wie auf der Titelseite (zonenseite.chart,
 Tag – und Woche bzw. 4 Stunden, wo der Abschnitt dort liegt). Aus den Marken des Charts (die Hinweistexte der ✚, ↗ und ▲)
 wird gelesen, was der Chart sagt, und mit der Angabe der Liste verglichen:
   ✚ (Tag, Woche, 4 Stunden)  die jüngste ✚ derselben Kreuzung im Chart liegt genau so viele Handelstage zurück, wie die
