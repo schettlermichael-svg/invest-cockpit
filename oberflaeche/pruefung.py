@@ -128,7 +128,7 @@ def _pz(svg, muster):
 
 def pruefen_alle(erg, fortschritt=None):
     """Jeder Titel der App (Micky 08.12.2026: „bei jedem titel prüfen, ob die jeweiligen Angaben dahinter stimmen. Sei es
-    in der liste oder im chart“): die Zeile, wie sie in den Listen steht (rueckenwind_seite._zeile – Truppen, Watchlist,
+    in der liste oder im chart“): die Zeile, wie sie in den Listen steht (rueckenwind_seite._zeile – Rangliste, Watchlist,
     Strömung, Einstiege), gegen den Chart des Titels, und die Skizze unter dem Chart in sich:
       Einstieg   die E-Zeichen der Liste ⇔ ▲ am letzten Tag im Chart (beide Richtungen)
       Lage       ✚ 50/200, 100/350 mit Alter ⇔ ✚ im Chart (beide Richtungen, 20 Tage, 50er noch oben); ✚ 10/40 W und

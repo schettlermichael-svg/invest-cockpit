@@ -1,6 +1,6 @@
 """Angstindex für das Zeichen 🩸 Blut auf den Straßen (uebersicht.blut, Karte Hai-Radar der Seite Lage). Ebene Tag.
 
-Bis 21.12.2026 stand hier die ganze Lageleiste: Dalio-Quadrant (Wirtschaftswetter) und Marks-Pendel (Moral der Truppe,
+Bis 21.12.2026 stand hier die ganze Lageleiste: Dalio-Quadrant (Wirtschaftswetter) und Marks-Pendel (Moral der Spitzengruppe,
 Kreditrisiko, Marktbreite). Beides war Beschreibung ohne gemessenen Vorteil und ist mit dem Entrümpeln der App
 entfernt (Micky 21.12.2026: „ganz klar und übersichtlich“); geblieben ist nur, was 🩸 braucht.
 """

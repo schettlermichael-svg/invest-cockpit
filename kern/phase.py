@@ -4,7 +4,7 @@ phasen(df) -> pandas.Series        Phase 1–4 für jede Woche (Freitag), aus Ta
 rechnen(df) -> (phase, zusatz, basis)  dazu der Zusatz je Woche („Rücksetzer“ in Phase 2, „Ausbruch“ während des Wechsels
                                        1 → 2, sonst „“) und das Hoch der Basis, solange der Ausbruch läuft
 
-Schritt 8 der Gefechtsordnung (Micky 16.11.2026, Weinstein: Stufe 3 beginnt erst, wenn die Linie nach dem Anstieg flach
+Schritt 8 der Stufenfolge (Micky 16.11.2026, Weinstein: Stufe 3 beginnt erst, wenn die Linie nach dem Anstieg flach
 wird; Stufe 2 beginnt mit dem Ausbruch über das Hoch der Basis):
 Phase 2: aus Phase 1 mit dem Ausbruch – Wochenschluss über dem Hoch der Basis (höchster Wochenschluss seit Beginn
          der Phase 1) und über dem GD40W, der nicht mehr fällt. Aus Phase 4 führt der Weg immer über die Basis (Phase 1).

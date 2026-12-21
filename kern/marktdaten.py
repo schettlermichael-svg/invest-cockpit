@@ -1,4 +1,4 @@
-"""Marktdaten (Hai-Radar, Anführer, 🩸) – mit Speicher in daten/markt/.
+"""Marktdaten (Hai-Radar, Spitzenreiter, 🩸) – mit Speicher in daten/markt/.
 
 fred(reihe)        amtliche und Hochfrequenz-Reihen der US-Notenbank (FRED, ohne Schlüssel)
 yahoo(ticker)      Tagesschlüsse ab 2006 (Rohstoffe, ETFs, VIX, Index)

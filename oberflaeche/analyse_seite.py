@@ -2,8 +2,8 @@
 Aussagezeilen mit genau einem Zeichen der Zeichenliste (gestaltung.ZEICHEN_LISTE).
 
 Seit 26.11.2026 auf unserem System (Micky: „Analyse auch auf Livermore“): oben der Lagebericht, dann Struktur nach
-Livermore (Notizbuch, Frontkarte, Spanne und Phase, Kipp-Zone, Setup, Einigkeit der Ebenen, Fallen) aus derselben Fährte
-wie Titelseite und Chart (zonenseite.rechnen) · Gelände nach Dalton (Profil der Spanne als Zeichen) · Wertwanderung (Tag,
+Livermore (Notizbuch, Kantenkarte, Spanne und Phase, Kipp-Zone, Setup, Einigkeit der Ebenen, Fallen) aus derselben Fährte
+wie Titelseite und Chart (zonenseite.rechnen) · Profilbild nach Dalton (Profil der Spanne als Zeichen) · Wertwanderung (Tag,
 Woche) · Relative Stärke · Geldfluss. AVWAP und Zange seit 03.12.2026 entfernt (gemessen ohne Edge, einstieg23.py).
 """
 import pandas as pd
@@ -35,8 +35,8 @@ def _p(x):
 
 # ── Struktur nach Livermore (26.11.2026) ─────────────────────────────────────────────────────────────────────────
 def livermore_zeilen(rz, fallen):
-    """Struktur nach Livermore aus der Fährte der Titelseite (rz = zonenseite.rechnen): Lage und Frontkarte der
-    Tagesebene, Fallen als Zeichen – Karte, kein Befehl (einstieg27/28 gemessen; seit 04.12.2026 ohne Spanne/Ausbruch,
+    """Struktur nach Livermore aus der Fährte der Titelseite (rz = zonenseite.rechnen): Lage und Kantenkarte der
+    Tagesebene, Fallen als Zeichen – Hinweis, kein Signal (einstieg27/28 gemessen; seit 04.12.2026 ohne Spanne/Ausbruch,
     Einstieg, Einigkeit)."""
     import livermore
     df = rz["df"].dropna(subset=["High", "Low", "Close"])
@@ -47,7 +47,7 @@ def livermore_zeilen(rz, fallen):
     a_, w_ = livermore.lage(nb["spalte"])
     z = [(a_, f"Lage {w_} – Livermore schreibt heute in der Spalte {livermore.SPALTEN[nb['spalte']]}")]
     if fr["oben"]:
-        z.append(("🪝", f"Front (letzter Pivotal Point oben) {_k(fr['oben']['preis'])} ({_d(fr['oben']['tag'])})"))
+        z.append(("🪝", f"Wendehoch (letzter Pivotal Point oben) {_k(fr['oben']['preis'])} ({_d(fr['oben']['tag'])})"))
     if fr["unten"]:
         z.append(("🪝", f"Unterkante (letzter Pivotal Point unten) {_k(fr['unten']['preis'])} ({_d(fr['unten']['tag'])})"))
     for p_, wort_ in ((fr["ziel"], "Decke"), (fr["boden"], "Boden")):   # ✈️ seit 04.12.2026 raus (einstieg27)
@@ -57,14 +57,14 @@ def livermore_zeilen(rz, fallen):
     z.append(("⚪", f"{len(fr['offen'])} Pivotal Points stehen noch (gefallen erst mit einem Schluss 1 ATR jenseits)"))
     # Spanne mit Ausbruch/📒, Einstieg (steht im Urteil) und Einigkeit sind seit 04.12.2026 raus: Livermores Ausbruch
     # gemessen ohne Vorteil (einstieg27), 📒 seit 03.12. entfernt, Einigkeit ungemessen
-    for f in fallen:                              # Fallen als Zeichen, ohne Trade (Short nur der gefallene Anführer)
+    for f in fallen:                              # Fallen als Zeichen, ohne Trade (Short nur der gestürzte Spitzenreiter)
         z.append(("🦊", f.split(" · Einstieg ")[0]))
     if not fallen:
         z.append(("🟢", "Keine Falle: kein Spring, Upthrust oder Fehlausbruch nach den Regeln des Cockpits"))
     return z
 
 
-# ── Gelände nach Dalton: das Profil der Spanne als Zeichen ───────────────────────────────────────────────────────
+# ── Profilbild nach Dalton: das Profil der Spanne als Zeichen ───────────────────────────────────────────────────────
 def gelaende_zeilen(pr, alt, kurs, quelle):
     """Profil der Spanne (dasselbe wie im Chart der Titelseite: ab Livermores Spanne, ohne Spanne ab dem letzten
     Pivotal Point unten) nach Dalton: Wertzone, Lage des Kurses, Knoten, dünne Zonen, Einzeldrucke, alte Wertzone."""
@@ -105,7 +105,7 @@ def fallen_texte(df):
                        f"Einstieg {_k(su['einstieg'])}, Stopp {_k(su['stopp'])}, Ziel {_k(su['ziel'])}")
         a = vcp_zone.ausbruch(df)
         if a and a.get("fehl"):
-            aus.append(f"Fehlausbruch: Ausbruch über die Front {_k(a['pivot'])} am {_d(a['tag'])}, am "
+            aus.append(f"Fehlausbruch: Ausbruch über das Wendehoch {_k(a['pivot'])} am {_d(a['tag'])}, am "
                        f"{_d(a['fehl_tag'])} wieder darunter")
     except Exception:  # noqa: BLE001 – Technik: ohne Spanne keine Falle
         pass
@@ -189,7 +189,7 @@ def geld_zeilen(rang, sek, rw, cmf_liste):
     z = []
     if rw:
         import rueckenwind
-        k_ = rueckenwind.klasse(rw)                  # Schlachtordnung statt Stufe (22.11.2026)
+        k_ = rueckenwind.klasse(rw)                  # Rangordnung statt Stufe (22.11.2026)
         z.append(("🌞" if k_ in rueckenwind.ANGRIFF_KLASSEN else "❄️" if k_ in (4, 5) else "🟡",  # Technik: Klassennummern
                   "Rückenwind (das Urteil des Cockpits): "
                   + (f"{k_} · {rueckenwind.KLASSEN[k_ - 1]}" if k_ else "ohne Klasse") + (f" · RS-Rang {rw['rang']}" if rw.get("rang") is not None else "")
@@ -287,10 +287,10 @@ def seite_analyse(tk):
                    + gestaltung.zeichen_legende(), f"{r['tk']} · Tiefenanalyse")]
     import zonenseite
     teile.append(karte(zonenseite.lagebericht(r["rz"])
-                       + zeilen(livermore_zeilen(r["rz"], r["fallen"])), "Struktur nach Livermore · Frontkarte (Karte, kein Befehl – 📈 und 🚩 gemessen tragend, Front ohne Vorteil)"))
+                       + zeilen(livermore_zeilen(r["rz"], r["fallen"])), "Struktur nach Livermore · Kantenkarte (Hinweis, kein Signal – 📈 und 🚩 gemessen tragend, Wendehoch ohne Vorteil)"))
     pr, quelle = _profil_tag(r)
     if et:
-        teile.append(karte(zeilen(gelaende_zeilen(pr, et["alt"], kurs, quelle)), "Gelände nach Dalton · Profil der Spanne (ungemessen)"))
+        teile.append(karte(zeilen(gelaende_zeilen(pr, et["alt"], kurs, quelle)), "Profilbild nach Dalton · Profil der Spanne (ungemessen)"))
         ew = r["ebenen"]["Woche"]
         teile.append(karte('<div style="font-weight:600">je Tag</div>'
                            + zeilen(wander_zeilen(et["wander"], kurs, "Tag", "30-Minuten-Kerzen"))

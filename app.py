@@ -70,24 +70,25 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
 ansicht_liste = ["Lage", "Kandidaten", "Titelseite", "Depot", "Performance", "System"]
 # Micky 21.12.2026: „die app entrümpeln … ganz klar und übersichtlich, so dass diese fast intuitiv verstanden und bedient
 # werden kann“ – sechs Seiten statt zwölf, je eine Frage: Lage (darf ich angreifen? mit der Strömung), Kandidaten (wen
-# greife ich an? Powerplay · Einstiege · Kreuzungen · Truppen · Watchlist), Titelseite (wie greife ich an? mit der
+# greife ich an? Powerplay · Einstiege · Kreuzungen · Rangliste · Watchlist), Titelseite (wie greife ich an? mit der
 # Tiefenanalyse zum Aufklappen), Depot, Performance (bleibt eigene Seite, Micky gewählt), System.
-KANDIDATEN = ["Powerplay", "Einstiege", "Kreuzungen", "Truppen", "Watchlist"]   # Ansichten der Seite Kandidaten
-# Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Truppen · Strömung),
+KANDIDATEN = ["Powerplay", "Einstiege", "Kreuzungen", "Rangliste", "Watchlist"]   # Ansichten der Seite Kandidaten
+# Micky 03.12.2026: Rückenwind war „extrem unübersichtlich“ – je Frage eine Seite (Lage · Einstiege · Rangliste · Strömung),
 # jede Information genau einmal. Vorher: Rückenwind = Lagezentrum; Depot und
 # Performance seit 16.11.2026; die Übersicht ist seit 10.11.2026 Teil von Rückenwind; der Konferenzraum wurde am 13.11.2026
 # abgebaut, die Seite Setups am 21.11.2026 (Micky: Auswahl und Chart statt Setup-Listen)
 # System (Micky 27.11.2026): die ganze Karte unseres Systems (oberflaeche/systemkarte.html)
 ALTE_SEITEN = {"Übersicht": "Lage", "Konferenzraum": "Lage", "Setups": "Kandidaten", "Rückenwind": "Kandidaten",
-               "Strömung": "Lage", "Analyse": "Titelseite", **{k: "Kandidaten" for k in KANDIDATEN}}   # alte Lesezeichen
+               "Strömung": "Lage", "Analyse": "Titelseite", "Truppen": "Kandidaten", **{k: "Kandidaten" for k in KANDIDATEN}}   # alte Lesezeichen
+ALTE_ANSICHTEN = {"Truppen": "Rangliste"}   # Ansicht Truppen heißt seit 21.12.2026 Rangliste (Börse statt Militär)
 START = "Lage"                                   # die erste Seite (Micky 09.12.2026: Lage zuerst, dann Powerplay)
 # Startwerte einmal aus der Adresszeile übernehmen; danach führt Streamlit den Zustand selbst.
 # (Ein index= aus der Adresszeile bei jedem Lauf legte das Bedienelement neu an – dann brauchte
 # ein Wechsel zwei Klicks.)
 if "ansicht" not in st.session_state:
     alt_ = st.query_params.get("seite", START)
-    if alt_ in KANDIDATEN:                       # altes Lesezeichen einer Liste: gleich die richtige Ansicht
-        st.session_state.kandidaten = alt_
+    if ALTE_ANSICHTEN.get(alt_, alt_) in KANDIDATEN:   # altes Lesezeichen einer Liste: gleich die richtige Ansicht
+        st.session_state.kandidaten = ALTE_ANSICHTEN.get(alt_, alt_)
     seite = ALTE_SEITEN.get(alt_, alt_)
     st.session_state.ansicht = seite if seite in ansicht_liste else START
     st.session_state.titel_tk = st.query_params.get("t", "HWM")
@@ -294,7 +295,7 @@ def depot_zeigen():
     if teil == 1 and not depot.position(tk, 2):  # Position 2 eigenständig, nie gemischt (Micky 29.11.2026)
         with _:
             position_knopf(tk, 2)
-    try:                                          # derselbe Zonenchart wie die Titelseite, mit der Frontkarte und
+    try:                                          # derselbe Zonenchart wie die Titelseite, mit der Kantenkarte und
                                                   # den Linien der Position (Micky 26.11.2026)
         teile = zonenseite.abgelegt(tk) or _gebaut("zonen", _codestand(), tk)
         marken = depotleiste.positionsmarken(p, teile["r"]["df"])
@@ -303,7 +304,7 @@ def depot_zeigen():
     except Exception as e:  # noqa: BLE001 – ohne Chart bleibt die Karte der Position
         svg, kopf_ = f'<p style="color:{TEXT_2}">Chart nicht gerechnet: {e}</p>', ""
     st.markdown(gestaltung.seite(gestaltung.karte(
-        f'<div style="color:{TEXT_2};font-size:14px;margin-bottom:6px">Chart der Position · Livermores Frontkarte · '
+        f'<div style="color:{TEXT_2};font-size:14px;margin-bottom:6px">Chart der Position · Livermores Kantenkarte · '
         f'GD10 orange, GD20 rosa · Einstieg blau, Anfangsstopp grau, Stopp jetzt rot (Kronleuchter-Exit 8 ATR)</div>' + kopf_ + svg,
         f"{tk} · Chart der Position") + depotleiste.titelkarte(tk, df), oben=0, unten=12), unsafe_allow_html=True)
 
@@ -405,7 +406,7 @@ def zeigen(name, *args):
     eingebetteter SVG-Grafiken (den Chart)."""
     try:
         ab = uebersicht.abgelegt() if name == "uebersicht" else None   # vom Abendlauf gebaut: sofort da
-        if ab is not None and ("lage" not in ab[0] or "Gelände · die" not in ab[0]["lage"]):   # vor dem 03.12.2026: neu
+        if ab is not None and ("lage" not in ab[0] or "Grundtrend · die" not in ab[0]["lage"]):   # vor dem 03.12.2026: neu
             ab = None
         if ab is not None:
             html, alt = ab
@@ -472,7 +473,7 @@ def einstiege_zeigen(erg):
 
 
 def powerplay_zeigen(erg):
-    """Ansicht Powerplay (Micky 08.12.2026, einstieg51; seit 13.12.2026 vier Verstärker, einstieg66): die Titel der Truppe
+    """Ansicht Powerplay (Micky 08.12.2026, einstieg51; seit 13.12.2026 vier Verstärker, einstieg66): die Titel der Spitzengruppe
     mit mindestens 3 von 4 Verstärkern (✚4h, ▲▲▲, 🚩, 🪶) und darunter, immer offen, die, die sich nähern (2 von 4,
     Micky 21.12.2026)."""
     import rueckenwind_seite as rw
@@ -483,8 +484,8 @@ def powerplay_zeigen(erg):
 
 
 def truppen_zeigen(erg):
-    """Ansicht Truppen (Micky 03.12.2026, neu geordnet 05.12.2026): wer hat Kraft und Nachschub? Kacheln, dann die
-    Schlachtordnung (Garde bis Rückzug) mit Zeichen in jeder Spalte, ▲▲▲ als Auswahl."""
+    """Ansicht Rangliste (Micky 03.12.2026, neu geordnet 05.12.2026): wer hat Kraft und Geldfluss? Kacheln, dann die
+    Rangordnung (Marktführer bis Nachzügler) mit Zeichen in jeder Spalte, ▲▲▲ als Auswahl."""
     import rueckenwind as rw_kern
     import rueckenwind_seite as rw
     with st.container(key="rueckenwind"):
@@ -505,14 +506,14 @@ def truppen_zeigen(erg):
 
 def kreuzungen_zeigen(erg):
     """Ansicht Kreuzungen (Micky 05.12.2026): wo kreuzen die Linien nach oben, und wo nähern sie sich? Je Kreuzung eine
-    Klappe – seit 21.12.2026 zugeklappt, die Kopfzeile nennt die Zahl und davon die Truppe (nichts gefiltert). Nur
+    Klappe – seit 21.12.2026 zugeklappt, die Kopfzeile nennt die Zahl und davon die Spitzengruppe (nichts gefiltert). Nur
     Long, nur Gemessenes (einstieg31/40/42); die Kreuzungen nach unten tragen weder als Warnung noch als Short."""
     import rueckenwind as rw_kern
     import rueckenwind_seite as rw
     truppe = [f"{i} · {rw.KLASSEN[i - 1]}" for i in rw_kern.ANGRIFF_KLASSEN]
     for name, ebene, erkl, df in rw.kreuzungen_liste(erg):
         n_t = int(df["Klasse"].isin(truppe).sum()) if len(df) else 0
-        with st.expander(f"{name} ({len(df)} · davon Truppe {n_t}) · {ebene}", expanded=False):
+        with st.expander(f"{name} ({len(df)} · davon Spitzengruppe {n_t}) · {ebene}", expanded=False):
             st.caption(erkl)
             if len(df):
                 _tabelle(df, _spalten(df), f"krz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
@@ -534,7 +535,7 @@ def watchlist_zeigen(erg):
 
 def stroemung_zeigen():
     """Abschnitt „Wohin fließt das Geld?“ auf der Seite Lage (Micky 03.12.2026 eigene Seite Strömung, seit 21.12.2026 unter
-    Hai-Radar und Anführer): Wetterkarte und Gruppen nach Geldfluss. Ebene Woche und Tag (RS und Geld der Gruppe)."""
+    Hai-Radar und Spitzenreiter): Wetterkarte und Gruppen nach Geldfluss. Ebene Woche und Tag (RS und Geld der Gruppe)."""
     import rueckenwind_seite as rw
     erg = _rueckenwind_stand()
     if not erg:
@@ -604,7 +605,7 @@ def datenstand_zeigen():
                 unsafe_allow_html=True)
 
 
-if ansicht == "Lage":                          # Hai-Radar und Anführer, darunter die Strömung (21.12.2026)
+if ansicht == "Lage":                          # Hai-Radar und Spitzenreiter, darunter die Strömung (21.12.2026)
     zeigen("uebersicht")
     try:
         stroemung_zeigen()
@@ -618,13 +619,15 @@ elif ansicht == "Kandidaten":                  # eine Seite, fünf Ansichten (Mi
             _seitenkopf("Kandidaten", "Wen greife ich an?", erg_k)
             st.markdown(rw_s.markt_banner() + rw_s.schub_banner(), unsafe_allow_html=True)
             zahl_k = rw_s.zaehler(erg_k)
+            if "kandidaten" in st.session_state and st.session_state.kandidaten not in KANDIDATEN:   # alter Name im Speicher
+                st.session_state.kandidaten = ALTE_ANSICHTEN.get(st.session_state.kandidaten, "Powerplay")
             with st.container(key="kandidaten_wahl"):
                 wahl = st.segmented_control("Ansicht", KANDIDATEN, key="kandidaten",
                                             default=None if "kandidaten" in st.session_state else "Powerplay",
                                             format_func=lambda v: f"{v} {zahl_k.get(v, '')}".strip(),
                                             label_visibility="collapsed") or "Powerplay"
             st.markdown(rw_s.ansicht_zeile(wahl), unsafe_allow_html=True)
-            {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Truppen": truppen_zeigen,
+            {"Powerplay": powerplay_zeigen, "Einstiege": einstiege_zeigen, "Rangliste": truppen_zeigen,
              "Kreuzungen": kreuzungen_zeigen, "Watchlist": watchlist_zeigen}[wahl](erg_k)
             with st.expander("📖 Zeichenerklärung – was jedes Zeichen heißt, wie es gemessen abschneidet und wie die "
                              "Ansichten zu lesen sind"):

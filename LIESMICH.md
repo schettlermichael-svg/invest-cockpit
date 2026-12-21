@@ -2423,3 +2423,12 @@ nur auf Wunsch) · Depot · Performance · System. Alte Lesezeichen (?seite=Powe
 `ALTE_SEITEN` in app.py auf die neue Seite. Entfernt: Markt (Notizbuch), Moral der Truppe und Wirtschaftswetter auf der
 Lage (Beschreibung ohne Vorteil) samt Pendel, Quadrant, Marktbreite der 515 Werte (`lage.py` hat nur noch `angst()`),
 `quadbild.py`, `frontkarte.py`, `handbuch.py` (Zirkel-Text).
+
+## Sprache der Börse statt Militär (21.12.2026, Micky: „das militärische aus der app bekommen und nach Finanzwelt und börse klingen“)
+Truppe → Spitzengruppe · Garde/Angriff/Einzelkämpfer/Vorhut/Rückzug → Marktführer/Herausforderer/Einzelgänger/Frühstarter/
+Nachzügler · Schlachtordnung → Rangordnung, Ansicht Truppen → Rangliste · Nachschub → Geldfluss · Anführer → Spitzenreiter
+(gefallener → gestürzter) · Gelände → Grundtrend (Short: Umfeld; Dalton: Profilbild) · Wächter (Markt) → Warnsignal ·
+Rückeroberung → Rückgewinn · Livermore Vormarsch/Gefechtspause/Rückzug → Aufwärts/Pause/Abwärts, Front → Wendehoch,
+Stellung → Wendepunkt, Frontkarte → Kantenkarte · Heer → Breite · Lagebild → Marktbild · ⚔️ → 💪 · „Karte, kein Befehl“ →
+„Hinweis, kein Signal“. Interne Namen (Variablen, Schlüssel, Dateien) bleiben. Der Einheits-Wächter (regelkarte.WOERTERBUCH,
+„Sprache der Börse statt Militär“) meldet jedes alte Wort in sichtbarem Text rot. Regeln des Umbaus: /home/claude/umbenennen.

@@ -1,10 +1,10 @@
 """Die Einstiege E1–E7 (E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
-beliebigen Tag derselben Truppe +0,30 R).
+beliebigen Tag derselben Spitzengruppe +0,30 R).
 
 Alles auf der Ebene Tag, Kauf am Schluss, Stopp 3 ATR (ATR 14 Tage) unter dem Kauf. Gemessen (werkzeuge/messung/
-einstieg*.py, 10 Jahre, Gewinne bei 10 R gekappt) in der Spitzengruppe (RS-Rang ≥ 90), Truppe Kraft (Klasse 1–2),
-steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R (70 Tage):
+einstieg*.py, 10 Jahre, Gewinne bei 10 R gekappt) in der Spitzengruppe (RS-Rang ≥ 90), Spitzengruppe Kraft (Klasse 1–2),
+steigender Grundtrend; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R (70 Tage):
 
   E1 Erster Rücksetzer nach der Kreuzung 50/200, 100/350 oder 10/40 W   +0,92 (einstieg45.py; bis 05.12.2026 nur 100/350, +0,86)
   E7 Kreuzung 50/200, 100/350 oder 10/40 W am Kreuzungstag                +0,86 (einstieg45.py, Micky 05.12.2026)
@@ -15,7 +15,7 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
   E3 Erwachen aus dem Mittelfeld (14.12.2026, einstieg68–70; Micky: „E3 raus, Fund gegenprüfen“, dann „als neuen E3 aufnehmen“)
      Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3× des 50-Tage-Schnitts, der Titel war vorher NICHT ruhig
      (ruhig = 63 Tage ±15 % und Spanne ≤ 1,40 oder 126 Tage ±20 % und Spanne ≤ 1,60) – trägt nur bei RS-Rang 50–69
-     (stufe). Kronleuchter, Gelände steigt, 10 Jahre: +1,11 R gegen +0,40 R am beliebigen Tag desselben Rangs, 3 von 4,
+     (stufe). Kronleuchter, Grundtrend steigt, 10 Jahre: +1,11 R gegen +0,40 R am beliebigen Tag desselben Rangs, 3 von 4,
      2024–26 +1,31 R (n 72; 2017–19 −1,18). Trägt in allen 9 Schwellen (Lücke 8/10/15 %, Volumen 2/3/5×). Ruhige
      Titel nur +0,42 R (der Dornröschen-EP nach Bonde/Kullamägi trägt bei uns nicht, einstieg68), Rang ≥ 70 (das alte
      E3 EP-Gap) 2024–26 nur +0,49 gegen +0,41 R, Rang < 50 gemischt.
@@ -23,20 +23,20 @@ steigendes Gelände; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38 R
      erster Schluss über dem höchsten Schluss der 252 Tage davor, das letzte solche Hoch mindestens 120 Tage her.
   E5 Leiser Rücksetzer                             +0,25 / +0,54   (einstieg6.py, einstieg11.py)
      1,5–3 ATR unter dem 10-Tage-Hoch, über der 200er (seit 05.12.2026; vorher über der 50er), Volumen der letzten
-     3 Tage unter 70 % des 50-Tage-Schnitts. einstieg30.py: unter der 50er, aber über der 200er trägt er in der Truppe
+     3 Tage unter 70 % des 50-Tage-Schnitts. einstieg30.py: unter der 50er, aber über der 200er trägt er in der Spitzengruppe
      +0,66 gegen +0,49 R (4 von 4), über der 50er +0,65 gegen +0,49 R; unter der 200er nicht (+0,11 R).
-  E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Truppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
+  E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Spitzengruppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
      Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
      Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
   🤝 Übernahme wird gezeigt, nicht gesperrt: vom 04.12. bis 10.12.2026 sperrte sie E2 und E5 (einstieg24: mit 🤝 −1,57 R);
      Housel-Regel (einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 R – Sperre aufgehoben.
 
 Stufe (statt der Note; gezeigt, nicht gefiltert) – seit 04.12.2026 nach dem Kronleuchter-Exit (einstieg24.py, Micky):
-  🟢 voll       Truppe Kraft · Gelände steigt · Rang ≥ 70 (Rang 90+ +0,74 · 80–89 +0,74 · 70–79 +0,73 R)
-  🟡 schwächer  Truppe Kraft · Gelände steigt · Rang unter 70 (+0,70 R)
-  ⚪ ohne       sonst – mit Grund (Truppe 3–5 oder Gelände nicht steigend; Rang ≥ 90 ohne Kraft nur +0,56 R)
+  🟢 voll       Spitzengruppe Kraft · Grundtrend steigt · Rang ≥ 70 (Rang 90+ +0,74 · 80–89 +0,74 · 70–79 +0,73 R)
+  🟡 schwächer  Spitzengruppe Kraft · Grundtrend steigt · Rang unter 70 (+0,70 R)
+  ⚪ ohne       sonst – mit Grund (Spitzengruppe 3–5 oder Grundtrend nicht steigend; Rang ≥ 90 ohne Kraft nur +0,56 R)
   Vorher (02.12.) galt voll erst ab Rang 90 – gemessen mit festem Ausstieg nach 70 Tagen, der die großen Läufe abschnitt.
-Reihenfolge in einer Stufe (einstieg24/28.py): ▲▲▲ (+1,04 gegen +0,67, 4 von 4) und 🚩 Rückeroberung (+1,28 gegen
+Reihenfolge in einer Stufe (einstieg24/28.py): ▲▲▲ (+1,04 gegen +0,67, 4 von 4) und 🚩 Rückgewinn (+1,28 gegen
 +0,69, 4 von 4), dann Enge 0,5–0,8 (ATR 5 ÷ ATR 50;
 +1,07 / +0,85, 3 von 4), dann der Rest, je nach Klasse. Rang und E-Nummer sortieren nicht (gemessen ohne Ordnung).
 Stopp-Abstand 1,5–5 ATR gemessen (einstieg14.py): bestes Feld 2–3 ATR; 3 ATR einheitlich (Micky 02.12.2026).
@@ -66,9 +66,9 @@ KREUZ_SCHNELL, KREUZ_LANGSAM, KREUZ_FENSTER = 100, 350, 60   # E1: erster Rücks
 KREUZ_PAARE = (("50/200", 50, 200, "Tag"), ("100/350", KREUZ_SCHNELL, KREUZ_LANGSAM, "Tag"), ("10/40 W", 10, 40, "Woche"))
 # E1 und E7 an allen drei Kreuzungen nach oben (Micky 05.12.2026, einstieg44/45): E7 = Kauf am Kreuzungstag (Woche: letzter
 # Handelstag der Kreuzungswoche), E1 = erster Rücksetzer in den 60 Tagen danach, solange die kurze Linie oben steht
-GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Gelände steigt: S&P über der 200er, die höher als vor 20 Tagen (einstieg48: beste Fassung)
+GELAENDE_LINIE, GELAENDE_VERGLEICH = 200, 20          # Grundtrend steigt: S&P über der 200er, die höher als vor 20 Tagen (einstieg48: beste Fassung)
 SCHUB_TIEF, SCHUB_HOCH, SCHUB_FENSTER = 0.40, 0.615, 10   # Zweig-Schub: 10-Tage-EMA Steigende ÷ (Steigende + Fallende)
-POWERPLAY_RANG = RANG_VOLL # Truppe wie in der Messung: Garde oder Angriff mit Rang ≥ 70 (einstieg51)
+POWERPLAY_RANG = RANG_VOLL # Spitzengruppe wie in der Messung: Marktführer oder Herausforderer mit Rang ≥ 70 (einstieg51)
 POWERPLAY_VOLL = 3         # Powerplay: mindestens 3 von 4 Verstärkern (einstieg66, 13.12.2026)
 POWERPLAY_NAH = 2          # nähert sich: 2 von 4 Verstärkern (einstieg66)
 FLACH_SCHWUNG = 2.0        # 🪶 Lauf ab dem Tief der Bewegung: Schwung ≥ 2 ATR (Mickys Anker, einstieg64–66)
@@ -209,7 +209,7 @@ def schwelle(k):
 # ── Die eine Quelle der Einstiege (Micky 14.12.2026: „unsere app muss immer uptodate sein“ → „Eine Quelle für alle
 # Texte“). Name, Regel in Worten und die gemessene Zahl stehen NUR hier; Erklärung (rueckenwind_seite), Systemkarte
 # ({{E:…}}-Platzhalter), Listen und Titelseite lesen von hier. Maß für alle: Kronleuchter-Exit, Stopp 3 ATR, Kauf am
-# Schluss, Truppe Kraft, Gelände steigt, Rang ≥ 70, 10 Jahre, Gewinne bei 20 R gekappt (ein51-Daten, 14.12.2026);
+# Schluss, Spitzengruppe Kraft, Grundtrend steigt, Rang ≥ 70, 10 Jahre, Gewinne bei 20 R gekappt (ein51-Daten, 14.12.2026);
 # E3 bei Rang 50–69 (einstieg70). Vergleich: beliebiger Tag derselben Titel +0,49 R, 2024–26 +0,62 R, 33 % mit Gewinn.
 EINSTIEG_KARTE = {
     "e1": dict(kurz="E1", name="Rücksetzer nach Kreuzung", r=1.11, r_jung=1.30, treffer=39, quelle="einstieg45",
@@ -239,29 +239,29 @@ ABGELOEST = (("EP-Gap", "E3 Erwachen aus dem Mittelfeld", "14.12.2026"),)   # (a
 # irgendwo sonst als fester Text steht, rot. mit/ohne = Ø R mit dem Zeichen gegen ohne (bzw. „statt“ bei Warnungen).
 VERSTAERKER_KARTE = {
     "dreifach": dict(zeichen="▲▲▲", name="dreifacher Rückenwind", mit=1.04, ohne=0.67, abschnitte="4 von 4",
-                     basis="mit E1–E5 in der Truppe", quelle="einstieg22",
-                     regel="Kraft (Garde oder Angriff), Geld der Branche grün und führt aus der Korrektur – gibt es nur "
+                     basis="mit E1–E5 in der Spitzengruppe", quelle="einstieg22",
+                     regel="Kraft (Marktführer oder Herausforderer), Geld der Branche grün und führt aus der Korrektur – gibt es nur "
                            "nach einer Korrektur des Markts"),
-    "rueck": dict(zeichen="🚩", name="Rückeroberung", mit=1.28, ohne=0.69, abschnitte="4 von 4",
+    "rueck": dict(zeichen="🚩", name="Rückgewinn", mit=1.28, ohne=0.69, abschnitte="4 von 4",
                   basis="mit E2, E5 oder E6", quelle="einstieg28",
-                  regel="die Front ist gefallen, eine ältere Stellung darüber wird zurückerobert"),
+                  regel="das Wendehoch ist gefallen, ein älterer Wendepunkt darüber wird zurückerobert"),
     "flach": dict(zeichen="🪶", name="flacher Rücksetzer", mit=2.00, ohne=0.77, abschnitte="4 von 4", mit_jung=2.37,
-                  ohne_jung=0.87, basis="E1–E7 der Truppe", quelle="einstieg66",
+                  ohne_jung=0.87, basis="E1–E7 der Spitzengruppe", quelle="einstieg66",
                   regel=f"seit dem Hoch des Laufs (ab dem Tief der Bewegung, Schwung ≥ {schwelle('flach_schwung')} ATR) weniger als {schwelle('flach')} % des Laufs "
-                        "abgegeben – Käufer halten den Kurs (Ebene Tag, nur die Truppe)"),
+                        "abgegeben – Käufer halten den Kurs (Ebene Tag, nur die Spitzengruppe)"),
     "k4h": dict(zeichen="✚4h", name="Kreuzung 50/200 auf 4 Stunden", mit=1.81, ohne=0.92, abschnitte="3 von 4",
-                basis="in der Truppe, Nov. 2024 – Nov. 2026", quelle="einstieg50",
+                basis="in der Spitzengruppe, Nov. 2024 – Nov. 2026", quelle="einstieg50",
                 regel=f"die 50er hat die 200er auf 4 Stunden nach oben gekreuzt (≤ {schwelle('kreuz_tage')} Handelstage)"),
 }
 POWERPLAY_KARTE = dict(r=(1.18, 1.26, 1.92, 3.65), treffer=(39, 43, 44, 54), median=0.40, zehn=(5, 18), voll=3, nah=2,
-                       quelle="einstieg66/71", basis="E1–E7 der Truppe, Gelände steigt, 2 Jahre")
+                       quelle="einstieg66/71", basis="E1–E7 der Spitzengruppe, Grundtrend steigt, 2 Jahre")
 STUFEN_KARTE = {
-    "voll": dict(zeichen="🟢", name="volle Stufe", regel=f"Truppe Kraft, keine Haie (🏄 oder 🌊), Rang ≥ {schwelle('rang')}",
+    "voll": dict(zeichen="🟢", name="volle Stufe", regel=f"Spitzengruppe Kraft, keine Haie (🏄 oder 🌊), Rang ≥ {schwelle('rang')}",
                  mit=0.79, ohne=0.49, abschnitte="4 von 4", basis="E1–E7", quelle="einstieg48",
                  baender=(("70–79", 0.73), ("80–89", 0.74), ("90+", 0.74)), baender_quelle="einstieg24"),
-    "schwach": dict(zeichen="🟡", name="schwächere Stufe", regel=f"Truppe Kraft, keine Haie, Rang unter {schwelle('rang')}", mit=0.70,
+    "schwach": dict(zeichen="🟡", name="schwächere Stufe", regel=f"Spitzengruppe Kraft, keine Haie, Rang unter {schwelle('rang')}", mit=0.70,
                     ohne=0.74, wort="statt", quelle="einstieg24"),
-    "ohne": dict(zeichen="⚪", name="ohne gemessenen Vorteil", regel="Truppe ohne Kraft oder 🦈 Haie im Wasser",
+    "ohne": dict(zeichen="⚪", name="ohne gemessenen Vorteil", regel="Spitzengruppe ohne Kraft oder 🦈 Haie im Wasser",
                  quelle="einstieg57"),
 }
 MARKT_KARTE = dict(surfen=0.79, see=0.73, haie=-0.16, haie_verlust=64, quelle="einstieg57/58")
@@ -273,8 +273,8 @@ ZEICHEN_KARTE = {
                        regel=f"Schluss ab {schwelle('ueber')} ATR über der 350er – hier nicht kaufen, erst wieder an der 50er"),
     "an50": dict(zeichen="↘", name="an der 50er", mit=0.46, ohne=0.23, wort="statt", quelle="einstieg18",
                  regel=f"überdehnt gewesen, heute höchstens {schwelle('an50')} ATR über der 50er oder sie berührt – Kauf dort wieder normal"),
-    "short": dict(zeichen="🐻", name="gefallener Anführer (Short)", mit=0.14, quelle="short_ab",
-                  regel=f"Short: gefallener Anführer, raus am Schluss von Tag {schwelle('short')}"),
+    "short": dict(zeichen="🐻", name="gestürzter Spitzenreiter (Short)", mit=0.14, quelle="short_ab",
+                  regel=f"Short: gestürzter Spitzenreiter, raus am Schluss von Tag {schwelle('short')}"),
 }
 # Weitere gemessene Paare, die an mehr als einer Stelle der App stehen (Lesekarten, Kreuzungen, Warnungen, Markt):
 # Schlüssel → (mit, ohne, Wort, Quelle – leer, wo der App-Text keine nennt). Gleiche Zahlen, andere Sache = eigener Schlüssel.
@@ -285,20 +285,20 @@ MESSUNGEN = {k: dict(mit=m, ohne=o, wort=w, quelle=q) for k, (m, o, w, q) in {
     "fruehzeichen": (0.72, -0.13, "gegen", "einstieg56"),      # 🌅 MACD dreht oder Lowry-90-%-Tag in 🌊
     "blut": (1.12, 0.36, "gegen", "einstieg22"),             # 🩸 Blut auf den Straßen, alle Titel
     "rs_tempo": (0.57, 0.49, "gegen", ""),           # ⚡ RS-Tempo
-    "garde": (0.49, 0.42, "gegen", "einstieg33"),              # Garde als Karte
-    "vorhut": (0.34, 0.45, "gegen", "einstieg33"),             # Vorhut als Warnung
+    "garde": (0.49, 0.42, "gegen", "einstieg33"),              # Marktführer als Karte
+    "vorhut": (0.34, 0.45, "gegen", "einstieg33"),             # Frühstarter als Warnung
     "lage_auf": (0.92, 0.75, "gegen", "einstieg27/28"),        # 📈 Lage Tag Aufwärtstrend
     "key_price": (0.47, 0.42, "gegen", ""),          # 🔑 Key Price bestätigt
     "e5_unter50": (0.66, 0.49, "gegen", "einstieg30"),         # E5 unter der 50er, über der 200er
     "e7_alle": (0.61, 0.42, "gegen", "einstieg45"),            # E7 Kreuzung, alle Titel
     "k50200_tag": (0.61, 0.42, "gegen", "einstieg42"),         # ✚ 50/200 am Tag, alle Titel
-    "k50200_tage": (1.21, 0.49, "gegen", "einstieg46"),        # ✚ 50/200 Tage 1–20, Truppe (bis)
+    "k50200_tage": (1.21, 0.49, "gegen", "einstieg46"),        # ✚ 50/200 Tage 1–20, Spitzengruppe (bis)
     "k50200_nah": (0.60, 0.42, "gegen", "einstieg42"),         # ↗ 50/200 naht, alle Titel
     "k50200_nah_truppe": (1.23, 0.49, "gegen", "einstieg42"),
     "k100350_tag": (0.70, 0.42, "gegen", "einstieg42"),        # ✚ 100/350 am Tag, alle Titel
     "k100350_nah": (0.64, 0.42, "gegen", "einstieg42"),        # ↗ 100/350 naht
     "k100350_nah_truppe": (0.98, 0.49, "gegen", "einstieg42"),
-    "k1040_tag": (1.18, 0.73, "gegen", "einstieg40"),          # ✚ 10/40 W in 4 Wochen, Truppe
+    "k1040_tag": (1.18, 0.73, "gegen", "einstieg40"),          # ✚ 10/40 W in 4 Wochen, Spitzengruppe
     "k1040_nah": (0.61, 0.42, "gegen", "einstieg42"),          # ↗ 10/40 W naht, alle Titel
     "k1040_nah_truppe": (1.36, 0.49, "gegen", "einstieg42"),
     "k4h_alle": (0.97, 0.72, "gegen", "einstieg50"),           # ✚ 50/200 auf 4 Stunden, alle Titel
@@ -448,7 +448,7 @@ def verlauf(df):
 
 
 ZAHLEN_LUECKE_TAGE = 7     # Zahlen in höchstens 7 Kalendertagen (≈ 5 Handelstage): Lückenrisiko (einstieg29.py)
-ZAHLEN_LUECKE_TEXT = ("Lücke durch den Stopp in etwa 1 von 40 Fällen (Truppe; alle Titel 1 von 20) – Verlust ≤ −2 R 2,6-mal "
+ZAHLEN_LUECKE_TEXT = ("Lücke durch den Stopp in etwa 1 von 40 Fällen (Spitzengruppe; alle Titel 1 von 20) – Verlust ≤ −2 R 2,6-mal "
                       "so oft; im Schnitt kein Schaden. Knock-out: Abstand ≥ 5 ATR oder Aktie statt Knock-out")
 
 
@@ -510,7 +510,7 @@ def zahlen_tage(x, heute=None):
 def zahlen_luecke(x, heute=None):
     """📅 Lückenrisiko (Micky 04.12.2026, einstieg29.py): Zahlen in höchstens ZAHLEN_LUECKE_TAGE Tagen → Tage oder None.
     Gemessen: Ø R vor den Zahlen nicht schlechter, aber der Ausreißer – am Reaktionstag Lücke ≤ −3 ATR (durch den
-    Anfangsstopp) Truppe 2,4 %, alle 4,8 % gegen 0,02 % an anderen Tagen; Verlust ≤ −2 R 1,8 % gegen 0,7 %."""
+    Anfangsstopp) Spitzengruppe 2,4 %, alle 4,8 % gegen 0,02 % an anderen Tagen; Verlust ≤ −2 R 1,8 % gegen 0,7 %."""
     t = zahlen_tage(x, heute)
     return t if t is not None and t <= ZAHLEN_LUECKE_TAGE else None
 
@@ -738,7 +738,7 @@ def plan(df, arten):
 
 
 def _rueck(d):
-    """🚩 Rückeroberung am letzten Schluss (livermore.rueckeroberung) – Zeichen und Reihenfolge (einstieg28.py)."""
+    """🚩 Rückgewinn am letzten Schluss (livermore.rueckeroberung) – Zeichen und Reihenfolge (einstieg28.py)."""
     import livermore
     try:
         return livermore.rueckeroberung(d)
@@ -754,7 +754,7 @@ def _enge_heute(d):
 
 
 def folge_gruppe(t, x):
-    """Reihenfolge in einer Stufe (einstieg24/28.py, 🪶 seit 13.12.2026 nach einstieg66): 0 = ▲▲▲, 🚩 Rückeroberung oder
+    """Reihenfolge in einer Stufe (einstieg24/28.py, 🪶 seit 13.12.2026 nach einstieg66): 0 = ▲▲▲, 🚩 Rückgewinn oder
     🪶 flacher Rücksetzer, 1 = Enge 0,5–0,8, 2 = Rest."""
     import rueckenwind
     if rueckenwind.dreifach(x) or (t or {}).get("rueck") or rueckenwind.flach(x):
@@ -767,8 +767,8 @@ def schub_stand(C):
     """Zweig-Schub im Revier (Micky 08.12.2026, einstieg52): der 10-Tage-EMA des Anteils steigender Titel springt in
     höchstens 10 Tagen von unter 0,40 auf über 0,615. C = Schlusskurse der Titel (Tag × Titel). → {"an": in den
     SCHUB_GILT Handelstagen nach dem letzten Schub, "tag", "tage" (seit dem Schub), "ema", "signale": erste Tage je Schub}
-    oder None. Gemessen: Verstärker bei steigendem Gelände +1,84 gegen +0,48 R (4 von 4, robust: einstieg54); vor dem
-    Gelände +1,81 R nur in dieser einen Fassung an 2 Wenden – darum kein Frühstart (zurückgestuft 08.12.2026)."""
+    oder None. Gemessen: Verstärker bei steigendem Grundtrend +1,84 gegen +0,48 R (4 von 4, robust: einstieg54); vor dem
+    Grundtrend +1,81 R nur in dieser einen Fassung an 2 Wenden – darum kein Frühstart (zurückgestuft 08.12.2026)."""
     if C is None or not len(C):
         return None
     C = C[C.notna().sum(axis=1) > 0.5 * C.notna().sum(axis=1).max()]   # Layout: Feiertagszeilen ohne Kurse weg
@@ -814,9 +814,9 @@ def schub():
 
 
 def gelaende(idx=None):
-    """Gelände (Tag): steigt der S&P 500 (über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen)? → True/False
+    """Grundtrend (Tag): steigt der S&P 500 (über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen)? → True/False
     oder None ohne Kurse. Der Frühstart durch die Schubphase ist seit 08.12.2026 abends wieder zurückgestuft (Micky:
-    „frühstart zurückstufen“; einstieg54: nur die eine Fassung 40 → 61,5 % trägt vor dem Gelände, die Nachbarn nicht)."""
+    „frühstart zurückstufen“; einstieg54: nur die eine Fassung 40 → 61,5 % trägt vor dem Grundtrend, die Nachbarn nicht)."""
     if idx is None:
         import daten
         idx = daten.kurse_gespeichert(daten.INDEX)
@@ -826,7 +826,7 @@ def gelaende(idx=None):
 
 
 def gelaende_werte():
-    """Das Gelände mit seinen Zahlen für die Seite Lage (03.12.2026): steigt, S&P-Schluss, 200er heute und vor 20 Tagen,
+    """Der Grundtrend mit seinen Zahlen für die Seite Lage (03.12.2026): steigt, S&P-Schluss, 200er heute und vor 20 Tagen,
     seit wann der Zustand gilt. → dict oder None."""
     import daten
     try:
@@ -850,9 +850,9 @@ def schub_text(sb):
     """Ein Satz zur Schubphase für Lage, Einstiege, Powerplay und Morgenmeldung."""
     return (f"⚡ Schubphase seit {pd.Timestamp(sb['tag']):%d.%m.%Y} (Tag {sb['tage'] + 1} von {SCHUB_GILT}): Zweig-Schub – "
             f"der Markt kippte in höchstens {SCHUB_FENSTER} Tagen von breitem Verkauf in breiten Kauf. Gemessen "
-            f"(einstieg52/54): bei steigendem Gelände tragen Einstiege E1–E7 der Kraft mit Rang ≥ {schwelle('rang')} in den {SCHUB_GILT} "
+            f"(einstieg52/54): bei steigendem Grundtrend tragen Einstiege E1–E7 der Kraft mit Rang ≥ {schwelle('rang')} in den {SCHUB_GILT} "
             f"Tagen danach {vs('schub')} ohne Schub (4 von 4, auch mit gelockerten Hürden). Vor dem steigenden "
-            f"Gelände ist er kein Frühstart – das trug nur in einer einzigen Fassung an 2 Wenden.")
+            f"Grundtrend ist er kein Frühstart – das trug nur in einer einzigen Fassung an 2 Wenden.")
 
 
 # ── Hai-Radar (Micky 08.12.2026: „heute sind keine haie im wasser … oder heute sind haie gesichtet worden“) ──
@@ -863,14 +863,14 @@ ARBEIT_SCHWELLE = 0.15     # laut ab 15 % über dem Jahrestief (einstieg58: Alar
 ARBEIT_VERZUG = 7          # Tage: die Wochenzahl ist erst rund eine Woche später bekannt
 MACD_KURZ, MACD_LANG, MACD_SIGNAL, MACD_DREHT = 12, 26, 9, 5   # 🌅 MACD dreht: Standardwerte, höher als vor 5 Tagen
 MARKT_MERKEN = 3600        # Sekunden: die Marktphase wird je Stunde einmal gerechnet
-PHASEN = {"surfen": ("🏄", "Surfen – keine Haie, das Gelände steigt"),
+PHASEN = {"surfen": ("🏄", "Surfen – keine Haie, der Grundtrend steigt"),
           "see": ("🌊", "Unruhige See – Korrektur ohne Haie"),
           "haie": ("🦈", "Haie im Wasser – Bärenmarkt-Umfeld, bleib draußen")}
 PHASE_MESSUNG = {"surfen": f"Einstiege E1–E7 der Kraft mit Rang ≥ {schwelle('rang')} {markt_zahl('surfen')}; S&P-Absturz ≥ 10 % in 60 Tagen danach an 4–12 % der Tage",
-                 "see": f"das Gelände steigt nicht, beide Wächter sind ruhig: Einstiege {markt_zahl('see')} (fast wie bei steigendem "
-                        "Gelände), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage; 2024–26 sogar +0,99 "
-                        "gegen +0,90 R bei steigendem Gelände (einstieg62)",
-                 "haie": f"das Gelände steigt nicht und ein Wächter ist laut: Einstiege {markt_zahl('haie')}, "
+                 "see": f"der Grundtrend steigt nicht, beide Warnsignale sind ruhig: Einstiege {markt_zahl('see')} (fast wie bei steigendem "
+                        "Grundtrend), S&P 60 Tage später im Schnitt +5,9 %, Absturz ≥ 10 % an 13 % der Tage; 2024–26 sogar +0,99 "
+                        "gegen +0,90 R bei steigendem Grundtrend (einstieg62)",
+                 "haie": f"der Grundtrend steigt nicht und ein Warnsignal ist laut: Einstiege {markt_zahl('haie')}, "
                          f"{MARKT_KARTE['haie_verlust']} % mit vollem Verlust, "
                          "S&P-Absturz ≥ 10 % in 60 Tagen an 43 % der Tage; 2024–26 gab es kein 🦈 – für die jüngste Zeit ungeprüft "
                          "(einstieg62)"}
@@ -878,7 +878,7 @@ _MARKT = {}
 
 
 def waechter():
-    """Die beiden Bärenmarkt-Wächter (einstieg56–58) am letzten bekannten Tag → {"zins": {laut, kurs, linie, linie_vor,
+    """Die beiden Bärenmarkt-Warnsignale (einstieg56–58) am letzten bekannten Tag → {"zins": {laut, kurs, linie, linie_vor,
     tag}, "arbeit": {laut, schnitt, tief, abstand, woche}} – ein Teil None, wenn seine Daten fehlen."""
     import marktdaten
     aus = {"zins": None, "arbeit": None}
@@ -888,7 +888,7 @@ def waechter():
         aus["zins"] = {"laut": bool(c.iloc[-1] < m.iloc[-1] and m.iloc[-1] < m.iloc[-1 - GELAENDE_VERGLEICH]),
                        "kurs": float(c.iloc[-1]), "linie": float(m.iloc[-1]),
                        "linie_vor": float(m.iloc[-1 - GELAENDE_VERGLEICH]), "tag": c.index[-1]}
-    except Exception:  # noqa: BLE001 – ohne Anleihen kein Zinswächter
+    except Exception:  # noqa: BLE001 – ohne Anleihen kein Zins-Warnsignal
         pass
     try:
         ic = marktdaten.fred(ARBEIT_REIHE).dropna()
@@ -898,7 +898,7 @@ def waechter():
         ab = float(s4.iloc[-1] / tief.iloc[-1] - 1)
         aus["arbeit"] = {"laut": ab >= ARBEIT_SCHWELLE, "schnitt": float(s4.iloc[-1]), "tief": float(tief.iloc[-1]),
                          "abstand": ab, "woche": ic.index[-1]}
-    except Exception:  # noqa: BLE001 – ohne FRED kein Arbeitsmarktwächter
+    except Exception:  # noqa: BLE001 – ohne FRED kein Arbeitsmarkt-Warnsignal
         pass
     return aus
 
@@ -920,8 +920,8 @@ def fruehzeichen(idx=None):
 
 
 def markt():
-    """Die Marktphase von heute (Hai-Radar, einstieg57/58): 🏄 surfen (Gelände steigt) · 🌊 see (Gelände steigt nicht, beide
-    Wächter ruhig) · 🦈 haie (Gelände steigt nicht, ein Wächter laut). → {phase, zeichen, name, messung, gelaende (dict),
+    """Die Marktphase von heute (Hai-Radar, einstieg57/58): 🏄 surfen (Grundtrend steigt) · 🌊 see (Grundtrend steigt nicht, beide
+    Wächter ruhig) · 🦈 haie (Grundtrend steigt nicht, ein Warnsignal laut). → {phase, zeichen, name, messung, gelaende (dict),
     waechter, frueh} oder None ohne Kurse; gemerkt je Stunde."""
     import time as _t
     schluessel = int(_t.time() // MARKT_MERKEN)
@@ -954,7 +954,7 @@ def markt_satz(m):
 
 
 def gelaende_reihe(idx):
-    """Gelände je Tag (Streifen über dem Chart): S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen."""
+    """Grundtrend je Tag (Streifen über dem Chart): S&P 500 über seiner 200-Tage-Linie, die höher steht als vor 20 Tagen."""
     c = idx["Close"].dropna()
     m = c.rolling(GELAENDE_LINIE).mean()
     return (c > m) & (m > m.shift(GELAENDE_VERGLEICH))
@@ -963,7 +963,7 @@ def gelaende_reihe(idx):
 def stufe(t, x, steigt):
     """Stufe eines Long-Einstiegs → ("voll" | "schwach" | "ohne", Grund). t = Trade (plan), x = Titel des Rückenwinds,
     steigt = frei() – seit 08.12.2026 der Hai-Radar: True in 🏄 und 🌊, False in 🦈 (einstieg57/58; vorher gelaende()).
-    Short (gefallener Anführer) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter-Exit): voll = Kraft, keine Haie,
+    Short (gestürzter Spitzenreiter) → None. Seit 04.12.2026 (einstieg24.py, Kronleuchter-Exit): voll = Kraft, keine Haie,
     Rang ≥ 70; schwächer = Kraft, keine Haie, Rang unter 70. E3 allein (seit 14.12.2026): voll nur bei Rang 50–69, sonst ohne."""
     if not t or t.get("richtung", 1) <= 0 or t.get("art") not in EINSTIEGE:
         return None
@@ -973,16 +973,16 @@ def stufe(t, x, steigt):
     if steigt is not True:
         fehlt.append("🦈 Haie im Wasser (Bärenmarkt-Umfeld)")
     if kl not in rueckenwind.ANGRIFF_KLASSEN:
-        fehlt.append(f"Truppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
+        fehlt.append(f"Spitzengruppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Spitzengruppe")
     if set(t.get("arten") or [t["art"]]) == {"e3"} and not (rang is not None and E3_RANG[0] <= rang < E3_RANG[1]):
         fehlt.append(f"E3 trägt nur bei Rang {E3_RANG[0]}–{E3_RANG[1] - 1} (Rang {rang if rang is not None else '–'})")
     if fehlt:
         return "ohne", "ohne gemessenen Vorteil: " + ", ".join(fehlt)
     if set(t.get("arten") or [t["art"]]) == {"e3"}:
-        return "voll", f"Truppe Kraft, keine Haie, Rang {rang} – E3 im Mittelfeld (einstieg69/70: {zahl(EINSTIEG_KARTE['e3']['r'])} gegen {zahl(EINSTIEG_KARTE['e3']['massstab'], True)})"
+        return "voll", f"Spitzengruppe Kraft, keine Haie, Rang {rang} – E3 im Mittelfeld (einstieg69/70: {zahl(EINSTIEG_KARTE['e3']['r'])} gegen {zahl(EINSTIEG_KARTE['e3']['massstab'], True)})"
     if rang is not None and rang >= RANG_VOLL:
-        return "voll", f"Truppe Kraft, keine Haie, Rang {rang}"
-    return "schwach", f"Truppe Kraft, keine Haie, Rang {rang if rang is not None else '–'} (unter 70: {vs('schwach')})"
+        return "voll", f"Spitzengruppe Kraft, keine Haie, Rang {rang}"
+    return "schwach", f"Spitzengruppe Kraft, keine Haie, Rang {rang if rang is not None else '–'} (unter 70: {vs('schwach')})"
 
 
 # ── Vorwärts-Protokoll (Micky 02.12.2026): die echte Bestätigung kommt erst mit neuen Daten. Jeder Einstieg des
@@ -1005,7 +1005,7 @@ def protokoll_laden():
 
 def protokollieren(feld, rw, steigt):
     """Neue Einstiege des Laufs anhängen (je Titel und Signaltag einmal) → Zahl der neuen Einträge. feld = {tk: feld},
-    rw = Titel des Rückenwinds, steigt = gelaende(). Der gefallene Anführer mit seinem Auslösetag (einmal je Auslöser)."""
+    rw = Titel des Rückenwinds, steigt = gelaende(). Der gestürzte Spitzenreiter mit seinem Auslösetag (einmal je Auslöser)."""
     import os
     from dateien import json_schreiben
     alt = protokoll_laden()

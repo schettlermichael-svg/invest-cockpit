@@ -53,11 +53,11 @@ PROFIL_STUFEN = 48                         # Layout: Balken des Profils
 ANKER_NAMEN = ("AVWAP 1", "AVWAP 2", "Profil")
 KREUZ_FARBE, KREUZ_KERN = "#111827", "#EAB308"   # ✚ Kreuzung: dunkler Ring, goldener Kern – hebt sich von allen Linien ab
 KREUZ_TEXT_Y, KREUZ_RAND = 14, 70          # Layout: Beschriftung oben im Kursfeld; am rechten Rand nach links ausgerichtet
-KREUZ_MESSUNG = {"50/200": f"einstieg31/42: {_m('k50200_tag')}, Truppe +1,25 gegen +0,49, 3 von 4",
-                 "100/350": f"einstieg42: {_m('k100350_tag')}, Truppe +1,14 gegen +0,49, 4 von 4",
-                 "↗ 50/200": f"einstieg42: {_m('k50200_nah')}, Truppe {_m('k50200_nah_truppe')}, 3 von 4",
-                 "↗ 100/350": f"einstieg42: {_m('k100350_nah')}, Truppe {_m('k100350_nah_truppe')}, 4 von 4",
-                 "50/200 4h": f"einstieg50, nur 2 Jahre: Truppe {_m('k4h')}, alle Titel {_m('k4h_alle')}, je 3 von 4"}
+KREUZ_MESSUNG = {"50/200": f"einstieg31/42: {_m('k50200_tag')}, Spitzengruppe +1,25 gegen +0,49, 3 von 4",
+                 "100/350": f"einstieg42: {_m('k100350_tag')}, Spitzengruppe +1,14 gegen +0,49, 4 von 4",
+                 "↗ 50/200": f"einstieg42: {_m('k50200_nah')}, Spitzengruppe {_m('k50200_nah_truppe')}, 3 von 4",
+                 "↗ 100/350": f"einstieg42: {_m('k100350_nah')}, Spitzengruppe {_m('k100350_nah_truppe')}, 4 von 4",
+                 "50/200 4h": f"einstieg50, nur 2 Jahre: Spitzengruppe {_m('k4h')}, alle Titel {_m('k4h_alle')}, je 3 von 4"}
 AVWAP_FARBE = ("#0E7490", "#9A3412")
 
 
@@ -128,7 +128,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
     leer = np.zeros(N, bool)
     kr_ = {k: v[s0:] for k, v in rueckenwind.kreuzung_reihen(cs).items()} if ist_tag else {}
     kreuz_w = enge_w = naht_w = kreuz_4 = leer
-    if ebene == "4 Stunden":                                                         # einstieg50: trägt in der Truppe
+    if ebene == "4 Stunden":                                                         # einstieg50: trägt in der Spitzengruppe
         kreuz_4 = rueckenwind.kreuzungen(cs.rolling(eb["kurz"]).mean(), cs.rolling(eb["lang"]).mean())[0][s0:]
     if ebene == "Woche":                                                             # einstieg40/42: tragen auf der Woche
         k_, en_, na_, _ = rueckenwind.woche_reihen(df)
@@ -231,7 +231,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             f"steht und eine Kreuzung höchstens {_s('kreuz_fenster')} Tage zurückliegt")  # Layout
     flaeche(zo, zu, ~gilt, KANAL_AUS, 0.12, f"Kanal: Rücksetzer-Zone {_s('rueck')} ATR unter dem 10-Kerzen-Hoch – "  # Layout
             + ("Schluss unter der 200er: hier kommt kein E5 – ein leiser Rücksetzer unter der 200er trägt gemessen nicht "
-               "(Truppe +0,11 R, 0 von 4, einstieg30)" if ist_tag else "auf dieser Ebene ungemessen"))
+               "(Spitzengruppe +0,11 R, 0 von 4, einstieg30)" if ist_tag else "auf dieser Ebene ungemessen"))
     kurve(np.where(gilt, zo, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, zu, np.nan), GRUEN, 0.8)  # Layout
     kurve(np.where(gilt, np.nan, zo), KANAL_AUS, 0.8)  # Layout
@@ -318,7 +318,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             ereig.append(("✚", i, "Kreuzung 10/40"))
             kreuz_marke(i, m200[i], 0, "✚ 10/40",
                         f'Woche {d.index[i]:%d.%m.%Y}: die 10er kreuzt die 40er – 4 Wochen lang trägt ein Einstieg am Tag '
-                        f'(einstieg40: Truppe {_m("k1040_tag")}, 3 von 4)')
+                        f'(einstieg40: Spitzengruppe {_m("k1040_tag")}, 3 von 4)')
         if kreuz_4[i] and k4_offen:
             ereig.append(("✚", i, "Kreuzung 50/200 (4 Std.)"))
             kreuz_marke(i, m200[i], 0, "✚ 50/200",
@@ -333,7 +333,7 @@ def bild(e, t=None, rs=None, gd=(), anker=(), position=None, tk=None, laufend=Fa
             ereig.append(("↗", i, "10/40 nähert sich"))
             A(f'<text x="{X(i):.1f}" y="{Y(m200[i]) + 16:.1f}" fill="{TEXT}" font-size="11" '  # Layout
               f'text-anchor="middle">↗ 10/40<title>Woche {d.index[i]:%d.%m.%Y}: die 10er läuft auf die 40er zu – Kreuzung in '
-              f'höchstens 4 Wochen bei gleichem Tempo (einstieg42: Truppe {_m("k1040_nah_truppe")}, 3 von 4)</title></text>')
+              f'höchstens 4 Wochen bei gleichem Tempo (einstieg42: Spitzengruppe {_m("k1040_nah_truppe")}, 3 von 4)</title></text>')
         for name_, kurz_, lang_, wert, tiefer in (("50/200", "50er", "200er", m200[i], 0),                # Layout
                                                  ("100/350", "100er", "350er", w["m2"][s0 + i], 14)):   # Layout
             k_ = name_.replace("/", "_")
@@ -441,7 +441,7 @@ def _im_chart(ereig, tage):
 def _kanal_bedeutung(gruen, ueber50, ist_tag, ebene="Tag"):
     """Was der Kanal für diesen Titel heißt – unter der Kanal-Zeile der Skizze (Micky 06.12.2026: „unter dem chart in
     der box bei linien und kanal hätte ich gerne: was der kanal bedeutet“). Zahlen aus einstieg.EINSTIEG_KARTE (seit 18.12.2026; vorher fest +0,54 / +0,92 R, alte 70-Tage-Messung);
-    leiser Rücksetzer unter der 200er in der Truppe +0,11 R, 0 von 4 (einstieg30)."""
+    leiser Rücksetzer unter der 200er in der Spitzengruppe +0,11 R, 0 von 4 (einstieg30)."""
     if not ist_tag:                                  # 4 Stunden, Stunde: einstieg50 (2 Jahre) – Kauf im Kanal ohne Vorteil
         return ["dort landet ein normaler Rücksetzer", "Kauf hier gemessen ohne Vorteil (2 Jahre)"
                 if ebene in ("4 Stunden", "Stunde") else "auf dieser Ebene ungemessen"]
@@ -547,7 +547,7 @@ def _skizze_ebene(x0, y0, k, m50, m200, zo, zu, hoch, eb, ebene, im_chart=()):
     if ebene in ("Woche", "4 Stunden"):
         zeilen += [("ZEICHEN IM CHART (zuletzt)", None, None)] + [(z_, None, TEXT) for z_ in im_chart]
     zeilen += [("GEMESSEN AUF DIESER EBENE", None, None)]
-    zeilen += [(z_, None, TEXT) for z_ in (MESSUNG.get(ebene) or ("nichts – Karte zum Lesen, kein Befehl",))]
+    zeilen += [(z_, None, TEXT) for z_ in (MESSUNG.get(ebene) or ("nichts – Karte zum Lesen, kein Signal",))]
     zeilen += [("Gemessen ist vor allem der Tag: Einstiege, Zeichen", None, TEXT_3),
                ("und Warnungen stehen im Tageschart und in der Liste.", None, TEXT_3)]
     return _zeilen_svg(x0, y0, zeilen)
@@ -557,7 +557,7 @@ MESSUNG = {   # was auf der Ebene gemessen ist (Skizze); 4 Stunden und Stunde: n
     "Woche": ("✚ 10/40 (Kreuzung in 4 Wochen): trägt, +1,18 R", "◆ Enge der Woche: trägt, +0,71 R (alle Titel)",
               "−25 % unter dem Hoch: trägt (+1,29 R)", "Stufe 2 / über der 40er: verkehrt, kein Filter",
               "Einstiege auf Wochenkerzen: ohne Vorteil"),
-    "4 Stunden": ("nur 2 Jahre (einstieg50):", f"✚ 50/200: Truppe {_m('k4h')}, 3 von 4",
+    "4 Stunden": ("nur 2 Jahre (einstieg50):", f"✚ 50/200: Spitzengruppe {_m('k4h')}, 3 von 4",
                   "Kanal: ohne Vorteil · Timing: Kauf am Schluss", "des Tages besser"),
     "Stunde": ("nur 2 Jahre (einstieg50):", "✚ 50/200 und Kanal: ohne Vorteil",
                "Timing: Kauf am Schluss des Tages besser")}

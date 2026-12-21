@@ -170,7 +170,7 @@ def trendqualitaet(df):
 def secondary(df, tage=SECONDARY_TAGE):
     """Livermores Secondary im Trend (Micky 23.11.2026; Wendepunkte ab 2 ATR wie Spanne und Chart, vcp_zone.zigzag):
     Stärke – nach einem neuen Hoch hielt die Reaktion über dem letzten Tief (Secondary Reaction), der Kurs steht darüber:
-    der Gegner kommt nicht mehr durch. Schwäche gespiegelt – nach einem neuen Tief scheiterte die Erholung unter dem
+    die Verkäufer kommen nicht mehr durch. Schwäche gespiegelt – nach einem neuen Tief scheiterte die Erholung unter dem
     letzten Hoch (Secondary Rally), der Kurs steht darunter. Der Wendepunkt höchstens `tage` Handelstage alt.
     → [Zeichen]."""
     import vcp_zone
@@ -186,7 +186,7 @@ def secondary(df, tage=SECONDARY_TAGE):
     if art_l == "T" and m > a and l_ > b and kurs > l_:
         return [_zeichen("stärke", "struktur", f"Secondary Reaction (Livermore): nach dem neuen Hoch {_z(m, '.2f')} $ hielt "
                          f"die Reaktion am {df.index[i_l]:%d.%m.} bei {_z(l_, '.2f')} $ über dem letzten Tief "
-                         f"{_z(b, '.2f')} $ – der Gegner kommt nicht mehr durch", tag=df.index[i_l])]
+                         f"{_z(b, '.2f')} $ – die Verkäufer kommen nicht mehr durch", tag=df.index[i_l])]
     if art_l == "H" and m < a and l_ < b and kurs < l_:
         return [_zeichen("schwäche", "struktur", f"Secondary Rally (Livermore): nach dem neuen Tief {_z(m, '.2f')} $ scheiterte "
                          f"die Erholung am {df.index[i_l]:%d.%m.} bei {_z(l_, '.2f')} $ unter dem letzten Hoch "
@@ -272,7 +272,7 @@ def livermore(df, tage=SECONDARY_TAGE, nb=None):
 
 def spring(df, tage=SPRING_TAGE):
     """Spring (Stärke) bzw. Upthrust (Schwäche) an der Spanne des Scanners in den letzten `tage` Tagen → Zeichen oder None.
-    Eine Regel mit Zustand und Setup: vcp_zone.spring_upthrust (Gefechtsordnung Schritt 4, Micky 15.11.2026 – bis dahin
+    Eine Regel mit Zustand und Setup: vcp_zone.spring_upthrust (Stufenfolge Schritt 4, Micky 15.11.2026 – bis dahin
     eine eigene Spanne der letzten 20 Tage)."""
     if df is None:
         return None
@@ -286,7 +286,7 @@ def spring(df, tage=SPRING_TAGE):
         return _zeichen("stärke", "struktur", f"Spring am {su['tag']:%d.%m.}: Tief unter der Unterkante der Spanne "
                         f"{_z(su['einstieg'], '.2f')} $, {zur} zurück in der Spanne{vol} – die Verkäufer sind erschöpft",
                         2, su["tag"])
-    return _zeichen("schwäche", "struktur", f"Upthrust am {su['tag']:%d.%m.}: Hoch über der Front "
+    return _zeichen("schwäche", "struktur", f"Upthrust am {su['tag']:%d.%m.}: Hoch über dem Wendehoch "
                     f"{_z(su['einstieg'], '.2f')} $, {zur} zurück in der Spanne{vol} – die Käufer sind erschöpft", 2, su["tag"])
 
 
@@ -332,7 +332,7 @@ def _marken(df):
         z = {}
     if z.get("zone") and z.get("start") is not None:
         ab = int(df.index.searchsorted(pd.Timestamp(z["start"])))
-        for name, wert in (("Front", z.get("oben")), ("Unterkante", z.get("unten"))):
+        for name, wert in (("Wendehoch", z.get("oben")), ("Unterkante", z.get("unten"))):
             if wert:
                 r = np.full(n, np.nan)
                 r[ab:] = wert
@@ -435,9 +435,9 @@ def absorption(df, tage=KOW_TAGE, unten=None, alle=False):
 
 # ── Relativ zum Markt ─────────────────────────────────────────────────────────────────────────────────────────────
 def korrekturfenster(idx, ampel=None):
-    """Fenster der Marktschwäche → (start, ende) oder None; ende ist None, solange sie läuft. Läuft: das Lagebild von
-    heute (ampel aus zirkel.rechnen, das den Vorlauf rechnet; sonst das gespeicherte; Spitze und Heer, Micky 26.11.2026 – die Führer, nicht der Durchschnitt; ohne Lagebild Livermores
-    Frontbericht des Index) steht nicht auf 🟢, oder der Index liegt ≥ 3 %
+    """Fenster der Marktschwäche → (start, ende) oder None; ende ist None, solange sie läuft. Läuft: das Marktbild von
+    heute (ampel aus zirkel.rechnen, das den Vorlauf rechnet; sonst das gespeicherte; Spitze und Breite, Micky 26.11.2026 – die Führer, nicht der Durchschnitt; ohne Marktbild Livermores
+    Notizbuch-Bericht des Index) steht nicht auf 🟢, oder der Index liegt ≥ 3 %
     unter dem Hoch der 60 Tage – start = Indexhoch der 60 Tage. Vorbei (Prüf-Agent 13.11.2026: die Stärke verschwand,
     sobald der Markt wieder lief – genau dann brechen die Führer aus): die letzte Korrektur von mindestens 3 %, deren
     Tief höchstens NACHWIRKUNG_TAGE Handelstage zurückliegt."""
@@ -445,9 +445,9 @@ def korrekturfenster(idx, ampel=None):
     c60 = c.iloc[-KORREKTUR_FENSTER:]
     try:
         import zirkel
-        m = None if ampel else zirkel.markt()      # ampel: das Lagebild dieses Laufs (zirkel.rechnen)
+        m = None if ampel else zirkel.markt()      # ampel: das Marktbild dieses Laufs (zirkel.rechnen)
         gruen = (ampel or (m["ampel"] if m else zirkel.livermore_ampel(idx))) == "grün"
-    except Exception:  # noqa: BLE001 – ohne Lagebild und Notizbuch des Index zählt nur der Abstand zum Hoch
+    except Exception:  # noqa: BLE001 – ohne Marktbild und Notizbuch des Index zählt nur der Abstand zum Hoch
         gruen = True
     if not gruen or (1 - c60.iloc[-1] / c60.max()) * 100 >= MIN_RUECKGANG:
         return c60.idxmax(), None
@@ -1047,7 +1047,7 @@ _START, _GELADEN = {}, {}
 
 
 def startdatum(idx, ampel=None):
-    """korrekturfenster() einmal je Indextag (und Lagebild) → (start, ende) oder KEIN."""
+    """korrekturfenster() einmal je Indextag (und Marktbild) → (start, ende) oder KEIN."""
     schl = (len(idx), idx.index[-1], ampel)
     if schl not in _START:
         _START.clear()

@@ -1,4 +1,4 @@
-"""Sektoren und Rotation (Konzept: Frontkarte, RRG-Näherung).
+"""Sektoren und Rotation (Konzept: Kantenkarte, RRG-Näherung).
 
 Elf Sektor-ETFs gegen den S&P 500 (SPY), Wochenschlüsse:
   RS        = ETF / SPY

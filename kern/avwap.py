@@ -1,7 +1,7 @@
 """Anker des Volumenprofils nach James Dalton (und Brian Shannon) – letztes Hoch, Tief der Bewegung, Hoch des
 Rückgangs, Beginn der Balance – und der Zahlentag. Grundsatz (Micky 13.11.2026: „Die Verankerung ist extrem wichtig“).
 Die AVWAP-Linien selbst sind seit 03.12.2026 entfernt (Micky: „ganz entfernen“): gemessen ohne Edge (einstieg23.py –
-als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückeroberung
+als Stütze/Widerstand nicht besser als dieselbe Linie um 4 % verschoben, als Filter für E1–E5 und als Rückgewinn
 ohne Vorteil). Der Name der Datei bleibt, weil Profil und Zeichen die Anker von hier lesen. Seit 05.12.2026 zeichnet
 der Chart wieder AVWAP – nur ab Ankern, die Micky selbst setzt (linie; Micky: „ich möchte das volumenprofil selbst
 verankern können. ebenso den avwap. hier möchte ich auch eine zange bilden können“) – sein Werkzeug, kein Zeichen.

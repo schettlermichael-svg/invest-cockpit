@@ -1,9 +1,9 @@
-"""Der nachgezogene Stopp und die Reibung nach dem Kauf (Gefechtsordnung Schritt 5).
+"""Der nachgezogene Stopp und die Reibung nach dem Kauf (Stufenfolge Schritt 5).
 
   nachgezogen(...)     Der Kronleuchter-Exit (Micky 03.12.2026, einstieg21.py): der Stopp liegt 8 ATR unter dem höchsten Schluss
                        seit dem Kauf und steigt nur, nie unter den Anfangsstopp (3 ATR); er steht im Markt (Tief berührt =
                        raus). Gemessen +0,81 R gegen +0,11 R für Livermore + 20er-Notbremse (Median 4 Tage gehalten),
-                       in 4 von 4 Abschnitten vorn. Short (gefallener Anführer): kein Kronleuchter-Exit – Stopp über dem
+                       in 4 von 4 Abschnitten vorn. Short (gestürzter Spitzenreiter): kein Kronleuchter-Exit – Stopp über dem
                        Erholungshoch, raus am Schluss von Tag 5 (zonen.SHORT_FRIST, gemessen 30.11.2026).
                        Vorher (25.11.–03.12.2026) Livermore: ¼ ATR unter jedem Pivotal Point, Regel 10b, 20er ab Tag 3 –
                        10b, 10e und der 20er stehen seitdem nur noch als Zeichen (zeichen_nach_dem_kauf).
@@ -29,7 +29,7 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
       stopp    höchster Schluss seit dem Kauf (Kauftag eingeschlossen) − 8 ATR (14 Tage, am Tag dieses Schlusses), steigt
                nur und liegt nie unter dem Anfangsstopp; gilt ab dem Tag danach.
       raus     ein Tief nach dem Kauf hat den Stopp berührt, der an jenem Tag galt (Stopp im Markt).
-      short    der gefallene Anführer: Stopp bleibt über dem Erholungshoch, raus am Schluss von Tag 5 (gemessen)."""
+      short    der gestürzte Spitzenreiter: Stopp bleibt über dem Erholungshoch, raus am Schluss von Tag 5 (gemessen)."""
     import zonen
     import atr as atr_mod
     if df is None or not len(df):
@@ -51,7 +51,7 @@ def nachgezogen(df, kauf_tag, einstieg, anfang, seite="long"):
         if i > kauf_i and ((l[i] <= stopp) if lang else (h[i] >= stopp)):     # der Stopp, der an diesem Tag galt
             aus.update(raus=True, raus_grund=f"Stopp {stopp:.2f} am {df.index[i]:%d.%m.} berührt ({aus['regel']})")
             break
-        if not lang:                                   # gefallener Anführer: kein Nachziehen, raus am Schluss von Tag 5
+        if not lang:                                   # gestürzter Spitzenreiter: kein Nachziehen, raus am Schluss von Tag 5
             if i - kauf_i >= zonen.SHORT_FRIST:
                 aus.update(raus=True, raus_grund=f"Tag {zonen.SHORT_FRIST} nach dem Kauf: raus am Schluss "
                                                  f"({df.index[i]:%d.%m.}, gemessen bester Ausstieg)")

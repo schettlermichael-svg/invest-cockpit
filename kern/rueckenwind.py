@@ -11,9 +11,9 @@ Je Titel des Reviers drei Rückenwinde als Ampeln, dazu Earnings:
          gewichtete Indizes der Revier-Titel), Weg der letzten 4 Wochen, Volumen-Zufluss (Volumen an steigenden gegen
          fallende Tage, 50 Tage).
   Zahlen nur der Termin der nächsten Zahlen (Fundament-Ampeln und Reaktion seit 03.12.2026 entfernt: ohne Wirkung).
-Schlachtordnung (Micky 21.11., gemessen und neu 30.11.2026): Klasse 1–5 aus Front (Truppe vorne: ⭐, ⚡ RS-Tempo,
-🚀 oder RS-Rang ≥ 70; sonst RS-Linie steigt oder fällt) und Nachschub (💰 Geld der Branche); in der Klasse die Stärke
-der Truppe, dann der Rang; dazu Abstand zum 52-Wochen-Hoch (nah · mittel · fern).
+Rangordnung (Micky 21.11., gemessen und neu 30.11.2026): Klasse 1–5 aus Stärke (vorne: ⭐, ⚡ RS-Tempo,
+🚀 oder RS-Rang ≥ 70; sonst RS-Linie steigt oder fällt) und Geldfluss (💰 Geld der Branche); in der Klasse die Stärke
+der Spitzengruppe, dann der Rang; dazu Abstand zum 52-Wochen-Hoch (nah · mittel · fern).
 Alles aus den Massive-Tagesdateien des Nachtlaufs, gespeichert in daten/rueckenwind/.
 """
 import json
@@ -32,7 +32,7 @@ SPEICHER = os.path.join(HIER, "..", "daten", "rueckenwind")
 from daten import INDEX as MARKT  # noqa: E402  der S&P 500 der App (SPY) – eine Quelle (daten.INDEX)
 TAGE = 320                     # 12 Monate RS-Rang + 8 Wochen zurück
 WOCHEN4 = 20                   # Handelstage in 4 Wochen
-STARK = 85                     # Anführer einer Gruppe: Rang ab 85 (IBD: Ø 87 vor den großen Läufen)
+STARK = 85                     # Spitzenreiter einer Gruppe: Rang ab 85 (IBD: Ø 87 vor den großen Läufen)
 VORNE = ("Führend", "Erstarkend")
 STABIL_WOCHEN, STABIL_RUECKSCHLAG = 8, 8.0   # stabil: führt seit 8 Wochen und größter Rückschlag (8 Wochen) ≤ 8 %
 from zeichen import TROCKEN_TAGE, TROCKEN_VERGLEICH  # noqa: E402  Volumen trocken: eine Quelle (zeichen)
@@ -45,7 +45,7 @@ GEWICHT_FRUEHER = 0.2  # … die drei davor je 20 %;
 RANG_SPANNE = 98       # Rang 1 bis 99
 from masse import JAHR_TAGE, MONAT_TAGE, VOL_TAGE  # noqa: E402
 HOCH_MITTEL = 25.0                      # 🏜️ trocken zählt nur bis 25 % unter dem 52-Wochen-Hoch (Minervini: Konsolidierung)
-RANG_VORNE = 70                         # Truppe vorne ab RS-Rang 70 (Klassen: Front; wie einstieg.RANG_KRAFT)
+RANG_VORNE = 70                         # Spitzengruppe vorne ab RS-Rang 70 (Klassen: Stärke; wie einstieg.RANG_KRAFT)
 
 
 # ── Feste Regeln (Generalinventur Stufe 2, 15.11.2026) ────────────────────────────────────────────────────────────
@@ -55,7 +55,7 @@ VOR_4_WOCHEN_W = 5       # Wochenreihe: der 5. Wert zurück = vor 4 Wochen
 BREITE_MIN_TITEL = 5     # Breite der Gruppe ab 5 Mitgliedern mit Daten
 SCHWEIF_WOCHEN = 5       # Weg im Rotationsbild: die letzten 5 Wochen
 THEMA_TITEL = 4          # Themenname: die 4 stärksten Titel
-ANFUEHRER_ZAHL = 3       # Anführer einer Gruppe: die 3 stärksten
+ANFUEHRER_ZAHL = 3       # Spitzenreiter einer Gruppe: die 3 stärksten
 VORNE_GRUEN = 2  # Geldfluss grün: mindestens 2 Gruppen vorne und kein Abfluss
 
 
@@ -130,18 +130,18 @@ ANFLUG_TAGE, ANFLUG_TEMPO = 10, 5   # ↗ Kreuzung naht: Linien laufen zusammen,
 WOCHE_ANFLUG, WOCHE_ANFLUG_TEMPO = 4, 2   # ↗ 10/40 W naht: bei gleichem Tempo der letzten 2 Wochen in ≤ 4 Wochen
 RS_TEMPO_SPITZE = 0.90         # ⚡ RS-Tempo: Steigung der RS-Linie in 4 Wochen unter den besten 10 % des Reviers
                                # (Messung 30.11.2026, werkzeuge/messung/rs_tempo.py: hebt Note B robust von E70 1,19 auf 1,33)
-KLASSEN = ("Garde", "Angriff", "Einzelkämpfer", "Vorhut", "Rückzug")   # Schlachtordnung (Micky 21.11., neu 30.11.2026)
-ANGRIFF_KLASSEN = (1, 2)       # Garde und Angriff: Truppe und Nachschub vorn
-VORNE_KLASSEN = (1, 2, 3, 4)   # alle, deren Front nicht zurückweicht (Messung 30.11.: alle über Rückzug)
+KLASSEN = ("Marktführer", "Herausforderer", "Einzelgänger", "Frühstarter", "Nachzügler")   # Rangordnung (Micky 21.11., neu 30.11.2026)
+ANGRIFF_KLASSEN = (1, 2)       # Marktführer und Herausforderer: Spitzengruppe und Geldfluss vorn
+VORNE_KLASSEN = (1, 2, 3, 4)   # alle, deren Stärke nicht zurückweicht (Messung 30.11.: alle über Nachzügler)
 STEIGT = ("steigt schneller", "steigt", "dreht nach oben")
 
 
 def dreifach(x):
-    """Dreifacher Rückenwind ▲▲▲ (neu 01.12.2026, gemessen): Kraft (Garde oder Angriff), Geld (Geld-Ampel grün) und
+    """Dreifacher Rückenwind ▲▲▲ (neu 01.12.2026, gemessen): Kraft (Marktführer oder Herausforderer), Geld (Geld-Ampel grün) und
     „führt“ aus der Korrektur (zeichen.fuehrt) zugleich. Long-Setups, Tag, 10 Jahre, robust, E70: Kraft + Geld 1,32 gegen
     1,19; darin führt 1,73 gegen 1,27, in 4 von 4 Abschnitten vorn. Zahlen grün trug nicht (1,35 gegen 1,32) und ist raus.
     ▲▲▲ gibt es darum nur nach einer Korrektur des Markts, solange das Fenster offen ist. Mit E1–E5 (einstieg22.py,
-    03.12.2026, Kronleuchter-Exit 8 ATR): in der Truppe +1,04 R gegen +0,67 ohne ▲▲▲, in 4 von 4 Abschnitten vorn."""
+    03.12.2026, Kronleuchter-Exit 8 ATR): in der Spitzengruppe +1,04 R gegen +0,67 ohne ▲▲▲, in 4 von 4 Abschnitten vorn."""
     return bool(x) and klasse(x) in ANGRIFF_KLASSEN and x.get("geld_ampel") == "grün" and bool(x.get("fuehrt"))
 
 
@@ -149,12 +149,12 @@ from einstieg import FLACH_GRENZE, FLACH_LAUF, FLACH_RUECK, FLACH_SCHWUNG, POWER
 
 
 def truppe_powerplay(x):
-    """Titel der Truppe im Maß von einstieg51: Garde oder Angriff, Rang ≥ 70 (das Gelände steht getrennt)."""
+    """Titel der Spitzengruppe im Maß von einstieg51: Marktführer oder Herausforderer, Rang ≥ 70 (der Grundtrend steht getrennt)."""
     return bool(x) and klasse(x) in ANGRIFF_KLASSEN and (x.get("rang") or 0) >= POWERPLAY_RANG
 
 
 def _rueck_truppe(tk, x, B):
-    """🚩 Rückeroberung am letzten Schluss für die Truppe (livermore, wie am Einstieg) – sonst None (nicht gerechnet)."""
+    """🚩 Rückgewinn am letzten Schluss für die Spitzengruppe (livermore, wie am Einstieg) – sonst None (nicht gerechnet)."""
     if not truppe_powerplay(x):
         return None
     try:
@@ -200,7 +200,7 @@ def flach_tiefe(tf):
 
 
 def _flach_truppe(tk, x, B):
-    """🪶 Tiefe des Rücksetzers für die Truppe (sonst None, nicht gerechnet)."""
+    """🪶 Tiefe des Rücksetzers für die Spitzengruppe (sonst None, nicht gerechnet)."""
     if not truppe_powerplay(x):
         return None
     try:
@@ -210,17 +210,17 @@ def _flach_truppe(tk, x, B):
 
 
 def flach(x):
-    """🪶 flacher Rücksetzer: weniger als FLACH_GRENZE % des Laufs abgegeben (einstieg66: E1–E7 der Truppe +2,00 gegen
+    """🪶 flacher Rücksetzer: weniger als FLACH_GRENZE % des Laufs abgegeben (einstieg66: E1–E7 der Spitzengruppe +2,00 gegen
     +0,77 R, 4 von 4, 2024–26 +2,37 gegen +0,87; unabhängig von ▲▲▲ und 🚩)."""
     t_ = (x or {}).get("flach_tiefe")
     return t_ is not None and t_ < FLACH_GRENZE
 
 
 def powerplay(x):
-    """Die Verstärker eines Titels der Truppe (Micky 08.12.2026, Seite Kandidaten · Powerplay; seit 13.12.2026 vier mit 🪶 flach).
-    Sie addieren sich – Truppe E1–E7, Gelände steigt, 2 Jahre (einstieg66): 0 +1,18 · 1 +1,26 · 2 +1,92 · 3 von 4 und mehr
+    """Die Verstärker eines Titels der Spitzengruppe (Micky 08.12.2026, Seite Kandidaten · Powerplay; seit 13.12.2026 vier mit 🪶 flach).
+    Sie addieren sich – Spitzengruppe E1–E7, Grundtrend steigt, 2 Jahre (einstieg66): 0 +1,18 · 1 +1,26 · 2 +1,92 · 3 von 4 und mehr
     +3,65 R; vorher drei (einstieg51): 0 +1,18 · 1 +1,29 · 2 +2,15 · 3 +3,29 R. → {"da": [Zeichen], "fehlt": [Zeichen]}
-    oder None außerhalb der Truppe. ✚4h = 50er über der 200er auf 4 Stunden, Kreuzung ≤ 20 Handelstage alt."""
+    oder None außerhalb der Spitzengruppe. ✚4h = 50er über der 200er auf 4 Stunden, Kreuzung ≤ 20 Handelstage alt."""
     if not truppe_powerplay(x):
         return None
     k4 = x.get("kreuz_50_200_4h")
@@ -230,27 +230,27 @@ def powerplay(x):
 
 
 def vorne(x):
-    """Die Truppe steht vorne (gemessen 29./30.11.2026): ⭐ RS vor dem Kurs, ⚡ RS-Tempo, 🚀 Momentum oder Rang ≥ 70."""
+    """Die Spitzengruppe steht vorne (gemessen 29./30.11.2026): ⭐ RS vor dem Kurs, ⚡ RS-Tempo, 🚀 Momentum oder Rang ≥ 70."""
     return bool(x.get("rs_hoch_vor_kurs") or x.get("rs_tempo_spitze") or (x.get("rang") or 0) >= RANG_VORNE
                 or any(v[1] for v in (x.get("momentum") or {}).values()))
 
 
 def klasse(x):
-    """Klasse 1–5 aus Front und Nachschub (Micky 30.11.2026, gemessen robust: Setups E70 1,39 · 1,24 · 1,22 · 1,19 · 1,15),
-    keine Punkte: 1 Garde = vorne, 💰 grün · 2 Angriff = vorne mit 💰 gelb oder RS steigt mit 💰 grün · 3 Einzelkämpfer
-    = vorne, 💰 rot · 4 Vorhut = RS steigt, 💰 gelb oder rot · 5 Rückzug = RS-Linie dreht nach unten oder fällt.
-    Front: vorne (vorne()) oder Richtung der RS-Linie; Nachschub: Geld der Branche (Sektor, Branche, Thema). Das Volumen
+    """Klasse 1–5 aus Wendehoch und Geldfluss (Micky 30.11.2026, gemessen robust: Setups E70 1,39 · 1,24 · 1,22 · 1,19 · 1,15),
+    keine Punkte: 1 Marktführer = vorne, 💰 grün · 2 Herausforderer = vorne mit 💰 gelb oder RS steigt mit 💰 grün · 3 Einzelgänger
+    = vorne, 💰 rot · 4 Frühstarter = RS steigt, 💰 gelb oder rot · 5 Nachzügler = RS-Linie dreht nach unten oder fällt.
+    Wendehoch: vorne (vorne()) oder Richtung der RS-Linie; Geldfluss: Geld der Branche (Sektor, Branche, Thema). Das Volumen
     des Titels zählt nicht mehr (gemessen verkehrt, robust: Abfluss 1,31 gegen Zufluss 1,22). None = ohne RS-Linie."""
     r = x.get("richtung") or richtung(x.get("rs_tempo"), x.get("rs_vortempo"))
     v = vorne(x)
     if r is None and not v:
         return None
     if not v and r not in STEIGT:
-        return 5                          # Technik: Klassennummer (Rückzug)
+        return 5                          # Technik: Klassennummer (Nachzügler)
     g = x.get("geld_ampel")
     if v:
-        return 1 if g == "grün" else 3 if g == "rot" else 2   # Technik: Klassennummern (Garde, Einzelkämpfer, Angriff)
-    return 2 if g == "grün" else 4                        # Technik: Klassennummern (Angriff, Vorhut)
+        return 1 if g == "grün" else 3 if g == "rot" else 2   # Technik: Klassennummern (Marktführer, Einzelgänger, Herausforderer)
+    return 2 if g == "grün" else 4                        # Technik: Klassennummern (Herausforderer, Frühstarter)
 
 
 def kreuzungen(kurz, lang, pause=KREUZ_PAUSE, anflug=ANFLUG_TAGE, tempo=ANFLUG_TEMPO):
@@ -499,7 +499,7 @@ def _gruppen_zirkel(gruppen, B, ampel=None):
     idx = daten.kurse_gespeichert(daten.INDEX)
     if idx is None:
         return
-    start = zeichen.startdatum(idx, ampel)          # ampel = das Lagebild von heute (zirkel.lagebild_vorab)
+    start = zeichen.startdatum(idx, ampel)          # ampel = das Marktbild von heute (zirkel.lagebild_vorab)
     arg = [(g["name"], _gruppen_index(g["mitglieder"], B), idx, start) for g in gruppen]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
         for g, z in zip(gruppen, ex.map(_ein_zirkel, arg)):
@@ -577,8 +577,8 @@ WOCHE_KURZ, WOCHE_LANG = 10, 40   # ✚ 10/40 der Woche (einstieg40.py); wie lan
 def woche_reihen(w):
     """Die zwei gemessenen Zeichen der Woche je Wochenkerze (einstieg40.py, Micky 05.12.2026: in Chart und Liste) →
     (kreuz, enge, naht, bis) – bis = in wie vielen Wochen die Kreuzung kommt; sonst bool-Arrays: kreuz = die 10er kreuzt die 40er in dieser Woche
-    (Truppe +1,18 gegen +0,73 R, 3 von 4), enge = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel
-    +0,71 gegen +0,42 R, 3 von 4), naht = die 10er läuft auf die 40er zu, Kreuzung in ≤ 4 Wochen (einstieg42: Truppe
+    (Spitzengruppe +1,18 gegen +0,73 R, 3 von 4), enge = Schwankung 5 Wochen unter 60 % der 50 Wochen (alle Titel
+    +0,71 gegen +0,42 R, 3 von 4), naht = die 10er läuft auf die 40er zu, Kreuzung in ≤ 4 Wochen (einstieg42: Spitzengruppe
     +1,36 gegen +0,49 R, 3 von 4)."""
     import einstieg
     c = w["Close"]
@@ -731,25 +731,25 @@ def rechnen(netz=False):
     grenze = float(np.quantile(werte, RS_TEMPO_SPITZE)) if werte else None
     for tk, x in titel.items():                  # ⚡ zuerst (Quantil über das Revier), dann die Klasse, die es braucht
         x["rs_tempo_spitze"] = bool(grenze is not None and x.get("rs_tempo") is not None and x["rs_tempo"] >= grenze)
-        x["klasse"] = klasse(x)                  # Schlachtordnung Front × Nachschub (Micky 30.11.2026)
+        x["klasse"] = klasse(x)                  # Rangordnung Stärke × Geldfluss (Micky 30.11.2026)
         x["rueck"] = _rueck_truppe(tk, x, B)     # 🚩 für Powerplay (einstieg51, 08.12.2026)
         x["flach_tiefe"] = _flach_truppe(tk, x, B)   # 🪶 flacher Rücksetzer für Powerplay (einstieg66, 13.12.2026)
-        x["einzelkaempfer"] = x["klasse"] == 3   # Technik: Klassennummer – 🐺 Truppe vorne, Branche ohne Geld
-        if x["klasse"] in VORNE_KLASSEN and netz:   # neue Zahlen holen nur, wo die Front nicht zurückweicht …
+        x["einzelkaempfer"] = x["klasse"] == 3   # Technik: Klassennummer – 🐺 Spitzengruppe vorne, Branche ohne Geld
+        if x["klasse"] in VORNE_KLASSEN and netz:   # neue Zahlen holen nur, wo das Wendehoch nicht zurückweicht …
             try:
                 import quellen
                 quellen.laden(tk)
             except Exception:  # noqa: BLE001 – dann ohne Zahlen
                 pass
         x["zahlen"] = _zahlen(tk, tv)            # … gelesen für alle: der Termin (Prüf-Agent 13.11.2026)
-    for g in gruppen:                            # Anführer und Verfolger je Gruppe: folgen die Schwestern?
+    for g in gruppen:                            # Spitzenreiter und Verfolger je Gruppe: folgen die Schwestern?
         anfuehrer_verfolger(g, titel)
-    import tpo_daten                             # das Lagebild von heute (Spitze aus den Klassen dieses Laufs) zuerst,
+    import tpo_daten                             # das Marktbild von heute (Spitze aus den Klassen dieses Laufs) zuerst,
     import zirkel                                # dann der Zirkel der Gruppen – dasselbe Fenster wie bei den Titeln
     lb = zirkel.lagebild_vorab(zirkel.liste(tpo_daten.lauf_liste()), rw=titel)     # (Audit 26.11.2026)
     _gruppen_zirkel(gruppen, B, lb["ampel"])
     stand = f"{C.index[-1]:%Y-%m-%d}"
-    try:                                         # Liste der Anführer als Markt-Ampel (einstieg38.py, Micky 05.12.2026)
+    try:                                         # Liste der Spitzenreiter als Markt-Ampel (einstieg38.py, Micky 05.12.2026)
         import anfuehrer
         anf = {"liste": anfuehrer.zustand(B, list(rv.index)), "feedback": anfuehrer.feedback(B)}
     except Exception as ex:  # noqa: BLE001 – ohne Liste steht die Kachel grau mit Grund
@@ -757,7 +757,7 @@ def rechnen(netz=False):
     import einstieg
     try:                                         # Zweig-Schub im Revier (einstieg52, Micky 08.12.2026)
         sb = einstieg.schub_stand(C[[t for t in rv.index if t in C.columns]])
-    except Exception as ex:  # noqa: BLE001 – ohne Schub bleibt das Gelände allein
+    except Exception as ex:  # noqa: BLE001 – ohne Schub bleibt der Grundtrend allein
         sb = {"fehler": repr(ex)}
     try:                                         # 🌅 Lowry-90-%-Tag im Revier (Hai-Radar, einstieg56, 08.12.2026)
         rt = [t for t in rv.index if t in C.columns and t in V.columns]
@@ -771,9 +771,9 @@ def rechnen(netz=False):
 
 
 def anfuehrer_verfolger(g, titel, n=ANFUEHRER_ZAHL):
-    """Je Gruppe (22.11.2026 auf die Schlachtordnung umgestellt): Anführer = Garde oder Angriff mit Rang ab STARK,
-    höchster Rang zuerst (bei Gleichstand mehr Zufluss); Verfolger = Garde oder Angriff mit Rang darunter, größtes
-    Tempo zuerst. „vorne“ zählt Garde und Angriff gegen alle Mitglieder."""
+    """Je Gruppe (22.11.2026 auf die Rangordnung umgestellt): Spitzenreiter = Marktführer oder Herausforderer mit Rang ab STARK,
+    höchster Rang zuerst (bei Gleichstand mehr Zufluss); Verfolger = Marktführer oder Herausforderer mit Rang darunter, größtes
+    Tempo zuerst. „vorne“ zählt Marktführer und Herausforderer gegen alle Mitglieder."""
     m = [(tk, titel[tk]) for tk in g.get("mitglieder", []) if tk in titel]
     vorn = [(tk, x) for tk, x in m if x.get("klasse") in ANGRIFF_KLASSEN]
     anf = sorted(((tk, x) for tk, x in vorn if x["rang"] >= STARK),

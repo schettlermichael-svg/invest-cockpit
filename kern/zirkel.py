@@ -3,10 +3,10 @@ Reviers und der Watchlist aus den gespeicherten Tageskursen
 
   · den Kreislauf (Phase 1–4, Zeichen der Stärke und Schwäche, Keime – zeichen.fuer_titel),
   · den Trade der Tagesebene (zonen.trade, seit 02.12.2026): long die gemessenen Einstiege E1–E5 (einstieg.py, Stopp
-    3 ATR), short der gefallene Anführer (zonen.anfuehrer_short); die Spanne (zonen.lage) beschreibt nur noch,
+    3 ATR), short der gestürzte Spitzenreiter (zonen.anfuehrer_short); die Spanne (zonen.lage) beschreibt nur noch,
   · ob der Titel heute am 52-Wochen-Hoch oder -Tief steht (Zeichen unter der Markt-Ampel: Hochs gegen Tiefs),
   · die Markt-Ampel: Livermores Notizbuch auf S&P 500 und Nasdaq, der Zirkel der Indizes bestätigt (Micky 25.11.2026),
-    dazu die Führer (Garde und Angriff) im Aufwärts- bzw. Abwärtstrend des Notizbuchs.
+    dazu die Führer (Marktführer und Herausforderer) im Aufwärts- bzw. Abwärtstrend des Notizbuchs.
 
 Abgelegt mit dem Kreislauf in daten/kreislauf/<stand>.json (zeichen.ablegen): {"titel": Kreisläufe, "feld": je Titel
 Phase und Trade, "barometer": Hochs, Tiefs, Titel, Zirkel der Indizes}. Die Morgenmeldung (heisse) liest Feld und Rückenwind.
@@ -40,7 +40,7 @@ def _gewinne(tk):
 
 
 def lagebild_vorab(ticker_liste, prozesse=None, rw=None):
-    """Das Lagebild von heute vor dem großen Lauf (Audit 26.11.2026: eine Lage für Titel, Gruppen und Fenster): je Titel
+    """Das Marktbild von heute vor dem großen Lauf (Audit 26.11.2026: eine Lage für Titel, Gruppen und Fenster): je Titel
     nur Livermores Spalte aus den gespeicherten Tageskursen → {fuehrer, heer, ampel, kurstag}. Einmal je Kurstag
     gerechnet und abgelegt (daten/kreislauf/lagebild.json) – der Rückenwind-Lauf (Zirkel der Gruppen) und der
     Zirkel-Lauf lesen dasselbe. rw = Titel des Rückenwinds mit Klasse (sonst der gespeicherte Stand)."""
@@ -65,7 +65,7 @@ def lagebild_vorab(ticker_liste, prozesse=None, rw=None):
 
 
 def _spalte_titel(tk):
-    """Livermores Spalte eines Titels aus den gespeicherten Tageskursen (Vorlauf für das Lagebild) oder None."""
+    """Livermores Spalte eines Titels aus den gespeicherten Tageskursen (Vorlauf für das Marktbild) oder None."""
     import daten
     import livermore
     try:
@@ -74,7 +74,7 @@ def _spalte_titel(tk):
             return None
         nb = livermore.notizbuch(df.dropna(subset=["High", "Low", "Close"]))
         return nb["spalte"] if nb else None
-    except Exception:  # noqa: BLE001 – ein Titel scheitert, das Lagebild steht trotzdem
+    except Exception:  # noqa: BLE001 – ein Titel scheitert, das Marktbild steht trotzdem
         return None
 
 
@@ -101,7 +101,7 @@ def _titel(tk, start=None):
             k = None
         e = {"name": "Tag", "df": df, "atr": atr_modul.wert(df)}
         la = zonen.lage(e, ba, profil=False)
-        t = zonen.trade(e, la, ba)                          # E1–E5 oder der gefallene Anführer (02.12.2026)
+        t = zonen.trade(e, la, ba)                          # E1–E5 oder der gestürzte Spitzenreiter (02.12.2026)
         h, l = df["High"].to_numpy(float), df["Low"].to_numpy(float)
         nb_ = ba.get("nb") or {}
         feld = {"phase": la["phase"] if la else None, "lv_spalte": nb_.get("spalte"),   # Livermores Spalte = Lage
@@ -126,7 +126,7 @@ def rechnen(ticker_liste, prozesse=None, melden=print):
     import daten
     import zeichen
     beginn = time.time()
-    ampel = lagebild_vorab(ticker_liste, prozesse)["ampel"]   # das Lagebild von heute zuerst (Audit 26.11.2026): das
+    ampel = lagebild_vorab(ticker_liste, prozesse)["ampel"]   # das Marktbild von heute zuerst (Audit 26.11.2026): das
     with ProcessPoolExecutor(prozesse or max(1, (os.cpu_count() or 2) - 1)) as ex:   # Fenster der Stärke in der
         try:                                                                         # Schwäche liest es                                        # Beginn der Marktschwäche einmal für alle Titel
             start = zeichen.startdatum(daten.kurse_gespeichert(daten.INDEX), ampel)
@@ -187,14 +187,14 @@ def spalte(x):
 
 
 def _zaehlen(xs):
-    """{auf, pause, ab}: wie viele im Vormarsch (Spalte Aufwärtstrend), in der Gefechtspause, im Rückzug – dieselbe
+    """{auf, pause, ab}: wie viele aufwärts (Spalte Aufwärtstrend), in der Pause, abwärts – dieselbe
     Sprache wie der Lagebericht des Titels (livermore.lage, Micky 26.11.2026)."""
     sp = [spalte(x) for x in xs]
     return {"auf": sp.count("AT"), "pause": sum(1 for s_ in sp if s_ and s_ not in ("AT", "AB")), "ab": sp.count("AB")}
 
 
 def fuehrer(f_, rw=None):
-    """Die Spitze (Schicht 1 der Lage): die Führer – Garde und Angriff im Rückenwind – im Notizbuch → {auf, pause, ab}.
+    """Die Spitze (Schicht 1 der Lage): die Führer – Marktführer und Herausforderer im Rückenwind – im Notizbuch → {auf, pause, ab}.
     rw = Titel des Rückenwinds mit Klasse (sonst der gespeicherte Stand)."""
     import rueckenwind
     rw = rw if rw is not None else (rueckenwind.laden() or {}).get("titel") or {}
@@ -202,26 +202,26 @@ def fuehrer(f_, rw=None):
 
 
 def heer(f_):
-    """Das Heer (Schicht 2 der Lage): alle Titel des Laufs (Revier, Watchlist, Depot) im Notizbuch → {auf, pause, ab}."""
+    """Die Breite (Schicht 2 der Lage): alle Titel des Laufs (Revier, Watchlist, Depot) im Notizbuch → {auf, pause, ab}."""
     return _zaehlen(list(f_.values()))
 
 
-# ── Markt-Ampel: das Lagebild in drei Schichten (Micky 26.11.2026; Livermore las den Markt an den Führern, nie am
+# ── Markt-Ampel: das Marktbild in drei Schichten (Micky 26.11.2026; Livermore las den Markt an den Führern, nie am
 # Index – How to Trade in Stocks, Kap. I und III; Weinstein: vom Wald zu den Bäumen). Davor 25.11. das Notizbuch des
 # S&P 500, 23.–25.11. der Zirkel des Index, bis 23.11. O'Neil.
-#   Spitze (fuehrer) und Heer (heer) bestimmen nach der Mehrheit im Notizbuch, je Titel die Spalte von heute
-#   (livermore.lage: Aufwärtstrend = Vormarsch, Rally und Reaktion = Gefechtspause, Abwärtstrend = Rückzug) – keine
+#   Spitze (fuehrer) und Breite (heer) bestimmen nach der Mehrheit im Notizbuch, je Titel die Spalte von heute
+#   (livermore.lage: Aufwärtstrend = Aufwärts, Rally und Reaktion = Pause, Abwärtstrend = Abwärts) – keine
 #   eigene Prozentzahl, ungemessen:
-#   🟢 Vormarsch      in beiden mehr Titel im Vormarsch als im Rückzug
-#   🔴 Rückzug        in beiden mehr im Rückzug
-#   🟡 Gefechtspause  sonst (auch wenn Spitze und Heer uneins sind)
+#   🟢 Aufwärts      in beiden mehr Titel aufwärts als abwärts
+#   🔴 Abwärts        in beiden mehr abwärts
+#   🟡 Pause  sonst (auch wenn Spitze und Breite uneins sind)
 #   Der Durchschnitt (indizes: Notizbuch des S&P 500 und des Nasdaq) bestätigt mit ✓ (dieselbe Farbe) oder ✗.
 LIVERMORE_AMPEL = {"AT": "grün", "AB": "rot"}
-MARKT_WORT = {"grün": "Vormarsch", "gelb": "Gefechtspause", "rot": "Rückzug"}
+MARKT_WORT = {"grün": "Aufwärts", "gelb": "Pause", "rot": "Abwärts"}
 
 
 def lage_ampel(spitze, heer_):
-    """Ampel aus Spitze und Heer ({auf, ab} je Schicht) → "grün" | "gelb" | "rot"."""
+    """Ampel aus Spitze und Breite ({auf, ab} je Schicht) → "grün" | "gelb" | "rot"."""
     if not spitze or not heer_:
         return "gelb"
     if spitze["auf"] > spitze["ab"] and heer_["auf"] > heer_["ab"]:
@@ -232,15 +232,15 @@ def lage_ampel(spitze, heer_):
 
 
 def livermore_ampel(df):
-    """Livermores Frontbericht eines Index aus Tageskerzen → "grün" | "gelb" | "rot"; ohne Notizbuch "gelb"."""
+    """Livermores Notizbuch-Bericht eines Index aus Tageskerzen → "grün" | "gelb" | "rot"; ohne Notizbuch "gelb"."""
     import livermore
     nb = livermore.notizbuch(df.dropna(subset=["High", "Low", "Close"]))
     return LIVERMORE_AMPEL.get((nb or {}).get("spalte"), "gelb")
 
 
 def markt():
-    """Die eine Markt-Ampel aus dem letzten Zirkel-Lauf (Lagebild in drei Schichten) → {ampel, wort, fuehrer, heer,
-    indizes (je mit bestaetigt ✓/✗), hochs, tiefs} oder None (ältere Läufe ohne das Heer)."""
+    """Die eine Markt-Ampel aus dem letzten Zirkel-Lauf (Marktbild in drei Schichten) → {ampel, wort, fuehrer, heer,
+    indizes (je mit bestaetigt ✓/✗), hochs, tiefs} oder None (ältere Läufe ohne die Breite)."""
     b = barometer()
     if not b.get("heer") or not b.get("fuehrer"):
         return None
@@ -268,7 +268,7 @@ def barometer():
 
 
 def trade_wort(f):
-    """Trade eines Titels aus dem Feld in Worten ohne Stufe: „E2 Enge“ oder „🐻 Gefallener Anführer · Tag 2 von 5“;
+    """Trade eines Titels aus dem Feld in Worten ohne Stufe: „E2 Enge“ oder „🐻 Gestürzter Spitzenreiter · Tag 2 von 5“;
     ohne Trade "" (Läufe vor dem 02.12.2026 mit alten Setups ebenfalls ""). Mit Stufe: einstieg_wort."""
     import einstieg
     import zonen
@@ -296,7 +296,7 @@ def stufe(tk, t, rw=None, steigt=None):
 
 
 def einstieg_wort(tk, t, rw=None, steigt=None):
-    """„🟢 E2 Enge“ für einen Titel (Stufe aus Rückenwind und Gelände) oder „🐻 Gefallener Anführer · Tag 2 von 5“."""
+    """„🟢 E2 Enge“ für einen Titel (Stufe aus Rückenwind und Grundtrend) oder „🐻 Gestürzter Spitzenreiter · Tag 2 von 5“."""
     import einstieg
     if not t:
         return ""
@@ -310,7 +310,7 @@ def einstieg_wort(tk, t, rw=None, steigt=None):
     zusatz = (" · 🤝 Übernahme? – Kurs festgenagelt" if x_.get("uebernahme") else
               " · ↘ an der 50er" if u.get("an50") and not u.get("heute") else
               " · ⚠️ überdehnt" if u.get("stand") in ("über", "wirkt") else "")
-    rueck = " · 🚩 Rückeroberung" if t.get("rueck") else ""                      # einstieg28.py (04.12.2026)
+    rueck = " · 🚩 Rückgewinn" if t.get("rueck") else ""                      # einstieg28.py (04.12.2026)
     zt = einstieg.zahlen_luecke(x_)                                              # 📅 Lückenrisiko (einstieg29.py)
     zahlen = f" · 📅 Zahlen in {zt} T – Lückenrisiko" if zt is not None else ""
     return f'{einstieg.STUFE[s_[0]]} {t["name"]}{rueck}{zusatz}{zahlen}'
@@ -347,12 +347,12 @@ def dreifach(tk, t, rw=None):
     return "▲▲▲" if rueckenwind.dreifach(rw.get(tk)) else ""
 
 
-GELAENDE_KORREKTUR = (10.0, 20.0)   # Short-Gelände: S&P 500 10–20 % unter dem 52-Wochen-Hoch (robust 30.11.2026)
+GELAENDE_KORREKTUR = (10.0, 20.0)   # Short-Umfeld: S&P 500 10–20 % unter dem 52-Wochen-Hoch (robust 30.11.2026)
 
 
 def short_gelaende(idx=None):
-    """Gelände für Short (Tag): (Ampel, Wort, Abstand des S&P 500 zum 52-Wochen-Hoch in %) oder None. 🟢 nur in der
-    Korrektur (10–20 % darunter) – dort war der gefallene Anführer im Plus (+0,136 R nach 5 Tagen, vor allem 2022);
+    """Umfeld für Short (Tag): (Ampel, Wort, Abstand des S&P 500 zum 52-Wochen-Hoch in %) oder None. 🟢 nur in der
+    Korrektur (10–20 % darunter) – dort war der gestürzte Spitzenreiter im Plus (+0,136 R nach 5 Tagen, vor allem 2022);
     darüber steigt der Markt (kein gemessener Vorteil), darunter ist es zu spät (tiefer Bärenmarkt, alle Fassungen im Minus)."""
     if idx is None:
         import daten
@@ -365,7 +365,7 @@ def short_gelaende(idx=None):
     if ab < lo:
         return "🔴", "Markt nahe am Hoch – Short ohne gemessenen Vorteil", ab
     if ab <= hi:
-        return "🟢", "Markt in der Korrektur – Gelände für Short", ab
+        return "🟢", "Markt in der Korrektur – Umfeld für Short", ab
     return "🔴", "tiefer Bärenmarkt – Short kommt zu spät", ab
 
 
@@ -373,7 +373,7 @@ def heisse():
     """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E7 am letzten
     Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach
     Klasse (einstieg24.py, 04.12.2026); Short =
-    gefallener Anführer (Tag 1–5), Rückzug zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
+    gestürzter Spitzenreiter (Tag 1–5), Nachzügler zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
     Plan (Einstieg am Schluss, Stopp 3 ATR, Risiko). Seit 04.12.2026 ohne Grenze (Micky: „warum nur 10?“ – vorher 5 + 5):
     alle 🟢 und 🟡 einzeln, ⚪ (ohne gemessenen Vorteil) als Zahl mit Verweis auf die Seite Kandidaten · Einstiege; Short seit
     09.12.2026 nur „heute Einstieg“ einzeln (Micky), die laufenden (Tag 1–4 von 5) als Zahl.
@@ -415,10 +415,10 @@ def heisse():
     mk = einstieg.markt()
     sb = gw.get("schub")
     zeilen = [f"{mk['zeichen']} Marktphase (Tag): {mk['name']}" if mk else "Marktphase unbekannt – keine Kurse"] + \
-             ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Gelände gemessen {_m('schub')}"] if sb else []) + \
+             ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Grundtrend gemessen {_m('schub')}"] if sb else []) + \
              ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E7 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Kandidaten · Einstiege"] if ohne else []) + \
-             ([zeile(tk, "🐻") for tk in kurz] or ["🐻 Short: heute kein neuer gefallener Anführer"]) + \
+             ([zeile(tk, "🐻") for tk in kurz] or ["🐻 Short: heute kein neuer gestürzter Spitzenreiter"]) + \
              ([f"🐻 + {laufen} Short aus den Vortagen (Tag 1–{zonen.SHORT_FRIST - 1} von {zonen.SHORT_FRIST}) – Seite Kandidaten · Einstiege"]
               if laufen else [])
     zeilen += ueberdehnung_meldung(rw)
@@ -427,7 +427,7 @@ def heisse():
 
 def ueberdehnung_meldung(rw=None):
     """Morgenmeldung „🌡️ Überdehnung“ (Micky 03.12.2026): überdehnte Titel, die heute an der 50er schließen (höchstens
-    1 ATR darüber) oder sie zum ersten Mal berühren (normalisiert). Einzeln: Garde, Angriff, Watchlist und Trade – nur dort
+    1 ATR darüber) oder sie zum ersten Mal berühren (normalisiert). Einzeln: Marktführer, Herausforderer, Watchlist und Trade – nur dort
     ist der Kauf an der 50er gemessen besser als ein beliebiger Tag (einstieg18); die übrigen als Zahl. → Zeilen."""
     import daten
     import rueckenwind
@@ -451,5 +451,5 @@ def ueberdehnung_meldung(rw=None):
                       + (" · ◆/🎯" if tk in eigen else ""))
     rest = len(treffer) - len(einzeln)
     if rest:
-        zeilen.append(f"+ {rest} weitere – Seite Kandidaten · Einstiege (↘ An der 50er)")   # 06.12.2026: Block auf Truppen gibt es nicht mehr
+        zeilen.append(f"+ {rest} weitere – Seite Kandidaten · Einstiege (↘ An der 50er)")   # 06.12.2026: Block auf Rangliste gibt es nicht mehr
     return zeilen

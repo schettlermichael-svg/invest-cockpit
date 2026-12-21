@@ -60,7 +60,7 @@ def rechnen(tk, laufend=False, abruf=True):
     rs = {"Woche": {"index": index, "sektor": sektor}, "Tag": {"index": index, "sektor": sektor},
           **{n: {"index": _stunde_bezug("SPY", n), "sektor": _stunde_bezug(etf, n) if etf else None}
              for n in tiefe.INTRADAY}}
-    f = zonen.fuehrte(ebenen)                       # Trade: E1–E5 oder der gefallene Anführer (02.12.2026)
+    f = zonen.fuehrte(ebenen)                       # Trade: E1–E5 oder der gestürzte Spitzenreiter (02.12.2026)
     cmf = tiefe.cmf(df)["wert"]
     return {"tk": tk, "df": df, "ebenen": ebenen, "fuehrte": f, "cmf": cmf,
             "laufend": bool(df.attrs.get("laufend")), "rs": rs}
@@ -83,7 +83,7 @@ def _stunde_bezug(symbol, ebene="Stunde"):
 
 def _setup_html(r):
     """Der Einstieg in Zeilen (02.12.2026): Stufe mit Grund, Position (Kauf am Schluss, Stopp 3 ATR, Stückzahl aus dem
-    Risiko je Trade), Abstand zum Stopp, ▲▲▲; der gefallene Anführer mit Frist und Gelände –
+    Risiko je Trade), Abstand zum Stopp, ▲▲▲; der gestürzte Spitzenreiter mit Frist und Umfeld –
     oder "" ohne Trade."""
     tr = r["fuehrte"]["trade"]
     if not tr:
@@ -97,23 +97,23 @@ def _setup_html(r):
         return f" → {n} Stück" if n is not None else ""
     konto = "" if depot.laden().get("konto") else " · Stückzahl: Kontostand fehlt (Seite Depot, ⚙ Konto und Risiko)"
     z = []
-    if tr["art"] == "anfuehrer":                   # Short: gefallener Anführer, eine Position, kurz (Micky 30.11.2026)
+    if tr["art"] == "anfuehrer":                   # Short: gestürzter Spitzenreiter, eine Position, kurz (Micky 30.11.2026)
         z.append(f'<span title="Gemessen 30.11.2026: der Ausstieg am Schluss von Tag {_s("short")} schlägt Ausverkauf, Gegenbewegung '
-                 f'und 20-Tage-Linie; länger halten kostet, weil die Gegenoffensive meist früher kommt.">'
+                 f'und 20-Tage-Linie; länger halten kostet, weil die Gegenbewegung meist früher kommt.">'
                  f'<b>Position</b> Einstieg {zahl(tr["einstieg"])} · Stopp über dem Erholungshoch {zahl(tr["stopp"])}'
                  f'{_st(tr["einstieg"], tr["stopp"])} · <b>raus am Schluss {tr["frist"]}</b> '
                  + (f'(Tag {tr["frist_tag"]} von 5)' if tr.get("frist_tag") else "(heute Einstieg)") + '</span>')
         z.append(f'Abstand zum Stopp: {tr["ampel"]} {zahl(tr["risiko"], 1)} %' + konto)
         ge = zirkel.short_gelaende()
         if ge:
-            z.append(f'<span style="color:{GRUEN if ge[0] == "🟢" else ROT}">{ge[0]} Gelände: {t(ge[1])} '
+            z.append(f'<span style="color:{GRUEN if ge[0] == "🟢" else ROT}">{ge[0]} Umfeld: {t(ge[1])} '
                      f'(S&P 500 {zahl(ge[2], 1)} % unter dem Hoch; im Plus nur in der Korrektur, 10–20 %)</span>')
     else:
         s_ = zirkel.stufe(r["tk"], tr)
         if s_:
             farbe = {"voll": GRUEN, "schwach": GELB, "ohne": TEXT_3}[s_[0]]
             gem = " · ".join(f'{einstieg.EINSTIEGE[a_][0]} +{zahl(einstieg.EINSTIEGE[a_][2], 2)} R' for a_ in tr.get("arten") or [tr["art"]])
-            z.append(f'<span style="color:{farbe}" title="Gemessen (Truppe der damaligen Messung: Kraft, Gelände steigt, Rang ≥ 90; 70 Tage, Stopp '
+            z.append(f'<span style="color:{farbe}" title="Gemessen (Spitzengruppe der damaligen Messung: Kraft, Grundtrend steigt, Rang ≥ 90; 70 Tage, Stopp '
                      f'3 ATR, Gewinne bei 10 R gekappt): {t(gem)} – beliebiger Tag derselben Gruppe +0,38 R">'
                      f'<b>{einstieg.STUFE[s_[0]]} {t(tr["name"])}</b> – {t(s_[1])}</span>')
         z.append(f'<span title="Kauf am Schluss des Signaltags, Stopp {_s("stopp")} ATR darunter (gemessen 2–3 ATR am besten, Micky '
@@ -133,7 +133,7 @@ def _marke(text, farbe, grund=""):
 
 
 def _urteil(r, be):
-    """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Gelände, Truppe mit Rang und der Einstieg des Tages als
+    """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Grundtrend, Spitzengruppe mit Rang und der Einstieg des Tages als
     drei Marken; der Plan steht seit 03.12.2026 nur noch in Karte 3 am Chart. Die Einigkeit der Ebenen ist seit
     04.12.2026 nicht mehr im Urteil (ungemessen)."""
     import einstieg
@@ -150,13 +150,13 @@ def _urteil(r, be):
     kraft = kl in rueckenwind.ANGRIFF_KLASSEN
     rang = x.get("rang")
     voll = rang is not None and rang >= einstieg.RANG_VOLL
-    m_k = _marke((f"{kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Truppe")
+    m_k = _marke((f"{kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Spitzengruppe")
                  + (f" · Rang {rang}" if rang is not None else ""),
                  GRUEN if kraft and voll else GELB if kraft else TEXT_2,
-                 f"Truppe Kraft = Klasse 1 Garde oder 2 Angriff; volle Stufe ab Rang {einstieg.RANG_VOLL}, darunter schwächer "
+                 f"Spitzengruppe Kraft = Klasse 1 Marktführer oder 2 Herausforderer; volle Stufe ab Rang {einstieg.RANG_VOLL}, darunter schwächer "
                  f"(einstieg24)")
     if tr and tr["art"] == "anfuehrer":
-        m_e = _marke(f'{tr["zeichen"]} {tr["name"]} short', ROT, "gefallener Anführer: Stufe 4, Erholung scheitert an der fallenden Linie")
+        m_e = _marke(f'{tr["zeichen"]} {tr["name"]} short', ROT, "gestürzter Spitzenreiter: Stufe 4, Erholung scheitert an der fallenden Linie")
     elif tr:
         s_ = zirkel.stufe(r["tk"], tr, steigt=steigt)
         m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
@@ -174,7 +174,7 @@ NAECHSTE = 2                                        # „Als Nächstes“ zeigt 
 
 def einstieg_karten(r):
     """Drei Karten über dem Chart (Micky 03.12.2026, Form wie der erste Entwurf, Inhalt nach E1–E5): 1 · Wo stehe ich?
-    (Gelände, Truppe, Rang, Lage) · 2 · Wie nah ist ein Einstieg? (je E1–E5 die Zahl dahinter) · 3 · Plan. Ebene Tag."""
+    (Grundtrend, Spitzengruppe, Rang, Lage) · 2 · Wie nah ist ein Einstieg? (je E1–E5 die Zahl dahinter) · 3 · Plan. Ebene Tag."""
     import einstieg
     import livermore
     import rs as rs_mod
@@ -194,19 +194,19 @@ def einstieg_karten(r):
     lage_g = (f'S&amp;P 500 {zahl(gw["kurs"])} {"über" if gw["kurs"] > gw["linie"] else "unter"} seiner 200er '
               f'{zahl(gw["linie"])}, die {"steigt" if gw["linie"] > gw["linie_vor"] else "fällt"}' if gw.get("linie") else
               "Regel: S&amp;P 500 über steigender 200er") + (" · ⚡ Schubphase" if gw.get("schub") else "") + \
-        "".join(f" · Wächter {nm} laut" for k_, nm in (("zins", "Zinsdruck"), ("arbeit", "Arbeitsmarkt"))
+        "".join(f" · Warnsignal {nm} laut" for k_, nm in (("zins", "Zinsdruck"), ("arbeit", "Arbeitsmarkt"))
                 if ((mk.get("waechter") or {}).get(k_) or {}).get("laut") and mk.get("phase") != "surfen")
     k1 = [f'<b style="color:{GRUEN if steigt else ROT}">{mk.get("zeichen", "")} {t(mk.get("name", "Marktphase unbekannt").split(" – ")[0])} '
           f'{"✓" if steigt else "✗"}</b> '
           f'<span style="color:{TEXT_3}">({lage_g})</span>',
-          f'Truppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
+          f'Spitzengruppe <b>{f"{kl} · {rueckenwind.KLASSEN[kl - 1]}" if kl else "–"}</b>'
           + (" ✓" if kl in rueckenwind.ANGRIFF_KLASSEN else f' <span style="color:{TEXT_3}">(Kraft = 1–2)</span>'),
           (f'Rang <b>{x["rang"]}</b>' + (" ✓" if x["rang"] >= einstieg.RANG_VOLL else "")
            + f' <span style="color:{TEXT_3}">(volle Stufe ab {einstieg.RANG_VOLL})</span>')
           if x.get("rang") is not None else "Rang –",
           f'Lage {ampel} {t(wort)}']
-    if livermore.rueckeroberung(df):                                       # 🚩 Rückeroberung (einstieg28, 04.12.2026)
-        k1.append(f'<b style="color:{GRUEN}">🚩 Rückeroberung</b> – die Front ist gefallen, eine ältere Stellung steht noch '
+    if livermore.rueckeroberung(df):                                       # 🚩 Rückgewinn (einstieg28, 04.12.2026)
+        k1.append(f'<b style="color:{GRUEN}">🚩 Rückgewinn</b> – das Wendehoch ist gefallen, ein älterer Wendepunkt steht noch '
                   f'darüber · mit E2, E5 oder E6 gemessen {_m("rueck")}')
     if rueckenwind_seite.uebernahme_text(x):                          # 🤝 bestätigt (SEC, 20.12.2026)
         k1.append(f'<b style="color:{ROT}">{t(rueckenwind_seite.uebernahme_text(x))}</b> – der Kurs hängt am Angebotspreis; '
@@ -369,8 +369,8 @@ def einstieg_karten(r):
               f'{df.index[-1]:%d.%m.%Y}</div>')
 
 
-EBENE_TITEL = {"Woche": "Woche · das große Bild", "Tag": "Tag · das Schlachtfeld",
-               "4 Stunden": "4 Stunden · die Fronten verschieben sich", "Stunde": "Stunde · wo der nächste Schuss fällt"}
+EBENE_TITEL = {"Woche": "Woche · das große Bild", "Tag": "Tag · die Hauptströmung",
+               "4 Stunden": "4 Stunden · die Strömung dreht", "Stunde": "Stunde · wo der Hai zuschlägt"}
 
 
 def _ebene_html(n, b):
@@ -385,7 +385,7 @@ def _ebene_html(n, b):
 
 
 def _beobachten_html(r):
-    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E7, Short der gefallene Anführer."""
+    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E7, Short der gestürzte Spitzenreiter."""
     import bericht
     bo = bericht.beobachten(r, r["fuehrte"]["trade"])
     spalten = (("🔔 Long beobachten · Linien der Einstiege", GRUEN, bo["long"]),
@@ -422,12 +422,12 @@ def _key_price(r):
     if not (kp and kp["nb"] and nb):
         return ""
     gleich = kp["nb"].get("trend") == nb.get("trend")
-    return (f'🔑 Key Price (Karte, kein Befehl: bestätigt {_m("key_price")}, 3 von 4) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
+    return (f'🔑 Key Price (Hinweis, kein Signal: bestätigt {_m("key_price")}, 3 von 4) mit {kp["schwester"]} ({kp["branche"]}): {livermore.spalte_text(kp["nb"])} · '
             + ("✓ bestätigt den Trend" if gleich else "✗ bestätigt den Trend nicht – vielleicht ein Einzelfall"))
 
 
 def _story_html(r):
-    """Story und Strömung: die Fragen des Rückenwinds (Kraft, Nachschub; Fundament seit 03.12.2026 entfernt) mit allen ihren Zeilen, das
+    """Story und Strömung: die Fragen des Rückenwinds (Kraft, Geldfluss; Fundament seit 03.12.2026 entfernt) mit allen ihren Zeilen, das
     Geld des Titels (CMF 20), der Zirkel und der Key Price in je einer Zeile."""
     import rueckenwind_seite
     import tiefe
@@ -461,15 +461,15 @@ def _block(inhalt):
 
 def lagebericht(r):
     """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM; seit 04.12.2026 verschlankt): Urteil mit dem
-    Einstieg, je Ebene eine kurze Karte (Kerze mit Datum, Lage, Kanten, nächste Stellung – Karte, kein Befehl), 🔔 Beobachten
-    aus unserem System (Linien der Einstiege, gefallener Anführer), Story und Strömung. Dieselben Regeln auf jeder Ebene
+    Einstieg, je Ebene eine kurze Karte (Kerze mit Datum, Lage, Kanten, nächster Wendepunkt – Hinweis, kein Signal), 🔔 Beobachten
+    aus unserem System (Linien der Einstiege, gestürzter Spitzenreiter), Story und Strömung. Dieselben Regeln auf jeder Ebene
     (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich. Die Leiter daneben ist seit 04.12.2026 entfernt
-    (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“: Decke, Front, Boden, Unterkante stehen im Chart)."""
+    (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“: Decke, Wendehoch, Boden, Unterkante stehen im Chart)."""
     import bericht
     be = bericht.alle(r)
     ebenen_ = "".join(_ebene_html(n, b) for n, b in be.items())
-    mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Karte, kein '
-             f'Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt ({_m("lage_auf")}) und 🚩 Rückeroberung ({_zahl(_V["rueck"]["mit"], True)}) – Front, Kanten und Livermores Einstieg ohne Vorteil</div>'
+    mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Hinweis, kein '
+             f'Signal – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt ({_m("lage_auf")}) und 🚩 Rückgewinn ({_zahl(_V["rueck"]["mit"], True)}) – Wendehoch, Kanten und Livermores Einstieg ohne Vorteil</div>'
              f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>')
     return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(r)) + _block(_story_html(r)))
 
@@ -501,7 +501,7 @@ def seite_zonen(tk, laufend=False, _stand=None):
 
 
 # ── Schrank (06.11.2026, seit 22.11.2026 für diese Titelseite): der Nachtlauf baut die Titelseiten der Rückenwind-Titel
-# in Garde, Angriff und Vorhut und der Watchlist vor und legt sie ab, damit ein Klick sofort öffnet. Gültig, solange
+# in Marktführer, Herausforderer und Frühstarter und der Watchlist vor und legt sie ab, damit ein Klick sofort öffnet. Gültig, solange
 # danach weder Programm noch Depot geändert wurden und höchstens 30 Stunden; „Kurse aktualisieren“ rechnet neu.
 ABLAGE = os.path.join(HIER, "..", "daten", "schrank")
 ALTER_MAX = 30 * 3600            # abgelegte Seiten gelten höchstens 30 Stunden (der Nachtlauf baut sie täglich neu)
@@ -567,7 +567,7 @@ def abgelegt(tk):
 def chart(r, ebene, gd=(), position=None):
     """Kanalchart einer Ebene aus der Rechnung von seite_zonen (seit 05.12.2026 alle Ebenen, Entwurf 5: Kanal und
     Durchschnitte; kanalchart) mit Mickys eigenen Ankern (anker_laden). position = die gehaltene Position (Depot-Seite)
-    – dann zeichnet der Tag ihre Linien statt des Plans eines neuen Einstiegs. Der alte Zonenchart (Spanne, Front,
+    – dann zeichnet der Tag ihre Linien statt des Plans eines neuen Einstiegs. Der alte Zonenchart (Spanne, Wendehoch,
     Pivotal Points, Zeichenleiste) ist entfallen."""
     import kanalchart
     tag = ebene == "Tag"

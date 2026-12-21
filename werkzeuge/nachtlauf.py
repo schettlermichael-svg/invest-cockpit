@@ -13,7 +13,7 @@ Schritte (jeder für sich abgesichert; scheitert einer, laufen die übrigen weit
   4. Tageskurse aller Titel (Revier, Watchlist, Positionen, Gesamtmarkt) und Wechselkurse (Yahoo)
   5. samstags (nach dem Freitag) Revier-Pflege; TradingView-Kennzahlen (Screener-Schnittstelle, ohne Login)
   6. Rückenwind, Zirkel (Kreislauf, Einstiege E1–E5, Hochs/Tiefs je Titel; löst am 22.11.2026 den
-     Kartentisch ab), Lage (Seite Lage), Schrank; danach die Morgenmeldung (Einstiege E1–E5, gefallener Anführer)
+     Kartentisch ab), Lage (Seite Lage), Schrank; danach die Morgenmeldung (Einstiege E1–E5, gestürzter Spitzenreiter)
   7. Datenstand-Wache: Kurstag jedes Teils ins Protokoll (rot, wenn sie verschiedene Tage haben)
   8. Massive-Durchgänge für Lücken der
      30-Minuten-Kerzen bis 11:30 Uhr (Erstbefüllung, neue Titel)
@@ -129,7 +129,7 @@ def main():
         b_ = z_["barometer"]
         sp, he = b_.get("fuehrer") or {}, b_.get("heer") or {}
         ampel = (f"Lage {zirkel.MARKT_WORT[zirkel.lage_ampel(sp, he)]}: Spitze {sp.get('auf')}↑ {sp.get('ab')}↓ · "
-                 f"Heer {he.get('auf')}↑ {he.get('ab')}↓")
+                 f"Breite {he.get('auf')}↑ {he.get('ab')}↓")
         return f"{z_['titel']} Titel, {z_['trades']} mit Einstieg · {b_['hochs']} Hochs, {b_['tiefs']} Tiefs · {ampel}"
 
     def revier():
@@ -156,7 +156,7 @@ def main():
         return f"Stand {e['stand']}: " + ", ".join(f"{k} {n.get(i, 0)}" for i, k in enumerate(rueckenwind.KLASSEN, 1))
 
     def schrank():
-        """Titelseiten der Rückenwind-Titel in Garde, Angriff und Vorhut und der Watchlist vorbauen (09.11.2026), damit
+        """Titelseiten der Rückenwind-Titel in Marktführer, Herausforderer und Frühstarter und der Watchlist vorbauen (09.11.2026), damit
         jeder Klick aus Rückenwind sofort öffnet."""
         from concurrent.futures import ProcessPoolExecutor
         import zonenseite
@@ -233,7 +233,7 @@ QUELLEN_DATENSTAND = {                       # Teil der App → woher sein Kurst
     "Yahoo-Tageskurse": "Charts, Zirkel, Einstiege, Morgenmeldung",
     "Indizes (SPY, QQQ)": "Markt-Ampel (Zirkel der Indizes)",
     "Marktdaten (Sektor-ETFs)": "Pendel, Sektor-Rotation, Wirtschaftswetter (Yahoo)",
-    "Rückenwind": "Schlachtordnung, Geldfluss, dreifacher Rückenwind",
+    "Rückenwind": "Rangordnung, Geldfluss, dreifacher Rückenwind",
     "Zirkel": "Kreislauf, Einstiege, Hochs/Tiefs der Markt-Ampel",
 }
 
@@ -393,7 +393,7 @@ def _gross_laeuft():
 
 
 def schrank_liste():
-    """Die Titel des Schranks: Rückenwind in Garde, Angriff und Vorhut und die Watchlist, Watchlist zuerst, nur die
+    """Die Titel des Schranks: Rückenwind in Marktführer, Herausforderer und Frühstarter und die Watchlist, Watchlist zuerst, nur die
     nicht frisch abgelegten."""
     import rueckenwind
     import watchlists

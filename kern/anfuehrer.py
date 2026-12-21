@@ -1,16 +1,16 @@
-"""Die Liste der Anführer als Markt-Ampel (Micky 05.12.2026, nach Martin Luk; gemessen einstieg38.py). Ebene Tag.
+"""Die Liste der Spitzenreiter als Markt-Ampel (Micky 05.12.2026, nach Martin Luk; gemessen einstieg38.py). Ebene Tag.
 
   Liste     die 100 Titel des Reviers mit der höchsten Rendite über 22 Tage, gebildet vor 10 Handelstagen (die
-            Anführer von gestern) – Luks Scanner: ADR 20 ≥ 5 %, Dollar-Umsatz 20 Tage ≥ 50 Mio $; hat er weniger als
+            Spitzenreiter von gestern) – Luks Scanner: ADR 20 ≥ 5 %, Dollar-Umsatz 20 Tage ≥ 50 Mio $; hat er weniger als
             50 Titel, gilt die weite Fassung (ADR ≥ 4 %, Umsatz ≥ 10 Mio $) wie in der Messung.
   krank     Anteil der Liste mit Schluss heute unter dem EMA 20.
-  Ampel     🟢 unter 30 % krank · 🟡 30–50 % · 🔴 über 50 %. einstieg38 (alte Einstiege): Truppe 🟢 +1,00 gegen +0,75 R,
-            30–50 % +0,45 R. einstieg47 (06.12.2026, E1–E7 von heute, Kraft mit Rang ≥ 70, steigendes Gelände): 🟢 +1,11 ·
-            🟡 +1,02 · 🔴 +0,69 R, je 4 von 4; ohne steigendes Gelände tragen sie auch bei 🟢 nicht.
-  Feedback  Anteil der Einstiege mit voller Stufe (Truppe) der letzten 20 Handelstage aus dem Vorwärts-Protokoll, die
+  Ampel     🟢 unter 30 % krank · 🟡 30–50 % · 🔴 über 50 %. einstieg38 (alte Einstiege): Spitzengruppe 🟢 +1,00 gegen +0,75 R,
+            30–50 % +0,45 R. einstieg47 (06.12.2026, E1–E7 von heute, Kraft mit Rang ≥ 70, steigender Grundtrend): 🟢 +1,11 ·
+            🟡 +1,02 · 🔴 +0,69 R, je 4 von 4; ohne steigenden Grundtrend tragen sie auch bei 🟢 nicht.
+  Feedback  Anteil der Einstiege mit voller Stufe (Spitzengruppe) der letzten 20 Handelstage aus dem Vorwärts-Protokoll, die
             bis heute am Anfangsstopp ausgestoppt sind; ab 40 % Warnung (einstieg38: dann −0,19 R, 0 von 4; selten).
             Erst ab 10 Einstiegen im Fenster.
-Die alte Markt-Ampel (Spitze und Heer im Notizbuch, zirkel.markt) bleibt als Beschreibung – gemessen ohne Vorteil
+Die alte Markt-Ampel (Spitze und Breite im Notizbuch, zirkel.markt) bleibt als Beschreibung – gemessen ohne Vorteil
 (einstieg27); sie bestimmt weiter nur das Fenster der Korrektur (zeichen.korrekturfenster).
 """
 import numpy as np

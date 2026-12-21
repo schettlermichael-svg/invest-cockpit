@@ -29,10 +29,10 @@ import pandas as pd
 
 from masse import NOTIZBUCH_MIN, SCHWUNG  # noqa: E402  Livermores ~6 Punkte = 2 × ATR – dieselbe Zahl wie die Wendepunkte (vcp_zone.GROB)
 BESTAETIGUNG = 1.0        # Livermores ~3 Punkte = 1 × ATR
-STELLUNG_JAHRE = 2        # Stellungen: stehende Pivotal Points der letzten 2 Jahre (so weit reichen die Massive-Tage der
-                          # Liste – Titelseite, Chart, Liste und Zeichen sehen dieselben Stellungen)
-STELLUNG_ATR = 0.5        # Pivotal Points innerhalb ½ ATR sind eine Stellung (Gewicht = wie viele dort stehen)
-ABPRALL_ATR = 0.25        # Abpraller: ein Docht kommt bis ¼ ATR an die Stellung, der Schluss bleibt auf seiner Seite
+STELLUNG_JAHRE = 2        # Wendepunkte: stehende Pivotal Points der letzten 2 Jahre (so weit reichen die Massive-Tage der
+                          # Liste – Titelseite, Chart, Liste und Zeichen sehen dieselben Wendepunkte)
+STELLUNG_ATR = 0.5        # Pivotal Points innerhalb ½ ATR sind ein Wendepunkt (Gewicht = wie viele dort stehen)
+ABPRALL_ATR = 0.25        # Abpraller: ein Docht kommt bis ¼ ATR an den Wendepunkt, der Schluss bleibt auf seiner Seite
 SPALTEN = {"SE": "Sekundäre Erholung", "NE": "Natürliche Erholung", "AT": "Aufwärtstrend",
            "AB": "Abwärtstrend", "NR": "Natürliche Reaktion", "SR": "Sekundäre Reaktion"}
 REIHE = ("SE", "NE", "AT", "AB", "NR", "SR")                  # Reihenfolge der Spalten im Buch
@@ -200,7 +200,7 @@ def spanne(nb, n=None):
     """Livermores Spanne am Ende der Zeile n − 1 (Micky 25.11.2026: streng nach Livermore) → {oben, unten, trend,
     spalte} oder None: oben = der letzte Pivotal Point oben (aus Aufwärtstrend oder natürlicher Erholung), unten = der
     letzte Pivotal Point unten (aus Abwärtstrend oder natürlicher Reaktion) – die beiden Linien, die Livermore im
-    Notizbuch beobachtet. Die Front ist der Pivotal Point oben (Regel 5a, 6d). Ohne Pivotal Point oben: None."""
+    Notizbuch beobachtet. Das Wendehoch ist der Pivotal Point oben (Regel 5a, 6d). Ohne Pivotal Point oben: None."""
     if not nb:
         return None
     n = len(nb["je_tag"]) if n is None else n
@@ -221,8 +221,8 @@ def offene(df, nb=None):
     """Livermores Pivotal Points, die noch stehen (Micky 25.11.2026): durchbrochen ist ein Punkt erst, wenn ein
     Schluss BESTAETIGUNG × ATR (Livermores ~3 Punkte, Regel 10) jenseits liegt – oben darüber, unten darunter; ein
     Schluss knapp jenseits oder ein Ausflug im Tagesverlauf zählt nicht. Nur die letzten STELLUNG_JAHRE Jahre.
-    → [Pivotal Point] in der Reihenfolge des Notizbuchs – die eine Quelle aller Stellungen der App (Micky 26.11.2026:
-    ein Heer, eine Sprache, eine Rechnung)."""
+    → [Pivotal Point] in der Reihenfolge des Notizbuchs – die eine Quelle aller Wendepunkte der App (Micky 26.11.2026:
+    ein Breite, eine Sprache, eine Rechnung)."""
     import vcp_zone
     nb = nb or notizbuch(df)
     if not nb:
@@ -236,16 +236,16 @@ def offene(df, nb=None):
 def steht(c, a, p_):
     """Regel 1 der Systemseite (2b): ein Pivotal Point steht, bis ein Schluss BESTAETIGUNG × ATR jenseits liegt (oben
     darüber, unten darunter). c, a = Schlüsse und ATR als Arrays über dieselben Kerzen wie das Notizbuch. Die eine
-    Rechnung für Front, Unterkante und Stellungen (offene, vcp_zone.zone)."""
+    Rechnung für Wendehoch, Unterkante und Wendepunkte (offene, vcp_zone.zone)."""
     c_, a_ = c[p_["i"] + 1:], a[p_["i"] + 1:]
     weg = c_ > p_["preis"] + BESTAETIGUNG * a_ if p_["art"] == "hoch" else c_ < p_["preis"] - BESTAETIGUNG * a_
     return not weg.any()
 
 
 def rueckeroberung(df, nb=None):
-    """🚩 Rückeroberung (Micky 04.12.2026, einstieg27/28.py): die Front (letzter Pivotal Point oben) ist gefallen –
-    ein Schluss 1 ATR darüber –, aber eine ältere Stellung der letzten STELLUNG_JAHRE Jahre steht noch über dem Kurs:
-    der Titel holt sich Gelände zurück, das er schon einmal gehalten hat. Gemessen an E1–E7 der Truppe (Kronleuchter-
+    """🚩 Rückgewinn (Micky 04.12.2026, einstieg27/28.py): das Wendehoch (letzter Pivotal Point oben) ist gefallen –
+    ein Schluss 1 ATR darüber –, aber ein älterer Wendepunkt der letzten STELLUNG_JAHRE Jahre steht noch über dem Kurs:
+    der Titel holt sich Niveau zurück, das er schon einmal gehalten hat. Gemessen an E1–E7 der Spitzengruppe (Kronleuchter-
     Exit): mit +1,28 R gegen +0,69 R ohne, 4 von 4 Abschnitten; trägt in E2 (+2,12 gegen +0,85), E6 (+1,34 gegen +0,74)
     und E5 (+1,14 gegen +0,63), nicht in E1, E3, E4. → bool."""
     nb = nb or notizbuch(df)
@@ -260,9 +260,9 @@ def rueckeroberung(df, nb=None):
 
 
 def front(df, nb=None):
-    """Die Frontkarte (Micky 26.11.2026): Livermores stehende Pivotal Points nach Rang → {offen: [alle stehenden],
-    stark: {(i, art)}, oben, unten (die Front = Spanne, sofern sie steht), ziel (nächste stehende Stellung über dem
-    Kurs außer der Front), boden (nächste darunter), kurs} oder None ohne Notizbuch."""
+    """Die Kantenkarte (Micky 26.11.2026): Livermores stehende Pivotal Points nach Rang → {offen: [alle stehenden],
+    stark: {(i, art)}, oben, unten (das Wendehoch = Spanne, sofern sie steht), ziel (nächster stehender Wendepunkt über dem
+    Kurs außer dem Wendehoch), boden (nächste darunter), kurs} oder None ohne Notizbuch."""
     nb = nb or notizbuch(df)
     if not nb:
         return None
@@ -282,7 +282,7 @@ def front(df, nb=None):
 
 
 def stellungen(df, nb=None, je_seite=None):
-    """Die Stellungen über und unter dem Kurs – dieselbe Liste wie gruppen() (eine Rechnung für Bericht, Leiter und
+    """Die Wendepunkte über und unter dem Kurs – dieselbe Liste wie gruppen() (eine Rechnung für Bericht, Leiter und
     Chart, Micky 27.11.2026): über dem Kurs heißt sie Decke, darunter Boden. → {"oben": [...], "unten": [...]} nach
     Abstand zum Kurs, je {preis, grund, abstand, gewicht}; je_seite = höchstens so viele je Richtung."""
     nb = nb or notizbuch(df)
@@ -299,7 +299,7 @@ def stellungen(df, nb=None, je_seite=None):
 
 
 def abpraller(df, preis, ab_i, seite):
-    """Wie oft ein Docht an der Stellung abprallte (Sharp: viele Dochte machen ein Niveau stärker): Kerzen nach ab_i,
+    """Wie oft ein Docht an des Wendepunkts abprallte (Sharp: viele Dochte machen ein Niveau stärker): Kerzen nach ab_i,
     deren Hoch (Decke, seite "oben") bis ABPRALL_ATR × ATR an den Preis kam und deren Schluss darunter blieb –
     gespiegelt am Boden."""
     import vcp_zone
@@ -313,11 +313,11 @@ def abpraller(df, preis, ab_i, seite):
 
 
 def gruppen(df, nb=None, fr=None):
-    """Alle Stellungen → [{preis, gewicht, i, abpraller, seite, punkte}] nach Preis – die eine Liste für Gewicht, Weg
+    """Alle Wendepunkte → [{preis, gewicht, i, abpraller, seite, punkte}] nach Preis – die eine Liste für Gewicht, Weg
     voraus, Chop, Bericht, Leiter und die Etiketten des Charts (Micky 27.11.2026: eine Rechnung, eine Zahl):
-      · stehende Pivotal Points innerhalb ½ ATR (STELLUNG_ATR) sind eine Stellung – gemessen vom Punkt, der dem Kurs
+      · stehende Pivotal Points innerhalb ½ ATR (STELLUNG_ATR) sind ein Wendepunkt – gemessen vom Punkt, der dem Kurs
         am nächsten liegt, und nie über den Kurs hinweg (über dem Kurs Decken, darunter Böden);
-      · ihr Preis ist der Punkt, den der Kurs zuerst trifft – liegt die Front bzw. Unterkante in ihr, deren Preis
+      · ihr Preis ist der Punkt, den der Kurs zuerst trifft – liegt das Wendehoch bzw. Unterkante in ihr, deren Preis
         (die Linie des Auslösers);
       · Abpraller an diesem Preis seit dem ältesten ihrer Punkte."""
     import vcp_zone
@@ -347,17 +347,17 @@ def gruppen(df, nb=None, fr=None):
     return sorted(aus, key=lambda g: g["preis"])
 
 
-LAGE = {"AT": ("🟢", "Vormarsch"), "AB": ("🔴", "Rückzug")}   # eine Sprache für Titel und Markt (Micky 26.11.2026);
-GEFECHTSPAUSE = ("🟡", "Gefechtspause")                         # die vier Bleistift-Spalten sind die Gefechtspause
+LAGE = {"AT": ("🟢", "Aufwärts"), "AB": ("🔴", "Abwärts")}   # eine Sprache für Titel und Markt (Micky 26.11.2026);
+PAUSE_LAGE = ("🟡", "Pause")                         # die vier Bleistift-Spalten sind die Pause
 
 
 def lage(spalte):
-    """(Ampel, Wort) zur Spalte: Aufwärtstrend = 🟢 Vormarsch, Abwärtstrend = 🔴 Rückzug, sonst 🟡 Gefechtspause."""
-    return LAGE.get(spalte, GEFECHTSPAUSE)
+    """(Ampel, Wort) zur Spalte: Aufwärtstrend = 🟢 Aufwärts, Abwärtstrend = 🔴 Abwärts, sonst 🟡 Pause."""
+    return LAGE.get(spalte, PAUSE_LAGE)
 
 
 def spalte_text(nb):
-    """„🟢 Vormarsch · 📈 Aufwärtstrend“ usw. – die Lage in unserer Sprache und die Spalte, in der Livermore heute
+    """„🟢 Aufwärts · 📈 Aufwärtstrend“ usw. – die Lage in unserer Sprache und die Spalte, in der Livermore heute
     schreiben würde."""
     if not nb:
         return ""

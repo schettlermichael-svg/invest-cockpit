@@ -5,25 +5,25 @@ Trade mehr aus. Long kauft die App nur noch über die gemessenen Einstiege E1–
 (Ausbruch, Rücktest, Bruch der Unterkante) brachte gemessen keinen Vorteil (ausloeser_r.py).
 
 Die Spanne je Ebene (Micky 27.11.2026, Einheitlichkeit): Livermores Spanne auf allen vier Ebenen aus ihren eigenen
-  Kerzen (vcp_zone.zone, livermore.spanne): Oberkante = letzter Pivotal Point oben = Front, Unterkante = letzter
-  Pivotal Point unten; beide stehen, bis ein Schluss 1 ATR jenseits liegt (Regel 1, livermore.steht) – dieselbe Front
+  Kerzen (vcp_zone.zone, livermore.spanne): Oberkante = letzter Pivotal Point oben = Wendehoch, Unterkante = letzter
+  Pivotal Point unten; beide stehen, bis ein Schluss 1 ATR jenseits liegt (Regel 1, livermore.steht) – dieselbe Wendehoch
   und Unterkante wie im Lagebericht. Läuft gerade ein Ausbruch (vcp_zone.ausbruch, 4 Wochen in Zeit), gilt die Spanne,
-  aus der er kam; ist ihre Front gefallen, heißt sie alte Spanne mit alter Front (die Linie des Rücktests). Unter
+  aus der er kam; ist ihr Wendehoch gefallen, heißt sie alte Spanne mit altem Wendehoch (die Linie des Rücktests). Unter
   NOTIZBUCH_MIN Kerzen: zu wenig Kerzen (kein zweites Messgerät).
-Phase (Zeichenliste): 🟡 Spanne im Aufbau · 🦬 an der Front (in der Kipp-Zone, bis 1 ATR darunter) ·
-  🦬 Ausbruch (Schluss über der Front) · 🪝 Rücktest · 🦊 Fehlausbruch · 🐻 Bruch der Unterkante · 🔴 Unterkante gefallen
+Phase (Zeichenliste): 🟡 Spanne im Aufbau · 🦬 am Wendehoch (in der Kipp-Zone, bis 1 ATR darunter) ·
+  🦬 Ausbruch (Schluss über dem Wendehoch) · 🪝 Rücktest · 🦊 Fehlausbruch · 🐻 Bruch der Unterkante · 🔴 Unterkante gefallen
   · ⚪ keine Spanne (Kurs läuft am Hoch).
 Der eine Trade der Tagesebene (02.12.2026): long ein Einstieg E1–E5 (einstieg.plan, Stopp 3 ATR), short nur der
-  gefallene Anführer (anfuehrer_short). Position 2, Stopp eng/weit und das Aufstocken bei 📒 sind mit den alten Setups
+  gestürzte Spitzenreiter (anfuehrer_short). Position 2, Stopp eng/weit und das Aufstocken bei 📒 sind mit den alten Setups
   entfallen.
 Kein festes Ziel (Micky: Gewinne laufen lassen, Stopp nachziehen) – die Ampel zeigt das Risiko: 🟢 bis 8 %, 🔴 darüber.
 Profil (Micky 21.11.2026: nur eines, aber aussagekräftig): Zeit und Volumen gespiegelt in einer Silhouette, verankert am
   Beginn der Spanne (bzw. am eigenen Anker), aus den feineren Kerzen der Ebene; sein POC ist der POC der Spanne.
-Stellungen (Micky 25./26.11.2026, nur Livermore, eine Rechnung: livermore.offene → front, stellungen, frei): jeder
+Wendepunkte (Micky 25./26.11.2026, nur Livermore, eine Rechnung: livermore.offene → front, stellungen, frei): jeder
 Pivotal Point der letzten 2 Jahre, den kein Schluss 1 ATR jenseits durchbrochen hat; über dem Kurs eine Decke, darunter
 ein Boden, in Richtung des Setups das Ziel; je Richtung die 2 nächsten.
 Freie Bahn ✈️ ist seit 04.12.2026 entfernt (einstieg27: ohne Vorteil).
-Reines Zeichen ohne Schwelle: wie leicht der Kurs läuft, zeigen Front, Volumen-Spur, 🏜️ und 🧲 Absorption.
+Reines Zeichen ohne Schwelle: wie leicht der Kurs läuft, zeigen Wendehoch, Volumen-Spur, 🏜️ und 🧲 Absorption.
 """
 import numpy as np
 import pandas as pd
@@ -35,16 +35,16 @@ from masse import JAHR_TAGE, NOTIZBUCH_MIN   # eine Quelle
 from livermore import BESTAETIGUNG     # Kipp-Zone: 1 ATR um die Kante – eine Quelle
 
 EBENEN = ("Woche", "Tag", "4 Stunden", "Stunde")   # wie Mickys Favoriten in TradingView (1W, 1T, 4h, 1h)
-PHASE = {"aufbau": ("🟡", "Spanne im Aufbau"), "kante": ("🦬", "an der Front"),
+PHASE = {"aufbau": ("🟡", "Spanne im Aufbau"), "kante": ("🦬", "am Wendehoch"),
          "ausbruch": ("🦬", "Ausbruch"), "ruecktest": ("🪝", "Rücktest"), "fehl": ("🦊", "Fehlausbruch"),
          "bruch": ("🐻", "Bruch der Unterkante"), "gefallen": ("🔴", "Unterkante gefallen – keine Spanne"),
          "hoch": ("⚪", "keine Spanne – Kurs läuft am Hoch")}
 RICHTUNG = {"ausbruch": 1, "ruecktest": 1, "fehl": -1, "bruch": -1, "gefallen": -1}
 
-# Short · gefallener Anführer, Rücktest von unten (O'Neil, Morales/Kacher, Weinstein; Micky 30.11.2026). Robust gemessen
+# Short · gestürzter Spitzenreiter, Rücktest von unten (O'Neil, Morales/Kacher, Weinstein; Micky 30.11.2026). Robust gemessen
 # (relativ zu Zufall short −0,038 R und Abbruch −0,066 R nach 5 Tagen): A −0,003 R über alle Tage, +0,136 R in der
 # Korrektur (SPY 10–20 % unter Hoch, vor allem 2022); früherer Einstieg (rechte Schulter) und längeres Halten schwächer.
-ANFUEHRER_FAKTOR = 2.0     # Anführer: Hoch mindestens das Doppelte des tiefsten Tiefs der 252 Tage davor …
+ANFUEHRER_FAKTOR = 2.0     # Spitzenreiter: Hoch mindestens das Doppelte des tiefsten Tiefs der 252 Tage davor …
 ANFUEHRER_TAGE = 189       # … an einem Tag der letzten 9 Monate (Claudes Übersetzung von „ehemaliger Anführer“)
 STUFE4_LINIE = 150         # Weinsteins 30-Wochen-Linie auf Tageskerzen
 LINIE_VERGLEICH = 20       # Linie fällt: tiefer als vor 20 Tagen
@@ -69,7 +69,7 @@ def _von_bis(e, t):
 
 def _doppel(teil, schritt):
     """Volumen- und Zeitprofil (Market Profile: eine Marke je Kerze und berührter Stufe) auf denselben Stufen, dazu die
-    Truppen (Micky 21.11.2026, Näherung ohne Orderdaten): das Volumen steigender Kerzen zählt zu den Käufern."""
+    Rangliste (Micky 21.11.2026, Näherung ohne Orderdaten): das Volumen steigender Kerzen zählt zu den Käufern."""
     pr = tiefe.profil(teil["High"], teil["Low"], teil["Volume"], schritt)
     zp = tiefe.profil(teil["High"], teil["Low"], [1.0] * len(teil), schritt)
     auf = (teil["Close"] >= teil["Open"]).to_numpy()
@@ -108,7 +108,7 @@ def basis(df):
     bruch = bool(not a and gestern.get("zone") and float(df["Close"].iloc[-1]) < gestern["unten"])
     if bruch:                                    # Bruch der Unterkante: die Spanne von gestern
         b = gestern
-    elif a:                                      # Ausbruch: steht seine Front noch (Kipp-Zone), gilt die Spanne von heute –
+    elif a:                                      # Ausbruch: steht sein Wendehoch noch (Kipp-Zone), gilt die Spanne von heute –
         b = jetzt if jetzt.get("zone") else a["zone"]   # dieselbe wie im Lagebericht; sonst die alte Spanne (27.11.)
     else:
         b = jetzt if jetzt.get("start_i") is not None else None
@@ -127,7 +127,7 @@ def lage(e, ba=None, profil=True):
     df = e["df"]
     kurs = float(df["Close"].iloc[-1])
     z, a = ba["z"], ba["ausbruch"]
-    if z is None:                              # keine Spanne: Front gefallen (Kurs läuft am Hoch) oder Unterkante
+    if z is None:                              # keine Spanne: Wendehoch gefallen (Kurs läuft am Hoch) oder Unterkante
         gef = "gefallen" if (ba.get("jetzt") or {}).get("gefallen") == "unten" else "hoch"   # gefallen (27.11.)
         z_, w_ = PHASE[gef]                    # das Profil ab dem Start der Bewegung: dem letzten Pivotal Point
         art_ = "tief" if gef == "hoch" else "hoch"                              # der Gegenseite (Micky 26.11.)
@@ -150,7 +150,7 @@ def lage(e, ba=None, profil=True):
     elif ba["bruch"]:
         phase = "bruch"
     elif float(td["Close"].iloc[-1]) >= pivot - BESTAETIGUNG * float(vcp_zone.atr(td).iloc[-1] or 0):
-        phase = "kante"                                # an der Front = in der Kipp-Zone, bis 1 ATR darunter (27.11.)
+        phase = "kante"                                # am Wendehoch = in der Kipp-Zone, bis 1 ATR darunter (27.11.)
     else:
         phase = "aufbau"
     name = "alte Spanne" if alt else (z.get("name") or "Spanne")
@@ -172,7 +172,7 @@ def lage(e, ba=None, profil=True):
 
 def anfuehrer_short(df):
     """Letzter Auslöser „gefallener Anführer, Rücktest von unten“ der Tageskerzen in den letzten SHORT_FRIST Tagen →
-    {einstieg, stopp, tag, tage_her} oder None. Anführer: Hoch ≥ 2× das tiefste Tief der 252 Tage davor, in den letzten
+    {einstieg, stopp, tag, tage_her} oder None. Spitzenreiter: Hoch ≥ 2× das tiefste Tief der 252 Tage davor, in den letzten
     9 Monaten · Stufe 4: Schluss unter der fallenden 150-Tage-Linie · Erholung in den letzten 10 Tagen an die fallende
     20- oder 50-Tage-Linie · Auslöser: Schluss unter dem Vortagestief und unter dieser Linie (der erste binnen 10 Tagen) ·
     Stopp über dem höchsten Hoch der 10 Tage."""
@@ -202,7 +202,7 @@ def anfuehrer_short(df):
 
 def trade(e, la, ba):
     """Der eine Trade der Tagesebene (02.12.2026) → dict oder None: long ein Einstieg E1–E5 am letzten Schluss
-    (einstieg.plan, Stopp 3 ATR), sonst short der gefallene Anführer (Stufe 4, frischer Auslöser der letzten 5 Tage).
+    (einstieg.plan, Stopp 3 ATR), sonst short der gestürzte Spitzenreiter (Stufe 4, frischer Auslöser der letzten 5 Tage).
     la (Spanne der Ebene) beschreibt nur noch, sie löst keinen Trade mehr aus."""
     import einstieg
     if not e or ba is None:
@@ -218,12 +218,12 @@ def trade(e, la, ba):
     return {"art": "anfuehrer", "richtung": -1, "einstieg": fa["einstieg"], "wartet": False,
             "pivot": fa["einstieg"],                         # die Linie des Auslösers: der Schluss am Tag
             "stopp": fa["stopp"], "risiko": risiko, "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴",
-            "name": "Gefallener Anführer", "zeichen": "🐻", "frist": f'{ende:%d.%m.}', "frist_tag": fa["tage_her"],
+            "name": "Gestürzter Spitzenreiter", "zeichen": "🐻", "frist": f'{ende:%d.%m.}', "frist_tag": fa["tage_her"],
             "tag": f'{fa["tag"]:%Y-%m-%d}'}
 
 
 def plan_kurz(t, zahl=None):
-    """Der Plan in einer Zeile: „Einstieg 191,63 (Schluss) · Stopp 3 ATR 178,40 · 🟢 6,9 %“; beim gefallenen Anführer:
+    """Der Plan in einer Zeile: „Einstieg 191,63 (Schluss) · Stopp 3 ATR 178,40 · 🟢 6,9 %“; beim gestürzten Spitzenreiter:
     „Einstieg 222,59 · Stopp 226,06 · 🟢 1,6 % · raus am Schluss 14.10. (Tag 2 von 5)“."""
     if not t:
         return ""
@@ -282,7 +282,7 @@ def profil_details(pr):
 
 def fuehrte(ebenen):
     """Alles für Kopfzeile und Karten: Livermores Spanne je Ebene (sein Notizbuch auf den Kerzen jeder Ebene – eine
-    Sprache auf allen Ebenen), Lage je Ebene, der Trade (Tag). Stellungen, Basis und Einigkeit für den alten Zonenchart
+    Sprache auf allen Ebenen), Lage je Ebene, der Trade (Tag). Wendepunkte, Basis und Einigkeit für den alten Zonenchart
     sind seit 05.12.2026 entfallen (Kanalchart)."""
     tag = ebenen.get("Tag")
     ba_e = {}

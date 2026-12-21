@@ -174,7 +174,7 @@ def kronleuchter_erklaerung():
         f'<li><b>Danach</b> gilt: Stopp = höchster Schluss seit dem Kauf − {zahl(k_, 0)} ATR – sobald das höher liegt als der '
         f'Anfangsstopp.</li><li><b>Er steigt nur</b>, nie zurück: neues Hoch → Stopp rückt nach; Rücksetzer → Stopp bleibt '
         f'stehen.</li><li><b>Raus</b>, wenn der Kurs den Stopp unterschreitet – der Stopp liegt im Markt.</li>'
-        f'<li><b>Short</b> (gefallener Anführer): kein Kronleuchter-Exit – raus am Schluss von Tag {_s("short")}.</li></ol>'
+        f'<li><b>Short</b> (gestürzter Spitzenreiter): kein Kronleuchter-Exit – raus am Schluss von Tag {_s("short")}.</li></ol>'
         + svg +
         f'<div style="font-weight:600;margin-top:6px">Beispiel: Kauf {zahl(kauf, 0)} €, ATR {zahl(atr, 0)} €, Anfangsstopp '
         f'{zahl(anfang, 0)} €</div>'
@@ -184,10 +184,10 @@ def kronleuchter_erklaerung():
         f'<p style="margin-top:8px"><b>Warum {zahl(k_, 0)} ATR:</b> Der Abstand richtet sich nach der Schwankung des Titels – '
         f'ein normaler Rücksetzer wirft dich nicht raus, große Läufe bleiben erhalten, keine starre Gewinnmitnahme. '
         f'Gemessen (einstieg21.py, 10 Jahre, Ø R je Trade): 3 ATR +0,30 · 5 ATR +0,61 · 6 ATR +0,68 · <b>8 ATR +0,81</b> · '
-        f'10 ATR +0,92 (aber 2017–19 nur +0,05). Die vorherige Regel (Livermore-Front + Schluss unter der 20er) brachte +0,11 R '
+        f'10 ATR +0,92 (aber 2017–19 nur +0,05). Die vorherige Regel (Livermore-Wendehoch + Schluss unter der 20er) brachte +0,11 R '
         f'und stieg im Median nach 4 Tagen aus.</p>'
-        f'<p>Im Bild: der Kronleuchter-Exit ist die Nachhut, die dem vorrückenden Heer in festem Abstand folgt – sie gibt '
-        f'erobertes Gelände nicht auf, rennt aber nicht so dicht hinterher, dass jeder kleine Gegenstoß sie zurückwirft.</p>')
+        f'<p>Im Bild: der Kronleuchter-Exit ist die Nachhut, die dem vorrückenden Breite in festem Abstand folgt – sie gibt '
+        f'zurückgewonnenes Niveau nicht auf, rennt aber nicht so dicht hinterher, dass jeder kleine Gegenstoß sie zurückwirft.</p>')
     return (f'<details><summary style="cursor:pointer;color:{TEXT_2};font-size:14px">So funktioniert der '
             f'Kronleuchter-Exit</summary><div style="font-size:13px;color:{TEXT_2};line-height:1.55;margin-top:6px">'
             f'{inhalt}</div></details>')

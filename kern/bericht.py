@@ -2,15 +2,15 @@
 drin und gemischt“). Je Ebene (Woche, Tag, 4 Stunden, Stunde) aus Livermores Notizbuch auf den Kerzen der Ebene:
 
   Kerze     die letzte abgeschlossene Kerze mit Datum; in der Woche dazu die laufende Woche bisher
-  Lage      🟢 Vormarsch · 🟡 Gefechtspause · 🔴 Rückzug (Spalte des Notizbuchs)
-  Kanten    Front und Unterkante (letzter Pivotal Point oben bzw. unten, solange er steht)
-  Stellung  nächste Decke über und nächster Boden unter dem Kurs (stehende Pivotal Points, livermore.gruppen)
+  Lage      🟢 Aufwärts · 🟡 Pause · 🔴 Abwärts (Spalte des Notizbuchs)
+  Kanten    Wendehoch und Unterkante (letzter Pivotal Point oben bzw. unten, solange er steht)
+  Wendepunkt  nächste Decke über und nächster Boden unter dem Kurs (stehende Pivotal Points, livermore.gruppen)
 
-Eine Karte, kein Befehl – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückeroberung (+1,28 R) – Front, Kanten und Livermores Einstieg ohne Vorteil (Korrektur 05.12.2026: hier stand „ungemessen“). Entfallen am 04.12.2026: Treppe, alte Plattform, Abpraller, Drittel und Chop, Gegenzeichen,
+Eine Hinweis, kein Signal – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt (+0,92 gegen +0,75 R) und 🚩 Rückgewinn (+1,28 R) – Wendehoch, Kanten und Livermores Einstieg ohne Vorteil (Korrektur 05.12.2026: hier stand „ungemessen“). Entfallen am 04.12.2026: Treppe, alte Plattform, Abpraller, Drittel und Chop, Gegenzeichen,
 Einigkeit im Urteil, Kante und Short-Kante unter „Beobachten“ (gemessen ohne Vorteil), tore.py.
 
 Beobachten  🔔 die Alarme aus unserem System: die Linien, an denen ein gemessener Einstieg (E1–E7) entstehen kann,
-            short nur der gefallene Anführer.
+            short nur der gestürzte Spitzenreiter.
 """
 import livermore
 import vcp_zone
@@ -79,17 +79,17 @@ def ebene(name, df, tage=None, laufend=False):
 
 
 def saetze(b):
-    """Die Ebene in zwei kurzen Sätzen: die Kanten, dann die nächste Stellung über und unter dem Kurs."""
+    """Die Ebene in zwei kurzen Sätzen: die Kanten, dann die nächster Wendepunkt über und unter dem Kurs."""
     if not b:
         return []
     kurs, aus = b["kurs"], []
-    k = [f'{w} {_zahl(x)} ({_pz(x, kurs)})' for w, x in (("Front", b["front"]), ("Unterkante", b["unterkante"])) if x]
-    aus.append((" · ".join(k) if k else "Keine Kante – weder Front noch Unterkante steht.") + ".")
+    k = [f'{w} {_zahl(x)} ({_pz(x, kurs)})' for w, x in (("Wendehoch", b["front"]), ("Unterkante", b["unterkante"])) if x]
+    aus.append((" · ".join(k) if k else "Keine Kante – weder Wendehoch noch Unterkante steht.") + ".")
     st_ = []
     for x, wort in ((b["decke"], "Nächste Decke"), (b["boden"], "nächster Boden")):
-        kname = "Front" if x is not None and x == b["front"] else "Unterkante" if x is not None and x == b["unterkante"] else None
+        kname = "Wendehoch" if x is not None and x == b["front"] else "Unterkante" if x is not None and x == b["unterkante"] else None
         if x is None:
-            st_.append(f'{wort.replace("Nächste", "keine").replace("nächster", "kein")} – keine Stellung '
+            st_.append(f'{wort.replace("Nächste", "keine").replace("nächster", "kein")} – kein Wendepunkt '
                        f'{"darüber" if "Decke" in wort else "darunter"}')
         elif kname:
             st_.append(f'{wort} = {kname}')
@@ -123,7 +123,7 @@ def beobachten(r, tr=None):
     """🔔 Beobachten (04.12.2026): die Linien aus unserem System, an denen TradingView Alarm geben soll → {"long": [...],
     "short": [...]}. Long: ist heute ein Einstieg da, sein Plan; sonst die Linien, an denen E1/E5 (Rücksetzer-Zone;
     E1 über der 50er, E5 seit 05.12.2026 über der 200er), E6 (Flaggenhoch einer Flagge, die sich bildet) und E4 (52-Wochen-Schlusshoch nach langer Pause)
-    entstehen. E2 Enge und E3 Erwachen haben keine Preislinie. Short: nur der gefallene Anführer. Der Alarm heißt
+    entstehen. E2 Enge und E3 Erwachen haben keine Preislinie. Short: nur der gestürzte Spitzenreiter. Der Alarm heißt
     „hinschauen“ – gekauft wird am Schluss, wenn der Einstieg feuert."""
     import einstieg
     import zonen
@@ -152,7 +152,7 @@ def beobachten(r, tr=None):
     if not aus["long"]:
         aus["long"].append("Keine Preislinie für E1–E7 in Reichweite (E2 Enge und E3 Erwachen haben keine Linie).")
     if tr and tr.get("art") == "anfuehrer":
-        aus["short"].append(f'Gefallener Anführer: {zonen.plan_kurz(tr, _zahl)}.')
+        aus["short"].append(f'Gestürzter Spitzenreiter: {zonen.plan_kurz(tr, _zahl)}.')
     else:
-        aus["short"].append("Short nur als gefallener Anführer – heute keiner.")
+        aus["short"].append("Short nur als gestürzter Spitzenreiter – heute keiner.")
     return aus
