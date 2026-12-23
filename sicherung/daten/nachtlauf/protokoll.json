@@ -1,30 +1,30 @@
 {
- "start": "22.12.2026 06:05",
- "ende": "22.12.2026 08:16",
+ "start": "23.12.2026 06:05",
+ "ende": "23.12.2026 08:24",
  "schritte": [
   {
    "name": "Massive: Tageskurse und Splits",
    "ok": true,
-   "text": "bis 21.12.2026",
+   "text": "bis 22.12.2026",
    "sekunden": 13
   },
   {
    "name": "Rudel, Kursverwandte, Themen-Gruppen",
    "ok": true,
-   "text": "Stand 21.12.2026",
+   "text": "Stand 22.12.2026",
    "sekunden": 114
   },
   {
    "name": "30-Minuten-Kerzen (Yahoo)",
    "ok": true,
-   "text": "2254 von 2281 Titeln ergänzt",
-   "sekunden": 644
+   "text": "2273 von 2302 Titeln ergänzt",
+   "sekunden": 680
   },
   {
    "name": "Tageskurse und Wechselkurse",
    "ok": true,
    "text": "2303 Titel",
-   "sekunden": 342
+   "sekunden": 349
   },
   {
    "name": "TradingView-Kennzahlen",
@@ -36,19 +36,19 @@
    "name": "Zahlen nach den Terminen neu laden",
    "ok": true,
    "text": "3 Titel nach ihren Zahlen neu geladen",
-   "sekunden": 87
+   "sekunden": 89
   },
   {
    "name": "Rückenwind (RS-Dynamik, Geldfluss, Zahlen)",
    "ok": true,
-   "text": "Stand 2026-12-21: Marktführer 405, Herausforderer 542, Einzelgänger 93, Frühstarter 145, Nachzügler 1055",
-   "sekunden": 2537
+   "text": "Stand 2026-12-22: Marktführer 389, Herausforderer 583, Einzelgänger 98, Frühstarter 188, Nachzügler 983",
+   "sekunden": 2670
   },
   {
    "name": "Zirkel (Kreislauf, Einstiege, Hochs/Tiefs, Markt-Ampel)",
    "ok": true,
-   "text": "2271 Titel, 80 mit Einstieg · 47 Hochs, 29 Tiefs · Lage Pause: Spitze 254↑ 39↓ · Breite 293↑ 511↓",
-   "sekunden": 1676
+   "text": "2271 Titel, 80 mit Einstieg · 48 Hochs, 29 Tiefs · Lage Pause: Spitze 256↑ 39↓ · Breite 294↑ 511↓",
+   "sekunden": 1724
   },
   {
    "name": "Lage (Markt-Ampel, Wetter, Pendel, Breite)",
@@ -59,18 +59,18 @@
   {
    "name": "Schrank: Titelseiten der Rückenwind-Titel und der Watchlist",
    "ok": true,
-   "text": "1253 von 1253 Titelseiten abgelegt",
-   "sekunden": 2482
+   "text": "1337 von 1337 Titelseiten abgelegt",
+   "sekunden": 2738
   }
  ],
- "pid": 243254,
+ "pid": 273079,
  "datenstand": {
-  "Massive-Tageskurse": "2026-12-21",
+  "Massive-Tageskurse": "2026-12-22",
   "Yahoo-Tageskurse": "2026-12-21",
   "Indizes (SPY, QQQ)": "2026-12-21",
   "Marktdaten (Sektor-ETFs)": "2026-12-18",
-  "Rückenwind": "2026-12-21",
+  "Rückenwind": "2026-12-22",
   "Zirkel": "2026-12-21"
  },
- "massive_durchgaenge": 3
+ "massive_durchgaenge": 1
 }
