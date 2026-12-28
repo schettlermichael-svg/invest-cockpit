@@ -1,4 +1,4 @@
-"""Die Einstiege E1–E7 (E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
+"""Die Einstiege E1–E8 (E8 seit 28.12.2026: Ausbruch aus der Konsolidierung, einstieg70; E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
 beliebigen Tag derselben Spitzengruppe +0,30 R).
 
@@ -28,6 +28,14 @@ steigender Grundtrend; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38
   E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Spitzengruppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
      Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
      Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
+  E8 Ausbruch aus der Konsolidierung (28.12.2026, einstieg70; Micky: „was ist mit titeln, die sich nach einer konsolidierung
+     wieder stabilisieren bzw. erstarken?“, dann „a“): 15–40 Tage seitwärts unter dem Hoch, dabei 15–50 % des letzten Laufs
+     abgegeben (Lauf ab dem letzten Schwungtief vor dem Hoch, Schwung ≥ 2 ATR – derselbe Lauf wie bei 🪶); heute erster
+     Schluss über dem Hoch, Volumen über dem 50-Tage-Schnitt. Spitzengruppe, Grundtrend steigt, 10 Jahre: +0,92 R (n 454,
+     383 Titel; 15–33 % +1,17, 33–50 % +0,85, je 3 von 4) gegen E1–E7 derselben Messung +0,65 R; 2017–19 −0,35. Tiefe in
+     Prozent vom Hoch trennt nicht (≤ 15 % nach O'Neil nur +0,42 R), ≥ 50 % des Laufs ohne Vorteil (+0,46 R, 0 von 4);
+     das Zusammenziehen nach Minervini allein ändert nichts (+0,51 gegen +0,53 R). Wiederanlauf nach 🪶 (erster Schluss
+     über dem 10-Tage-Hoch) +0,70 R – kein eigener Einstieg, der Kauf im Rücksetzer mit 🪶 bringt +1,62 R.
   🤝 Übernahme wird gezeigt, nicht gesperrt: vom 04.12. bis 10.12.2026 sperrte sie E2 und E5 (einstieg24: mit 🤝 −1,57 R);
      Housel-Regel (einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 R – Sperre aufgehoben.
 
@@ -59,6 +67,8 @@ LINIE = 50                                            # … über der 50-Tage-Li
 E5_LINIE = 200                                        # E5 über der 200er (einstieg30.py, Micky 05.12.2026)
 LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage unter 70 % des 50-Tage-Schnitts
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
+KONS_TAGE = (15, 40)                                  # E8: Hoch der Konsolidierung vor 15–40 Tagen (einstieg70)
+KONS_TIEFE = (15, 50)                                 # E8: dabei 15 bis unter 50 % des letzten Laufs abgegeben (einstieg70)
 GAP, GAP_VOLUMEN = 1.10, 3.0                          # E3: Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3×
 E3_RANG = (50, 70)                                    # E3 trägt nur bei RS-Rang 50–69 (einstieg69/70)
 RUHIG = ((63, 0.15, 1.40), (126, 0.20, 1.60))         # E3: ruhig = n Tage ±x % und Spanne Hoch ÷ Tief ≤ y (dann trägt es nicht)
@@ -107,6 +117,7 @@ SCHWELLEN = {
     "kreuz_fenster": lambda: _g(KREUZ_FENSTER), "kreuz_tage": lambda: _g(KREUZ_ANZEIGE_TAGE),
     "flagge_stange": lambda: _g(FLAGGE_STANGE * 100), "flagge_tage": lambda: f"{FLAGGE_TAGE[0]}–{FLAGGE_TAGE[1]}",
     "flagge_tiefe": lambda: _g(FLAGGE_TIEFE * 100), "flagge_stange_tage": lambda: _g(FLAGGE_STANGE_TAGE),
+    "kons_tage": lambda: f"{KONS_TAGE[0]}–{KONS_TAGE[1]}", "kons_tiefe": lambda: f"{KONS_TIEFE[0]}–{KONS_TIEFE[1]}",
     "enge_kurz": lambda: _g(ENGE_KURZ), "enge_lang": lambda: _g(ENGE_LANG), "rueck_hoch": lambda: _g(RUECK_HOCH),
     "gelaende_vergleich": lambda: _g(GELAENDE_VERGLEICH), "schub_tief": lambda: _g(SCHUB_TIEF * 100),
     "schub_hoch": lambda: _g(round(SCHUB_HOCH * 100, 6)), "schub_fenster": lambda: _g(SCHUB_FENSTER),
@@ -229,6 +240,9 @@ EINSTIEG_KARTE = {
                      "dem Flaggenhoch, über der 50er, Volumen über dem Schnitt"),
     "e7": dict(kurz="E7", name="Kreuzung", r=1.16, r_jung=1.44, treffer=39, quelle="einstieg45",
                regel="Kauf am Tag der Kreuzung 50/200 oder 100/350 nach oben, bzw. am Ende der Kreuzungswoche 10/40"),
+    "e8": dict(kurz="E8", name="Ausbruch aus der Konsolidierung", r=0.92, r_jung=0.94, treffer=31, quelle="einstieg70",
+               regel=f"{schwelle('kons_tage')} Tage seitwärts unter dem Hoch, dabei {schwelle('kons_tiefe')} % des letzten Laufs abgegeben; erster Schluss "
+                     "über dem Hoch, Volumen über dem Schnitt"),
 }
 EINSTIEGE = {k: (x["kurz"], x["name"], x["r"]) for k, x in EINSTIEG_KARTE.items()}   # (Kürzel, Name, Ø R) für alle Seiten
 ABGELOEST = (("EP-Gap", "E3 Erwachen aus dem Mittelfeld", "14.12.2026"),)   # (alter Begriff, neuer, seit) – Wächter
@@ -440,6 +454,7 @@ def verlauf(df):
         aus["e3"][1:] = (o[1:] >= c[:-1] * GAP) & (v[1:] >= GAP_VOLUMEN * w["v50"][1:]) & ~ruhig[1:]
         aus["e5"] = w["rueck5"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
     aus["e6"] = _flagge(w)
+    aus["e8"] = _konsolidierung(w)
     hochs = np.nonzero(w["neu"])[0]                               # E4: erstes 52-Wochen-Hoch nach ≥ 120 Tagen Base
     for p_, q_ in zip(hochs[:-1], hochs[1:]):
         if q_ - p_ >= BASE_TAGE:
@@ -535,6 +550,65 @@ def _flagge(w):
         if fuss <= 0 or h[j] / fuss - 1 < FLAGGE_STANGE:
             continue
         if 1 - tief / h[j] <= FLAGGE_TIEFE and (h[j] - tief) <= FLAGGE_ANTEIL * (h[j] - fuss):
+            aus[i] = True
+    return aus
+
+
+def anker_reihe(h, l, a, k=None):
+    """Je Tag i: Index des letzten bestätigten Schwungtiefs (Umkehr ≥ k ATR, bekannt am Ende von Tag i), sonst -1 –
+    der Anfang des Laufs wie bei 🪶 (einstieg64–66) und E8 (einstieg70)."""
+    k = FLACH_SCHWUNG if k is None else k
+    n = len(h); aus = np.full(n, -1); anker = -1
+    if not n:
+        return aus
+    auf, hi, lo, lo_i = True, h[0], l[0], 0
+    for i in range(1, n):
+        if a[i] > 0:
+            if auf:
+                hi = max(hi, h[i])
+                if l[i] <= hi - k * a[i]:
+                    auf, lo, lo_i = False, l[i], i
+            else:
+                if l[i] < lo:
+                    lo, lo_i = l[i], i
+                if h[i] >= lo + k * a[i]:
+                    auf, anker, hi = True, lo_i, h[i]
+        aus[i] = anker
+    return aus
+
+
+def konsolidierung_an(w, i, anker=None):
+    """Die Konsolidierung bis zum Tag i (einschließlich): Hoch = höchstes Hoch der KONS_TAGE[1] Tage vor i → dict mit
+    hoch_i, hoch, tage (seit dem Hoch), tief, lauf_tief (abgegeben in % des letzten Laufs) oder None ohne Lauf."""
+    h, l = w["h"], w["l"]
+    tmax = KONS_TAGE[1]
+    if i < tmax + 1:
+        return None
+    j = i - tmax + int(np.argmax(h[i - tmax:i]))
+    anker = anker_reihe(h, l, w["a"]) if anker is None else anker
+    an = anker[j]
+    if an < 0 or h[j] <= l[an]:
+        return None
+    tief = l[j + 1:i].min() if i > j + 1 else l[j]
+    return {"hoch_i": j, "hoch": float(h[j]), "tage": i - j, "tief": float(tief),
+            "lauf_tief": float((h[j] - tief) / (h[j] - l[an]) * 100)}
+
+
+def _konsolidierung(w):
+    """E8 Ausbruch aus der Konsolidierung je Tag (einstieg70): Hoch vor KONS_TAGE Tagen, seitdem KONS_TIEFE % des letzten
+    Laufs abgegeben, heute erster Schluss darüber, Volumen über dem 50-Tage-Schnitt."""
+    h, c, v, n = w["h"], w["c"], w["v"], w["n"]
+    aus = np.zeros(n, bool)
+    tmin, tmax = KONS_TAGE
+    hmax = pd.Series(h).rolling(tmax).max().shift(1).to_numpy()
+    with np.errstate(invalid="ignore"):
+        kand = (c > hmax) & (v > w["v50"])
+    if not kand.any():
+        return aus
+    anker = anker_reihe(h, w["l"], w["a"])
+    for i in np.nonzero(kand)[0]:
+        k_ = konsolidierung_an(w, i, anker)
+        if k_ and tmin <= k_["tage"] <= tmax and KONS_TIEFE[0] <= k_["lauf_tief"] < KONS_TIEFE[1]:
             aus[i] = True
     return aus
 

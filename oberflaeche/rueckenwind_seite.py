@@ -296,7 +296,7 @@ def schub_banner():
 
 def einstiege_text():
     """Was die Ansicht Einstiege zeigt und wie es gemessen ist (seit 21.12.2026 in der Klappe der Seite Kandidaten)."""
-    return (f"Alle Einstiege E1–E7 am letzten Schluss über alle Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲, 🚩 und 🪶 zuerst, dann "
+    return (f"Alle Einstiege E1–E8 am letzten Schluss über alle Titel, nach Stufe 🟢 🟡 ⚪, darin ▲▲▲, 🚩 und 🪶 zuerst, dann "
             f"Enge 0,5–0,8, dann der Rest, je nach Klasse – dieselbe Folge wie die Morgenmeldung. Ebene Tag. Gemessen mit dem "
             f"Kronleuchter-Exit (Ausstieg der App, Stopp {_s('stopp')} ATR): E1–E7 der Spitzengruppe (Kraft, Rang ≥ {_s('rang')}) bei "
             f"steigendem Grundtrend {einstieg.markt_zahl('surfen')}, in der Korrektur ohne Haie 🌊 {einstieg.markt_zahl('see')}, "
@@ -313,7 +313,7 @@ AN50_ERKLAERUNG = (f"überdehnt gewesen, heute höchstens {_s('an50')} ATR über
 
 def einstiege_liste(erg):
     """Ansicht Einstiege der Seite Kandidaten (Micky 03.12.2026: „wo greife ich heute an?“; seit 21.12.2026 dieselbe
-    Tabelle wie alle Ansichten, Spalte Grund = der Plan): ALLE Einstiege E1–E7 am letzten Schluss, nach Stufe 🟢 🟡 ⚪,
+    Tabelle wie alle Ansichten, Spalte Grund = der Plan): ALLE Einstiege E1–E8 am letzten Schluss, nach Stufe 🟢 🟡 ⚪,
     darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach Klasse (einstieg24.py, dieselbe Folge wie die
     Morgenmeldung); dann Short (gestürzte Spitzenreiter) und ↘ an der 50er. Nichts gefiltert außer 🤝 bestätigt (nicht
     handelbar). Ebene Tag. → [(Name, Erklärung, offen, DataFrame)]."""
@@ -680,7 +680,7 @@ ZEICHEN_FILTER = (   # Seite Kandidaten (Micky 28.12.2026): Filter nach Zeichen 
     # Folge wie die Zeichenerklärung; Muster als regulärer Ausdruck auf die Spalte (nur dort, damit 🟢 im Geldfluss nicht
     # die Stufe 🟢 im Einstieg trifft). Mehrere Knöpfe verbinden sich mit „und“.
     ("Einstieg", "Einstieg", (("E1", r"\bE1\b"), ("E2", r"\bE2\b"), ("E3", r"\bE3\b"), ("E4", r"\bE4\b"), ("E5", r"\bE5\b"),
-                              ("E6", r"\bE6\b"), ("E7", r"\bE7\b"), ("🚩", "🚩"), ("🪶", "🪶"), ("🐻", "🐻"))),
+                              ("E6", r"\bE6\b"), ("E7", r"\bE7\b"), ("E8", r"\bE8\b"), ("🚩", "🚩"), ("🪶", "🪶"), ("🐻", "🐻"))),
     ("Titel", "Titel", (("▲▲▲", "▲▲▲"), ("◆", "◆"), ("🎯", "🎯"), ("jung", "jung"))),
     ("RS", "RS", (("⭐", "⭐"), ("🥷", "🥷"), ("⏫", "⏫"), ("⬆️", "⬆️"), ("↗️", "↗️"), ("↘️", "↘️"), ("⬇️", "⬇️"))),
     ("Momentum", "🚀 Momentum", (("🚀", "🚀"),)),
@@ -820,7 +820,7 @@ KREUZ_ABSCHNITTE = (   # Seite Kandidaten · Kreuzungen (Micky 05.12.2026): Feld
      "Linie (Ende der Kreuzungswoche); Spitzengruppe +1,05 bis +1,19 R bis Tag 20 (einstieg46, 3 von 4)"),
     ("kreuz_50_200_4h", "✚ 50/200 4h – gekreuzt in den letzten 20 Tagen", "4 Stunden", "die 50er kreuzte die 200er auf "
      f"4-Stunden-Kerzen nach oben und steht noch darüber; Kauf an der Kreuzung Spitzengruppe {_m('k4h')}, alle "
-     f"Titel {_m('k4h_alle')} (je 3 von 4) – nur 2 Jahre gemessen (einstieg50), kein Einstieg E1–E7"),
+     f"Titel {_m('k4h_alle')} (je 3 von 4) – nur 2 Jahre gemessen (einstieg50), kein Einstieg E1–E8"),
     ("e1_heute", "↩ E1 · Rücksetzer nach Kreuzung – heute", "Tag", f"der erste Rücksetzer ({_s('rueck')} ATR unter dem {_s('rueck_hoch')}-Tage-Hoch, "
      f"über der 50er) in den {_s('kreuz_fenster')} Tagen nach einer Kreuzung 50/200, 100/350 oder 10/40 W – E1 feuert heute (einstieg45: "
      "Spitzengruppe +1,07 gegen +0,49 R; 91–93 % aller Kreuzungen setzen so zurück, einstieg44)"),
@@ -892,7 +892,7 @@ POWER_TEXT = ("Powerplay (Micky 08.12.2026, seit 13.12.2026 mit vier Verstärker
               f"(Kauf am Schluss, Stopp {_s('stopp')} ATR, Kronleuchter-Exit): Die Verstärker addieren sich – 2 Jahre (einstieg66): "
               f"{einstieg.powerplay_reihe()} (einstieg71); 🪶 allein über 10 Jahre {_m('flach')} "
               f"(4 von 4), ▲▲▲ und 🚩 zusammen {_m('dreifach_rueck')} (einstieg51). Nähert sich = {_s('pp_nah')} von 4. Gekauft wird mit "
-              "einem Einstieg E1–E7 – Titel mit Einstieg heute stehen oben.")
+              "einem Einstieg E1–E8 – Titel mit Einstieg heute stehen oben.")
 def powerplay_liste(erg):
     """Seite Kandidaten · Powerplay (Micky 08.12.2026: „eine eigene seite nur für dieses setup … da kommen nur die titel drauf, die
     diese kriterien erfüllen oder sich diesen kriterien annähern“): seit 13.12.2026 mindestens 3 von 4 Verstärkern ·

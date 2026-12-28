@@ -42,7 +42,7 @@ def pruefen(text):
             if alt in a and neu not in a and not re.match(r"\s*\*\*\d", a):   # Änderungsverlauf = Geschichte
                 aus.append(f"abgelöster Begriff „{alt}“ (seit {seit} „{neu}“): {a[:120]}…")
     for zeile in text.splitlines():
-        m = re.match(r"\s*\|[^|]*\|\s*(E[1-7])\s+([^|]+?)\s*\|\s*([+−-]\d+,\d+) R\s*\|\s*([+−-]\d+,\d+) R\s*\|\s*(\d+) %", zeile)
+        m = re.match(r"\s*\|[^|]*\|\s*(E[1-8])\s+([^|]+?)\s*\|\s*([+−-]\d+,\d+) R\s*\|\s*([+−-]\d+,\d+) R\s*\|\s*(\d+) %", zeile)
         if not m:
             continue
         x = next((v for v in einstieg.EINSTIEG_KARTE.values() if v["kurz"] == m.group(1)), None)
@@ -54,7 +54,7 @@ def pruefen(text):
         for feld, s_, i_ in zip(("Name", "Ø R", "2024–26", "Gewinn %"), soll, ist):
             if s_.lower() != i_.lower():
                 aus.append(f"{m.group(1)} {feld}: Handbuch „{i_}“, App „{s_}“")
-    for m in re.finditer(r"^(E[1-7]) · ([^:\n]+)", text, re.M):
+    for m in re.finditer(r"^(E[1-8]) · ([^:\n]+)", text, re.M):
         x = next((v for v in einstieg.EINSTIEG_KARTE.values() if v["kurz"] == m.group(1)), None)
         if x and not m.group(2).lower().startswith(x["name"].lower()):
             aus.append(f"Überschrift {m.group(1)} · {m.group(2)} – App: {x['name']}")

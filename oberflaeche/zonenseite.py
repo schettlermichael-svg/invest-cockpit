@@ -162,7 +162,7 @@ def _urteil(r, be):
         m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
                      {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
-        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E7 feuern nur an einzelnen Tagen")
+        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E8 feuern nur an einzelnen Tagen")
     return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>')
 
@@ -294,6 +294,19 @@ def einstieg_karten(r):
         zeilen.append(("e6", "keine Flagge im Bau",
                        f'Stange ≥ {_s("flagge_stange")} % in ≤ {_s("flagge_stange_tage")} T., dann Flagge {_s("flagge_tage")} T.',
                        None, None))
+    ko = einstieg.konsolidierung_an(w_, w_["n"] - 1) if w_ else None     # E8 (einstieg70, 28.12.2026)
+    t_min, t_max = einstieg.KONS_TAGE
+    if ko and ko["tage"] <= t_max and ko["lauf_tief"] < einstieg.KONS_TIEFE[1]:
+        st_ = f'Konsolidierung Tag {ko["tage"]}, {zahl(ko["lauf_tief"], 0)} % des Laufs abgegeben'
+        if ko["lauf_tief"] < einstieg.KONS_TIEFE[0]:
+            zeilen.append(("e8", st_, f'flach – das ist 🪶; E8 erst ab {einstieg.KONS_TIEFE[0]} % des Laufs', None, None))
+        else:
+            zeilen.append(("e8", st_, (f'ab Tag {t_min}: ' if ko["tage"] < t_min else "")
+                           + f'Schluss über {z(ko["hoch"])} ({p(ab(ko["hoch"]))}) mit Volumen über dem Schnitt',
+                           max(0.0, ab(ko["hoch"])), "darüber"))
+    else:
+        zeilen.append(("e8", "keine Konsolidierung im Rahmen",
+                       f'{_s("kons_tage")} T. seitwärts unter dem Hoch, {_s("kons_tiefe")} % des Laufs abgegeben', None, None))
     naht = [k_ for k_ in ne["kreuz"] if k_["bis"]]
     if naht:
         zeilen.append(("e7", " · ".join(f'{k_["name"]} naht' for k_ in naht),
@@ -385,7 +398,7 @@ def _ebene_html(n, b):
 
 
 def _beobachten_html(r):
-    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E7, Short der gestürzte Spitzenreiter."""
+    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E8, Short der gestürzte Spitzenreiter."""
     import bericht
     bo = bericht.beobachten(r, r["fuehrte"]["trade"])
     spalten = (("🔔 Long beobachten · Linien der Einstiege", GRUEN, bo["long"]),
