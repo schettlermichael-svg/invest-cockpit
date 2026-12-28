@@ -605,7 +605,7 @@ BEREICHE = [
                f"Schluss, Stopp {_s('stopp')} ATR, Risiko-Ampel); ohne Einstieg sagt die Meldung das.",
          messung=["zirkel.heisse", "zirkel.einstieg_wort", "daten.kurzname"], pruefer=[], luecke="kein Prüfer – nichts gefiltert"),
     dict(name="Einstiege E1–E8 mit Stufe", quelle="Messungen 01./02.12.2026, 04.12.2026 und 05.12.2026 (werkzeuge/messung/einstieg*.py, "
-         "kreuz_*.py, ausloeser_r.py), Micky 02.12.2026 („so machen wir es“, 3 ATR), 05.12.2026 („Ja, als E7 Kreuzung“, „E1 auf alle drei erweitern“), 28.12.2026 („a“: E8 Ausbruch aus der Konsolidierung, einstieg70); Minervini, Crabel, Kullamägi, O'Neil",
+         "kreuz_*.py, ausloeser_r.py), Micky 02.12.2026 („so machen wir es“, 3 ATR), 05.12.2026 („Ja, als E7 Kreuzung“, „E1 auf alle drei erweitern“), 28.12.2026 („a“: E8 Ausbruch aus der Konsolidierung, einstieg75); Minervini, Crabel, Kullamägi, O'Neil",
          regel=f"Ebene Tag, Kauf am Schluss des Signaltags, Stopp {_s('stopp')} ATR (ATR 14 Tage) darunter. E1 erster Rücksetzer nach "
                "einer Kreuzung 50/200, 100/350 oder 10/40 W (seit 05.12.2026 alle drei, einstieg45: +0,92 R alt, Kronleuchter "
                "Spitzengruppe +1,07; vorher nur 100/350) "
@@ -621,7 +621,7 @@ BEREICHE = [
                "Kronleuchter-Exit +0,77) · E7 Kreuzung (05.12.2026: Kauf am Tag der Kreuzung 50/200 oder 100/350 bzw. am Ende "
                f"der Kreuzungswoche 10/40, Regel wie ✚; einstieg45: +0,86 R alt, Kronleuchter Spitzengruppe +1,16, alle {_m('e7_alle')}; "
                "91–93 % setzen danach zurück, der Rücksetzer – E1 – ist nicht stärker, einstieg44) · E8 Ausbruch aus der Konsolidierung "
-               f"(28.12.2026, einstieg70: Hoch vor {_s('kons_tage')} Tagen, seitdem {_s('kons_tiefe')} % des letzten Laufs abgegeben – Lauf ab dem letzten Schwungtief, "
+               f"(28.12.2026, einstieg75: Hoch vor {_s('kons_tage')} Tagen, seitdem {_s('kons_tiefe')} % des letzten Laufs abgegeben – Lauf ab dem letzten Schwungtief, "
                f"Schwung ≥ {_s('flach_schwung')} ATR wie bei 🪶 –, heute erster Schluss darüber, Volumen über dem 50-Tage-Schnitt; Spitzengruppe +0,92 R, n 454, 3 von 4, "
                "gegen E1–E7 derselben Messung +0,65; Tiefe vom Hoch trennt nicht, ab 50 % des Laufs +0,46, Wiederanlauf nach 🪶 +0,70 – kein Einstieg). 🤝 Übernahme sperrte E2 und E5 vom 04.12. bis 10.12.2026 (einstieg24: mit 🤝 −1,57 R, ohne +0,58); Housel-Regel "
                f"(einstieg62): 2024–26 mit 🤝 {_m('uebernahme')} (n 327) – nur noch gezeigt. Stufe "

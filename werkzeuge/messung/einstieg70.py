@@ -1,302 +1,101 @@
-"""Ausbruch aus kurzer Konsolidierung und Wiederanlauf nach 🪶 (einstieg70.py, 28.12.2026, Micky: „was ist eigentlich mit
-titeln, die sich nach einer konsolidierung wieder stabilisieren bzw. erstarken? oder nach einem flacheren rücksetzer wieder
-fahrt aufnehmen?“ – gewählt A: Tiefe in Bändern am Lauf und vom Hoch, dazu das Zusammenziehen nach Minervini).
-
-Ebene Tag, 10 Jahre (ohne 15.02.–31.05.2020), Revier der App (heutige Titel – Überlebende), Yahoo dividendenbereinigt.
-Kauf am Schluss, Stopp 3 ATR (14), Kronleuchter 8 ATR (≤ 250 T, gekappt 20 R) und fest 70 Tage – wie die App.
-Spitzengruppe wie einstieg38/66: Kraft (vorne = ⭐ RS-Hoch vor Kurs, RS-Tempo-Spitze 10 %, 🚀 2 % oder Rang ≥ 70; Geld =
-Sektor-ETF und Branche im Feld Führend/Erstarkend) · Grundtrend steigt (SPY über der 200er, 200er steigt in 20 T) · Rang ≥ 70.
-Die Gruppenfelder hier: Sektor = Sektor-ETF, Branche = gleich gewichteter Index der Branchentitel des Reviers (≥ 3), Feld
-nach kern/sektoren (RS-Stärke 26 W, Glättung 4 W, Schwung 6 W), bekannt am letzten Freitag.
-
-K · Ausbruch aus kurzer Konsolidierung: Hoch der Konsolidierung = höchstes Hoch der letzten 40 Tage, gesetzt vor 15–40
-Tagen; heute erster Schluss darüber; Volumen heute über dem 50-Tage-Schnitt (bis gestern).
-  Tiefe vom Hoch  = (Hoch − tiefstes Tief seitdem) ÷ Hoch                 Bänder ≤ 15 · 15–25 · 25–35 · > 35 %
-  Tiefe am Lauf   = (Hoch − tiefstes Tief) ÷ (Hoch − letztes Schwungtief vor dem Hoch, Schwung 2 ATR – der Lauf wie bei 🪶)
-                                                                          Bänder < 15 · 15–33 · 33–50 · ≥ 50 %
-  Zusammenziehen  = Spanne des letzten Drittels der Konsolidierung kleiner als der erste Rücksetzer (erstes Drittel)
-W · Wiederanlauf nach 🪶: in den 20 Tagen davor mindestens ein Tag mit flachem Rücksetzer (< 15 % des Laufs, Regel der
-App, einstieg66); heute erster Schluss über dem 10-Tage-Hoch.
-Vergleich: E1–E7 der Spitzengruppe; E1–E7 mit 🪶 (der Verstärker, einstieg66); beliebiger Tag der Spitzengruppe (jeder 5.).
-Aufruf: python3 einstieg70.py prep ; python3 einstieg70.py <teil 0–1> ; python3 einstieg70.py auswerten"""
+"""Vor dem Einbau des neuen E3 (einstieg70.py, 14.12.2026, Micky: „Als neuen E3 aufnehmen“ – „Erwachen aus dem
+Mittelfeld“: RS-Rang 50–69, Lücke ≥ 10 %, Volumen ≥ 3×, Gelände steigt; Schwellen unverändert, nichts schöngerechnet).
+Zwei offene Fragen für die Regel in der App:
+  1. Dürfen ruhige Titel mitzählen? (einstieg69 schloss sie aus: 63 T ±15 % und Spanne ≤ 1,40 oder 126 T ±20 % und ≤ 1,60)
+  2. Wie verteilt es sich auf die Truppe? (Kraft wie einstieg51: vorn [Hai, Tempo, Rakete, Rang ≥ 70] mit ≥ 1 Geld-Feld
+     Führend/Erstarkend, oder nicht vorn, RS steigt und beide Felder) – die App zeigt Rang < 70 mit Kraft als 🟡, sonst ⚪.
+Ebene Tag, 10 Jahre (ohne 15.02.–31.05.2020), Kauf am Schluss des Lückentags, Stopp 3 ATR, Kronleuchter 8 ATR (gekappt 20).
+Vergleich: beliebiger Tag Rang 50–69 (jeder 10.), Gelände steigt.
+Aufruf: python3 einstieg70.py <teil 0–3> ; python3 einstieg70.py auswerten"""
 import os, sys, glob, numpy as np, pandas as pd
-H = os.path.dirname(os.path.abspath(__file__))
-D = os.environ.get("DATEN", H)                       # Ordner mit kurse/ und revier.csv
-sys.path.insert(0, os.path.join(H, "..", "..", "kern"))
-import einstieg as ek                                # noqa: E402  die Einstiege der App (verlauf)
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import klassen_robust as kr
+import einstieg38 as e38
 
-ATR_T, STOPP, KRON, MAX_T, KAPPE, FEST = 14, 3.0, 8.0, 250, 20.0, 70
-SCHWUNG, LAUF_MIN, RUECK_MIN, FLACH = 2.0, 4.0, 1.0, 15.0
-K_MIN, K_MAX, W_FENSTER, W_HOCH, LAUF3 = 15, 40, 20, 10, 63
-VORNE = ("Führend", "Erstarkend")
-SEKTOR_ETF = ("XLK", "XLC", "XLY", "XLF", "XLI", "XLB", "XLE", "XLV", "XLP", "XLU", "XLRE")
-B_HOCH = [(0, "≤ 15 %"), (15, "15–25 %"), (25, "25–35 %"), (35, "> 35 %")]
-B_LAUF = [(0, "< 15 %"), (15, "15–33 %"), (33, "33–50 %"), (50, "≥ 50 %")]
-ABSCHNITTE = (("17-19", "2017", "2019"), ("20-21", "2020", "2021"), ("22-23", "2022", "2023"), ("24-26", "2024", "2026"))
+FE = ('Führend', 'Erstarkend')
 
 
-def lesen(tk):
-    p = f"{D}/kurse/{tk}.csv"
-    if not os.path.exists(p):
-        return None
-    d = pd.read_csv(p, index_col=0, parse_dates=True).dropna()
-    return d[(d.Close > 0) & (d.High >= d.Low) & (d.Low > 0)]
-
-
-def atr(h, l, c):
-    pc = np.r_[np.nan, c[:-1]]
-    tr = np.nanmax(np.c_[h - l, np.abs(h - pc), np.abs(l - pc)], axis=1)
-    return pd.Series(tr).rolling(ATR_T).mean().to_numpy()
-
-
-def anker_reihe(h, l, a, k):
-    """Je Tag i: Index des letzten bestätigten Schwungtiefs (bekannt am Ende von Tag i), sonst -1 (wie einstieg64)."""
-    n = len(h); aus = np.full(n, -1); anker = -1
-    auf = True; hi, lo, lo_i = h[0], l[0], 0
-    for i in range(1, n):
-        if not a[i] > 0:
-            aus[i] = anker; continue
-        if auf:
-            hi = max(hi, h[i])
-            if l[i] <= hi - k * a[i]:
-                auf = False; lo, lo_i = l[i], i
-        else:
-            if l[i] < lo:
-                lo, lo_i = l[i], i
-            if h[i] >= lo + k * a[i]:
-                auf = True; anker = lo_i; hi = h[i]
-        aus[i] = anker
-    return aus
-
-
-def tiefe_reihe(h, l, c, a, anc):
-    """🪶 Tiefe des Rücksetzers in % des Laufs je Tag (wie einstieg66 / rueckenwind.flach_tiefe); -1 = am Hoch."""
-    aus = np.full(len(c), np.nan)
-    akt = -2; hoch = -np.inf; hoch_i = -1; tief = np.inf
-    for t in range(1, len(c)):
-        an = anc[t - 1]
-        if an != akt:
-            akt = an
-            if an < 0:
-                continue
-            hoch_i = an + int(np.argmax(h[an:t])); hoch = h[hoch_i]
-            tief = l[hoch_i + 1:t].min() if hoch_i + 1 < t else np.inf
-        elif an >= 0:
-            j = t - 1
-            if h[j] > hoch:
-                hoch, hoch_i, tief = h[j], j, np.inf
-            elif j > hoch_i:
-                tief = min(tief, l[j])
-        if an < 0 or not a[t] > 0:
-            continue
-        tv = min(tief, l[t]) if t > hoch_i else np.inf
-        lauf = hoch - l[an]
-        if lauf < LAUF_MIN * a[t] or not np.isfinite(tv) or hoch - tv < RUECK_MIN * a[t]:
-            aus[t] = -1.0
-        elif tv > l[an]:
-            aus[t] = (hoch - tv) / lauf * 100
-    return aus
-
-
-def r_kron(o, l, c, a, s, ein, st0):
-    W = min(MAX_T, len(c) - 1 - s)
-    hc = np.maximum.accumulate(c[s:s + W])
-    stp = np.maximum(st0, np.maximum.accumulate(hc - KRON * a[s:s + W]))
-    ber = l[s + 1:s + 1 + W] <= stp
-    if ber.any():
-        k = int(np.argmax(ber))
-        r = (min(o[s + 1 + k], stp[k]) - ein) / (ein - st0)
-    else:
-        r = (c[s + W] - ein) / (ein - st0)
-    return min(r, KAPPE)
-
-
-def r_fest(o, l, c, s, ein, st):
-    w = l[s + 1:s + 1 + FEST]
-    t_ = np.nonzero(w <= st)[0]
-    if len(t_):
-        return (min(o[s + 1 + t_[0]], st) - ein) / (ein - st)
-    return min((c[s + FEST] - ein) / (ein - st), KAPPE)
-
-
-def _feld(kurs, spy):
-    rs = (kurs / spy.reindex(kurs.index).ffill()).resample("W-FRI").last().dropna()
-    st = (100 * rs / rs.rolling(26).mean()).ewm(span=4).mean()
-    sw = 100 + st.diff(6)
-    f = pd.Series(np.where(st >= 100, np.where(sw >= 100, "Führend", "Ermüdend"),
-                           np.where(sw >= 100, "Erstarkend", "Abgehängt")), index=st.index)
-    return f.where(st.notna() & sw.notna())
-
-
-def prep():
-    """Spitzengruppe je Tag und Titel → spitze.pkl (bool), dazu GEL."""
-    rv = pd.read_csv(f"{D}/revier.csv", keep_default_na=False).drop_duplicates("ticker").set_index("ticker")
-    C, V = {}, {}
-    for tk in list(rv.index) + ["SPY", *SEKTOR_ETF]:
-        d = lesen(tk)
-        if d is not None and len(d) > 300:
-            C[tk], V[tk] = d.Close, d.Volume
-    C = pd.DataFrame(C).sort_index(); spy = C.pop("SPY")
-    etf = {e: C.pop(e) for e in SEKTOR_ETF if e in C}
-    C = C[[t for t in C.columns if t in rv.index]]
-    print("Titel", C.shape, flush=True)
-    summe, gewicht = 0 * C.fillna(0), 0 * C.fillna(0)      # RS-Rang nach IBD (bausteine.rang_matrix)
-    for k, w in ((1, .4), (2, .2), (3, .2), (4, .2)):
-        q = C / C.shift(63 * k) - 1
-        da = q.notna()
-        summe, gewicht = summe + (w * q).where(da, 0), gewicht + w * da
-    rang = ((summe / gewicht.where(gewicht > 0)).where(C.notna()).rank(axis=1, pct=True) * 98 + 1).round()
-    rs = C.div(spy, axis=0); jetzt = rs / rs.shift(20) - 1
+def main(teil):
+    C, V, spy = kr.matrizen()
+    rv = pd.read_csv(H + '/revier.csv', keep_default_na=False).set_index('ticker'); rv = rv[rv.index.isin(C.columns)]
+    F_sek = kr.felder(C, spy, rv.groupby('etf').groups); F_bra = kr.felder(C, spy, rv.groupby('branche').groups)
+    rs = C.div(spy, axis=0); jetzt = rs / rs.shift(20) - 1; steigt = jetzt > 0
     hai = (rs >= 0.99 * rs.rolling(252, min_periods=126).max()) & (C < 0.97 * C.rolling(252, min_periods=126).max())
     tempo = jetzt.rank(axis=1, pct=True) >= 0.90
     rak = None
     for nn in (22, 67, 126):
         m = (C / C.shift(nn) - 1).rank(axis=1, pct=True) >= 0.98; rak = m if rak is None else (rak | m)
-    vorne = hai | tempo | rak | (rang >= 70)
-    f_sek = {e: _feld(s.dropna(), spy).reindex(C.index, method="ffill") for e, s in etf.items()}
-    ret = C.pct_change(fill_method=None)
-    f_bra = {}
-    for br, glieder in rv.groupby("branche").groups.items():
-        g = [t for t in glieder if t in C.columns]
-        if len(g) >= 3:
-            idx = (1 + ret[g].mean(axis=1, skipna=True).fillna(0)).cumprod()
-            f_bra[br] = _feld(idx, spy).reindex(C.index, method="ffill")
-    m200 = spy.rolling(200).mean(); gel = (spy > m200) & (m200 > m200.shift(20))
-    spitze = pd.DataFrame(False, index=C.index, columns=C.columns)
-    for tk in C.columns:
-        e, b = rv.at[tk, "etf"], rv.at[tk, "branche"]
-        if e not in f_sek or b not in f_bra:
-            continue
-        fs, fb = f_sek[e], f_bra[b]
-        ok = fs.notna() & fb.notna() & jetzt[tk].notna()
-        vz = fs.isin(VORNE).astype(int) + fb.isin(VORNE).astype(int)
-        kraft = ok & ((vorne[tk] & (vz >= 1)) | (~vorne[tk] & (jetzt[tk] > 0) & (vz == 2)))
-        spitze[tk] = kraft & gel & (rang[tk] >= 70)
-    spitze.to_pickle(f"{D}/spitze70.pkl")
-    print("Spitzengruppe Ø je Tag", round(spitze.sum(axis=1).mean(), 1), flush=True)
-
-
-def band(x, baender):
-    if x is None or not x == x:
-        return "–"
-    for g, nm in reversed(baender):
-        if x >= g:
-            return nm
-    return baender[0][1]
-
-
-def teil(nr, von=2):
-    sp = pd.read_pickle(f"{D}/spitze70.pkl")
-    zeilen = []
-    for tk in sorted(sp.columns)[nr::von]:
+    R = pd.read_pickle(H + '/rang.pkl'); R = R[R.count(axis=1) > 500].reindex(C.index).reindex(columns=C.columns)
+    vorne_f = hai | tempo | rak | (R >= 70)
+    sp = spy.dropna(); m200 = sp.rolling(200).mean(); GEL = (sp > m200) & (m200 > m200.shift(20))
+    L = []
+    for tk in sorted(rv.index)[teil::4]:
         try:
-            df = lesen(tk)
-            if df is None or len(df) < 400:
+            p = f'{H}/kurse/{tk}.csv'
+            if not os.path.exists(p) or tk not in R:
                 continue
-            idx = df.index; n = len(df)
-            o, h, l, c, v = (df[k].to_numpy(float) for k in ("Open", "High", "Low", "Close", "Volume"))
-            a = atr(h, l, c); anc = anker_reihe(h, l, a, SCHWUNG); tf = tiefe_reihe(h, l, c, a, anc)
-            vl = ek.verlauf(df[["Open", "High", "Low", "Close", "Volume"]])
-            e_any = np.zeros(n, bool)
-            for k_ in vl:
-                e_any |= vl[k_]
-            spz = sp[tk].reindex(idx).fillna(False).to_numpy(bool)
-            v50 = pd.Series(v).rolling(50).mean().shift(1).to_numpy()
-            flach = (tf >= 0) & (tf < FLACH)
-            flach_vor = pd.Series(flach).rolling(W_FENSTER).max().shift(1).fillna(0).to_numpy(bool)
-            hoch10 = pd.Series(h).rolling(W_HOCH).max().shift(1).to_numpy()
-            corona = (idx >= "2020-02-15") & (idx <= "2020-05-31")
-            for s in range(300, n - FEST - 2):
-                if not spz[s] or corona[s] or not a[s] > 0:
-                    continue
-                arten = []
-                p = s - K_MAX + int(np.argmax(h[s - K_MAX:s]))
-                if K_MIN <= s - p <= K_MAX and c[s] > h[p] and v[s] > v50[s]:
-                    mn = l[p + 1:s].min()
-                    an = anc[p]
-                    lauf = h[p] - l[an] if an >= 0 else np.nan
-                    L = s - p; d3 = max(1, L // 3)
-                    erst = (h[p] - l[p + 1:p + 1 + d3].min()) / h[p]
-                    letzt = (h[s - d3:s].max() - l[s - d3:s].min()) / h[s - d3:s].max()
-                    fuss3 = l[max(0, p - LAUF3):p + 1].min()          # Lauf nach Qullamaggie: tiefstes Tief der 3 Monate davor
-                    lauf3 = h[p] - fuss3
-                    arten.append(("K", band((h[p] - mn) / h[p] * 100, B_HOCH),
-                                  band((h[p] - mn) / lauf * 100 if lauf and lauf > 0 else np.nan, B_LAUF),
-                                  "zieht sich zusammen" if letzt < erst else "zieht sich nicht zusammen",
-                                  band((h[p] - mn) / lauf3 * 100 if lauf3 > 0 else np.nan, B_LAUF),
-                                  "Lauf ≥ 30 %" if fuss3 > 0 and h[p] / fuss3 - 1 >= 0.30 else "Lauf < 30 %"))
-                if flach_vor[s] and c[s] > hoch10[s] and c[s - 1] <= hoch10[s - 1]:
-                    arten.append(("W", "", "", "", "", ""))
-                if e_any[s]:
-                    arten.append(("E", "", "", "", "", ""))
-                if e_any[s] and flach[s]:
-                    arten.append(("T", "", "", "", "", ""))
-                if s % 5 == 0:
-                    arten.append(("Z", "", "", "", "", ""))
-                if not arten:
-                    continue
-                st0 = c[s] - STOPP * a[s]
-                rk, rf = r_kron(o, l, c, a, s, c[s], st0), r_fest(o, l, c, s, c[s], st0)
-                for art, bh, bl, zs, b3, l3 in arten:
-                    zeilen.append((tk, idx[s], art, bh, bl, zs, b3, l3, rk, rf))
+            df = pd.read_csv(p, index_col=0, parse_dates=True)
+            df = df[(df['Close'] > 0) & (df['High'] >= df['Low'])].dropna()
+            if len(df) < 400:
+                continue
+            idx = df.index; n = len(df); i_ = np.arange(n)
+            o, h, l, c, v = (df[k].to_numpy(float) for k in ('Open', 'High', 'Low', 'Close', 'Volume'))
+            pc = np.r_[np.nan, c[:-1]]
+            tr = np.nanmax([h - l, abs(h - pc), abs(l - pc)], axis=0)
+            atr = pd.Series(tr).rolling(14).mean().to_numpy()
+            v50 = pd.Series(v).rolling(50, min_periods=20).mean().shift().to_numpy()
+            S = pd.Series
+
+            def ruhig(t, chg, spanne):
+                c0, cp = S(c).shift(1), S(c).shift(1 + t)
+                hi, lo = S(h).shift(1).rolling(t).max(), S(l).shift(1).rolling(t).min()
+                return ((c0 / cp - 1).abs() <= chg) & (hi / lo <= spanne)
+            ru = (ruhig(63, 0.15, 1.40) | ruhig(126, 0.20, 1.60)).to_numpy(bool)
+            et, br = rv.at[tk, 'etf'], rv.at[tk, 'branche']
+            if et in F_sek and br in F_bra:
+                fs, fb = F_sek[et].reindex(idx), F_bra[br].reindex(idx)
+                ok = fs.map(lambda x: isinstance(x, str)).to_numpy() & fb.map(lambda x: isinstance(x, str)).to_numpy() \
+                    & jetzt[tk].reindex(idx).notna().to_numpy()
+                vz = fs.isin(FE).to_numpy().astype(int) + fb.isin(FE).to_numpy().astype(int)
+                vf = vorne_f[tk].reindex(idx).fillna(False).to_numpy(bool); stg = steigt[tk].reindex(idx).fillna(False).to_numpy(bool)
+                kraft = ok & ((vf & (vz >= 1)) | (~vf & stg & (vz == 2)))
+            else:
+                kraft = np.zeros(n, bool)
+            rg = R[tk].reindex(idx).to_numpy()
+            gel = GEL.reindex(idx).fillna(False).to_numpy(bool)
+            with np.errstate(invalid='ignore'):
+                mitte = (rg >= 50) & (rg < 70)
+                ep = (o >= 1.10 * pc) & (v50 > 0) & (v >= 3 * v50)
+            gueltig = (i_ >= 260) & (i_ + 2 < n) & (atr > 0) & ~((idx >= '2020-02-15') & (idx <= '2020-05-31')) & gel & mitte
+            for s in np.nonzero(ep & gueltig)[0]:
+                L.append((tk, idx[s], 'Lücke', bool(ru[s]), bool(kraft[s]), float(e38.r_kron(o, l, c, atr, s, c[s], c[s] - 3 * atr[s]))))
+            for s in np.nonzero((i_ % 10 == 0) & gueltig)[0]:
+                L.append((tk, idx[s], 'beliebig', bool(ru[s]), bool(kraft[s]), float(e38.r_kron(o, l, c, atr, s, c[s], c[s] - 3 * atr[s]))))
         except Exception as ex:  # noqa: BLE001
             print(tk, repr(ex), file=sys.stderr)
-    pd.to_pickle(pd.DataFrame(zeilen, columns=["tk", "tag", "art", "b_hoch", "b_lauf", "zieht", "b_lauf3", "lauf3", "rk", "rf"]),
-                 f"{D}/ein70_teil{nr}.pkl")
+    pd.DataFrame(L, columns=['tk', 'tag', 'art', 'ruhig', 'kraft', 'r']).to_pickle(f'{H}/ein70_teil{teil}.pkl')
 
 
 def auswerten():
-    d = pd.concat([pd.read_pickle(f) for f in sorted(glob.glob(f"{D}/ein70_teil*.pkl"))])
-    d["ab"] = None
-    for nm, a_, b_ in ABSCHNITTE:
-        d.loc[(d.tag >= a_) & (d.tag <= b_ + "-12-31"), "ab"] = nm
-    basis = d[d.art == "E"]
-    bas_ab = basis.groupby("ab").rk.mean()
-
-    def zeile(name, x):
-        if not len(x):
-            return f"{name:52s}     0"
-        ab = x.groupby("ab").rk.agg(["mean", "size"])
-        teile = " / ".join(f"{nm}: {ab.loc[nm, 'mean']:+.2f} ({int(ab.loc[nm, 'size'])})" if nm in ab.index else f"{nm}: –"
-                           for nm, *_ in ABSCHNITTE)
-        vorn = sum(1 for nm, *_ in ABSCHNITTE if nm in ab.index and ab.loc[nm, "mean"] > bas_ab.get(nm, np.inf))
-        jung = x[x.ab == "24-26"].rk.mean()
-        return (f"{name:52s} {len(x):6d}  Ø R Kron {x.rk.mean():+.2f}  fest 70 T {x.rf.mean():+.2f}  "
-                f"Gewinn {100 * (x.rk > 0).mean():3.0f} %  24-26 {jung:+.2f}  vorn {vorn}/4   {teile}")
-    out = [__doc__.split("\n")[0], "", "Spitzengruppe, Grundtrend steigt · vorn = Abschnitte über E1–E7 der Spitzengruppe", ""]
-    out.append(zeile("E1–E7 (Vergleich)", basis))
-    out.append(zeile("beliebiger Tag (jeder 5.)", d[d.art == "Z"]))
-    out.append(zeile("E1–E7 mit 🪶 (Verstärker, einstieg66)", d[d.art == "T"]))
-    out.append(zeile("W · Wiederanlauf nach 🪶", d[d.art == "W"]))
-    k = d[d.art == "K"]
-    out += ["", zeile("K · Ausbruch aus kurzer Konsolidierung (alle)", k), "", "K nach Tiefe vom Hoch"]
-    out += [zeile("  " + nm, k[k.b_hoch == nm]) for _, nm in B_HOCH]
-    out += ["", "K nach Tiefe am Lauf"] + [zeile("  " + nm, k[k.b_lauf == nm]) for _, nm in B_LAUF] + [zeile("  ohne Lauf", k[k.b_lauf == "–"])]
-    out += ["", "K nach Zusammenziehen"] + [zeile("  " + z, k[k.zieht == z]) for z in ("zieht sich zusammen", "zieht sich nicht zusammen")]
-    out += ["", "K · Tiefe am Lauf × Zusammenziehen"]
-    for _, nm in B_LAUF:
-        for z in ("zieht sich zusammen", "zieht sich nicht zusammen"):
-            out.append(zeile(f"  {nm} · {z}", k[(k.b_lauf == nm) & (k.zieht == z)]))
-    out += ["", "K · Tiefe vom Hoch × Zusammenziehen"]
-    for _, nm in B_HOCH:
-        for z in ("zieht sich zusammen", "zieht sich nicht zusammen"):
-            out.append(zeile(f"  {nm} · {z}", k[(k.b_hoch == nm) & (k.zieht == z)]))
-    out += ["", "Lauf nach Qullamaggie (Hoch − tiefstes Tief der 63 Tage davor; 28.12.2026, Micky „a“) – Tiefe am Lauf"]
-    out += [zeile("  " + nm, k[k.b_lauf3 == nm]) for _, nm in B_LAUF]
-    out += ["", "Lauf nach Qullamaggie × Laufgröße (≥ 30 % in 3 Monaten wie bei Kullamägi)"]
-    for _, nm in B_LAUF:
-        for g in ("Lauf ≥ 30 %", "Lauf < 30 %"):
-            out.append(zeile(f"  {nm} · {g}", k[(k.b_lauf3 == nm) & (k.lauf3 == g)]))
-    out += ["", "Lauf nach Qullamaggie 15–50 % · Zusammenziehen"]
-    for z in ("zieht sich zusammen", "zieht sich nicht zusammen"):
-        out.append(zeile(f"  15–50 % · {z}", k[k.b_lauf3.isin(["15–33 %", "33–50 %"]) & (k.zieht == z)]))
-    out.append(zeile("  15–50 % alle", k[k.b_lauf3.isin(["15–33 %", "33–50 %"])]))
-    out.append(zeile("  15–50 % · Lauf ≥ 30 %", k[k.b_lauf3.isin(["15–33 %", "33–50 %"]) & (k.lauf3 == "Lauf ≥ 30 %")]))
-    txt = "\n".join(out)
-    open(f"{H}/einstieg70_ergebnis.txt", "w").write(txt + "\n")
-    print(txt)
+    d = pd.concat(pd.read_pickle(f) for f in glob.glob(H + '/ein70_teil[0-3].pkl'))
+    d = d.replace([np.inf, -np.inf], np.nan).dropna(subset=['r'])
+    d['tag'] = pd.to_datetime(d['tag']); d['rk'] = d['r'].clip(upper=20); d['ab'] = e38.abschnitt(d.tag)
+    AB = ['17-19', '20-21', '22-23', '24-26']
+    L, B = d[d.art == 'Lücke'], d[d.art == 'beliebig']
+    gruppen = [('Lücke, alle', L), ('Lücke, ohne ruhige (einstieg69)', L[~L.ruhig]), ('Lücke, nur ruhige', L[L.ruhig]),
+               ('Lücke, Kraft (🟡 in der App)', L[L.kraft]), ('Lücke, ohne Kraft (⚪ in der App)', L[~L.kraft]),
+               ('Lücke, Kraft, ohne ruhige', L[L.kraft & ~L.ruhig]),
+               ('beliebiger Tag, alle', B), ('beliebiger Tag, Kraft', B[B.kraft]), ('beliebiger Tag, ohne Kraft', B[~B.kraft])]
+    rows = []
+    for name, g in gruppen:
+        je = g.groupby('ab', observed=True).rk.mean()
+        rows.append((name, len(g), round(g.rk.mean(), 2), round(g.r.median(), 2), round((g.r > 0).mean() * 100),
+                     round((g.r >= 5).mean() * 100, 1), ' / '.join(f'{je.get(a, np.nan):+.2f}' for a in AB),
+                     int((g.tag.dt.year >= 2024).sum())))
+    t = pd.DataFrame(rows, columns=['Gruppe (Rang 50–69, Gelände steigt)', 'n', 'Ø R', 'Median', 'Gewinn %', '≥5R %',
+                                    '17-19 / 20-21 / 22-23 / 24-26', 'n 24–26'])
+    open(H + '/einstieg70_ergebnis.txt', 'w').write(__doc__.split('Aufruf')[0].strip() + '\n\n' + t.to_string(index=False) + '\n')
 
 
-if __name__ == "__main__":
-    a_ = sys.argv[1]
-    prep() if a_ == "prep" else auswerten() if a_ == "auswerten" else teil(int(a_))
+if __name__ == '__main__':
+    auswerten() if sys.argv[1:] == ['auswerten'] else main(int(sys.argv[1]))

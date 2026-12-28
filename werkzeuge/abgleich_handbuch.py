@@ -28,7 +28,7 @@ BEKANNT = {("▲▲▲", "+0,91", "+1,18"): "einstieg51: nur ▲▲▲, 2 Jahre,
            ("🚩", "+1,34", "+0,74"): "einstieg28: E6 mit gegen ohne 🚩",
            ("🪶", "+3,73", "+1,18"): "einstieg66: 🪶 mit ✚4h gegen ohne Verstärker",
            ("✚4h", "+3,73", "+1,18"): "einstieg66: 🪶 mit ✚4h gegen ohne Verstärker",
-           ("🪶", "+0,70", "+1,62"): "einstieg70: Wiederanlauf nach 🪶 gegen E1–E7 mit 🪶 (Kauf im Rücksetzer)"}
+           ("🪶", "+0,70", "+1,62"): "einstieg75: Wiederanlauf nach 🪶 gegen E1–E7 mit 🪶 (Kauf im Rücksetzer)"}
 
 
 def z(v):

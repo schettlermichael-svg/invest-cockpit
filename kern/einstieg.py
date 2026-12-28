@@ -1,4 +1,4 @@
-"""Die Einstiege E1–E8 (E8 seit 28.12.2026: Ausbruch aus der Konsolidierung, einstieg70; E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
+"""Die Einstiege E1–E8 (E8 seit 28.12.2026: Ausbruch aus der Konsolidierung, einstieg75; E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
 beliebigen Tag derselben Spitzengruppe +0,30 R).
 
@@ -28,7 +28,7 @@ steigender Grundtrend; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38
   E6 Flagge (04.12.2026, einstieg24.py; Micky: „Ja, Flagge als E6“)   Spitzengruppe +0,45 R (70 T) · +0,77 R Kronleuchter-Exit
      Stange ≥ +25 % in höchstens 20 Tagen bis zum Flaggenhoch, Flagge 5–20 Tage, Rückgang ≤ 25 % und ≤ 50 % der
      Stange; heute der erste Schluss über dem Flaggenhoch, über der 50er, Volumen über dem 50-Tage-Schnitt.
-  E8 Ausbruch aus der Konsolidierung (28.12.2026, einstieg70; Micky: „was ist mit titeln, die sich nach einer konsolidierung
+  E8 Ausbruch aus der Konsolidierung (28.12.2026, einstieg75; Micky: „was ist mit titeln, die sich nach einer konsolidierung
      wieder stabilisieren bzw. erstarken?“, dann „a“): 15–40 Tage seitwärts unter dem Hoch, dabei 15–50 % des letzten Laufs
      abgegeben (Lauf ab dem letzten Schwungtief vor dem Hoch, Schwung ≥ 2 ATR – derselbe Lauf wie bei 🪶); heute erster
      Schluss über dem Hoch, Volumen über dem 50-Tage-Schnitt. Spitzengruppe, Grundtrend steigt, 10 Jahre: +0,92 R (n 454,
@@ -69,8 +69,8 @@ LINIE = 50                                            # … über der 50-Tage-Li
 E5_LINIE = 200                                        # E5 über der 200er (einstieg30.py, Micky 05.12.2026)
 LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage unter 70 % des 50-Tage-Schnitts
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
-KONS_TAGE = (15, 40)                                  # E8: Hoch der Konsolidierung vor 15–40 Tagen (einstieg70)
-KONS_TIEFE = (15, 50)                                 # E8: dabei 15 bis unter 50 % des letzten Laufs abgegeben (einstieg70)
+KONS_TAGE = (15, 40)                                  # E8: Hoch der Konsolidierung vor 15–40 Tagen (einstieg75)
+KONS_TIEFE = (15, 50)                                 # E8: dabei 15 bis unter 50 % des letzten Laufs abgegeben (einstieg75)
 GAP, GAP_VOLUMEN = 1.10, 3.0                          # E3: Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3×
 E3_RANG = (50, 70)                                    # E3 trägt nur bei RS-Rang 50–69 (einstieg69/70)
 RUHIG = ((63, 0.15, 1.40), (126, 0.20, 1.60))         # E3: ruhig = n Tage ±x % und Spanne Hoch ÷ Tief ≤ y (dann trägt es nicht)
@@ -242,7 +242,7 @@ EINSTIEG_KARTE = {
                      "dem Flaggenhoch, über der 50er, Volumen über dem Schnitt"),
     "e7": dict(kurz="E7", name="Kreuzung", r=1.16, r_jung=1.44, treffer=39, quelle="einstieg45",
                regel="Kauf am Tag der Kreuzung 50/200 oder 100/350 nach oben, bzw. am Ende der Kreuzungswoche 10/40"),
-    "e8": dict(kurz="E8", name="Ausbruch aus der Konsolidierung", r=0.92, r_jung=0.94, treffer=31, quelle="einstieg70",
+    "e8": dict(kurz="E8", name="Ausbruch aus der Konsolidierung", r=0.92, r_jung=0.94, treffer=31, quelle="einstieg75",
                regel=f"{schwelle('kons_tage')} Tage seitwärts unter dem Hoch, dabei {schwelle('kons_tiefe')} % des letzten Laufs abgegeben; erster Schluss "
                      "über dem Hoch, Volumen über dem Schnitt"),
 }
@@ -558,7 +558,7 @@ def _flagge(w):
 
 def anker_reihe(h, l, a, k=None):
     """Je Tag i: Index des letzten bestätigten Schwungtiefs (Umkehr ≥ k ATR, bekannt am Ende von Tag i), sonst -1 –
-    der Anfang des Laufs wie bei 🪶 (einstieg64–66) und E8 (einstieg70)."""
+    der Anfang des Laufs wie bei 🪶 (einstieg64–66) und E8 (einstieg75)."""
     k = FLACH_SCHWUNG if k is None else k
     n = len(h); aus = np.full(n, -1); anker = -1
     if not n:
@@ -597,7 +597,7 @@ def konsolidierung_an(w, i, anker=None):
 
 
 def _konsolidierung(w):
-    """E8 Ausbruch aus der Konsolidierung je Tag (einstieg70): Hoch vor KONS_TAGE Tagen, seitdem KONS_TIEFE % des letzten
+    """E8 Ausbruch aus der Konsolidierung je Tag (einstieg75): Hoch vor KONS_TAGE Tagen, seitdem KONS_TIEFE % des letzten
     Laufs abgegeben, heute erster Schluss darüber, Volumen über dem 50-Tage-Schnitt."""
     h, c, v, n = w["h"], w["c"], w["v"], w["n"]
     aus = np.zeros(n, bool)

@@ -294,7 +294,7 @@ def einstieg_karten(r):
         zeilen.append(("e6", "keine Flagge im Bau",
                        f'Stange ≥ {_s("flagge_stange")} % in ≤ {_s("flagge_stange_tage")} T., dann Flagge {_s("flagge_tage")} T.',
                        None, None))
-    ko = einstieg.konsolidierung_an(w_, w_["n"] - 1) if w_ else None     # E8 (einstieg70, 28.12.2026)
+    ko = einstieg.konsolidierung_an(w_, w_["n"] - 1) if w_ else None     # E8 (einstieg75, 28.12.2026)
     t_min, t_max = einstieg.KONS_TAGE
     if ko and ko["tage"] <= t_max and ko["lauf_tief"] < einstieg.KONS_TIEFE[1]:
         st_ = f'Konsolidierung Tag {ko["tage"]}, {zahl(ko["lauf_tief"], 0)} % des Laufs abgegeben'
