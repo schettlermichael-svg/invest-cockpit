@@ -370,7 +370,7 @@ def short_gelaende(idx=None):
 
 
 def heisse():
-    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E8 am letzten
+    """Die Morgenmeldung (seit 02.12.2026 die gemessenen Einstiege): Long = Titel mit einem Einstieg E1–E9 am letzten
     Schluss, 🟢 voll vor 🟡 schwächer vor ⚪ ohne Vorteil, darin ▲▲▲ zuerst, dann Enge 0,5–0,8, dann der Rest, je nach
     Klasse (einstieg24.py, 04.12.2026); Short =
     gestürzter Spitzenreiter (Tag 1–5), Nachzügler zuerst. Je Titel: Kürzel mit Firmenname, Stufe und Einstieg, Klasse, ▲▲▲,
@@ -416,7 +416,7 @@ def heisse():
     sb = gw.get("schub")
     zeilen = [f"{mk['zeichen']} Marktphase (Tag): {mk['name']}" if mk else "Marktphase unbekannt – keine Kurse"] + \
              ([f"⚡ Schubphase Tag {sb['tage'] + 1} von {einstieg.SCHUB_GILT} – bei steigendem Grundtrend gemessen {_m('schub')}"] if sb else []) + \
-             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E8 in voller oder schwächerer Stufe"]) + \
+             ([zeile(tk, "🦬") for tk in lang] or ["Long: heute kein Einstieg E1–E9 in voller oder schwächerer Stufe"]) + \
              ([f"⚪ + {ohne} Long ohne gemessenen Vorteil – Seite Kandidaten · Einstiege"] if ohne else []) + \
              ([zeile(tk, "🐻") for tk in kurz] or ["🐻 Short: heute kein neuer gestürzter Spitzenreiter"]) + \
              ([f"🐻 + {laufen} Short aus den Vortagen (Tag 1–{zonen.SHORT_FRIST - 1} von {zonen.SHORT_FRIST}) – Seite Kandidaten · Einstiege"]

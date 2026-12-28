@@ -162,7 +162,7 @@ def _urteil(r, be):
         m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
                      {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
-        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E8 feuern nur an einzelnen Tagen")
+        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E9 feuern nur an einzelnen Tagen")
     return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>')
 
@@ -307,6 +307,16 @@ def einstieg_karten(r):
     else:
         zeilen.append(("e8", "keine Konsolidierung im Rahmen",
                        f'{_s("kons_tage")} T. seitwärts unter dem Hoch, {_s("kons_tiefe")} % des Laufs abgegeben', None, None))
+    m200 = ne["m200"]                                                     # E9 (einstieg76, 28.12.2026)
+    if m200 == m200 and kurs <= m200:
+        lang_ = einstieg.unter_200_vorher(df.dropna(subset=["Close"])) + 1
+        zeilen.append(("e9", f'unter der 200er seit {lang_} Schlüssen', f'Schluss über {z(m200)} ({p(ab(m200))})'
+                       + (f' – nach ≥ {_s("e9_lang")} Schlüssen darunter rückt E9 nach vorn' if lang_ >= einstieg.E9_LANG else "")
+                       + (f'; trägt nur ab Rang {_s("rang")}' if (x.get("rang") or 0) < einstieg.RANG_VOLL else ""),
+                       max(0.0, ab(m200)), "darüber"))
+    else:
+        zeilen.append(("e9", "über der 200er" if m200 == m200 else "noch keine 200er",
+                       "E9 erst nach einem Schluss unter der 200er", None, None))
     naht = [k_ for k_ in ne["kreuz"] if k_["bis"]]
     if naht:
         zeilen.append(("e7", " · ".join(f'{k_["name"]} naht' for k_ in naht),
@@ -398,7 +408,7 @@ def _ebene_html(n, b):
 
 
 def _beobachten_html(r):
-    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E8, Short der gestürzte Spitzenreiter."""
+    """🔔 Beobachten aus unserem System (04.12.2026): Long die Linien der Einstiege E1–E9, Short der gestürzte Spitzenreiter."""
     import bericht
     bo = bericht.beobachten(r, r["fuehrte"]["trade"])
     spalten = (("🔔 Long beobachten · Linien der Einstiege", GRUEN, bo["long"]),

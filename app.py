@@ -500,7 +500,7 @@ def _abschnitt(name, df, schluessel, offen=True, weg_von=None, leer="heute keine
 
 
 def einstiege_zeigen(erg):
-    """Ansicht Einstiege (Micky 03.12.2026: wo greife ich heute an?): alle E1–E8 nach Stufe, Short, an der 50er – seit
+    """Ansicht Einstiege (Micky 03.12.2026: wo greife ich heute an?): alle E1–E9 nach Stufe, Short, an der 50er – seit
     21.12.2026 dieselbe Tabelle wie alle Ansichten (Spalte Grund = Plan), dazu das Vorwärts-Protokoll."""
     import rueckenwind_seite as rw
     teile = rw.einstiege_liste(erg)

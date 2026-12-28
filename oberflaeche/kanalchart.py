@@ -12,7 +12,7 @@ gleitenden Durchschnitten darstellen“; „zeige bitte trotzdem immer einen Kan
             gemessen ohne Vorteil und fehlt darum (einstieg42; Micky: „was nicht trägt kommt nicht rein“).
   350er     (Tag) die 350er dünn und die Linie „überdehnt ab“ = 350er + 10 ATR 20 (einstieg.ueber_linie) rot gestrichelt –
             Micky 05.12.2026 nach einstieg41: die 350er trennt als einzige Linie (Kauf ab 10 ATR +0,16 statt +0,42 R).
-  Marken    nur was heute gilt (18.12.2026): (Tag) ▲ E1–E8 am letzten Schluss, ✚ Kreuzung 50/200, solange ihr E1-Fenster offen ist; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
+  Marken    nur was heute gilt (18.12.2026): (Tag) ▲ E1–E9 am letzten Schluss, ✚ Kreuzung 50/200, solange ihr E1-Fenster offen ist; der Trade (Kauf, Stopp 3 ATR) bzw. die gehaltene Position.
   Anker     Mickys eigene Anker (05.12.2026: „ich möchte das volumenprofil selbst verankern können. ebenso den avwap.
             hier möchte ich auch eine zange bilden können“), je Titel und Ebene per Balkennummer (Maus über der Kerze,
             1 = letzte Kerze): AVWAP 1 und AVWAP 2 (avwap.linie), beide zusammen die Zange (Fläche dazwischen); Profil

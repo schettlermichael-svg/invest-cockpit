@@ -1,4 +1,4 @@
-"""Die Einstiege E1–E8 (E8 seit 28.12.2026: Ausbruch aus der Konsolidierung, einstieg75; E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
+"""Die Einstiege E1–E9 (E9 seit 28.12.2026: Rückkehr über die 200er, einstieg76; E8 seit 28.12.2026: Ausbruch aus der Konsolidierung, einstieg75; E3 seit 14.12.2026 neu: Erwachen aus dem Mittelfeld statt EP-Gap in der Stärke; E1–E5 gemessen 01./02.12.2026, Micky: „so machen wir es“; E6 Flagge seit 04.12.2026; ersetzen Aufbruch, Fortsetzung, Rücktest,
 Tor A, Note und Zirkel ✓/✗ – der Auslöser an der Kante brachte gemessen keinen Vorteil: ✓-Tag +0,24 R gegen einen
 beliebigen Tag derselben Spitzengruppe +0,30 R).
 
@@ -38,6 +38,11 @@ steigender Grundtrend; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38
      über dem 10-Tage-Hoch) +0,70 R – kein eigener Einstieg, der Kauf im Rücksetzer mit 🪶 bringt +1,62 R.
      Gegenprobe Lauf nach Qullamaggie (Hoch − tiefstes Tief der 63 Tage davor, Micky „a“): mehr Fälle, aber kein Vorteil –
      15–50 % +0,58 R (n 1.824, 2 von 4), mit Lauf ≥ 30 % +0,66 R (1 von 4); der Lauf ab dem letzten Schwungtief bleibt.
+  E9 Rückkehr über die 200er (28.12.2026, einstieg76; Micky: „miss bitte alles durch“, dann „a also einstieg e9“): Schluss
+     über der 200-Tage-Linie, gestern darunter – trägt nur in der Spitzengruppe (Rang ≥ 70): +0,85 R (n 1.483, 3 von 4 vor
+     dem beliebigen Tag und vor E1–E7, je ≥ +0,10; 2024–26 +1,16; 2017–19 −0,15); nach ≥ 20 Schlüssen darunter +1,18 R
+     (n 278, 2024–26 +2,56) – rückt in der Stufe nach vorn. Alle Titel nur +0,51 gegen +0,43 R. Die Rückkehr über die
+     10er, 20er und 50er und das Surfen an der 10er/20er tragen nicht (+0,29 bis +0,41 R, beliebiger Tag +0,41).
   🤝 Übernahme wird gezeigt, nicht gesperrt: vom 04.12. bis 10.12.2026 sperrte sie E2 und E5 (einstieg24: mit 🤝 −1,57 R);
      Housel-Regel (einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 R – Sperre aufgehoben.
 
@@ -71,6 +76,7 @@ LEISE_TAGE, LEISE_ANTEIL = 3, 0.7                     # leise: Volumen 3 Tage un
 BASE_TAGE = 120                                       # E4: das letzte 52-Wochen-Schlusshoch mindestens 120 Tage her
 KONS_TAGE = (15, 40)                                  # E8: Hoch der Konsolidierung vor 15–40 Tagen (einstieg75)
 KONS_TIEFE = (15, 50)                                 # E8: dabei 15 bis unter 50 % des letzten Laufs abgegeben (einstieg75)
+E9_LINIE, E9_LANG = 200, 20                           # E9: Schluss zurück über der 200er; nach ≥ 20 Schlüssen darunter nach vorn (einstieg76)
 GAP, GAP_VOLUMEN = 1.10, 3.0                          # E3: Eröffnung ≥ 10 % über dem Vortagesschluss, Volumen ≥ 3×
 E3_RANG = (50, 70)                                    # E3 trägt nur bei RS-Rang 50–69 (einstieg69/70)
 RUHIG = ((63, 0.15, 1.40), (126, 0.20, 1.60))         # E3: ruhig = n Tage ±x % und Spanne Hoch ÷ Tief ≤ y (dann trägt es nicht)
@@ -119,6 +125,7 @@ SCHWELLEN = {
     "kreuz_fenster": lambda: _g(KREUZ_FENSTER), "kreuz_tage": lambda: _g(KREUZ_ANZEIGE_TAGE),
     "flagge_stange": lambda: _g(FLAGGE_STANGE * 100), "flagge_tage": lambda: f"{FLAGGE_TAGE[0]}–{FLAGGE_TAGE[1]}",
     "flagge_tiefe": lambda: _g(FLAGGE_TIEFE * 100), "flagge_stange_tage": lambda: _g(FLAGGE_STANGE_TAGE),
+    "e9_lang": lambda: _g(E9_LANG),
     "kons_tage": lambda: f"{KONS_TAGE[0]}–{KONS_TAGE[1]}", "kons_tiefe": lambda: f"{KONS_TIEFE[0]}–{KONS_TIEFE[1]}",
     "enge_kurz": lambda: _g(ENGE_KURZ), "enge_lang": lambda: _g(ENGE_LANG), "rueck_hoch": lambda: _g(RUECK_HOCH),
     "gelaende_vergleich": lambda: _g(GELAENDE_VERGLEICH), "schub_tief": lambda: _g(SCHUB_TIEF * 100),
@@ -245,6 +252,9 @@ EINSTIEG_KARTE = {
     "e8": dict(kurz="E8", name="Ausbruch aus der Konsolidierung", r=0.92, r_jung=0.94, treffer=31, quelle="einstieg75",
                regel=f"{schwelle('kons_tage')} Tage seitwärts unter dem Hoch, dabei {schwelle('kons_tiefe')} % des letzten Laufs abgegeben; erster Schluss "
                      "über dem Hoch, Volumen über dem Schnitt"),
+    "e9": dict(kurz="E9", name="Rückkehr über die 200er", r=0.85, r_jung=1.16, treffer=36, quelle="einstieg76",
+               regel=f"Schluss über der 200-Tage-Linie, gestern darunter; trägt nur ab Rang {schwelle('rang')} – nach ≥ {schwelle('e9_lang')} Schlüssen "
+                     "darunter rückt er nach vorn (+1,18 R)"),
 }
 EINSTIEGE = {k: (x["kurz"], x["name"], x["r"]) for k, x in EINSTIEG_KARTE.items()}   # (Kürzel, Name, Ø R) für alle Seiten
 ABGELOEST = (("EP-Gap", "E3 Erwachen aus dem Mittelfeld", "14.12.2026"),)   # (alter Begriff, neuer, seit) – Wächter
@@ -457,6 +467,9 @@ def verlauf(df):
         aus["e5"] = w["rueck5"] & (w["v_leise"] < LEISE_ANTEIL * w["v50"])
     aus["e6"] = _flagge(w)
     aus["e8"] = _konsolidierung(w)
+    with np.errstate(invalid="ignore"):
+        ue200 = c > w["m200"]
+    aus["e9"][1:] = ue200[1:] & ~ue200[:-1] & ~np.isnan(w["m200"][:-1])
     hochs = np.nonzero(w["neu"])[0]                               # E4: erstes 52-Wochen-Hoch nach ≥ 120 Tagen Base
     for p_, q_ in zip(hochs[:-1], hochs[1:]):
         if q_ - p_ >= BASE_TAGE:
@@ -810,7 +823,20 @@ def plan(df, arten):
     return {"art": art, "arten": list(arten), "name": trade_name(arten),
             "zeichen": EINSTIEGE[art][0], "richtung": 1, "einstieg": kurs, "stopp": stopp, "risiko": risiko,
             "ampel": "🟢" if risiko <= MAX_STOPP * 100 else "🔴", "wartet": False, "pivot": kurs,
-            "tag": f"{d.index[-1]:%Y-%m-%d}", "enge": _enge_heute(d), "rueck": _rueck(d)}
+            "tag": f"{d.index[-1]:%Y-%m-%d}", "enge": _enge_heute(d), "rueck": _rueck(d),
+            "e9_lang": "e9" in arten and unter_200_vorher(d) >= E9_LANG}
+
+
+def unter_200_vorher(d):
+    """Wie viele Schlüsse in Folge lag der Kurs vor dem letzten Tag unter der 200er? (E9, einstieg76)"""
+    c = d["Close"].to_numpy(float)
+    m = pd.Series(c).rolling(E9_LINIE).mean().to_numpy()
+    k = 0
+    for i in range(len(c) - 2, -1, -1):
+        if not (m[i] == m[i] and c[i] <= m[i]):
+            break
+        k += 1
+    return k
 
 
 def _rueck(d):
@@ -830,10 +856,10 @@ def _enge_heute(d):
 
 
 def folge_gruppe(t, x):
-    """Reihenfolge in einer Stufe (einstieg24/28.py, 🪶 seit 13.12.2026 nach einstieg66): 0 = ▲▲▲, 🚩 Rückgewinn oder
-    🪶 flacher Rücksetzer, 1 = Enge 0,5–0,8, 2 = Rest."""
+    """Reihenfolge in einer Stufe (einstieg24/28.py, 🪶 seit 13.12.2026 nach einstieg66, E9 nach langer Zeit unter der 200er
+    seit 28.12.2026 nach einstieg76): 0 = ▲▲▲, 🚩 Rückgewinn, 🪶 flacher Rücksetzer oder E9 nach ≥ 20 Schlüssen darunter, 1 = Enge 0,5–0,8, 2 = Rest."""
     import rueckenwind
-    if rueckenwind.dreifach(x) or (t or {}).get("rueck") or rueckenwind.flach(x):
+    if rueckenwind.dreifach(x) or (t or {}).get("rueck") or rueckenwind.flach(x) or (t or {}).get("e9_lang"):
         return 0
     e = (t or {}).get("enge")
     return 1 if e is not None and FOLGE_ENGE[0] <= e <= FOLGE_ENGE[1] else 2
@@ -1050,6 +1076,8 @@ def stufe(t, x, steigt):
         fehlt.append("🦈 Haie im Wasser (Bärenmarkt-Umfeld)")
     if kl not in rueckenwind.ANGRIFF_KLASSEN:
         fehlt.append(f"Spitzengruppe {kl} {rueckenwind.KLASSEN[kl - 1]}" if kl else "ohne Spitzengruppe")
+    if set(t.get("arten") or [t["art"]]) == {"e9"} and not (rang is not None and rang >= RANG_VOLL):
+        fehlt.append(f"E9 trägt nur ab Rang {RANG_VOLL} (Rang {rang if rang is not None else '–'})")
     if set(t.get("arten") or [t["art"]]) == {"e3"} and not (rang is not None and E3_RANG[0] <= rang < E3_RANG[1]):
         fehlt.append(f"E3 trägt nur bei Rang {E3_RANG[0]}–{E3_RANG[1] - 1} (Rang {rang if rang is not None else '–'})")
     if fehlt:
