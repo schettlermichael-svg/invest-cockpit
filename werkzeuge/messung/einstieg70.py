@@ -27,7 +27,7 @@ import einstieg as ek                                # noqa: E402  die Einstiege
 
 ATR_T, STOPP, KRON, MAX_T, KAPPE, FEST = 14, 3.0, 8.0, 250, 20.0, 70
 SCHWUNG, LAUF_MIN, RUECK_MIN, FLACH = 2.0, 4.0, 1.0, 15.0
-K_MIN, K_MAX, W_FENSTER, W_HOCH = 15, 40, 20, 10
+K_MIN, K_MAX, W_FENSTER, W_HOCH, LAUF3 = 15, 40, 20, 10, 63
 VORNE = ("Führend", "Erstarkend")
 SEKTOR_ETF = ("XLK", "XLC", "XLY", "XLF", "XLI", "XLB", "XLE", "XLV", "XLP", "XLU", "XLRE")
 B_HOCH = [(0, "≤ 15 %"), (15, "15–25 %"), (25, "25–35 %"), (35, "> 35 %")]
@@ -218,26 +218,30 @@ def teil(nr, von=2):
                     L = s - p; d3 = max(1, L // 3)
                     erst = (h[p] - l[p + 1:p + 1 + d3].min()) / h[p]
                     letzt = (h[s - d3:s].max() - l[s - d3:s].min()) / h[s - d3:s].max()
+                    fuss3 = l[max(0, p - LAUF3):p + 1].min()          # Lauf nach Qullamaggie: tiefstes Tief der 3 Monate davor
+                    lauf3 = h[p] - fuss3
                     arten.append(("K", band((h[p] - mn) / h[p] * 100, B_HOCH),
                                   band((h[p] - mn) / lauf * 100 if lauf and lauf > 0 else np.nan, B_LAUF),
-                                  "zieht sich zusammen" if letzt < erst else "zieht sich nicht zusammen"))
+                                  "zieht sich zusammen" if letzt < erst else "zieht sich nicht zusammen",
+                                  band((h[p] - mn) / lauf3 * 100 if lauf3 > 0 else np.nan, B_LAUF),
+                                  "Lauf ≥ 30 %" if fuss3 > 0 and h[p] / fuss3 - 1 >= 0.30 else "Lauf < 30 %"))
                 if flach_vor[s] and c[s] > hoch10[s] and c[s - 1] <= hoch10[s - 1]:
-                    arten.append(("W", "", "", ""))
+                    arten.append(("W", "", "", "", "", ""))
                 if e_any[s]:
-                    arten.append(("E", "", "", ""))
+                    arten.append(("E", "", "", "", "", ""))
                 if e_any[s] and flach[s]:
-                    arten.append(("T", "", "", ""))
+                    arten.append(("T", "", "", "", "", ""))
                 if s % 5 == 0:
-                    arten.append(("Z", "", "", ""))
+                    arten.append(("Z", "", "", "", "", ""))
                 if not arten:
                     continue
                 st0 = c[s] - STOPP * a[s]
                 rk, rf = r_kron(o, l, c, a, s, c[s], st0), r_fest(o, l, c, s, c[s], st0)
-                for art, bh, bl, zs in arten:
-                    zeilen.append((tk, idx[s], art, bh, bl, zs, rk, rf))
+                for art, bh, bl, zs, b3, l3 in arten:
+                    zeilen.append((tk, idx[s], art, bh, bl, zs, b3, l3, rk, rf))
         except Exception as ex:  # noqa: BLE001
             print(tk, repr(ex), file=sys.stderr)
-    pd.to_pickle(pd.DataFrame(zeilen, columns=["tk", "tag", "art", "b_hoch", "b_lauf", "zieht", "rk", "rf"]),
+    pd.to_pickle(pd.DataFrame(zeilen, columns=["tk", "tag", "art", "b_hoch", "b_lauf", "zieht", "b_lauf3", "lauf3", "rk", "rf"]),
                  f"{D}/ein70_teil{nr}.pkl")
 
 
@@ -277,6 +281,17 @@ def auswerten():
     for _, nm in B_HOCH:
         for z in ("zieht sich zusammen", "zieht sich nicht zusammen"):
             out.append(zeile(f"  {nm} · {z}", k[(k.b_hoch == nm) & (k.zieht == z)]))
+    out += ["", "Lauf nach Qullamaggie (Hoch − tiefstes Tief der 63 Tage davor; 28.12.2026, Micky „a“) – Tiefe am Lauf"]
+    out += [zeile("  " + nm, k[k.b_lauf3 == nm]) for _, nm in B_LAUF]
+    out += ["", "Lauf nach Qullamaggie × Laufgröße (≥ 30 % in 3 Monaten wie bei Kullamägi)"]
+    for _, nm in B_LAUF:
+        for g in ("Lauf ≥ 30 %", "Lauf < 30 %"):
+            out.append(zeile(f"  {nm} · {g}", k[(k.b_lauf3 == nm) & (k.lauf3 == g)]))
+    out += ["", "Lauf nach Qullamaggie 15–50 % · Zusammenziehen"]
+    for z in ("zieht sich zusammen", "zieht sich nicht zusammen"):
+        out.append(zeile(f"  15–50 % · {z}", k[k.b_lauf3.isin(["15–33 %", "33–50 %"]) & (k.zieht == z)]))
+    out.append(zeile("  15–50 % alle", k[k.b_lauf3.isin(["15–33 %", "33–50 %"])]))
+    out.append(zeile("  15–50 % · Lauf ≥ 30 %", k[k.b_lauf3.isin(["15–33 %", "33–50 %"]) & (k.lauf3 == "Lauf ≥ 30 %")]))
     txt = "\n".join(out)
     open(f"{H}/einstieg70_ergebnis.txt", "w").write(txt + "\n")
     print(txt)

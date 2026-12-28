@@ -36,6 +36,8 @@ steigender Grundtrend; beliebiger Tag derselben Gruppe +0,16 R (20 Tage) / +0,38
      Prozent vom Hoch trennt nicht (≤ 15 % nach O'Neil nur +0,42 R), ≥ 50 % des Laufs ohne Vorteil (+0,46 R, 0 von 4);
      das Zusammenziehen nach Minervini allein ändert nichts (+0,51 gegen +0,53 R). Wiederanlauf nach 🪶 (erster Schluss
      über dem 10-Tage-Hoch) +0,70 R – kein eigener Einstieg, der Kauf im Rücksetzer mit 🪶 bringt +1,62 R.
+     Gegenprobe Lauf nach Qullamaggie (Hoch − tiefstes Tief der 63 Tage davor, Micky „a“): mehr Fälle, aber kein Vorteil –
+     15–50 % +0,58 R (n 1.824, 2 von 4), mit Lauf ≥ 30 % +0,66 R (1 von 4); der Lauf ab dem letzten Schwungtief bleibt.
   🤝 Übernahme wird gezeigt, nicht gesperrt: vom 04.12. bis 10.12.2026 sperrte sie E2 und E5 (einstieg24: mit 🤝 −1,57 R);
      Housel-Regel (einstieg62): 2024–26 mit 🤝 +0,87 R (n 327) gegen +0,71 R – Sperre aufgehoben.
 
