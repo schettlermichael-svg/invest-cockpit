@@ -676,6 +676,56 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
                         "Fällen (Spitzengruppe); Knock-out: Abstand ≥ 5 ATR oder Aktie", "im Schnitt kein Schaden (einstieg29)")]))
 SPALTEN_HILFE = {sp: " · ".join(f"{z} {b}" + (f" ({m})" if m else "") for z, b, m in zeilen) for sp, zeilen in ERKLAERUNG}
 
+ZEICHEN_FILTER = (   # Seite Kandidaten (Micky 28.12.2026): Filter nach Zeichen – (Zeile, Spalte, [(Knopf, Muster)]),
+    # Folge wie die Zeichenerklärung; Muster als regulärer Ausdruck auf die Spalte (nur dort, damit 🟢 im Geldfluss nicht
+    # die Stufe 🟢 im Einstieg trifft). Mehrere Knöpfe verbinden sich mit „und“.
+    ("Einstieg", "Einstieg", (("E1", r"\bE1\b"), ("E2", r"\bE2\b"), ("E3", r"\bE3\b"), ("E4", r"\bE4\b"), ("E5", r"\bE5\b"),
+                              ("E6", r"\bE6\b"), ("E7", r"\bE7\b"), ("🚩", "🚩"), ("🪶", "🪶"), ("🐻", "🐻"))),
+    ("Titel", "Titel", (("▲▲▲", "▲▲▲"), ("◆", "◆"), ("🎯", "🎯"), ("jung", "jung"))),
+    ("RS", "RS", (("⭐", "⭐"), ("🥷", "🥷"), ("⏫", "⏫"), ("⬆️", "⬆️"), ("↗️", "↗️"), ("↘️", "↘️"), ("⬇️", "⬇️"))),
+    ("Momentum", "🚀 Momentum", (("🚀", "🚀"),)),
+    ("Geldfluss", "💰 Geldfluss", (("🟢", "🟢"), ("🟡", "🟡"), ("🔴", "🔴"))),
+    ("Überdehnung", "🌡️ Überdehnung", (("⏳", "⏳"), ("↗ nähert sich", "↗(?!️)"), ("✓", "✓"), ("↘ an der 50er", "↘(?!️)"))),
+    ("Lage", "Lage", (("📈", "📈"), ("✚ 50/200", "✚ 50/200(?! 4h)"), ("↗ 50/200", "↗ 50/200"), ("✚ 100/350", "✚ 100/350"),
+                      ("↗ 100/350", "↗ 100/350"), ("✚ 10/40 W", "✚ 10/40 W"), ("↗ 10/40 W", "↗ 10/40 W"),
+                      ("✚ 4h", "✚ 50/200 4h"), ("◆ Enge W", "◆ Enge W"), ("⤵", "⤵"))))
+ZEICHEN_OHNE = (   # „Ohne“: die Warnzeichen ausblenden (Micky 28.12.2026) – (Knopf, Spalte, Muster)
+    ("⚠️ überdehnt", "🌡️ Überdehnung", "⚠️"), ("🤝", "🌡️ Überdehnung", "🤝"), ("📅", "📅 Zahlen", "📅"),
+    ("🔝", "⚠️ Warnung", "🔝"), ("📉", "⚠️ Warnung", "📉"), ("🕳️", "⚠️ Warnung", "🕳️"), ("⛈️", "⚠️ Warnung", "⛈️"))
+
+
+def zeichen_treffer(df, spalte, muster):
+    """Welche Zeilen das Zeichen in dieser Spalte tragen (bool je Zeile); ohne die Spalte keine."""
+    if spalte not in df.columns or not len(df):
+        return pd.Series(False, index=df.index)
+    return df[spalte].fillna("").astype(str).str.contains(muster, regex=True)
+
+
+def zeichen_zaehlen(dfs):
+    """Je Knopf die Zahl der Titel in den Tabellen einer Ansicht (jeder Titel einmal, auch wenn er in mehreren Abschnitten
+    steht) → {Knopf-Schlüssel: Zahl}; Schlüssel (Spalte, Knopf)."""
+    zahl_ = {}
+    knoepfe = [(sp, k, m) for _, sp, kn in ZEICHEN_FILTER for k, m in kn] + [(sp, k, m) for k, sp, m in ZEICHEN_OHNE]
+    for sp, k, m in knoepfe:
+        titel_ = set()
+        for df in dfs:
+            if len(df) and "Titel" in df.columns:
+                titel_ |= set(df.loc[zeichen_treffer(df, sp, m), "Titel"])
+        zahl_[(sp, k)] = len(titel_)
+    return zahl_
+
+
+def zeichen_filtern(df, muss, ohne):
+    """Nur die Zeilen, die alle Zeichen aus muss tragen und keines aus ohne; muss/ohne: [(Spalte, Muster)]."""
+    if not len(df) or not (muss or ohne):
+        return df
+    ja = pd.Series(True, index=df.index)
+    for sp, m in muss:
+        ja &= zeichen_treffer(df, sp, m)
+    for sp, m in ohne:
+        ja &= ~zeichen_treffer(df, sp, m)
+    return df[ja].reset_index(drop=True)
+
 
 def erklaerung_html():
     """Die Zeichenerklärung (Micky 05.12.2026): je Spalte das Zeichen, was es heißt und wie es gemessen abschneidet."""

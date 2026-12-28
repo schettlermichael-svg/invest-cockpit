@@ -451,6 +451,43 @@ def _spalten(df):
     return sp
 
 
+def _filter_leeren(ansicht_):
+    """Rückruf für „zurücksetzen“: alle Knöpfe des Zeichen-Filters dieser Ansicht leeren."""
+    import rueckenwind_seite as rw
+    for zeile_, *_ in rw.ZEICHEN_FILTER + (("Ohne", None, None),):
+        st.session_state[f"zf_{ansicht_}_{zeile_}"] = []
+
+
+def _zeichen_filter(ansicht_, dfs):
+    """Filter nach Zeichen (Micky 28.12.2026: „können wir nicht generell nach symbolen filtern?“): ein zugeklappter Kasten
+    je Ansicht, je Spaltengruppe eine Zeile mit den Zeichen, die in der Liste vorkommen (mit Zahl), mehrere mit „und“;
+    „Ohne“ blendet Warnzeichen aus. Ändert keine Regel – nur, was angezeigt wird. → Filterfunktion für jede Tabelle."""
+    import rueckenwind_seite as rw
+    zahl_ = rw.zeichen_zaehlen(dfs)
+    zeilen_ = [(z_, [(k, sp, m) for k, m in kn]) for z_, sp, kn in rw.ZEICHEN_FILTER]
+    zeilen_.append(("Ohne", [(k, sp, m) for k, sp, m in rw.ZEICHEN_OHNE]))
+    gewaehlt = {z_: st.session_state.get(f"zf_{ansicht_}_{z_}") or [] for z_, _ in zeilen_}
+    status = " + ".join(k for z_, _ in zeilen_ if z_ != "Ohne" for k in gewaehlt[z_])
+    status += (" · " if status and gewaehlt["Ohne"] else "") + ("ohne " + " ".join(gewaehlt["Ohne"]) if gewaehlt["Ohne"] else "")
+    with st.expander("🔎 Filter nach Zeichen" + (f" · aktiv: {status}" if status else ""), expanded=False):
+        for z_, knoepfe in zeilen_:
+            da = [k for k, sp, _ in knoepfe if zahl_[(sp, k)] or k in gewaehlt[z_]]
+            if not da:
+                continue
+            nach = {k: sp for k, sp, _ in knoepfe}
+            st.pills("Ohne (ausblenden)" if z_ == "Ohne" else z_, da, selection_mode="multi", key=f"zf_{ansicht_}_{z_}",
+                     format_func=lambda k, n=nach: f"{k} {zahl_[(n[k], k)]}")
+        st.button("zurücksetzen", key=f"zf_{ansicht_}_weg", on_click=_filter_leeren, args=(ansicht_,))
+    muss = [(sp, m) for z_, kn in zeilen_ if z_ != "Ohne" for k, sp, m in kn if k in gewaehlt[z_]]
+    ohne = [(sp, m) for k, sp, m in zeilen_[-1][1] if k in gewaehlt["Ohne"]]
+    return lambda df: rw.zeichen_filtern(df, muss, ohne), bool(muss or ohne)
+
+
+def _von(df_f, df, aktiv):
+    """Zahl im Kopf eines Abschnitts: „3 von 12“, wenn der Zeichen-Filter greift, sonst „12“."""
+    return f"{len(df_f)} von {len(df)}" if aktiv else str(len(df))
+
+
 def _abschnitt(name, df, schluessel, offen=True, weg_von=None, leer="heute keiner"):
     """Ein Abschnitt einer Ansicht: Klappe mit Zahl, darin die Tabelle mit Häkchen."""
     import rueckenwind_seite as rw
@@ -466,8 +503,10 @@ def einstiege_zeigen(erg):
     """Ansicht Einstiege (Micky 03.12.2026: wo greife ich heute an?): alle E1–E7 nach Stufe, Short, an der 50er – seit
     21.12.2026 dieselbe Tabelle wie alle Ansichten (Spalte Grund = Plan), dazu das Vorwärts-Protokoll."""
     import rueckenwind_seite as rw
-    for name, erkl, offen, df in rw.einstiege_liste(erg):
-        _abschnitt(f"{name} ({len(df)}) · {erkl}", df, f"ein_{name}", offen=offen, leer="keiner")
+    teile = rw.einstiege_liste(erg)
+    f_, an = _zeichen_filter("Einstiege", [df for *_, df in teile])
+    for name, erkl, offen, df in teile:
+        _abschnitt(f"{name} ({_von(f_(df), df, an)}) · {erkl}", f_(df), f"ein_{name}", offen=offen, leer="keiner")
     with st.expander("📓 Vorwärts-Protokoll der Einstiege – bestätigen neue Daten die Messung?"):
         st.markdown(rw.protokoll_block(), unsafe_allow_html=True)   # 02.12.2026
 
@@ -479,8 +518,9 @@ def powerplay_zeigen(erg):
     import rueckenwind_seite as rw
     teile = rw.powerplay_liste(erg)
     st.markdown(rw.powerplay_kopf(teile), unsafe_allow_html=True)
+    f_, an = _zeichen_filter("Powerplay", [df for _, df in teile])
     for name, df in teile:
-        _abschnitt(f"{name} ({len(df)})", df, f"pp_{name}")
+        _abschnitt(f"{name} ({_von(f_(df), df, an)})", f_(df), f"pp_{name}")
 
 
 def truppen_zeigen(erg):
@@ -500,8 +540,10 @@ def truppen_zeigen(erg):
                 with st.spinner("Rechne den Rückenwind aller Titel neu …"):
                     rw_kern.rechnen(netz=False)
                 st.rerun()
-        for name, df in rw.liste(erg, nur=None if wl_ == "Alle" else wl_.split()[0]).items():   # je Klasse ein Abschnitt
-            _abschnitt(f"{name} ({len(df)})", df, f"trp_{name}_{wl_}", offen=name in rw.ANGRIFF_OFFEN)
+        teile = rw.liste(erg, nur=None if wl_ == "Alle" else wl_.split()[0])
+        f_, an = _zeichen_filter("Rangliste", list(teile.values()))
+        for name, df in teile.items():   # je Klasse ein Abschnitt
+            _abschnitt(f"{name} ({_von(f_(df), df, an)})", f_(df), f"trp_{name}_{wl_}", offen=name in rw.ANGRIFF_OFFEN)
 
 
 def kreuzungen_zeigen(erg):
@@ -511,9 +553,12 @@ def kreuzungen_zeigen(erg):
     import rueckenwind as rw_kern
     import rueckenwind_seite as rw
     truppe = [f"{i} · {rw.KLASSEN[i - 1]}" for i in rw_kern.ANGRIFF_KLASSEN]
-    for name, ebene, erkl, df in rw.kreuzungen_liste(erg):
+    teile = rw.kreuzungen_liste(erg)
+    f_, an = _zeichen_filter("Kreuzungen", [df for *_, df in teile])
+    for name, ebene, erkl, df_alle in teile:
+        df = f_(df_alle)
         n_t = int(df["Klasse"].isin(truppe).sum()) if len(df) else 0
-        with st.expander(f"{name} ({len(df)} · davon Spitzengruppe {n_t}) · {ebene}", expanded=False):
+        with st.expander(f"{name} ({_von(df, df_alle, an)} · davon Spitzengruppe {n_t}) · {ebene}", expanded=False):
             st.caption(erkl)
             if len(df):
                 _tabelle(df, _spalten(df), f"krz_{name}", min(rw.TABELLE_HOEHE, rw.TABELLE_ZEILE * (len(df) + 1) + rw.TABELLE_RAND))
@@ -526,9 +571,10 @@ def watchlist_zeigen(erg):
     Ansichten; einfügen, mit Häkchen herausnehmen; Abgleich mit TradingView täglich 5:37 Uhr."""
     import rueckenwind_seite as rw
     st.markdown(rw.abgleich_zeile(), unsafe_allow_html=True)
-    for name in watchlists.LISTEN:
-        df = rw.watchlist_liste(erg, name)
-        _abschnitt(f"{watchlists.ZEICHEN[name]} {name} ({len(df)})", df, f"wlz_{name}", weg_von=name,
+    teile = {name: rw.watchlist_liste(erg, name) for name in watchlists.LISTEN}
+    f_, an = _zeichen_filter("Watchlist", list(teile.values()))
+    for name, df in teile.items():
+        _abschnitt(f"{watchlists.ZEICHEN[name]} {name} ({_von(f_(df), df, an)})", f_(df), f"wlz_{name}", weg_von=name,
                    leer="noch leer – Titel in den anderen Ansichten ankreuzen oder unten einfügen")
     watchlists_verwalten()
 
