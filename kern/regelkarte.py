@@ -676,9 +676,10 @@ BEREICHE = [
                   "rueckenwind_seite.einstiege_liste", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Wendehoch, Boden, Unterkante behalten“)",
-         regel="Ebene Tag (Runde 3, 29.12.2026): oben die Ampelleiste, unter dem Chart 2 Wie nah ist ein Einstieg? und 3 Plan, aufklappbar 1 Wo stehe ich? (Grundtrend, Spitzengruppe, Rang, Lage) · 2 Wie nah ist ein "
-               f"Einstieg? (je E1–E5 die Zahl hinter der Regel) · 3 Plan (Kauf, Stopp {_s('stopp')} ATR oder Stopp-Abstand, "
-               "Hinterherlauf). Im Chart: Grundtrend-Streifen, E1–E5 als Plakette am Signaltag (dieselbe Rechnung wie das "
+         regel="Ebene Tag (Runde 3, 29.12.2026): oben die Ampelleiste (Markt, Spitzengruppe mit Rang, Einstieg feuert / nah / keiner, "
+               "dazu ⚠️ Überdehnung, 🚩, 🤝, 📅), unter dem Chart Wie nah ist ein Einstieg? (je E1–E9 die Zahl hinter der Regel; "
+               f"feuert und nah offen, weit aufklappbar) und Plan (Kauf, Stopp {_s('stopp')} ATR oder Stopp-Abstand, Hinterherlauf), "
+               "aufklappbar Wo stehe ich? (Grundtrend, Spitzengruppe, Rang, Lage), die vier Ebenen, 🔔 Beobachten, Story. Im Chart: Grundtrend-Streifen, E1–E5 als Plakette am Signaltag (dieselbe Rechnung wie das "
                f"Signal), {_s('rueck_hoch')}-Tage-Hoch mit Rücksetzer-Zone {_s('rueck')} ATR, 50er · 100er · 350er, E4-Linie (52W-Schlusshoch, "
                "Base in Tagen), Hinterherlauf-Zone (Kurs am Hoch wie rs), Enge-Band. Livermores Wendepunkte bleiben; liegt "
                "eine bis 1 ATR an einer dieser Linien, steht sie in deren Etikett. Kipp-Zone, Ziel des Plans, 📒 und "
