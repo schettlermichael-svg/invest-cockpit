@@ -33,19 +33,33 @@ def _zeile(z):
             + '</div>')
 
 
-def _lauf(p):
-    """Der letzte Nachtlauf: Beginn, Ende, Schritte mit Ampel, Dauer und Ergebnis."""
+def _behoben(s_, erg):
+    """Ist ein gescheiterter Schritt inzwischen behoben? (Micky 29.12.2026: die Meldung der Wache vom Morgen verwirrte, obwohl
+    die Live-Prüfung grün war) – ja, wenn die Live-Prüfung für alle Teile dieses Schritts grün ist; für die
+    Datenstand-Wache zählen alle Teile."""
+    teile = [z for z in erg["zeilen"] if s_["name"].startswith("Datenstand-Wache")
+             or (z["schritt"] and z["schritt"]["name"] == s_["name"])]
+    return bool(teile) and all(z["ampel"] == "grün" for z in teile)
+
+
+def _lauf(p, erg):
+    """Der letzte Nachtlauf: Beginn, Ende, Schritte mit Ampel, Dauer und Ergebnis; ist ein gescheiterter Schritt
+    inzwischen behoben, steht es dahinter."""
     if not p:
         return karte(f'<div style="color:{ROT}">Kein Protokoll des Nachtlaufs gefunden.</div>', "Nachtlauf")
     zeilen = "".join(
         f'<tr><td style="padding:3px 6px;white-space:nowrap">{punkt("grün" if s_["ok"] else "rot", 10)} {t(s_["name"])}</td>'   # Layout
         f'<td style="padding:3px 6px;color:{TEXT_3};white-space:nowrap">{s_.get("sekunden", 0) // 60} Min</td>'   # Layout
-        f'<td style="padding:3px 6px;color:{TEXT_2 if s_["ok"] else ROT}">{t(s_.get("text", ""))}</td></tr>'
+        f'<td style="padding:3px 6px;color:{TEXT_2 if s_["ok"] else ROT}">{t(s_.get("text", ""))}'
+        + (f' <b style="color:{GRUEN}">· inzwischen behoben – live geprüft: alle Teile aktuell</b>'
+           if not s_["ok"] and _behoben(s_, erg) else "") + '</td></tr>'
         for s_ in p.get("schritte", []))
     gescheitert = sum(1 for s_ in p.get("schritte", []) if not s_["ok"])
     kopf = (f'<div style="font-size:14px">Zeitplan: <b>{kontrolle.ZEITPLAN}</b> (Berlin) · Sicherung {kontrolle.SICHERUNG} · '
             f'letzter Lauf <b>{t(p.get("start", "–"))}</b> bis {t(p.get("ende") or "läuft noch")} · '
-            + (f'<b style="color:{ROT}">{gescheitert} Schritt{"e" if gescheitert > 1 else ""} gescheitert</b>' if gescheitert
+            + (f'<b style="color:{GRUEN}">{gescheitert} Schritt{"e" if gescheitert > 1 else ""} gescheitert, inzwischen behoben</b>'
+               if gescheitert and all(_behoben(s_, erg) for s_ in p.get("schritte", []) if not s_["ok"])
+               else f'<b style="color:{ROT}">{gescheitert} Schritt{"e" if gescheitert > 1 else ""} gescheitert</b>' if gescheitert
                else f'<b style="color:{GRUEN}">alle Schritte ok</b>') + '</div>')
     return karte(kopf + f'<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px;width:100%">'
                  f'{zeilen}</table></div>', "Nachtlauf – Schritt für Schritt")
@@ -69,7 +83,7 @@ def zeigen():
         karten = "".join(_zeile(z) for z in erg["zeilen"] if z["gruppe"] == g)
         st.markdown(seite(karte(f'<div style="display:flex;flex-wrap:wrap;gap:12px">{karten}</div>', titel),
                           oben=0, unten=12), unsafe_allow_html=True)   # Layout
-    st.markdown(seite(_lauf(erg["lauf"]), oben=0, unten=12), unsafe_allow_html=True)   # Layout
+    st.markdown(seite(_lauf(erg["lauf"], erg), oben=0, unten=12), unsafe_allow_html=True)   # Layout
     aw = erg["ausweichen"]
     with st.expander(f"🔁 Ausweich-Protokoll der letzten 14 Tage ({len(aw)} Einträge) – wann eine Quelle nicht lieferte"):
         if aw:
