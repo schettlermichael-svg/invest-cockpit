@@ -53,6 +53,26 @@ def _ohne_laufende(ticker, df):
     return df
 
 
+def _massive_nachtragen(ticker, pfad):
+    """Yahoo liefert nichts (auf dem Server seit 19.12.2026: Sektor-ETFs blieben auf dem 18.12. stehen, Datenstand rot):
+    die fehlenden Tage aus den Massive-Tagesdateien anhängen – dort steht jeder US-Ticker, ETFs eingeschlossen.
+    Nur Börsenticker (nicht ^VIX, HG=F). Massive bereinigt nur Splits, Yahoo auch Dividenden: der Unterschied betrifft
+    nur die angehängten Tage bis zum nächsten erfolgreichen Yahoo-Abruf, der die Datei ganz neu schreibt."""
+    if "^" in ticker or "=" in ticker:
+        return
+    try:
+        import massive
+        alt = pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")
+        neu = massive.kursmatrix([ticker], n=30)[ticker].dropna()
+        neu = neu[neu.index > alt.index[-1]]
+        if neu.empty:
+            return
+        zusatz = pd.DataFrame({"Close": neu.to_numpy()}, index=pd.DatetimeIndex(neu.index, name="Datum"))
+        pd.concat([alt[["Close"]], zusatz]).to_csv(pfad)
+    except Exception:  # noqa: BLE001 – Massive auch nicht erreichbar: der letzte Stand gilt
+        pass
+
+
 def _pfad(name):
     os.makedirs(SPEICHER, exist_ok=True)
     return os.path.join(SPEICHER, name.replace("^", "_").replace("=", "_") + ".csv")
@@ -119,6 +139,7 @@ def yahoo(ticker):
             df.columns = df.columns.get_level_values(0)
         if df is None or df.empty:
             if os.path.exists(pfad):
+                _massive_nachtragen(ticker, pfad)
                 return pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")["Close"]
             raise OSError(f"Yahoo: keine Kurse für {ticker}")
         df = df[["Close"]].dropna()
