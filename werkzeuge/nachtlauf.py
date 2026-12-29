@@ -242,82 +242,14 @@ def main():
 
 
 
-TITEL_ZURUECK = 5                            # Datenwache: ab 5 % Titel hinter dem neuesten Tag gilt der Kursspeicher als alt
-QUELLEN_DATENSTAND = {                       # Teil der App → woher sein Kurstag kommt (Datenstand-Wache, 12.11.2026)
-    "Massive-Tageskurse": "Rückenwind (RS-Rang, Klassen, Momentum), Rudel, Breite",
-    "Yahoo-Tageskurse": "Charts, Zirkel, Einstiege, Morgenmeldung",
-    "Indizes (SPY, QQQ)": "Markt-Ampel (Zirkel der Indizes)",
-    "Marktdaten (Sektor-ETFs)": "Pendel, Sektor-Rotation, Wirtschaftswetter (Yahoo)",
-    "Tageskurse der Titel": "Charts und Einstiege aller Titel (Yahoo, Lücken aus Massive)",
-    "Rückenwind": "Rangordnung, Geldfluss, dreifacher Rückenwind",
-    "Zirkel": "Kreislauf, Einstiege, Hochs/Tiefs der Markt-Ampel",
-}
 
 
 def datenstand():
     """Datenstand-Wache (12.11.2026): mit welchem Kurstag jeder Teil gerechnet hat, {Teil: 'YYYY-MM-DD' oder None}.
-    Alle Teile müssen denselben abgeschlossenen Handelstag haben – sonst meldet die Statuszeile es rot."""
-    import pandas as pd
-    aus = {}
-    try:
-        import massive
-        tage = sorted(f[:10] for f in os.listdir(massive.SPEICHER) if f[:4].isdigit() and f.endswith(".csv")
-                      and os.path.getsize(os.path.join(massive.SPEICHER, f)) > 200)     # leere Tage (Feiertag) nicht
-        aus["Massive-Tageskurse"] = tage[-1] if tage else None
-    except Exception:  # noqa: BLE001
-        aus["Massive-Tageskurse"] = None
-    try:
-        import daten
-        i = daten.kurse_gespeichert(daten.INDEX)
-        aus["Yahoo-Tageskurse"] = f"{i.index[-1]:%Y-%m-%d}" if i is not None and len(i) else None
-    except Exception:  # noqa: BLE001
-        aus["Yahoo-Tageskurse"] = None
-    try:                                        # Indizes der Markt-Ampel (24.11.2026: der Zirkel liest SPY und QQQ aus dem
-        import daten                            # Kursspeicher – die frühere Datei ^GSPC_ohlc wird nicht mehr gepflegt)
-        import zirkel
-        tage_i = [daten.kurse_gespeichert(tk).index[-1] for tk in zirkel.INDIZES.values()]
-        aus["Indizes (SPY, QQQ)"] = f"{min(tage_i):%Y-%m-%d}"
-    except Exception:  # noqa: BLE001
-        aus["Indizes (SPY, QQQ)"] = None
-    try:                                        # Sektor-ETFs von Yahoo (Pendel, Rotation, Wirtschaftswetter) – seit 29.12.2026
-        import marktdaten                       # jeder ETF, nicht nur SPY: der älteste zählt (Datenwache)
-        import sektoren
-        tage_e = []
-        for etf in [sektoren.MARKT] + list(sektoren.SEKTOREN):
-            pf = marktdaten._pfad(etf)
-            tage_e.append(pd.read_csv(pf, parse_dates=["Datum"]).Datum.iloc[-1] if os.path.exists(pf) else None)
-        aus["Marktdaten (Sektor-ETFs)"] = None if None in tage_e else f"{min(tage_e):%Y-%m-%d}"
-    except Exception:  # noqa: BLE001
-        aus["Marktdaten (Sektor-ETFs)"] = None
-    try:                                        # Tageskurse aller Titel (Datenwache 29.12.2026): bleibt mehr als
-        import daten                            # TITEL_ZURUECK % hinter dem neuesten Tag, zählt deren Tag – nur die
-        import tpo_daten                        # US-Titel des Laufs (alte Dateien ausgeschiedener Titel zählen nicht)
-        import tpo_laden
-        tage_t = []
-        for t_ in tpo_laden.titel():
-            f_ = os.path.join(daten.SPEICHER, f"{t_.upper().replace('^', '_')}.csv")
-            if os.path.exists(f_) and not tpo_daten.auslaendisch(t_):
-                with open(f_, "rb") as h_:
-                    h_.seek(max(0, os.path.getsize(h_.name) - 200))
-                    z_ = h_.read().decode("utf-8", "ignore").strip().splitlines()
-                tage_t.append(z_[-1].split(",")[0][:10] if z_ else "")
-        neuester = max(tage_t) if tage_t else None
-        zurueck = [t_ for t_ in tage_t if t_ < neuester] if neuester else []
-        aus["Tageskurse der Titel"] = (pd.Series(zurueck).mode().iloc[0] if tage_t and
-                                       len(zurueck) > TITEL_ZURUECK / 100 * len(tage_t) else neuester)
-    except Exception:  # noqa: BLE001
-        aus["Tageskurse der Titel"] = None
-    try:
-        import rueckenwind
-        aus["Rückenwind"] = (rueckenwind.laden() or {}).get("stand")
-    except Exception:  # noqa: BLE001
-        aus["Rückenwind"] = None
-    try:                                        # Zirkel-Lauf (Kreislauf, Setups) aus den Yahoo-Tageskursen
-        import zeichen
-        aus["Zirkel"] = (zeichen.laden() or {}).get("kurstag")
-    except Exception:  # noqa: BLE001
-        aus["Zirkel"] = None
-    return aus
+    Alle Teile müssen denselben abgeschlossenen Handelstag haben – sonst meldet die Statuszeile es rot. Welche Teile
+    zählen und wie ihr Stand gelesen wird, steht seit 29.12.2026 an einer Stelle: kontrolle.QUELLEN (Kontrollzentrum)."""
+    import kontrolle
+    return kontrolle.wache()
 
 
 def datenstand_alt(ds=None):

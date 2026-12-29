@@ -1,6 +1,6 @@
-"""Sektoren und Rotation (Konzept: Kantenkarte, RRG-Näherung).
+"""Sektoren und Rotationsfelder (Konzept: Kantenkarte, RRG-Näherung) – heute für Gruppen aus Massive-Kursen (Rückenwind, Rudel).
 
-Elf Sektor-ETFs gegen den S&P 500 (SPY), Wochenschlüsse:
+Ursprünglich elf Sektor-ETFs gegen den S&P 500 (SPY), Wochenschlüsse:
   RS        = ETF / SPY
   RS-Stärke = 100 · RS / Schnitt der RS über 26 Wochen, über 4 Wochen geglättet
               (über 100 = stärker als der Markt im letzten halben Jahr)
@@ -13,8 +13,6 @@ Erstarkend (schwach, Schwung +). Schweif = die letzten 10 Wochen.
 Die echten RRG-Werte von de Kempenaer sind nicht offengelegt; das hier ist eine Näherung.
 """
 import pandas as pd
-
-import marktdaten
 
 MARKT = "SPY"
 SEKTOREN = {"XLK": "Technologie", "XLC": "Kommunikation", "XLY": "Zyklischer Konsum",
@@ -38,10 +36,6 @@ BRANCHEN_ETF = {
     "Internet Content & Information": "FDN", "Capital Markets": "IAI", "Railroads": "IYT", "Trucking": "IYT",
     "Integrated Freight & Logistics": "IYT", "Home Improvement Retail": "XHB",
 }
-# typische Führer je Quad (Konzept, Abschnitt Quadrant) als ETFs
-QUAD_ETFS = {1: ["XLK", "XLY", "XLC"], 2: ["XLE", "XLB", "XLI", "XLF"],
-             3: ["XLE", "XLU"], 4: ["XLU", "XLP", "XLV"]}
-VERLAUF = 26                                   # so weit zurück wird „seit … Wochen“ gezählt
 SCHWEIF = 11                                   # heute und die 10 Wochen davor
 
 
@@ -57,47 +51,15 @@ def feld(staerke, schwung):
     return "Erstarkend" if schwung >= 100 else "Abgehängt"
 
 
-def reihen(etf, markt=None):
-    """Wöchentliche RS-Stärke und Schwung eines ETFs (oder einer Kursreihe) gegen den Markt."""
-    markt = marktdaten.yahoo(MARKT) if markt is None else markt
-    kurs = marktdaten.yahoo(etf) if isinstance(etf, str) else etf
+def reihen(kurs, markt):
+    """Wöchentliche RS-Stärke und Schwung einer Kursreihe gegen den Markt (beide aus den Massive-Tageskursen: Rückenwind,
+    Rudel). Die Sektor-Rotation aus Yahoo-ETFs (rotation, abgleich mit den Quad-Führern) ist seit dem Entrümpeln am
+    21.12.2026 ohne Leser und am 29.12.2026 entfernt – ihre Kursdateien blieben auf dem 18.12. stehen und hielten die
+    Datenstand-Wache rot."""
     rs = (kurs / markt.reindex(kurs.index, method="ffill")).resample("W-FRI").last().dropna()
     staerke = (100 * rs / rs.rolling(RS_SCHNITT_WOCHEN).mean()).ewm(span=GLAETTEN_WOCHEN).mean()
     schwung = 100 + staerke.diff(SCHWUNG_WOCHEN)
     return pd.DataFrame({"staerke": staerke, "schwung": schwung}).dropna()
-
-
-def rotation(bis=None):
-    """Je Sektor: Feld heute, Feld vor einer Woche, seit wie vielen Wochen im Feld und das Feld davor,
-    Schweif der letzten 10 Wochen."""
-    markt = marktdaten.yahoo(MARKT)
-    aus = {}
-    for etf, name in SEKTOREN.items():
-        r = reihen(etf, markt)
-        if bis is not None:
-            r = r[r.index <= pd.Timestamp(bis)]
-        if len(r) < SCHWEIF + 1:
-            continue
-        s = r.iloc[-SCHWEIF:]
-        heute, vorher = s.iloc[-1], s.iloc[-2]
-        verlauf = [feld(a, b) for a, b in zip(r["staerke"].iloc[-VERLAUF:], r["schwung"].iloc[-VERLAUF:])]
-        seit = next((i for i, f in enumerate(reversed(verlauf)) if f != verlauf[-1]), len(verlauf))
-        davor = verlauf[-seit - 1] if seit < len(verlauf) else None
-        aus[etf] = {"name": name, "stand": s.index[-1],
-                    "staerke": float(heute["staerke"]), "schwung": float(heute["schwung"]),
-                    "feld": feld(heute["staerke"], heute["schwung"]),
-                    "feld_vorher": feld(vorher["staerke"], vorher["schwung"]),
-                    "seit_wochen": seit, "davor": davor,
-                    "schweif": list(zip(s["staerke"].round(2), s["schwung"].round(2)))}
-    return aus
-
-
-def abgleich(rot, quad):
-    """Stehen die typischen Führer des Quads tatsächlich im Feld Führend/Erstarkend?"""
-    erwartet = QUAD_ETFS[quad]
-    vorne = [e for e in erwartet if e in rot and rot[e]["feld"] in ("Führend", "Erstarkend")]
-    ampel = "grün" if len(vorne) * 2 > len(erwartet) else "gelb" if vorne else "rot"
-    return {"ampel": ampel, "vorne": vorne, "erwartet": erwartet}
 
 
 def sektor_von(yahoo_sektor):

@@ -25,6 +25,7 @@ Regel = erst hier eintragen, dann bauen.
 import importlib
 from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 from einstieg import EINSTIEG_KARTE as _EK, MARKT_KARTE as _MK, POWERPLAY_KARTE as _PK, VERSTAERKER_KARTE as _V, baender as _baender, zahl as _zahl  # noqa: E402
+import kontrolle as _ko  # noqa: E402  – Kontrollzentrum der Daten (29.12.2026)
 from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 _e3 = f'{_zahl(_EK["e3"]["r"])} gegen {_zahl(_EK["e3"]["massstab"], True)}'   # E3 gegen den Maßstab im Mittelfeld
 _pp = {"voll": _zahl(_PK["r"][_PK["voll"]], True), "nah": _zahl(_PK["r"][_PK["nah"]], True),
@@ -265,8 +266,19 @@ ZEICHEN = [
 # Erkennung, Rudel. pruefer leer = noch kein Prüfer sieht den Bereich (gelb, Micky entscheidet).
 BEREICHE = [
     dict(name="Rotation der Sektoren", quelle="Rotation der Sektoren (RS-Stärke und Schwung gegen den S&P 500)",
-         regel="Elf Sektor-ETFs als Rotationsbild über 26 Wochen; Feld aus RS-Stärke und Schwung.",
-         messung=["sektoren.rotation"], pruefer=["Feld (Rotation)"]),
+         regel="Feld aus RS-Stärke und Schwung über 26 Wochen gegen den S&P 500 – für Sektoren, Branchen und Themen-Gruppen "
+               "aus den Massive-Kursen (Rückenwind, Rudel). Das Rotationsbild der elf Sektor-ETFs von Yahoo ist seit "
+               "21.12.2026 ohne Leser und am 29.12.2026 entfernt.",
+         messung=["sektoren.reihen"], pruefer=["Feld (Rotation)"]),
+    dict(name="Kontrollzentrum der Daten", quelle="Micky 29.12.2026 („sind die daten alle auf dem aktuellsten stand. und "
+                                                  "wenn nicht, dann den Grund“)",
+         regel="Je Datenteil woher, wann, wofür und Stand; Soll ist der letzte abgeschlossene US-Handelstag (Kurse, "
+               "Gerechnetes), der letzte Nachtlauf (Kennzahlen, Zahlen), höchstens "
+               f"{_ko.FRED_TAGE} Tage (FRED wöchentlich) oder {_ko.FREITAG_TAGE} Tage (Revier, freitags). Ein Teil über "
+               f"viele Dateien gilt als alt, wenn mehr als {_ko.ANTEIL_ZURUECK} % hinter dem neuesten Tag liegen. Grund: "
+               f"gescheiterter Schritt, Ausweich-Vermerke der letzten {_ko.AUSWEICHEN_TAGE} Tage, ausgefallener "
+               "Nachtlauf oder eine Quelle, die nur bis zu einem älteren Tag liefert.",
+         messung=["kontrolle.pruefen", "kontrolle.wache", "kontrolle._mehrheit"], pruefer=[]),
     dict(name="Nach dem Kauf und Depot", quelle="Micky 03.12.2026 (Kronleuchter-Exit 8 ATR führt, gemessen einstieg21.py; "
                                                 "Livermore, 20er, Zirkel und Reibung sind Zeichen), Minervini (Klumpen, Verlustbremse)",
          regel=f"Stopp beim Kauf = {_s('stopp')} ATR unter dem Kauf (Einstieg E1–E5; beim gestürzten Spitzenreiter über dem Erholungshoch; Vorgabe im Formular mit Stückzahl). Danach "
@@ -745,6 +757,8 @@ TECHNIK = {
     **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")},
     "kanalchart.TAG_GD": "Anzeige (Auswahl der Durchschnitte)", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
     "depotleiste.BALKEN_B": "Layout", "depotleiste.BALKEN_H": "Layout", "datenwache.MELDUNG_NAMEN": "Layout",
+    "kontrolle.LESEN_BYTES": "Technik", "kontrolle.LEERER_TAG_BYTES": "Technik", "kontrolle.LAUF_AUSFALL_STUNDEN": "Technik",
+    "kontrolle.GRUND_ZEICHEN": "Technik", "kontrolle.DATUM_ZEICHEN": "Technik", "kontrolle.LAUFTAGE": "Technik",
     "quellen.GUELTIG_STUNDEN": "Datenpflege",
     "revier_pflege.HOECHSTENS": "Datenpflege", "revier_pflege.REVIER_WERT": "Datenpflege (Grenze des Reviers)",
     "revier_pflege.SMALL_WERT": "Datenpflege (Grenze des Reviers, Small Caps)",

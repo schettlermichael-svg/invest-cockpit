@@ -67,7 +67,7 @@ div[role="radiogroup"] label:has(input:checked) p {{color:{SEITE} !important}}
   padding-left:24px; padding-right:24px}}
 </style>""", unsafe_allow_html=True)
 
-ansicht_liste = ["Lage", "Kandidaten", "Titelseite", "Depot", "Performance", "System"]
+ansicht_liste = ["Lage", "Kandidaten", "Titelseite", "Depot", "Performance", "System", "Kontrolle"]
 # Micky 21.12.2026: „die app entrümpeln … ganz klar und übersichtlich, so dass diese fast intuitiv verstanden und bedient
 # werden kann“ – sechs Seiten statt zwölf, je eine Frage: Lage (darf ich angreifen? mit der Strömung), Kandidaten (wen
 # greife ich an? Powerplay · Einstiege · Kreuzungen · Rangliste · Watchlist), Titelseite (wie greife ich an? mit der
@@ -237,6 +237,7 @@ def watchlists_verwalten():
 
 sys.path.insert(0, os.path.join(HIER, "werkzeuge"))
 import nachtlauf  # noqa: E402
+import kontrolle  # noqa: E402
 
 
 @st.cache_resource(show_spinner=False)
@@ -653,16 +654,17 @@ def datenstand_zeigen(nur_warnung=False):
         except Exception:  # noqa: BLE001
             alt_ = []
         zeilen_ = "".join(f'<div>⏳ <b>{gestaltung.t(k)}</b> – {"fehlt" if not v else "Stand " + pd.Timestamp(v).strftime("%d.%m.")}'
-                          f' · betrifft {gestaltung.t(nachtlauf.QUELLEN_DATENSTAND.get(k, ""))}</div>' for k, v in alt_)
+                          f' · betrifft {gestaltung.t(kontrolle.WOFUER.get(k, ""))}</div>' for k, v in alt_)
         st.markdown(f'<div style="border:1px solid {farbe};border-left:5px solid {farbe};border-radius:8px;padding:8px 12px;'
                     f'margin:2px 0 8px;font-size:14px;color:{TEXT_2}"><b style="color:{farbe}">⏳ Daten nicht aktuell</b> · '
                     f'{text}{zeilen_}<div style="font-size:12.5px;margin-top:2px">Zeichen aus diesen Teilen gelten für den '
-                    f'genannten Tag, nicht für heute.</div></div>', unsafe_allow_html=True)
+                    f'genannten Tag, nicht für heute. Gründe und alle Quellen: Seite <a href="?seite=Kontrolle" '
+                    f'target="_self">Kontrolle</a>.</div></div>', unsafe_allow_html=True)
         return
     if nur_warnung:
         return
     hilfe = "Geprüft wird, mit welchem Handelstag jeder Teil rechnet: " + " · ".join(
-        f"{k} ({v})" for k, v in nachtlauf.QUELLEN_DATENSTAND.items())
+        f"{q['teil']} ({q['wofuer']})" for q in kontrolle.QUELLEN if q["wache"])
     st.markdown(f'<div title="{gestaltung.t(hilfe)}" style="font-size:13px;color:{TEXT_2};margin:2px 0 6px">'
                 f'<span style="color:{farbe}">●</span> {text} <span style="color:{gestaltung.TEXT_3}">ⓘ</span></div>',
                 unsafe_allow_html=True)
@@ -709,6 +711,9 @@ elif ansicht == "Performance":                 # Performance (16.11.2026): Kurve
         performance_zeigen()
     except Exception as e:  # noqa: BLE001
         _fehler(e)
+elif ansicht == "Kontrolle":                   # Kontrollzentrum der Daten (Micky 29.12.2026)
+    import kontrolle_seite
+    kontrolle_seite.zeigen()
 elif ansicht == "System":                      # die ganze Karte unseres Systems (Micky 27.11.2026)
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oberflaeche", "systemkarte.html"),
               encoding="utf-8") as f_:

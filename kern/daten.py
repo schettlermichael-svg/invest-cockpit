@@ -60,6 +60,10 @@ def kurse(ticker, jahre=3, laufend=False):
     offen = _offen(ticker, df.index[-1])
     jetzt = datetime.now(ZoneInfo("Europe/Berlin"))
     (df.iloc[:-1] if offen else df).to_csv(pfad)            # gespeichert werden nur abgeschlossene Tage
+    import marktdaten
+    if not laufend and not offen and df.index[-1] < marktdaten._soll_tag():   # Yahoo liefert, aber alt: Lücke aus Massive
+        massive_nachtragen([ticker])
+        return pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")
     if offen and not laufend:
         return df.iloc[:-1]
     if offen:
@@ -100,7 +104,15 @@ def kurse_viele(ticker_liste, jahre=3, paket=50):
             df.to_csv(os.path.join(SPEICHER, f"{t_.replace('^', '_')}.csv"))
             neu.add(t_)
             n += 1
-    massive_nachtragen([t_ for t_ in liste if t_ not in neu])   # Datenwache (29.12.2026): was Yahoo nicht lieferte
+    import marktdaten
+    soll = marktdaten._soll_tag()                              # Datenwache (29.12.2026): was Yahoo nicht oder nur alt lieferte
+    import tpo_daten
+    alt_ = []
+    for t_ in neu:                                             # nur US-Titel: andere Börsen haben andere Feiertage
+        k_ = None if tpo_daten.auslaendisch(t_) else kurse_gespeichert(t_)
+        if k_ is not None and len(k_) and k_.index[-1] < soll:
+            alt_.append(t_)
+    massive_nachtragen([t_ for t_ in liste if t_ not in neu] + alt_)
     return n
 
 

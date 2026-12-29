@@ -160,4 +160,6 @@ def yahoo(ticker):
         df.index = pd.to_datetime(df.index).tz_localize(None)
         df.index.name = "Datum"
         _ohne_laufende(ticker, df).to_csv(pfad)
+        if len(df) and df.index[-1] < _soll_tag():         # Yahoo liefert, aber alt (Kontrollzentrum 29.12.2026: die
+            _massive_nachtragen(ticker, pfad)              # Sektor-ETFs blieben trotz Massive-Ersatz auf dem 18.12.)
     return pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")["Close"]
