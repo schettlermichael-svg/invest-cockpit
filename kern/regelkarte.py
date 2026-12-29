@@ -25,8 +25,9 @@ Regel = erst hier eintragen, dann bauen.
 import importlib
 from einstieg import vs as _m  # noqa: E402  – die eine Quelle der gemessenen Zahlen (Micky 18.12.2026)
 from einstieg import EINSTIEG_KARTE as _EK, MARKT_KARTE as _MK, POWERPLAY_KARTE as _PK, VERSTAERKER_KARTE as _V, baender as _baender, zahl as _zahl  # noqa: E402
-import kontrolle as _ko  # noqa: E402  – Kontrollzentrum der Daten (29.12.2026)
-from einstieg import schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
+import kontrolle as _ko  # noqa: E402
+import rueckenwind as _rwk  # noqa: E402  – Kurs und Tendenz der Listen (29.12.2026)  – Kontrollzentrum der Daten (29.12.2026)
+from einstieg import _g, schwelle as _s  # noqa: E402  – die eine Quelle der Schwellen (Micky 18.12.2026)
 _e3 = f'{_zahl(_EK["e3"]["r"])} gegen {_zahl(_EK["e3"]["massstab"], True)}'   # E3 gegen den Maßstab im Mittelfeld
 _pp = {"voll": _zahl(_PK["r"][_PK["voll"]], True), "nah": _zahl(_PK["r"][_PK["nah"]], True),
        "t_voll": _PK["treffer"][_PK["voll"]], "t_ohne": _PK["treffer"][0], "median": _zahl(_PK["median"], True)}
@@ -397,8 +398,10 @@ BEREICHE = [
          regel="Ein Kopf „Kandidaten · Wen greife ich an?“ mit Stand, darunter einmal die Marktphase (und ⚡ Schub) für alle "
                "Ansichten; der Umschalter nennt die Zahlen (Powerplay voll · nähert sich, Einstiege long · 🐻 short, "
                "Kreuzungen = verschiedene Titel, Watchlist ◆ · 🎯); je Ansicht eine Zeile mit Frage und Zeitebenen. In allen "
-               "fünf Ansichten dieselben Spalten in derselben Folge und Breite: Titel · Klasse · Grund · Rang · Einstieg · 🌡️ · "
-               "RS · 🚀 · 💰 · Lage · ⚠️ · 📅; Grund = warum der Titel hier steht (Powerplay: Verstärker · fehlt; Einstiege: der "
+               "fünf Ansichten dieselben Spalten in derselben Folge und Breite: Titel · Kurs · Tendenz · 20 Tage · Klasse · Grund · Rang · Einstieg · 🌡️ · "
+               "RS · 🚀 · 💰 · Lage · ⚠️ · 📅; Kurs = Schluss des letzten Handelstags und Veränderung zum Vortag, Tendenz = Pfeil der "
+               f"letzten {_rwk.TENDENZ_TAGE} Handelstage in ATR (⬆ ab +{_g(_rwk.TENDENZ_STARK)} · ↗ ab +{_g(_rwk.TENDENZ_GRENZE)} · → · ↘ · ⬇, "
+               f"reine Anzeige, ungemessen), 20 Tage = Mini-Kurve der letzten {_rwk.VERLAUF_TAGE} Schlüsse (29.12.2026); Grund = warum der Titel hier steht (Powerplay: Verstärker · fehlt; Einstiege: der "
                "Plan; Kreuzungen: Alter oder Anflug), bei Rangliste und Watchlist ohne Grund. Einstiege ist dieselbe Tabelle mit "
                "Häkchen (vorher eigene Tabelle ohne Häkchen), 🤝 bestätigt fällt auch dort heraus. Powerplay: „Nähert sich“ "
                "immer offen. Kreuzungen: Abschnitte zugeklappt, nichts gefiltert. Eine Zeichenerklärung ganz unten, darin die "

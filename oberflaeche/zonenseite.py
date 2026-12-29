@@ -565,13 +565,20 @@ def kopf(r):
     import daten
     import titel
     df = r["df"]
+    import rueckenwind
+    import rueckenwind_seite
     kurs = float(df["Close"].iloc[-1])
+    kb = rueckenwind.kursbild(df, df["Close"])        # Tag %, Tendenz 5 Tage, Mini-Kurve 20 Tage (29.12.2026)
     name = daten.kurzname(r["tk"])
     return (f'<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">'
             f'<span style="font-size:28px;font-weight:700">{t(r["tk"])}</span>'
             + (f'<span style="font-size:15px;color:{TEXT_2}">{t(name)}</span>' if name else "")
             + f'<span style="font-size:22px;font-weight:600;color:{TEXT}">{zahl(kurs)} $</span>'
-            f'<span style="font-size:13px;color:{TEXT_3}">Schluss {df.index[-1]:%d.%m.%Y}'
+            + (f'<span style="font-size:15px;color:{GRUEN if (kb.get("tag_pct") or 0) >= 0 else ROT}">'
+               f'{rueckenwind_seite.kurs_text(kb).split(" · ")[-1]}</span>'
+               f'<span title="Tendenz 5 Handelstage in ATR (reine Anzeige)" style="font-size:20px">'
+               f'{rueckenwind_seite.tendenz_pfeil(kb)}</span>{rueckenwind_seite.mini_kurve(kb.get("verlauf"))}' if kb else "")
+            + f'<span style="font-size:13px;color:{TEXT_3}">Schluss {df.index[-1]:%d.%m.%Y}'
             f'{" · läuft" if r["laufend"] else ""}</span>'
             f'<a href="{titel.tv_link(r["tk"])}" target="_blank" rel="noopener" style="margin-left:auto;font-size:14px;'
             f'font-weight:600;text-decoration:none;border:1px solid {RAND};border-radius:8px;padding:6px 14px;'

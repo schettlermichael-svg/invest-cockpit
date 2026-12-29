@@ -316,6 +316,26 @@ def _gespeichert(tk):
     return _GESPEICHERT[tk][1]
 
 
+TENDENZ_TAGE = 5          # Kurs und Tendenz in den Listen (Micky 29.12.2026): Wochenbewegung über 5 Handelstage,
+TENDENZ_GRENZE = 0.5      # gemessen in ATR (die übliche Schwankung des Titels): innerhalb ±0,5 ATR seitwärts,
+TENDENZ_STARK = 1.5       # ab ±1,5 ATR stark – reine Anzeige, ungemessen, ändert kein Signal
+VERLAUF_TAGE = 20         # Mini-Kurve: die letzten 20 Schlusskurse
+
+
+def kursbild(tf, c):
+    """Kurs auf einen Blick (Micky 29.12.2026): Schluss, Veränderung zum Vortag in %, Wochenbewegung in ATR und die
+    letzten VERLAUF_TAGE Schlüsse – aus denselben Tageskerzen wie der Chart (tf), sonst aus der Kursmatrix (c, ohne ATR).
+    Ebene Tag."""
+    import atr as atr_modul
+    z = tf["Close"].dropna() if tf is not None and len(tf) > VERLAUF_TAGE else c.dropna()
+    if len(z) <= TENDENZ_TAGE:
+        return {}
+    a = atr_modul.wert(tf) if tf is not None and len(tf) > VERLAUF_TAGE else None
+    return {"schluss": round(float(z.iloc[-1]), 2), "tag_pct": round(float((z.iloc[-1] / z.iloc[-2] - 1) * 100), 1),
+            "tendenz_atr": round(float((z.iloc[-1] - z.iloc[-1 - TENDENZ_TAGE]) / a), 2) if a else None,
+            "verlauf": [round(float(v), 2) for v in z.iloc[-VERLAUF_TAGE:]]}
+
+
 def _tagesframe(tk, B):
     """Die Tageskerzen eines Titels für Kreuzungen, Anflug, Überdehnung, Woche und Übernahme: dieselben
     dividendenbereinigten Kurse wie Chart und Messungen, wenn sie bis zum selben Tag reichen wie die Kursmatrix B;
@@ -720,6 +740,7 @@ def rechnen(netz=False):
              "geld_ampel": _geld_ampel(sek, bra, th), "kurs": round(float(c.iloc[-1]), 2),
              "fuehrt": bool(zeichen.fuehrt(c, spy.reindex(c.index).ffill(), fenster, float(c.iloc[-JAHR_TAGE:].max())))}
         x["richtung"] = richtung(x["rs_tempo"], x["rs_vortempo"])
+        x.update(kursbild(tf, c))               # Kurs, Tag %, Tendenz 5 Tage in ATR, Verlauf 20 Tage (29.12.2026)
         x["ueberdehnung"] = _ueberdehnung(tk, B)
         x.update(_woche(tk, B))                  # ✚ 10/40 und ◆ Enge der Woche (einstieg40, Micky 05.12.2026)
         x.update(kreuz_lage(tf))                 # ✚ mit Alter, E1-Fenster

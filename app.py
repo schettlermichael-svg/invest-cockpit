@@ -450,6 +450,8 @@ def _spalten(df):
     sp = {n: st.column_config.TextColumn(n, width=rw.BREITE[n], help=rw.SPALTEN_HILFE.get(n)) for n in df.columns}
     sp["Titel"] = st.column_config.LinkColumn("Titel", display_text=rw.TITEL_TEXT, width=rw.BREITE["Titel"])
     sp["Rang"] = st.column_config.NumberColumn("Rang", width=rw.BREITE["Rang"], help=rw.SPALTEN_HILFE["Rang"], format="%d")
+    if "20 Tage" in df.columns:                  # Mini-Kurve der letzten 20 Schlüsse (Micky 29.12.2026)
+        sp["20 Tage"] = st.column_config.LineChartColumn("20 Tage", width=rw.BREITE["20 Tage"], help=rw.SPALTEN_HILFE["20 Tage"])
     return sp
 
 

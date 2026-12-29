@@ -136,11 +136,13 @@ def _mitglieder(erg, art, g, setup, drei):
         s_ = setup.get(tk)
         da |= {z_ for z_, ja in (("◆", _marke(tk, wl, " ").strip()), ("▲▲▲", tk in drei), ("⚡", x.get("rs_tempo_spitze"))) if ja}
         zeilen.append(f'<div><b>{_marke(tk, wl, " ")}{tk}{" ▲▲▲" if tk in drei else ""}{" ⚡" if x.get("rs_tempo_spitze") else ""}</b>'
+                      f'<span>{kurs_text(kursbild(tk, x))}</span><span style="font-size:15px">{tendenz_pfeil(kursbild(tk, x))}</span>'
+                      f'<span>{mini_kurve(kursbild(tk, x).get("verlauf"))}</span>'
                       f'<span class="k{k or ""}">{f"{k} · {KLASSEN[k - 1]}" if k else "–"}</span><span>{x["rang"]}</span>'
                       f'<span>{"+" if x["tempo"] >= 0 else ""}{x["tempo"]}</span>'
                       f'<span{"" if s_ else " class=o"}>{t(s_.replace(" · ▲▲▲", "")) if s_ else "kein Einstieg"}</span>'
                       f'<a href="?seite=Titelseite&t={tk}" target="_blank">Titelseite →</a></div>')
-    return ('<div class="mg"><div class="k"><span>Titel</span><span>Klasse</span><span>RS-Rang</span><span>Tempo</span>'
+    return ('<div class="mg"><div class="k"><span>Titel</span><span>Kurs</span><span>5 T</span><span>20 Tage</span><span>Klasse</span><span>RS-Rang</span><span>Tempo</span>'
             '<span>Einstieg</span><span></span></div>' + "".join(zeilen)
             + '<p>nach RS-Rang · Tempo = RS-Rang heute gegen vor 4 Wochen'   # 06.12.2026: Schlüssel nur für Zeichen, die da sind
             + "".join(f' · {z_} {w_}' for z_, w_ in (("◆", "Watchlist bzw. 🎯 Trade"), ("▲▲▲", "dreifacher Rückenwind"),
@@ -151,7 +153,7 @@ def _mitglieder(erg, art, g, setup, drei):
 KLASSEN_FARBE = (GRUEN, GRUEN, TEXT_2, GELB, TEXT_2)   # Marktführer, Herausforderer grün (Spitzengruppe Kraft) · Frühstarter gelb (Warnung, einstieg33) · Einzelgänger, Nachzügler ohne Unterschied (05.12.2026)
 MITGLIEDER_STIL = (
     f"<style>.mg{{margin:4px 0 12px 12px;padding:8px 12px;border-left:2px solid {RAND};font-size:13px}}"
-    f".mg>div{{display:grid;grid-template-columns:110px 140px 70px 80px 1fr 90px;gap:8px;align-items:center;"
+    f".mg>div{{display:grid;grid-template-columns:110px 120px 30px 76px 140px 70px 70px 1fr 90px;gap:8px;align-items:center;"
     f"padding:3px 0;border-bottom:1px dotted {RAND};color:{TEXT_2}}}"
     f".mg>div.k{{font-size:11px;color:{TEXT_3};border:0}}.mg b{{color:{TEXT}}}.mg a{{color:{BLAU};text-decoration:none}}"
     + "".join(f".mg .k{i}{{color:{f}}}" for i, f in enumerate(KLASSEN_FARBE, 1)) + f".mg .o,.mg i{{color:{TEXT_3}}}"
@@ -596,7 +598,7 @@ TABELLE_HOEHE = 560            # Layout: Höhe der Tabelle je Klasse höchstens
 TABELLE_ZEILE = 35             # Layout: Höhe einer Zeile
 TABELLE_RAND = 3               # Layout: Rand der Tabelle
 ANGRIFF_OFFEN = tuple(f"{i} · {KLASSEN[i - 1]}" for i in (1, 2))   # Marktführer und Herausforderer aufgeklappt
-BREITE = {"Titel": 130, "Klasse": 120, "Grund": 230, "Rang": 55, "Einstieg": 90, "🌡️ Überdehnung": 110, "RS": 90,
+BREITE = {"Titel": 130, "Kurs": 115, "Tendenz": 70, "20 Tage": 95, "Klasse": 120, "Grund": 230, "Rang": 55, "Einstieg": 90, "🌡️ Überdehnung": 110, "RS": 90,
           "🚀 Momentum": 95, "💰 Geldfluss": 100, "Lage": 260, "⚠️ Warnung": 140, "📅 Zahlen": 105}   # Layout: px
 SPALTEN = tuple(BREITE)   # Seite Kandidaten (Micky 21.12.2026, Runde 2): in allen Ansichten dieselben Spalten, gleiche Folge
 SPALTEN_OHNE_GRUND = tuple(c for c in SPALTEN if c != "Grund")   # Rangliste und Watchlist: Klasse und ◆/🎯 reichen
@@ -619,6 +621,11 @@ ERKLAERUNG = (   # Spalte → [(Zeichen, Bedeutung, gemessen)]; die Zahlen aus d
     ("Titel", [_karte("dreifach"),
                ("◆ · 🎯", "auf deiner Watchlist bzw. deiner Trade-Liste", ""),
                ("jung n M", "junger Titel, erst n Monate an der Börse – RS und Hochs aus kürzerer Zeit", "")]),
+    ("Kurs", [("40,38 · +0,9 %", "Schlusskurs des letzten Handelstags in der Währung des Titels und die Veränderung zum Vortag", "")]),
+    ("Tendenz", [("⬆ ↗ → ↘ ⬇", "Bewegung der letzten 5 Handelstage, gemessen an der üblichen Schwankung des Titels (ATR): "
+                  "⬆ ab +1,5 ATR · ↗ ab +0,5 · → innerhalb ±0,5 · ↘ · ⬇ ab −1,5 – reine Anzeige, ändert kein Signal",
+                  "ungemessen")]),
+    ("20 Tage", [("Mini-Kurve", "die Schlusskurse der letzten 20 Handelstage", "")]),
     ("Klasse", [("1 · Marktführer … 5 · Nachzügler", "Klasse der Rangordnung aus Stärke (RS) und Geldfluss (💰): 1 Marktführer · "
                  "2 Herausforderer (beide die Spitzengruppe) · 3 Einzelgänger · 4 Frühstarter · 5 Nachzügler", "")]),
     ("Grund", [("✚4h · ▲▲▲ · 🚩 · 🪶", "Powerplay: die Verstärker, die da sind – „fehlt“ nennt die, die noch kommen müssen", ""),
@@ -781,7 +788,68 @@ def _klasse_text(x):
 
 
 def _tabelle_df(zeilen, spalten=SPALTEN):
-    return pd.DataFrame(zeilen, columns=spalten).fillna({c: "" for c in spalten if c != "Rang"})
+    df = pd.DataFrame(zeilen, columns=spalten).fillna({c: "" for c in spalten if c not in ("Rang", "20 Tage")})
+    if "20 Tage" in df.columns:                    # Mini-Kurve: ohne Kurse leer statt Text
+        df["20 Tage"] = [v if isinstance(v, list) else None for v in df["20 Tage"]]
+    return df
+
+
+TENDENZ_PFEILE = (("⬆", "stark steigend"), ("↗", "steigend"), ("→", "seitwärts"), ("↘", "fallend"), ("⬇", "stark fallend"))
+
+
+KURVE_B, KURVE_H = 72, 18     # Layout: Mini-Kurve in HTML-Listen (Wetterkarte, Titelseite)
+
+
+def mini_kurve(verlauf):
+    """Mini-Kurve der letzten 20 Schlüsse als kleines Bild (Micky 29.12.2026): grün, wenn der letzte Schluss über dem
+    ersten liegt, sonst rot; der Punkt markiert den letzten Schluss."""
+    if not verlauf or len(verlauf) < 2:
+        return ""
+    lo, hi = min(verlauf), max(verlauf)
+    sp = (hi - lo) or 1
+    pkt = [(i * (KURVE_B - 4) / (len(verlauf) - 1) + 2, KURVE_H - 2 - (v - lo) / sp * (KURVE_H - 4)) for i, v in enumerate(verlauf)]   # Layout
+    f = GRUEN if verlauf[-1] >= verlauf[0] else ROT
+    return (f'<svg width="{KURVE_B}" height="{KURVE_H}" viewBox="0 0 {KURVE_B} {KURVE_H}" style="vertical-align:middle">'
+            f'<polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pkt)}" fill="none" stroke="{f}" stroke-width="1.5"/>'
+            f'<circle cx="{pkt[-1][0]:.1f}" cy="{pkt[-1][1]:.1f}" r="2" fill="{f}"/></svg>')
+
+
+def tendenz_pfeil(x):
+    """Pfeil der Wochenbewegung (5 Handelstage) in ATR (Micky 29.12.2026): ⬆ ab +1,5 · ↗ ab +0,5 · → ±0,5 · ↘ · ⬇ ab −1,5.
+    Reine Anzeige, ungemessen – ändert kein Signal. Ebene Tag."""
+    import rueckenwind
+    a = (x or {}).get("tendenz_atr")
+    if a is None:
+        return ""
+    grenzen = (rueckenwind.TENDENZ_STARK, rueckenwind.TENDENZ_GRENZE, -rueckenwind.TENDENZ_GRENZE, -rueckenwind.TENDENZ_STARK)
+    stufe = next((i for i, g in enumerate(grenzen) if a >= g and (g > 0 or a > g)), len(grenzen))
+    return TENDENZ_PFEILE[stufe][0]
+
+
+_KURSBILD = {}
+
+
+def kursbild(tk, x):
+    """Kurs, Tag %, Tendenz und Verlauf eines Titels: aus dem Rückenwind-Stand (ab dem Nachtlauf vom 30.12.2026), sonst
+    einmal aus den gespeicherten Tageskursen gerechnet und im Speicher gehalten."""
+    if (x or {}).get("schluss") is not None:
+        return x
+    if tk not in _KURSBILD:
+        import daten
+        import rueckenwind
+        df = daten.kurse_gespeichert(tk)
+        _KURSBILD[tk] = rueckenwind.kursbild(df, df["Close"]) if df is not None and len(df) else {}
+    return _KURSBILD[tk]
+
+
+def kurs_text(x):
+    """„40,38 · +0,9 %“ – Schluss des letzten Handelstags und Veränderung zum Vortag (Micky 29.12.2026)."""
+    x = x or {}
+    if x.get("schluss") is None:
+        return ""
+    tp = x.get("tag_pct") or 0
+    return f'{zahl(x["schluss"])} · {"+" if tp >= 0 else "−"}{zahl(abs(tp), 1)} %'
+
 
 
 def _zeile(tk, x, kx):
@@ -790,6 +858,7 @@ def _zeile(tk, x, kx):
     drei = " ▲▲▲" if tk in kx["drei"] else ""
     k_ = _kreis(tk, kx["kreis"])
     return {"Titel": _link(tk, tk + _marke(tk, kx["wl"]) + drei + (f' · jung {x["jung"]} M' if x.get("jung") else "")),
+            "Kurs": kurs_text(kursbild(tk, x)), "Tendenz": tendenz_pfeil(kursbild(tk, x)), "20 Tage": kursbild(tk, x).get("verlauf"),
             "Klasse": _klasse_text(x), "Rang": x.get("rang"), "Einstieg": kx["ein"].get(tk, ""), "🌡️ Überdehnung": _ueber_zeichen(x),
             "RS": _rs(x, k_), "🚀 Momentum": _momentum_zeichen(x), "💰 Geldfluss": PUNKT[x["geld_ampel"]],
             "Lage": _lage_zeichen(x, kx["feld"].get(tk) or {}), "⚠️ Warnung": _warnung(x, k_, vorhut=False),
