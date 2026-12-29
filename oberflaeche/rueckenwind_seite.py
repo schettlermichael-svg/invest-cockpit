@@ -231,6 +231,16 @@ def wetterkarte(erg, art):
                  + "</div>", oben=KARTE_RAND, unten=KARTE_RAND)
 
 
+def mitglieder_von(erg, art, name):
+    """Die Titel einer Gruppe als Liste (wie in der Wetterkarte) – für den Klick auf die Zahl der Titel in der Tabelle
+    „nach Geldfluss“ (Micky 29.12.2026)."""
+    g = next((g for g in erg["gruppen"] if g["art"] == art and g["name"] == name), None)
+    if not g:
+        return ""
+    setup, drei = setups(), {tk for tk, _ in dreifach_liste(erg)}
+    return MITGLIEDER_STIL + _mitglieder(erg, art, g, setup, drei)
+
+
 def gruppen(erg, art):
     """Tabelle der Gruppen einer Art nach Geldfluss: Führend, Erstarkend (frisch zuerst), Schwächelnd, Zurückfallend."""
     reihen = []

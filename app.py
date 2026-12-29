@@ -595,7 +595,21 @@ def stroemung_zeigen():
     st.markdown(rw.wetterkarte(erg, art), unsafe_allow_html=True)
     with st.expander(f"Alle {'Sektoren' if art == 'Sektor' else 'Branchen' if art == 'Branche' else 'Themen'} "
                      f"nach Geldfluss"):
-        st.dataframe(rw.gruppen(erg, art), hide_index=True, use_container_width=True)
+        df_g = rw.gruppen(erg, art)                # Micky 29.12.2026: Klick auf die Zahl der Titel zeigt die Titel
+        st.caption("Klick auf die Zahl unter „Titel“ (oder eine andere Zelle der Zeile) zeigt die Titel der Gruppe darunter.")
+        hilfe_ = {"Titel": st.column_config.NumberColumn("Titel", help="Klick zeigt die Titel der Gruppe")}
+        try:                                       # Zellenwahl braucht ein neueres Streamlit – sonst die Zeile wählen
+            ev_ = st.dataframe(df_g, hide_index=True, use_container_width=True, column_config=hilfe_,
+                               on_select="rerun", selection_mode="single-cell", key=f"gruppen_{art}")
+            zeilen_ = [c[0] for c in ev_.selection.get("cells", [])]
+        except Exception:  # noqa: BLE001
+            ev_ = st.dataframe(df_g, hide_index=True, use_container_width=True, column_config=hilfe_,
+                               on_select="rerun", selection_mode="single-row", key=f"gruppen_z_{art}")
+            zeilen_ = list(ev_.selection.get("rows", []))
+        if zeilen_ and zeilen_[0] < len(df_g):
+            name_ = df_g.iloc[zeilen_[0]][art]
+            st.markdown(f"**{name_}** · {df_g.iloc[zeilen_[0]]['Titel']} Titel · Ebene Tag (RS-Rang, Tempo 4 Wochen)")
+            st.markdown(rw.mitglieder_von(erg, art, name_), unsafe_allow_html=True)
 
 
 def verbindungen_zeigen():
