@@ -238,6 +238,7 @@ def watchlists_verwalten():
 sys.path.insert(0, os.path.join(HIER, "werkzeuge"))
 import nachtlauf  # noqa: E402
 import kontrolle  # noqa: E402
+WACHE_SEKUNDEN = 600                       # Technik: der Datenstand wird höchstens alle 10 Minuten neu gelesen
 
 
 @st.cache_resource(show_spinner=False)
@@ -637,20 +638,27 @@ def verbindungen_zeigen():
 
 
 
+@st.cache_data(ttl=WACHE_SEKUNDEN, show_spinner=False)
+def _wache_jetzt():
+    """Datenstand jedes Teils, live aus den Dateien (kontrolle.wache), höchstens WACHE_SEKUNDEN alt."""
+    return kontrolle.wache()
+
+
 def datenstand_zeigen(nur_warnung=False):
     """Datenstand-Wache (12.11.2026): eine Zeile oben – mit welchem Handelstag die App rechnet; rot, wenn Teile der
     App verschiedene Tage haben. Seit 29.12.2026 (Datenwache, Micky: „unsere app ist auf den korrekten datenstand
     angewiesen“) auf jeder Seite ein deutlicher Kasten ⏳, solange der Stand nicht grün ist: welcher Teil wie alt ist
     und was er betrifft. nur_warnung=True: die grüne Zeile weglassen (Seiten außer der Titelseite)."""
     try:
-        ampel, text = nachtlauf.datenstand_zeile()
+        ds_ = _wache_jetzt()                      # live statt aus dem Protokoll (29.12.2026): eine behobene Quelle
+        ampel, text = nachtlauf.datenstand_zeile(ds_)     # wird sofort grün, nicht erst nach dem nächsten Nachtlauf
     except Exception as e:  # noqa: BLE001
-        ampel, text = "grau", f"Datenstand nicht lesbar: {e}"
+        ds_, ampel, text = None, "grau", f"Datenstand nicht lesbar: {e}"
     farbe = {"grün": gestaltung.GRUEN, "rot": gestaltung.ROT, "gelb": gestaltung.GELB}.get(ampel, gestaltung.GRAU)
     if ampel != "grün":
         import pandas as pd
         try:
-            alt_ = nachtlauf.datenstand_alt()
+            alt_ = nachtlauf.datenstand_alt(ds_)
         except Exception:  # noqa: BLE001
             alt_ = []
         zeilen_ = "".join(f'<div>⏳ <b>{gestaltung.t(k)}</b> – {"fehlt" if not v else "Stand " + pd.Timestamp(v).strftime("%d.%m.")}'
