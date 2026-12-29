@@ -177,6 +177,23 @@ STAND_REIHE = ("feuert", "nah", "weit")             # Karte 2 (18.12.2026): erst
 NAECHSTE = 2                                        # „Als Nächstes“ zeigt die zwei nächstliegenden Einstiege   # Layout: Randfarbe der Karten Wo stehe ich?, Wie nah?, Plan
 
 
+SKIZZEN_HOECHSTENS = 2                              # Setup-Skizzen neben „Wie nah?“: höchstens zwei Einstiege
+
+
+def setup_skizze(k_):
+    """Skizze eines Einstiegs aus der Systemkarte (Abschnitt 4a) – eine Quelle für Bild, Regel und Messwert
+    (Micky 29.12.2026: „Setup-Skizze je Einstieg“ auf der Titelseite) → (Titel, Regeltext, SVG, Messwert) oder None."""
+    import re
+    import einstieg
+    with open(os.path.join(HIER, "systemkarte.html"), encoding="utf-8") as f_:
+        html = f_.read()
+    m = re.search(r'<div class="k"><div class="h3">\{\{E:%s:kurz\}\} · \{\{E:%s:name\}\}</div><div class="t">(.*?)</div>'
+                  r'(<svg.*?</svg>)<span class="b"[^>]*>(gemessen \{\{E:%s:r\}\})</span></div>' % (k_, k_, k_), html, re.S)
+    if not m:
+        return None
+    return (f"{einstieg.EINSTIEGE[k_][0]} · {einstieg.EINSTIEGE[k_][1]}",) + tuple(einstieg.platzhalter(g) for g in m.groups())
+
+
 def einstieg_karten(r):
     """Teile der Titelseite, Ebene Tag (Runde 3, Micky 29.12.2026): {"leiste": Ampelleiste oben (Markt, Spitzengruppe mit
     Rang, Einstieg feuert / nah / keiner, dazu ⚠️ Überdehnung, 🚩, 🤝, 📅), "karten": Wie nah ist ein Einstieg? (feuert und
@@ -414,9 +431,19 @@ def einstieg_karten(r):
     if zt is not None:
         marken.append(_marke(f"📅 Zahlen in {zt} T", GELB, einstieg.ZAHLEN_LUECKE_TEXT))
     fuss = f'<div style="font-size:12px;color:{TEXT_3};margin:-6px 0 8px">Ebene Tag · Kurse bis {df.index[-1]:%d.%m.%Y}</div>'
+    skizzen = []                                        # Setup-Skizze (Micky 29.12.2026): was heute feuert, sonst was nah ist
+    for k_ in (list(feuert) or [r_["k"] for r_ in nahe])[:SKIZZEN_HOECHSTENS]:
+        sk = setup_skizze(k_)
+        if sk:
+            name_, regel_, bild_, mess_ = sk
+            skizzen.append(f'<div style="margin-bottom:6px"><b>{t(name_)}</b> <span style="color:{GRUEN if k_ in feuert else GELB}">'
+                           f'{"✓ feuert heute" if k_ in feuert else "🟡 nah"}</span></div>'
+                           f'<div style="font-size:12.5px;color:{TEXT_2}">{regel_}</div>{bild_}'
+                           f'<div style="font-size:12px;color:{TEXT_3}">{mess_} · Ebene Tag</div>')
+    karte_sk = kt(1, "SO SIEHT DER EINSTIEG AUS", skizzen) if skizzen else ""
     return {"leiste": f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px">{"".join(marken)}</div>',
             "karten": ('<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0">'
-                       + kt(1, "WIE NAH IST EIN EINSTIEG?", k2) + kt(2, "PLAN", k3) + '</div>' + fuss),
+                       + kt(1, "WIE NAH IST EIN EINSTIEG?", k2) + karte_sk + kt(2, "PLAN", k3) + '</div>' + fuss),
             "wo": '<div style="display:flex">' + kt(0, "WO STEHE ICH? · IM DETAIL", k1) + '</div>'}
 
 

@@ -66,7 +66,8 @@ def main():
     import tpo_laden
     tpo_daten._mehr_dateien()
     datei = PROTOKOLL
-    p = {"start": datetime.now().strftime("%d.%m.%Y %H:%M"), "ende": None, "schritte": [], "pid": os.getpid()}
+    beginn = datetime.now()
+    p = {"start": beginn.strftime("%d.%m.%Y %H:%M"), "ende": None, "schritte": [], "pid": os.getpid()}
     _schreiben(p, datei)
 
     def schritt(name, f):
@@ -180,12 +181,24 @@ def main():
     schritt("Lage (Markt-Ampel, Wetter, Pendel, Breite)", lage)   # nach dem Zirkel: liest Markt-Ampel, Hochs und Tiefs
     schritt("Schrank: Titelseiten der Rückenwind-Titel und der Watchlist", schrank)
     p["datenstand"] = datenstand()
+    ampel_ds, text_ds = datenstand_zeile(p["datenstand"])     # Datenwache (Micky 29.12.2026): nie mehr still – ein alter
+    try:                                                      # oder uneinheitlicher Stand ist ein gescheiterter Schritt
+        import datenwache
+        aus_ = datenwache.kurz(datenwache.seit(beginn))
+    except Exception:  # noqa: BLE001
+        aus_ = ""
+    p["ausweichen"] = aus_
+    if ampel_ds in ("rot", "gelb", "grau"):
+        p["schritte"].append({"name": "Datenstand-Wache", "ok": False, "sekunden": 0,
+                              "text": (text_ds + (f" · ausgewichen: {aus_}" if aus_ else ""))[:300]})
+    elif aus_:                                                # Lücke gefüllt: kein Fehler, aber gemeldet
+        _mitteilung(f"🟡 Kursquelle ausgewichen – {aus_}"[:300], False, titel="Datenwache")
     p["ende"] = datetime.now().strftime("%d.%m.%Y %H:%M")
     _schreiben(p)
     _kopf_neu()
     fehler = [s["name"] for s in p["schritte"] if not s["ok"]]
     if fehler:                                    # Micky 17.11.2026: kein „Lage steht“ mehr – aufs Handy nur die heißen
-        _mitteilung(f"🔴 gescheitert: {', '.join(fehler)}", True)   # Titel und Fehler des Laufs
+        _mitteilung(f"🔴 gescheitert: {_gruende(p)}"[:300], True)   # Titel und Fehler des Laufs, mit Grund (29.12.2026)
     try:                                          # Morgenmeldung: Einstiege E1–E5 nach Stufe (02.12.2026)
         import zirkel
         import meldung
@@ -198,7 +211,8 @@ def main():
         except (TypeError, ValueError):            # ohne Stand nur das Datum – die Meldung geht trotzdem raus
             pass
         for k_, st_ in enumerate(stuecke, 1):
-            titel_ = f"Einstiege {tag_}: {n_}" + (f" ({k_}/{len(stuecke)})" if len(stuecke) > 1 else "")
+            titel_ = (f"⚠️ Datenstand {ampel_ds} · " if ampel_ds != "grün" else "") + \
+                f"Einstiege {tag_}: {n_}" + (f" ({k_}/{len(stuecke)})" if len(stuecke) > 1 else "")
             if not _mitteilung(st_, True, titel=titel_, seite="Einstiege", warnung=False):   # hohe Priorität: Push (27.11.)
                 raise RuntimeError("ntfy nahm die Meldung nicht an")
     except Exception as e:  # noqa: BLE001 – ohne Liste läuft der Lauf weiter, aber nie still (Micky 27.11.2026)
@@ -228,11 +242,13 @@ def main():
 
 
 
+TITEL_ZURUECK = 5                            # Datenwache: ab 5 % Titel hinter dem neuesten Tag gilt der Kursspeicher als alt
 QUELLEN_DATENSTAND = {                       # Teil der App → woher sein Kurstag kommt (Datenstand-Wache, 12.11.2026)
     "Massive-Tageskurse": "Rückenwind (RS-Rang, Klassen, Momentum), Rudel, Breite",
     "Yahoo-Tageskurse": "Charts, Zirkel, Einstiege, Morgenmeldung",
     "Indizes (SPY, QQQ)": "Markt-Ampel (Zirkel der Indizes)",
     "Marktdaten (Sektor-ETFs)": "Pendel, Sektor-Rotation, Wirtschaftswetter (Yahoo)",
+    "Tageskurse der Titel": "Charts und Einstiege aller Titel (Yahoo, Lücken aus Massive)",
     "Rückenwind": "Rangordnung, Geldfluss, dreifacher Rückenwind",
     "Zirkel": "Kreislauf, Einstiege, Hochs/Tiefs der Markt-Ampel",
 }
@@ -263,14 +279,34 @@ def datenstand():
         aus["Indizes (SPY, QQQ)"] = f"{min(tage_i):%Y-%m-%d}"
     except Exception:  # noqa: BLE001
         aus["Indizes (SPY, QQQ)"] = None
-    try:                                        # Sektor-ETFs von Yahoo (Pendel, Rotation, Wirtschaftswetter)
-        import marktdaten
+    try:                                        # Sektor-ETFs von Yahoo (Pendel, Rotation, Wirtschaftswetter) – seit 29.12.2026
+        import marktdaten                       # jeder ETF, nicht nur SPY: der älteste zählt (Datenwache)
         import sektoren
-        pf = marktdaten._pfad(sektoren.MARKT)
-        aus["Marktdaten (Sektor-ETFs)"] = (f"{pd.read_csv(pf, parse_dates=['Datum']).Datum.iloc[-1]:%Y-%m-%d}"
-                                           if os.path.exists(pf) else None)
+        tage_e = []
+        for etf in [sektoren.MARKT] + list(sektoren.SEKTOREN):
+            pf = marktdaten._pfad(etf)
+            tage_e.append(pd.read_csv(pf, parse_dates=["Datum"]).Datum.iloc[-1] if os.path.exists(pf) else None)
+        aus["Marktdaten (Sektor-ETFs)"] = None if None in tage_e else f"{min(tage_e):%Y-%m-%d}"
     except Exception:  # noqa: BLE001
         aus["Marktdaten (Sektor-ETFs)"] = None
+    try:                                        # Tageskurse aller Titel (Datenwache 29.12.2026): bleibt mehr als
+        import daten                            # TITEL_ZURUECK % hinter dem neuesten Tag, zählt deren Tag – nur die
+        import tpo_daten                        # US-Titel des Laufs (alte Dateien ausgeschiedener Titel zählen nicht)
+        import tpo_laden
+        tage_t = []
+        for t_ in tpo_laden.titel():
+            f_ = os.path.join(daten.SPEICHER, f"{t_.upper().replace('^', '_')}.csv")
+            if os.path.exists(f_) and not tpo_daten.auslaendisch(t_):
+                with open(f_, "rb") as h_:
+                    h_.seek(max(0, os.path.getsize(h_.name) - 200))
+                    z_ = h_.read().decode("utf-8", "ignore").strip().splitlines()
+                tage_t.append(z_[-1].split(",")[0][:10] if z_ else "")
+        neuester = max(tage_t) if tage_t else None
+        zurueck = [t_ for t_ in tage_t if t_ < neuester] if neuester else []
+        aus["Tageskurse der Titel"] = (pd.Series(zurueck).mode().iloc[0] if tage_t and
+                                       len(zurueck) > TITEL_ZURUECK / 100 * len(tage_t) else neuester)
+    except Exception:  # noqa: BLE001
+        aus["Tageskurse der Titel"] = None
     try:
         import rueckenwind
         aus["Rückenwind"] = (rueckenwind.laden() or {}).get("stand")
@@ -282,6 +318,19 @@ def datenstand():
     except Exception:  # noqa: BLE001
         aus["Zirkel"] = None
     return aus
+
+
+def datenstand_alt(ds=None):
+    """Die Teile, die hinter dem neuesten Tag zurückliegen oder fehlen (Datenwache 29.12.2026) → [(Teil, Tag oder None)]."""
+    if ds is None:
+        try:
+            ds = json.load(open(PROTOKOLL, encoding="utf-8")).get("datenstand")
+        except (OSError, ValueError):
+            ds = None
+    if not ds:
+        return []
+    neu = max((v for v in ds.values() if v), default=None)
+    return [(k, v) for k, v in ds.items() if not v or v != neu]
 
 
 def datenstand_zeile(ds=None):

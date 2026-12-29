@@ -30,16 +30,22 @@ def _kurs_frisch(pfad):
     if _frisch(pfad, 1):
         return True
     try:
-        import massive
-        soll = massive._letzter_schluss()
-        while soll.weekday() >= 5:
-            soll -= pd.Timedelta(days=1)
+        soll = _soll_tag()
         with open(pfad, "rb") as f:                 # letzte Zeile genügt
             f.seek(max(0, os.path.getsize(pfad) - 200))
             letzte = f.read().decode("utf-8", "ignore").strip().splitlines()[-1]
         return pd.Timestamp(letzte.split(",")[0]) >= soll
     except Exception:  # noqa: BLE001
         return True
+
+
+def _soll_tag():
+    """Der letzte abgeschlossene Handelstag (Wochenende übersprungen; US-Feiertage kennt die Rechnung nicht)."""
+    import massive
+    soll = massive._letzter_schluss()
+    while soll.weekday() >= 5:
+        soll -= pd.Timedelta(days=1)
+    return soll
 
 
 def _ohne_laufende(ticker, df):
@@ -58,19 +64,25 @@ def _massive_nachtragen(ticker, pfad):
     die fehlenden Tage aus den Massive-Tagesdateien anhängen – dort steht jeder US-Ticker, ETFs eingeschlossen.
     Nur Börsenticker (nicht ^VIX, HG=F). Massive bereinigt nur Splits, Yahoo auch Dividenden: der Unterschied betrifft
     nur die angehängten Tage bis zum nächsten erfolgreichen Yahoo-Abruf, der die Datei ganz neu schreibt."""
-    if "^" in ticker or "=" in ticker:
-        return
+    import datenwache
+    alt_tag = None
     try:
-        import massive
         alt = pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")
+        alt_tag = alt.index[-1]
+        if "^" in ticker or "=" in ticker:                # Index oder Rohstoff: bei Massive nicht vorhanden
+            raise LookupError
+        import massive
         neu = massive.kursmatrix([ticker], n=30)[ticker].dropna()
-        neu = neu[neu.index > alt.index[-1]]
+        neu = neu[neu.index > alt_tag]
         if neu.empty:
-            return
+            if alt_tag >= _soll_tag():                    # schon auf dem letzten Handelstag: nichts zu vermerken
+                return
+            raise LookupError
         zusatz = pd.DataFrame({"Close": neu.to_numpy()}, index=pd.DatetimeIndex(neu.index, name="Datum"))
         pd.concat([alt[["Close"]], zusatz]).to_csv(pfad)
-    except Exception:  # noqa: BLE001 – Massive auch nicht erreichbar: der letzte Stand gilt
-        pass
+        datenwache.vermerken("Yahoo", ticker, neu.index[-1], "Massive")
+    except Exception:  # noqa: BLE001 – Massive hat nichts: der letzte Stand gilt, aber vermerkt (Datenwache)
+        datenwache.vermerken("Yahoo", ticker, alt_tag, "alter Stand")
 
 
 def _pfad(name):
@@ -121,6 +133,8 @@ def fred(reihe):
         except Exception:  # noqa: BLE001 – FRED nicht erreichbar: der letzte Stand gilt (Hai-Radar, 08.12.2026)
             if not os.path.exists(pfad):
                 raise
+            import datenwache                       # … aber vermerkt (Datenwache, 29.12.2026)
+            datenwache.vermerken("FRED", reihe, None, "alter Stand")
     s = pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")[reihe]
     return s.dropna()
 

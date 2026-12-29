@@ -744,7 +744,7 @@ BEREICHE = [
 TECHNIK = {
     **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")},
     "kanalchart.TAG_GD": "Anzeige (Auswahl der Durchschnitte)", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
-    "depotleiste.BALKEN_B": "Layout", "depotleiste.BALKEN_H": "Layout",
+    "depotleiste.BALKEN_B": "Layout", "depotleiste.BALKEN_H": "Layout", "datenwache.MELDUNG_NAMEN": "Layout",
     "quellen.GUELTIG_STUNDEN": "Datenpflege",
     "revier_pflege.HOECHSTENS": "Datenpflege", "revier_pflege.REVIER_WERT": "Datenpflege (Grenze des Reviers)",
     "revier_pflege.SMALL_WERT": "Datenpflege (Grenze des Reviers, Small Caps)",

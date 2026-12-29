@@ -636,14 +636,31 @@ def verbindungen_zeigen():
 
 
 
-def datenstand_zeigen():
+def datenstand_zeigen(nur_warnung=False):
     """Datenstand-Wache (12.11.2026): eine Zeile oben – mit welchem Handelstag die App rechnet; rot, wenn Teile der
-    App verschiedene Tage haben."""
+    App verschiedene Tage haben. Seit 29.12.2026 (Datenwache, Micky: „unsere app ist auf den korrekten datenstand
+    angewiesen“) auf jeder Seite ein deutlicher Kasten ⏳, solange der Stand nicht grün ist: welcher Teil wie alt ist
+    und was er betrifft. nur_warnung=True: die grüne Zeile weglassen (Seiten außer der Titelseite)."""
     try:
         ampel, text = nachtlauf.datenstand_zeile()
     except Exception as e:  # noqa: BLE001
         ampel, text = "grau", f"Datenstand nicht lesbar: {e}"
     farbe = {"grün": gestaltung.GRUEN, "rot": gestaltung.ROT, "gelb": gestaltung.GELB}.get(ampel, gestaltung.GRAU)
+    if ampel != "grün":
+        import pandas as pd
+        try:
+            alt_ = nachtlauf.datenstand_alt()
+        except Exception:  # noqa: BLE001
+            alt_ = []
+        zeilen_ = "".join(f'<div>⏳ <b>{gestaltung.t(k)}</b> – {"fehlt" if not v else "Stand " + pd.Timestamp(v).strftime("%d.%m.")}'
+                          f' · betrifft {gestaltung.t(nachtlauf.QUELLEN_DATENSTAND.get(k, ""))}</div>' for k, v in alt_)
+        st.markdown(f'<div style="border:1px solid {farbe};border-left:5px solid {farbe};border-radius:8px;padding:8px 12px;'
+                    f'margin:2px 0 8px;font-size:14px;color:{TEXT_2}"><b style="color:{farbe}">⏳ Daten nicht aktuell</b> · '
+                    f'{text}{zeilen_}<div style="font-size:12.5px;margin-top:2px">Zeichen aus diesen Teilen gelten für den '
+                    f'genannten Tag, nicht für heute.</div></div>', unsafe_allow_html=True)
+        return
+    if nur_warnung:
+        return
     hilfe = "Geprüft wird, mit welchem Handelstag jeder Teil rechnet: " + " · ".join(
         f"{k} ({v})" for k, v in nachtlauf.QUELLEN_DATENSTAND.items())
     st.markdown(f'<div title="{gestaltung.t(hilfe)}" style="font-size:13px;color:{TEXT_2};margin:2px 0 6px">'
@@ -651,6 +668,8 @@ def datenstand_zeigen():
                 unsafe_allow_html=True)
 
 
+if ansicht != "Titelseite":                    # Datenwache (29.12.2026): ⏳ auf jeder Seite, solange nicht grün
+    datenstand_zeigen(nur_warnung=True)
 if ansicht == "Lage":                          # Hai-Radar und Spitzenreiter, darunter die Strömung (21.12.2026)
     zeigen("uebersicht")
     try:

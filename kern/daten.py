@@ -43,8 +43,14 @@ def kurse(ticker, jahre=3, laufend=False):
     if _frisch(pfad, 12) and not laufend:
         return pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")
     import yfinance as yf
-    df = yf.download(ticker, period=f"{jahre}y", auto_adjust=True, progress=False, threads=False)
+    try:
+        df = yf.download(ticker, period=f"{jahre}y", auto_adjust=True, progress=False, threads=False)
+    except Exception:  # noqa: BLE001 – Yahoo nicht erreichbar: wie leer
+        df = None
     if df is None or df.empty:
+        if os.path.exists(pfad):                              # Datenwache (29.12.2026): Lücke aus Massive, vermerkt
+            massive_nachtragen([ticker])
+            return pd.read_csv(pfad, parse_dates=["Datum"], index_col="Datum")
         raise ValueError(f"Keine Kurse für {ticker}")
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
@@ -69,6 +75,7 @@ def kurse_viele(ticker_liste, jahre=3, paket=50):
     os.makedirs(SPEICHER, exist_ok=True)
     n = 0
     liste = [t.upper() for t in ticker_liste]
+    neu = set()
     for a in range(0, len(liste), paket):
         teil = liste[a:a + paket]
         try:
@@ -91,7 +98,43 @@ def kurse_viele(ticker_liste, jahre=3, paket=50):
             if _offen(t_, df.index[-1]):
                 df = df.iloc[:-1]
             df.to_csv(os.path.join(SPEICHER, f"{t_.replace('^', '_')}.csv"))
+            neu.add(t_)
             n += 1
+    massive_nachtragen([t_ for t_ in liste if t_ not in neu])   # Datenwache (29.12.2026): was Yahoo nicht lieferte
+    return n
+
+
+def massive_nachtragen(ticker_liste):
+    """Für Titel, die Yahoo nicht lieferte: die fehlenden Tage aus den Massive-Tagesdateien anhängen (Open, High, Low,
+    Close, Volume; nur US-Titel, Massive bereinigt nur Splits) und jedes Ausweichen vermerken (datenwache) → Zahl der
+    ergänzten Titel. Ohne gespeicherte Datei bleibt der Titel leer; ohne neue Tage bei Massive gilt der alte Stand –
+    ebenfalls vermerkt, sofern er hinter dem letzten Handelstag liegt."""
+    import datenwache
+    import marktdaten
+    import massive
+    da = {t_: os.path.join(SPEICHER, f"{t_.upper().replace('^', '_')}.csv") for t_ in ticker_liste}
+    da = {t_: p_ for t_, p_ in da.items() if os.path.exists(p_)}
+    if not da:
+        return 0
+    soll = marktdaten._soll_tag()
+    try:
+        m = massive.kursmatrix([t_ for t_ in da if "^" not in t_], n=30, spalte=["Open", "High", "Low", "Close", "Volume"])
+    except Exception:  # noqa: BLE001 – Massive nicht lesbar: alles bleibt beim alten Stand
+        m = None
+    n = 0
+    for t_, p_ in da.items():
+        alt = pd.read_csv(p_, parse_dates=["Datum"], index_col="Datum")
+        neu_ = None
+        if m is not None and t_ in m["Close"].columns:
+            neu_ = pd.DataFrame({s_: m[s_][t_] for s_ in m}).dropna()
+            neu_ = neu_[neu_.index > alt.index[-1]]
+        if neu_ is not None and len(neu_):
+            neu_.index = pd.DatetimeIndex(neu_.index, name="Datum")
+            pd.concat([alt, neu_[alt.columns]]).to_csv(p_)
+            datenwache.vermerken("Yahoo", t_, neu_.index[-1], "Massive")
+            n += 1
+        elif alt.index[-1] < soll:
+            datenwache.vermerken("Yahoo", t_, alt.index[-1], "alter Stand")
     return n
 
 
