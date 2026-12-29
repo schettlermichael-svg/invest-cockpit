@@ -358,7 +358,7 @@ def einstieg_karten(r):
                   + "".join(f'<div><b>{einstieg.EINSTIEGE[r_["k"]][0]} {t(einstieg.EINSTIEGE[r_["k"]][1])}</b> – {r_["fehlt"]}</div>'
                             for r_ in nahe[:NAECHSTE])
                   + (f'<div style="font-size:11.5px;color:{TEXT_3}">als 🔔 Alarmlinie unter „Long beobachten“</div>'
-                     if any(r_["k"] in ("e1", "e4", "e5", "e6") for r_ in nahe[:NAECHSTE]) else ""))
+                     if any(r_["k"] in ("e1", "e4", "e5", "e6", "e8", "e9") for r_ in nahe[:NAECHSTE]) else ""))
     if u and u["stand"] in ("über", "wirkt") and not u["an50"]:
         k2.insert(0, f'<b style="color:{ROT}">⚠️ Überdehnt: Einstiege tragen erst wieder an der 50er</b> '
                      f'<span style="color:{TEXT_3}">(E5 danach gemessen schwächer)</span>')

@@ -122,8 +122,8 @@ def alle(r):
 def beobachten(r, tr=None):
     """🔔 Beobachten (04.12.2026): die Linien aus unserem System, an denen TradingView Alarm geben soll → {"long": [...],
     "short": [...]}. Long: ist heute ein Einstieg da, sein Plan; sonst die Linien, an denen E1/E5 (Rücksetzer-Zone;
-    E1 über der 50er, E5 seit 05.12.2026 über der 200er), E6 (Flaggenhoch einer Flagge, die sich bildet) und E4 (52-Wochen-Schlusshoch nach langer Pause)
-    entstehen. E2 Enge und E3 Erwachen haben keine Preislinie. Short: nur der gestürzte Spitzenreiter. Der Alarm heißt
+    E1 über der 50er, E5 seit 05.12.2026 über der 200er), E6 (Flaggenhoch einer Flagge, die sich bildet), E4 (52-Wochen-Schlusshoch nach langer Pause), E8 (Hoch der
+    Konsolidierung, seit 29.12.2026) und E9 (die 200er, solange der Kurs darunter liegt, seit 29.12.2026) entstehen. E2 Enge und E3 Erwachen haben keine Preislinie. Short: nur der gestürzte Spitzenreiter. Der Alarm heißt
     „hinschauen“ – gekauft wird am Schluss, wenn der Einstieg feuert."""
     import einstieg
     import zonen
@@ -149,6 +149,15 @@ def beobachten(r, tr=None):
             aus["long"].append(f'E4 52-Wochen-Schlusshoch {_zahl(ne["hoch52"])} ({_pz(ne["hoch52"], kurs)}), Pause {sh} T. '
                                + ("– lang genug" if sh >= einstieg.BASE_TAGE else f'(zählt ab {einstieg.BASE_TAGE} T.)')
                                + f' – 🔔 Kurs kreuzt {_zahl(ne["hoch52"])} aufwärts.')
+        ko = einstieg.konsolidierung_an(w, w["n"] - 1) if w else None          # E8 (einstieg75, 29.12.2026)
+        if ko and ko["tage"] <= einstieg.KONS_TAGE[1] and einstieg.KONS_TIEFE[0] <= ko["lauf_tief"] < einstieg.KONS_TIEFE[1] \
+                and ko["hoch"] > kurs:
+            aus["long"].append(f'E8 Konsolidierung Tag {ko["tage"]} (zählt ab Tag {einstieg.KONS_TAGE[0]}), '
+                               f'{_zahl(ko["lauf_tief"], 0)} % des Laufs abgegeben: Hoch {_zahl(ko["hoch"])} ({_pz(ko["hoch"], kurs)}) '
+                               f'– 🔔 Kurs kreuzt {_zahl(ko["hoch"])} aufwärts (Volumen über dem Schnitt).')
+        if ne["m200"] == ne["m200"] and kurs <= ne["m200"]:                     # E9 (einstieg76, 29.12.2026)
+            aus["long"].append(f'E9 200er {_zahl(ne["m200"])} ({_pz(ne["m200"], kurs)}) – 🔔 Kurs kreuzt {_zahl(ne["m200"])} '
+                               f'aufwärts (zählt am Schluss, nur ab Rang {einstieg.schwelle("rang")}).')
     if not aus["long"]:
         aus["long"].append("Keine Preislinie für E1–E9 in Reichweite (E2 Enge und E3 Erwachen haben keine Linie).")
     if tr and tr.get("art") == "anfuehrer":
