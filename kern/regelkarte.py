@@ -676,7 +676,7 @@ BEREICHE = [
                   "rueckenwind_seite.einstiege_liste", "zirkel.ueberdehnung_meldung"], pruefer=[], luecke="kein Prüfer"),
     dict(name="Chart · gemessene Orientierung der Einstiege", quelle="Micky 03.12.2026 (Entwurf 2 an HWM freigegeben: „nur "
          "gemessene Orientierung … aber Decke, Wendehoch, Boden, Unterkante behalten“)",
-         regel="Ebene Tag: drei Karten über dem Chart – 1 Wo stehe ich? (Grundtrend, Spitzengruppe, Rang, Lage) · 2 Wie nah ist ein "
+         regel="Ebene Tag (Runde 3, 29.12.2026): oben die Ampelleiste, unter dem Chart 2 Wie nah ist ein Einstieg? und 3 Plan, aufklappbar 1 Wo stehe ich? (Grundtrend, Spitzengruppe, Rang, Lage) · 2 Wie nah ist ein "
                f"Einstieg? (je E1–E5 die Zahl hinter der Regel) · 3 Plan (Kauf, Stopp {_s('stopp')} ATR oder Stopp-Abstand, "
                "Hinterherlauf). Im Chart: Grundtrend-Streifen, E1–E5 als Plakette am Signaltag (dieselbe Rechnung wie das "
                f"Signal), {_s('rueck_hoch')}-Tage-Hoch mit Rücksetzer-Zone {_s('rueck')} ATR, 50er · 100er · 350er, E4-Linie (52W-Schlusshoch, "
@@ -743,6 +743,7 @@ BEREICHE = [
 TECHNIK = {
     **{f"rueckenwind_seite.TABELLE_{n_}": "Layout" for n_ in ("HOEHE", "ZEILE", "RAND")},
     "kanalchart.TAG_GD": "Anzeige (Auswahl der Durchschnitte)", "zonenseite.NOTIZBUCH_ZEILEN": "Layout",
+    "depotleiste.BALKEN_B": "Layout", "depotleiste.BALKEN_H": "Layout",
     "quellen.GUELTIG_STUNDEN": "Datenpflege",
     "revier_pflege.HOECHSTENS": "Datenpflege", "revier_pflege.REVIER_WERT": "Datenpflege (Grenze des Reviers)",
     "revier_pflege.SMALL_WERT": "Datenpflege (Grenze des Reviers, Small Caps)",

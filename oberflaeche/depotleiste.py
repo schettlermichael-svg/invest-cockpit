@@ -29,7 +29,8 @@ def _kurs(tk):
 
 
 def leiste():
-    """Übersicht: Konto und je Position eine Zeile mit Abstand zum Stopp und dem wichtigsten Zeichen."""
+    """Übersicht: Konto und je Position eine Karte mit Stand in R, Stopp-Balken und dem wichtigsten Zeichen (Runde 3,
+    29.12.2026; vorher je Position eine Zeile)."""
     d = depot.laden()
     if not d.get("konto"):
         return karte(f'<div style="font-size:15px;color:{TEXT_2}">Noch kein Konto eingetragen – Seite Depot oben, „⚙ Konto und Risiko“. '
@@ -44,30 +45,68 @@ def leiste():
     ohne = [p["ticker"] for p in d["positionen"] if not p.get("stopp")]
     if ohne:
         kopf += ampelzeile("Ohne Stopp: " + ", ".join(ohne), "rot", "jede Position braucht einen Stopp")
-    zeilen = []
-    for p in d["positionen"]:
-        k, df = _kurs(p["ticker"])
-        if k is None:
-            zeilen.append((p["ticker"], "grau", "keine Kurse", ""))
-            continue
-        w = depot.zeichen_w(depot.waehrung(p["ticker"]))
-        lang = p.get("seite", "long") == "long"
-        ab = ((k / p["stopp"] - 1) if lang else (1 - k / p["stopp"])) * 100 if p.get("stopp") else None
-        g = ((k / p["einstieg"] - 1) if lang else (1 - k / p["einstieg"])) * 100 if p.get("einstieg") else 0
-        z = depot.nach_dem_kauf(p, df)
-        wichtig = next((x for x in z if x[0] == "rot"), None) or next((x for x in z if x[0] == "gelb"), None) or z[0]
-        ko = p.get("ko") or {}
-        zeilen.append((p["ticker"], lang, wichtig[0],
-                       f'Position {p.get("teil") or 1} · {"long" if lang else "short"} · {p["stueck"]} Stück{" Knock-out" if ko else ""} · Kurs {zahl(k)} {w} '
-                       f'({"+" if g >= 0 else "−"}{zahl(abs(g), 1)} %) · Stopp '
-                       + (f'{zahl(p["stopp"])} {w}, {zahl(ab, 1)} % entfernt' if ab is not None else "fehlt"),
-                       wichtig[1]))
-    liste = "".join(
-        f'<div style="display:grid;grid-template-columns:22px 90px 1fr 120px;gap:10px;align-items:center;'
-        f'padding:8px 4px 8px 10px;border-top:1px solid {RAND};border-left:3px solid {GRUEN if lang else ROT}">'
-        f'{punkt(a, 12)}<b>{t(tk)}</b><span>{t(text)}<br><span style="color:{TEXT_2};font-size:14px">{t(zz)}</span>'  # Layout
-        f'</span>{_deepdive(tk, lang)}</div>' for tk, lang, a, text, zz in zeilen) or f'<div style="color:{TEXT_2}">keine offenen Positionen</div>'
-    return karte(kopf + liste, "Depot · Positionen")
+    karten = "".join(_positionskarte(p) for p in d["positionen"]) or f'<div style="color:{TEXT_2}">keine offenen Positionen</div>'
+    return karte(kopf + f'<div style="display:flex;flex-wrap:wrap;gap:12px">{karten}</div>', "Depot · Positionen")
+
+
+BALKEN_B, BALKEN_H = 360, 46                           # Layout: Stopp-Balken der Positionskarte
+
+
+def _balken(stopp, kauf, kurs, lang):
+    """Stopp-Balken (Runde 3, Micky 29.12.2026): Stopp jetzt, Kauf und Kurs auf einer Linie; grün der Puffer zwischen
+    Stopp und Kurs, solange der Kurs auf der richtigen Seite des Stopps steht."""
+    werte = [v for v in (stopp, kauf, kurs) if v]
+    lo, hi = min(werte), max(werte)
+    rand = (hi - lo) * 0.08 or hi * 0.02   # Layout
+    lo, hi = lo - rand, hi + rand
+    x = lambda v: 8 + (BALKEN_B - 16) * (v - lo) / (hi - lo)               # noqa: E731   # Layout
+    gut = stopp and ((kurs > stopp) if lang else (kurs < stopp))
+    teil = (f'<rect x="{min(x(stopp), x(kurs)):.0f}" y="18" width="{abs(x(kurs) - x(stopp)):.0f}" height="8" '
+            f'fill="{GRUEN if gut else ROT}" fill-opacity=".35"/>' if stopp else "")
+    strich = lambda v, f, w: f'<line x1="{x(v):.0f}" y1="10" x2="{x(v):.0f}" y2="34" stroke="{f}" stroke-width="{w}"/>'  # noqa: E731
+    schrift = lambda v, f, s_: (f'<text x="{x(v):.0f}" y="{BALKEN_H - 1}" font-size="11" fill="{f}" '      # noqa: E731
+                                f'text-anchor="middle">{s_}</text>')
+    return (f'<svg width="100%" viewBox="0 0 {BALKEN_B} {BALKEN_H}" style="max-width:{BALKEN_B}px">'
+            f'<rect x="8" y="18" width="{BALKEN_B - 16}" height="8" rx="4" fill="{RAND}"/>{teil}'   # Layout
+            + (strich(stopp, ROT, 2.5) + schrift(stopp, ROT, "Stopp") if stopp else "")   # Layout
+            + strich(kauf, TEXT_3, 2) + schrift(kauf, TEXT_3, "Kauf")
+            + strich(kurs, GRUEN if gut else ROT, 2.5)   # Layout
+            + f'<text x="{x(kurs):.0f}" y="8" font-size="11" fill="{TEXT}" text-anchor="middle">Kurs</text></svg>')
+
+
+def _positionskarte(p):
+    """Je Position eine Karte (Runde 3, Micky 29.12.2026): Titel, Position, Seite, Stand in R, Stopp-Balken
+    (Stopp jetzt nach dem Kronleuchter-Exit, Kauf, Kurs), das wichtigste Zeichen „nach dem Kauf“ als Ampel, Deep Dive.
+    Ebene Tag."""
+    tk = p["ticker"]
+    k, df = _kurs(tk)
+    lang = p.get("seite", "long") == "long"
+    rahmen = (f'flex:1 1 320px;background:{KARTE};border:1px solid {RAND};border-left:4px solid {GRUEN if lang else ROT};'
+              f'border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.5')
+    if k is None:
+        return f'<div style="{rahmen}"><b>{t(tk)}</b> · <span style="color:{TEXT_2}">keine Kurse</span></div>'
+    w = depot.zeichen_w(depot.waehrung(tk))
+    pm = positionsmarken(p, df).get("position") or {}
+    stopp = pm.get("stopp") or p.get("stopp")
+    kauf, anfang = p.get("einstieg"), p.get("stopp")
+    g = ((k / kauf - 1) if lang else (1 - k / kauf)) * 100 if kauf else 0
+    r_ = ((k - kauf) / (kauf - anfang) if lang else (kauf - k) / (anfang - kauf)) if kauf and anfang and kauf != anfang else None
+    ab = ((k / stopp - 1) if lang else (1 - k / stopp)) * 100 if stopp else None
+    z = depot.nach_dem_kauf(p, df)
+    wichtig = next((x for x in z if x[0] == "rot"), None) or next((x for x in z if x[0] == "gelb"), None) or z[0]
+    ko = p.get("ko") or {}
+    kopf = (f'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline">'
+            f'<span><b style="font-size:16px">{t(tk)}</b> <span style="color:{TEXT_2}">· Position {p.get("teil") or 1} · '
+            f'{"long" if lang else "short"} · {p["stueck"]} Stück{" Knock-out" if ko else ""}</span></span>'
+            + (f'<b style="color:{GRUEN if r_ >= 0 else ROT}">{"+" if r_ >= 0 else "−"}{zahl(abs(r_), 1)} R</b>' if r_ is not None else "")
+            + '</div>')
+    zahlen = (f'<div style="color:{TEXT_2};font-size:13px">Kurs {zahl(k)} {w} ({"+" if g >= 0 else "−"}{zahl(abs(g), 1)} %) · '
+              f'Kauf {zahl(kauf)} {w} · Stopp jetzt '
+              + (f'{zahl(stopp)} {w}, {zahl(ab, 1)} % entfernt' if ab is not None else "fehlt") + '</div>')
+    return (f'<div style="{rahmen}">{kopf}'
+            + (_balken(stopp, kauf, k, lang) if kauf else "") + zahlen
+            + f'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px">'
+              f'<span>{punkt(wichtig[0], 12)} {t(wichtig[1])}</span>{_deepdive(tk, lang)}</div></div>')   # Layout
 
 
 def positionsmarken(p, df):

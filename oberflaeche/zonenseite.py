@@ -132,7 +132,13 @@ def _marke(text, farbe, grund=""):
             f'font-weight:600;font-size:14px">{t(text)}</span>')
 
 
-def _urteil(r, be):
+def _urteil(r):
+    """Urteil · Einstieg als Block (Depot, Analyse): die drei Marken aus _urteil_marken mit Überschrift."""
+    return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{"".join(_urteil_marken(r)[0])}</div>')
+
+
+def _urteil_marken(r):
     """Urteil · Einstieg (02.12.2026, ersetzt die drei Tore): Grundtrend, Spitzengruppe mit Rang und der Einstieg des Tages als
     drei Marken; der Plan steht seit 03.12.2026 nur noch in Karte 3 am Chart. Die Einigkeit der Ebenen ist seit
     04.12.2026 nicht mehr im Urteil (ungemessen)."""
@@ -162,19 +168,20 @@ def _urteil(r, be):
         m_e = _marke(f'{einstieg.STUFE[s_[0]] if s_ else ""} {tr["name"]}',
                      {"voll": GRUEN, "schwach": GELB}.get((s_ or ("",))[0], TEXT_2), (s_ or ("", ""))[1])
     else:
-        m_e = _marke("Einstieg: heute keiner", TEXT_2, "E1–E9 feuern nur an einzelnen Tagen")
-    return (f'<div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:{TEXT_3}">URTEIL · EINSTIEG</div>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">{m_g}{m_k}{m_e}</div>')
+        m_e = None                                   # kein Einstieg heute: die Titelseite setzt „nah“ ein, sonst „keiner“
+    return [m_g, m_k, m_e or _marke("Einstieg: heute keiner", TEXT_2, "E1–E9 feuern nur an einzelnen Tagen")], m_e is None
 
 
 KARTE_FARBE = ("#C9B79C", "#378ADD", "#2B4A52")
 STAND_REIHE = ("feuert", "nah", "weit")             # Karte 2 (18.12.2026): erst was heute feuert, dann was nah ist, dann der Rest
-NAECHSTE = 2                                        # „Als Nächstes“ zeigt die zwei nächstliegenden Einstiege   # Layout: Randfarbe der drei Karten über dem Chart
+NAECHSTE = 2                                        # „Als Nächstes“ zeigt die zwei nächstliegenden Einstiege   # Layout: Randfarbe der Karten Wo stehe ich?, Wie nah?, Plan
 
 
 def einstieg_karten(r):
-    """Drei Karten über dem Chart (Micky 03.12.2026, Form wie der erste Entwurf, Inhalt nach E1–E5): 1 · Wo stehe ich?
-    (Grundtrend, Spitzengruppe, Rang, Lage) · 2 · Wie nah ist ein Einstieg? (je E1–E5 die Zahl dahinter) · 3 · Plan. Ebene Tag."""
+    """Teile der Titelseite, Ebene Tag (Runde 3, Micky 29.12.2026): {"leiste": Ampelleiste oben (Markt, Spitzengruppe mit
+    Rang, Einstieg feuert / nah / keiner, dazu ⚠️ Überdehnung, 🚩, 🤝, 📅), "karten": Wie nah ist ein Einstieg? (feuert und
+    nah offen, die weiten aufklappbar) und Plan – unter dem Chart, "wo": Wo stehe ich? im Detail (aufklappbar)}.
+    Vorher drei Karten über dem Chart (03.12.2026)."""
     import einstieg
     import livermore
     import rs as rs_mod
@@ -183,7 +190,7 @@ def einstieg_karten(r):
     df = r["ebenen"]["Tag"]["df"] if r["ebenen"].get("Tag") else r["df"]
     ne = einstieg.naehe(df)
     if not ne:
-        return ""
+        return {}
     steigt = einstieg.frei()
     mk = einstieg.markt() or {}
     x = ((rueckenwind.laden() or {}).get("titel") or {}).get(r["tk"]) or {}
@@ -343,14 +350,22 @@ def einstieg_karten(r):
     else:
         kopf = f'<b>Heute feuert keiner</b> · keiner nah (≤ {_s("nah")} %)'
     td = 'style="padding:4px 6px;vertical-align:top;border-top:1px solid ' + RAND + '"'
-    tab = ('<table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;margin-top:6px">'
-           f'<tr style="color:{TEXT_3};font-size:11.5px"><td style="padding:2px 6px">Einstieg</td>'
-           '<td style="padding:2px 6px">Stand</td><td style="padding:2px 6px">Was fehlt</td></tr>'
-           + "".join(f'<tr><td {td}><b style="color:{farbe[r_["stand"]]}">{zeichen[r_["stand"]]} {einstieg.EINSTIEGE[r_["k"]][0]}</b> '
-                     f'<span style="color:{TEXT if r_["stand"] != "weit" else TEXT_3}">{t(einstieg.EINSTIEGE[r_["k"]][1])}</span></td>'
-                     f'<td {td}>{r_["st"]}</td><td {td}>{"<b>feuert heute</b>" if r_["stand"] == "feuert" else r_["fehlt"]}</td></tr>'
-                     for r_ in reihe) + '</table>'
-           f'<div style="font-size:11.5px;color:{TEXT_3};margin-top:4px">✓ feuert heute · 🟡 nah (≤ {_s("nah")} % bis zur '
+
+    def tabelle(zeilen_):
+        return ('<table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;margin-top:6px">'
+                f'<tr style="color:{TEXT_3};font-size:11.5px"><td style="padding:2px 6px">Einstieg</td>'
+                '<td style="padding:2px 6px">Stand</td><td style="padding:2px 6px">Was fehlt</td></tr>'
+                + "".join(f'<tr><td {td}><b style="color:{farbe[r_["stand"]]}">{zeichen[r_["stand"]]} {einstieg.EINSTIEGE[r_["k"]][0]}</b> '
+                          f'<span style="color:{TEXT if r_["stand"] != "weit" else TEXT_3}">{t(einstieg.EINSTIEGE[r_["k"]][1])}</span></td>'
+                          f'<td {td}>{r_["st"]}</td><td {td}>{"<b>feuert heute</b>" if r_["stand"] == "feuert" else r_["fehlt"]}</td></tr>'
+                          for r_ in zeilen_) + '</table>')
+    vorn = [r_ for r_ in reihe if r_["stand"] != "weit"]               # Runde 3 (Micky 29.12.2026): nur was feuert oder
+    weit = [r_ for r_ in reihe if r_["stand"] == "weit"]               # nah ist, die weiten Einstiege aufklappbar
+    tab = ((tabelle(vorn) if vorn else "")
+           + (f'<details style="margin-top:6px"><summary style="cursor:pointer;color:{TEXT_3};font-size:12.5px">'
+              f'{len(weit)} {"weiterer" if len(weit) == 1 else "weitere"} weit · aufklappen</summary>{tabelle(weit)}</details>'
+              if weit else "")
+           + f'<div style="font-size:11.5px;color:{TEXT_3};margin-top:4px">✓ feuert heute · 🟡 nah (≤ {_s("nah")} % bis zur '
            f'Kursmarke) · – weit · Ebene Tag</div>')
     k2 = [kopf, tab]
     if nahe and not feuert:
@@ -386,10 +401,23 @@ def einstieg_karten(r):
                 f'border-left:5px solid {KARTE_FARBE[n_]};border-radius:8px;padding:10px 14px;font-size:13.5px;'
                 f'line-height:1.55;color:{TEXT}"><div style="font-size:11px;font-weight:600;letter-spacing:.12em;'
                 f'color:{TEXT_3};margin-bottom:4px">{titel}</div>' + "".join(f"<div>{z_}</div>" for z_ in zeilen) + '</div>')
-    return ('<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px">'
-            + kt(0, "1 · WO STEHE ICH?", k1) + kt(1, "2 · WIE NAH IST EIN EINSTIEG?", k2) + kt(2, "3 · PLAN", k3)
-            + f'</div><div style="font-size:12px;color:{TEXT_3};margin:-6px 0 8px">Ebene Tag · Kurse bis '
-              f'{df.index[-1]:%d.%m.%Y}</div>')
+    marken, ohne = _urteil_marken(r)                    # Ampelleiste (Runde 3, Micky 29.12.2026): Markt, Spitzengruppe
+    if ohne and nahe:                                   # mit Rang, Einstieg; dazu Überdehnung, 🚩, 🤝, 📅 – Ebene Tag
+        k_ = nahe[0]["k"]
+        marken[2] = _marke(f'🟡 {einstieg.EINSTIEGE[k_][0]} {einstieg.EINSTIEGE[k_][1]} nah', GELB, nahe[0]["fehlt"])
+    if u and u["stand"] in ("über", "wirkt") and not u["an50"]:
+        marken.append(_marke("⚠️ überdehnt – erst an der 50er", ROT, f'Kauf erst wieder an der 50er ({zahl(u["m50"])})'))
+    if livermore.rueckeroberung(df):
+        marken.append(_marke("🚩 Rückgewinn", GRUEN, "ein älterer Wendepunkt wird zurückgewonnen"))
+    if rueckenwind_seite.uebernahme_text(x) or einstieg.uebernahme(df):
+        marken.append(_marke("🤝 Übernahme", ROT, "der Kurs hängt am Angebotspreis – Einstiege sind Fehlsignale"))
+    if zt is not None:
+        marken.append(_marke(f"📅 Zahlen in {zt} T", GELB, einstieg.ZAHLEN_LUECKE_TEXT))
+    fuss = f'<div style="font-size:12px;color:{TEXT_3};margin:-6px 0 8px">Ebene Tag · Kurse bis {df.index[-1]:%d.%m.%Y}</div>'
+    return {"leiste": f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px">{"".join(marken)}</div>',
+            "karten": ('<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0">'
+                       + kt(1, "WIE NAH IST EIN EINSTIEG?", k2) + kt(2, "PLAN", k3) + '</div>' + fuss),
+            "wo": '<div style="display:flex">' + kt(0, "WO STEHE ICH? · IM DETAIL", k1) + '</div>'}
 
 
 EBENE_TITEL = {"Woche": "Woche · das große Bild", "Tag": "Tag · die Hauptströmung",
@@ -482,24 +510,31 @@ def _block(inhalt):
     return f'<div style="background:{KARTE};border:1px solid {RAND};border-radius:12px;padding:14px 16px;margin-top:12px">{inhalt}</div>'
 
 
-def lagebericht(r):
-    """Der Lagebericht über alle Ebenen (Micky 26.11.2026, Analyse HWM; seit 04.12.2026 verschlankt): Urteil mit dem
-    Einstieg, je Ebene eine kurze Karte (Kerze mit Datum, Lage, Kanten, nächster Wendepunkt – Hinweis, kein Signal), 🔔 Beobachten
-    aus unserem System (Linien der Einstiege, gestürzter Spitzenreiter), Story und Strömung. Dieselben Regeln auf jeder Ebene
-    (bericht.py) – Titelseite, Depot und Analyse zeigen ihn gleich. Die Leiter daneben ist seit 04.12.2026 entfernt
-    (Entscheidung 29.11.2026 „Skizze ersetzt die Leiter“: Decke, Wendehoch, Boden, Unterkante stehen im Chart)."""
+def lage_teile(r):
+    """Der Lagebericht in Teilen für die aufklappbaren Felder der Titelseite (Runde 3, 29.12.2026): die vier Ebenen mit
+    Livermores Notizbuch, 🔔 Beobachten, Story und Strömung."""
     import bericht
     be = bericht.alle(r)
-    ebenen_ = "".join(_ebene_html(n, b) for n, b in be.items())
-    mitte = (f'<div style="font-size:12px;color:{TEXT_3};margin:12px 0 -4px">Livermores Notizbuch je Ebene · Hinweis, kein '
-             f'Signal – gemessen (einstieg27/28): 📈 Lage Tag Aufwärtstrend trägt ({_m("lage_auf")}) und 🚩 Rückgewinn ({_zahl(_V["rueck"]["mit"], True)}) – Wendehoch, Kanten und Livermores Einstieg ohne Vorteil</div>'
-             f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">{ebenen_}</div>')
-    return (_block(_urteil(r, be)) + mitte + _block(_beobachten_html(r)) + _block(_story_html(r)))
+    return {"ebenen": (f'<div style="font-size:12px;color:{TEXT_3};margin-bottom:8px">Hinweis, kein Signal – gemessen (einstieg27/28): '
+                       f'📈 Lage Tag Aufwärtstrend trägt ({_m("lage_auf")}) und 🚩 Rückgewinn ({_zahl(_V["rueck"]["mit"], True)}) – '
+                       f'Wendehoch, Kanten und Livermores Einstieg ohne Vorteil</div>'
+                       f'<div style="display:flex;flex-direction:column;gap:10px">'
+                       + "".join(_ebene_html(n, b) for n, b in be.items()) + '</div>'),
+            "beobachten": _beobachten_html(r), "story": _story_html(r)}
+
+
+def lagebericht(r):
+    """Der Lagebericht über alle Ebenen am Stück (Depot, Analyse; Micky 26.11.2026, seit 04.12.2026 verschlankt): Urteil mit
+    dem Einstieg, je Ebene eine kurze Karte (Hinweis, kein Signal), 🔔 Beobachten, Story und Strömung – Teile aus lage_teile,
+    dieselben Regeln auf jeder Ebene (bericht.py). Die Titelseite zeigt dieselben Teile seit Runde 3 aufklappbar."""
+    lt = lage_teile(r)
+    return (_block(_urteil(r)) + f'<div style="margin-top:12px">{lt["ebenen"]}</div>'
+            + _block(lt["beobachten"]) + _block(lt["story"]))
 
 
 def kopf(r):
-    """Kopfzeile (Titel, Name, Kurs, Stand) und darunter der Lagebericht – Kacheln, Zirkel-Block und die alten
-    Kopfzeilen sind im Bericht aufgegangen (Micky 26.11.2026)."""
+    """Kopfzeile (Titel, Name, Kurs, Stand, TradingView) – der Lagebericht steht seit Runde 3 (29.12.2026) aufklappbar
+    unter dem Chart, oben nur die Ampelleiste."""
     import daten
     import titel
     df = r["df"]
@@ -513,14 +548,17 @@ def kopf(r):
             f'{" · läuft" if r["laufend"] else ""}</span>'
             f'<a href="{titel.tv_link(r["tk"])}" target="_blank" rel="noopener" style="margin-left:auto;font-size:14px;'
             f'font-weight:600;text-decoration:none;border:1px solid {RAND};border-radius:8px;padding:6px 14px;'
-            f'color:{BLAU}">TradingView ↗</a></div>' + lagebericht(r))
+            f'color:{BLAU}">TradingView ↗</a></div>')
 
 
 def seite_zonen(tk, laufend=False, _stand=None):
-    """{"kopf": HTML, "r": Rechnung, "karten": die drei Karten über dem Chart} – den Chart zeichnet app.py mit chart()
-    (Durchschnitte und Profil nach Wahl, ohne neue Rechnung)."""
+    """{"kopf": Kopfzeile mit Ampelleiste, "karten": Wie nah? und Plan, "wo", "ebenen", "beobachten", "story": die
+    aufklappbaren Teile, "r": Rechnung} – den Chart zeichnet app.py mit chart() (Durchschnitte und Profil nach Wahl,
+    ohne neue Rechnung). Aufbau Runde 3 (Micky 29.12.2026): Ampeln, Chart, Wie nah?, Plan, darunter aufklappbar."""
     r = rechnen(tk.upper().strip(), laufend)
-    return {"kopf": seite(karte(kopf(r)), oben=8, unten=0), "r": r, "karten": einstieg_karten(r)}  # Layout
+    ek = einstieg_karten(r)
+    return {"kopf": seite(karte(kopf(r) + ek.get("leiste", "")), oben=8, unten=0), "r": r,   # Layout
+            "karten": ek.get("karten", ""), "wo": ek.get("wo", ""), **lage_teile(r)}  # Layout
 
 
 # ── Schrank (06.11.2026, seit 22.11.2026 für diese Titelseite): der Nachtlauf baut die Titelseiten der Rückenwind-Titel

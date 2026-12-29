@@ -778,11 +778,18 @@ elif ticker:                                  # Titelseite des schlanken Cockpit
                                      "Kerze). 0 = kein Anker. AVWAP 1 und 2 zusammen bilden die Zange; das Profil gilt "
                                      "ab dem Anker bis heute. Dein Werkzeug, Lesekarte: die App leitet daraus kein "
                                      "Zeichen ab (AVWAP gemessen ohne Edge, einstieg23).")
-        bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd))
-        st.markdown(gestaltung.seite(gestaltung.karte(teile.get("karten", "") + bild_),
+        bild_ = zonenseite.chart(teile["r"], ebene, sorted(gd))   # Runde 3 (Micky 29.12.2026): Chart, darunter
+        st.markdown(gestaltung.seite(gestaltung.karte(bild_ + teile.get("karten", "")),   # Wie nah? und Plan
                                      oben=0, unten=12), unsafe_allow_html=True)
         st.caption("Kurse dividendenbereinigt (wie alle Messungen): Linien liegen bei Titeln mit Dividende etwas "
                    "tiefer als in TradingView, das nur Splits bereinigt – beim SPY rund 0,3 % an der 200er.")
+        for kopf_, teil_ in (("🧭 Wo stehe ich? · im Detail (Tag)", "wo"),       # alles Bisherige aufklappbar
+                             ("📈 Vier Ebenen · Woche, Tag, 4 Stunden, Stunde (Livermores Notizbuch)", "ebenen"),
+                             ("🔔 Beobachten · Alarmlinien der Einstiege (Tag)", "beobachten"),
+                             ("💪 Story und Strömung · Kraft, Geldfluss, Zirkel (Tag, Woche)", "story")):
+            if teile.get(teil_):
+                with st.expander(kopf_):
+                    st.markdown(gestaltung.seite(teile[teil_], oben=0, unten=0), unsafe_allow_html=True)
         nb_tab = zonenseite.notizbuch_tabelle(teile["r"])  # Livermores Notizbuch (Micky 25.11.2026)
         if nb_tab is not None:
             with st.expander("📒 Livermores Notizbuch (Market Key) – die letzten Einträge"):
