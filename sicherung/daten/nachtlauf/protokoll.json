@@ -1,54 +1,54 @@
 {
- "start": "29.12.2026 06:05",
- "ende": "29.12.2026 08:20",
+ "start": "30.12.2026 06:05",
+ "ende": "30.12.2026 08:21",
  "schritte": [
   {
    "name": "Massive: Tageskurse und Splits",
    "ok": true,
-   "text": "bis 28.12.2026",
-   "sekunden": 25
+   "text": "bis 29.12.2026",
+   "sekunden": 13
   },
   {
    "name": "Rudel, Kursverwandte, Themen-Gruppen",
    "ok": true,
-   "text": "Stand 28.12.2026",
-   "sekunden": 115
+   "text": "Stand 29.12.2026",
+   "sekunden": 114
   },
   {
    "name": "30-Minuten-Kerzen (Yahoo)",
    "ok": true,
-   "text": "2271 von 2309 Titeln ergänzt",
-   "sekunden": 668
+   "text": "2279 von 2313 Titeln ergänzt",
+   "sekunden": 669
   },
   {
    "name": "Tageskurse und Wechselkurse",
    "ok": true,
    "text": "2314 Titel",
-   "sekunden": 338
+   "sekunden": 354
   },
   {
    "name": "TradingView-Kennzahlen",
    "ok": true,
-   "text": "2286 Titel (99%)",
-   "sekunden": 1
+   "text": "2284 Titel (99%)",
+   "sekunden": 2
   },
   {
    "name": "Zahlen nach den Terminen neu laden",
    "ok": true,
-   "text": "1 Titel nach ihren Zahlen neu geladen",
-   "sekunden": 90
+   "text": "0 Titel nach ihren Zahlen neu geladen",
+   "sekunden": 84
   },
   {
    "name": "Rückenwind (RS-Dynamik, Geldfluss, Zahlen)",
    "ok": true,
-   "text": "Stand 2026-12-28: Marktführer 367, Herausforderer 466, Einzelgänger 151, Frühstarter 134, Nachzügler 1134",
-   "sekunden": 707
+   "text": "Stand 2026-12-29: Marktführer 354, Herausforderer 475, Einzelgänger 143, Frühstarter 169, Nachzügler 1110",
+   "sekunden": 2480
   },
   {
    "name": "Zirkel (Kreislauf, Einstiege, Hochs/Tiefs, Markt-Ampel)",
    "ok": true,
-   "text": "2281 Titel, 539 mit Einstieg · 39 Hochs, 11 Tiefs · Lage Aufwärts: Spitze 280↑ 26↓ · Breite 368↑ 362↓",
-   "sekunden": 1830
+   "text": "2280 Titel, 634 mit Einstieg · 41 Hochs, 10 Tiefs · Lage Aufwärts: Spitze 295↑ 24↓ · Breite 367↑ 357↓",
+   "sekunden": 1727
   },
   {
    "name": "Lage (Markt-Ampel, Wetter, Pendel, Breite)",
@@ -59,26 +59,19 @@
   {
    "name": "Schrank: Titelseiten der Rückenwind-Titel und der Watchlist",
    "ok": true,
-   "text": "1192 von 1192 Titelseiten abgelegt",
-   "sekunden": 4356
-  },
-  {
-   "name": "Datenstand-Wache",
-   "ok": false,
-   "sekunden": 0,
-   "text": "Datenstand uneinheitlich: neuester Tag Mo 28.12., abweichend Marktdaten (Sektor-ETFs) Fr 18.12."
+   "text": "1223 von 1223 Titelseiten abgelegt",
+   "sekunden": 2739
   }
  ],
- "pid": 75320,
+ "pid": 97643,
  "datenstand": {
-  "Massive-Tageskurse": "2026-12-28",
-  "Yahoo-Tageskurse": "2026-12-28",
-  "Indizes (SPY, QQQ)": "2026-12-28",
-  "Marktdaten (Sektor-ETFs)": "2026-12-18",
-  "Tageskurse der Titel": "2026-12-28",
-  "Rückenwind": "2026-12-28",
-  "Zirkel": "2026-12-28"
+  "Massive-Tageskurse": "2026-12-29",
+  "Tageskurse der Titel": "2026-12-29",
+  "Indizes (SPY, QQQ)": "2026-12-29",
+  "Marktdaten (VIX, IEF)": "2026-12-29",
+  "Rückenwind": "2026-12-29",
+  "Zirkel": "2026-12-29"
  },
- "ausweichen": "",
- "massive_durchgaenge": 3
+ "ausweichen": "alter Stand: AES, BEPC, BIPC, BKH, CBZ, DV, HZO, INDV und 17 weitere (bis 28.12.)",
+ "massive_durchgaenge": 1
 }
